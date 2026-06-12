@@ -1,9 +1,7 @@
 /* Deterministic tests for cunglq_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void cunglq_(int *m, int *n, int *k, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
 
 static void test_cunglq_basic(void) {
     TEST_SUITE("cunglq_ basic");

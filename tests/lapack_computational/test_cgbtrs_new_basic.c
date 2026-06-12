@@ -1,9 +1,8 @@
 /* Test for cgbtrs_new_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-extern void cgbtrs_new_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
 
 static void test_cgbtrs_new_basic(void) {
     TEST_SUITE("cgbtrs_new_ basic");

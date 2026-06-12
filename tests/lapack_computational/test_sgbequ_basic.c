@@ -1,23 +1,13 @@
-/* Test for sgbequ_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void sgbequ_(int *m, int *n, int *kl, int *ku, float *ab, int *ldab, float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info);
-
-static void test_sgbequ_basic(void) {
-    TEST_SUITE("sgbequ_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0, n = 0, kl = 0, ku = 0, ldab = 1, info = 0; float r = 0.f, c = 0.f, rowcnd = 0.f, colcnd = 0.f, amax = 0.f;
-    sgbequ_(&m, &n, &kl, &ku, NULL, &ldab, &r, &c, &rowcnd, &colcnd, &amax, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "sgbequ_ smoke test (n=0)");
-    }
+static void assert_sgbequ_near(float actual, float expected, const char *label) {
+    ASSERT_EQ_FLT(actual, expected, 1.0e-6F, label);
 }
 
-int main(void) {
-    srand(42);
-    test_sgbequ_basic();
-    print_test_summary("sgbequ_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBEQU_FN sgbequ_
+#define GBEQU_LABEL "sgbequ_"
+#define GBEQU_REAL_TYPE float
+#define GBEQU_ASSERT_NEAR(actual, expected, label) assert_sgbequ_near((actual), (expected), (label))
+
+#include "gbequ_real_test_template.h"

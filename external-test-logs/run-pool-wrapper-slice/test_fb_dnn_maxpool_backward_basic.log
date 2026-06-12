@@ -1,0 +1,11 @@
+
+fb_dnn_maxpool_backward basic
+  fb_dnn_maxpool_backward routes gradient using explicit indices
+  fb_dnn_maxpool_backward recomputes the max location when indices are absent
+  fb_dnn_maxpool_backward rejects invalid arguments
+
+fb_dnn_maxpool_backward basic Results:
+  Total:  13
+  Passed: 13
+  Failed: 0
+  Success Rate: 100.0%

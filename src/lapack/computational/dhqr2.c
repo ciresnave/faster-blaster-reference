@@ -1,12 +1,9 @@
 /* dhqr2 - Hessenberg QR reduction (double, variant with 2x2 blocks)
  * Computes QR factorization of upper Hessenberg matrix using blocked algorithm
  */
-#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void dlarf_(char *, int *, int *, double *, int *, double *, double *,
-                   int *, double *);
 extern void dgemv_(char *, int *, int *, double *, double *, int *, double *,
                    int *, double *, double *, int *);
 

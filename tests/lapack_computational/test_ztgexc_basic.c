@@ -1,9 +1,7 @@
 /* Deterministic tests for ztgexc_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void ztgexc_(int *wantq, int *wantz, int *n, double _Complex *a, int *lda, double _Complex *b, int *ldb,
-                    double _Complex *q, int *ldq, double _Complex *z, int *ldz, int *ifst, int *ilst, int *info);
 
 static void test_ztgexc_basic(void) {
     TEST_SUITE("ztgexc_ basic");

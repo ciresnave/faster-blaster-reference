@@ -1,29 +1,42 @@
-/* Test for slart_ - smoke test */
+/* Tests for slart_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slart_(int *m, int *n, float *c, float *s, float *a, int *lda);
 
 static void test_slart_basic(void) {
     TEST_SUITE("slart_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rotates the first active column against column n");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_c[4] = {0.0f};
-    static float _buf_s[4] = {0.0f};
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-        slart_(
-        &_p_m,
-        &_p_n,
-        _buf_c,
-        _buf_s,
-        _buf_a,
-        &_p_lda
-    );
-        ASSERT_TRUE(1, "slart_ smoke test");
+        int m = 2;
+        int n = 1;
+        int lda = 2;
+        float c = 0.0F;
+        float s = 1.0F;
+        float a[4] = {1.0F, 2.0F, 3.0F, 4.0F};
+
+        slart_(&m, &n, &c, &s, a, &lda);
+
+        ASSERT_EQ_FLT(a[0], 3.0F, 0.0F, "slart rotated col0 row0");
+        ASSERT_EQ_FLT(a[1], 4.0F, 0.0F, "slart rotated col0 row1");
+        ASSERT_EQ_FLT(a[2], -1.0F, 0.0F, "slart rotated partner col row0");
+        ASSERT_EQ_FLT(a[3], -2.0F, 0.0F, "slart rotated partner col row1");
+    }
+
+    TEST_CASE("Nonpositive dimensions leave the matrix unchanged");
+    {
+        int m = 0;
+        int n = 1;
+        int lda = 1;
+        float c = 0.6F;
+        float s = 0.8F;
+        float a[2] = {5.0F, 6.0F};
+
+        slart_(&m, &n, &c, &s, a, &lda);
+
+        ASSERT_EQ_FLT(a[0], 5.0F, 0.0F, "slart quick return a0");
+        ASSERT_EQ_FLT(a[1], 6.0F, 0.0F, "slart quick return a1");
     }
 }
 

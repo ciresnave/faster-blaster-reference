@@ -1,0 +1,26 @@
+[0/2] Re-checking globbed directories...
+[1/24] Building C object tests/CMakeFiles/test_common.dir/test_common.c.obj
+[2/24] Linking C static library tests\libtest_common.a
+[3/24] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[4/24] Building C object tests/CMakeFiles/test_ctgevc_basic.dir/lapack_computational/test_ctgevc_basic.c.obj
+[5/24] Building C object tests/CMakeFiles/test_dlalsd_basic.dir/lapack_computational/test_dlalsd_basic.c.obj
+[6/24] Building C object tests/CMakeFiles/test_cptcon_basic.dir/lapack_computational/test_cptcon_basic.c.obj
+[7/24] Building C object tests/CMakeFiles/test_dsptrf_basic.dir/lapack_computational/test_dsptrf_basic.c.obj
+[8/24] Building C object tests/CMakeFiles/test_csytrf_rook_basic.dir/lapack_computational/test_csytrf_rook_basic.c.obj
+[9/24] Building C object tests/CMakeFiles/test_slalsd_basic.dir/lapack_computational/test_slalsd_basic.c.obj
+[10/24] Building C object tests/CMakeFiles/test_dgbrfs_basic.dir/lapack_computational/test_dgbrfs_basic.c.obj
+[11/24] Building C object tests/CMakeFiles/test_sgbrfs_basic.dir/lapack_computational/test_sgbrfs_basic.c.obj
+[12/24] Building C object tests/CMakeFiles/test_ssptrf_basic.dir/lapack_computational/test_ssptrf_basic.c.obj
+[13/24] Building C object tests/CMakeFiles/test_ctbrfs_basic.dir/lapack_computational/test_ctbrfs_basic.c.obj
+[14/24] Linking C executable tests\test_dlalsd_basic.exe
+[15/24] Linking C executable tests\test_cptcon_basic.exe
+[16/24] Linking C executable tests\test_csytrf_rook_basic.exe
+[17/24] Linking C executable tests\test_ctgevc_basic.exe
+[18/24] Linking C executable tests\test_dgbrfs_basic.exe
+[19/24] Linking C executable tests\test_slalsd_basic.exe
+[20/24] Linking C executable tests\test_sgbrfs_basic.exe
+[21/24] Linking C executable tests\test_dsptrf_basic.exe
+[22/24] Linking C executable tests\test_ssptrf_basic.exe
+[23/24] Linking C executable tests\test_ctbrfs_basic.exe

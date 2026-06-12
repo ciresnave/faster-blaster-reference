@@ -1,0 +1,10 @@
+
+fb_dnn_logsoftmax_backward basic
+  fb_dnn_logsoftmax_backward subtracts the softmax-weighted gradient sum
+  fb_dnn_logsoftmax_backward rejects invalid arguments
+
+fb_dnn_logsoftmax_backward basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

@@ -23,6 +23,48 @@ static void test_srotg_basic(void) {
         srotg_(&sa, &sb, &c, &s);
         ASSERT_EQ_FLT(c, 0.0f, 1e-5f, "c == 0.0f when a=0");
     }
+
+    {
+        TEST_CASE("zero second input returns identity rotation and absolute first magnitude");
+        float sa = -3.0F;
+        float sb = 0.0F;
+        float c = -1.0F;
+        float s = -1.0F;
+
+        srotg_(&sa, &sb, &c, &s);
+        ASSERT_EQ_FLT(sa, 3.0F, 1e-5F, "r == |a| when b=0");
+        ASSERT_EQ_FLT(sb, 0.0F, 1e-5F, "z == 0 when b=0");
+        ASSERT_EQ_FLT(c, 1.0F, 1e-5F, "c == 1 when b=0");
+        ASSERT_EQ_FLT(s, 0.0F, 1e-5F, "s == 0 when b=0");
+    }
+
+    {
+        TEST_CASE("zero first input with negative second input returns negative sine");
+        float sa = 0.0F;
+        float sb = -5.0F;
+        float c = 2.0F;
+        float s = 2.0F;
+
+        srotg_(&sa, &sb, &c, &s);
+        ASSERT_EQ_FLT(sa, 5.0F, 1e-5F, "r == |b| when a=0");
+        ASSERT_EQ_FLT(sb, 1.0F, 1e-5F, "z == 1 when a=0 branch is taken");
+        ASSERT_EQ_FLT(c, 0.0F, 1e-5F, "c == 0 when a=0");
+        ASSERT_EQ_FLT(s, -1.0F, 1e-5F, "s == -1 when b is negative");
+    }
+
+    {
+        TEST_CASE("larger second magnitude with negative first input uses g-dominant branch");
+        float sa = -3.0F;
+        float sb = 4.0F;
+        float c = 0.0F;
+        float s = 0.0F;
+
+        srotg_(&sa, &sb, &c, &s);
+        ASSERT_EQ_FLT(sa, 5.0F, 1e-5F, "r == 5 in g-dominant branch");
+        ASSERT_EQ_FLT(sb, -0.8F, 1e-5F, "z == -s when a is negative in g-dominant branch");
+        ASSERT_EQ_FLT(c, -0.6F, 1e-5F, "c == -0.6 in g-dominant branch");
+        ASSERT_EQ_FLT(s, 0.8F, 1e-5F, "s == 0.8 in g-dominant branch");
+    }
 }
 
 int main(void) {

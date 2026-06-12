@@ -14,10 +14,17 @@ LAPACK_KERNEL FBR_EXPORT void zunmbr_(char *vect, char *side, char *trans, int *
     int want_p = (vect[0] == 'P' || vect[0] == 'p');
     int left = (side[0] == 'L' || side[0] == 'l');
     int right = (side[0] == 'R' || side[0] == 'r');
-    int trans_ok = (trans[0] == 'N' || trans[0] == 'n' || trans[0] == 'C' || trans[0] == 'c');
+    int notran = (trans[0] == 'N' || trans[0] == 'n');
+    int trans_ok = (notran || trans[0] == 'C' || trans[0] == 'c');
     int nq = left ? *m : *n;
     int nw = left ? *n : *m;
     int lwkopt = nw > 1 ? nw : 1;
+    char transt = notran ? 'C' : 'N';
+    int mi;
+    int ni;
+    int reflector_count;
+    double _Complex *a_sub;
+    double _Complex *c_sub;
 
     *info = 0;
 
@@ -41,13 +48,22 @@ LAPACK_KERNEL FBR_EXPORT void zunmbr_(char *vect, char *side, char *trans, int *
         *info = -5;
         return;
     }
-    if (*k < 0 || *k > nq) {
+    if (*k < 0) {
         *info = -6;
         return;
     }
-    if (*lda < (nq > 1 ? nq : 1)) {
-        *info = -8;
-        return;
+    if (want_q) {
+        if (*lda < (nq > 1 ? nq : 1)) {
+            *info = -8;
+            return;
+        }
+    } else {
+        int min_nq_k = nq < *k ? nq : *k;
+
+        if (*lda < (min_nq_k > 1 ? min_nq_k : 1)) {
+            *info = -8;
+            return;
+        }
     }
     if (*ldc < (*m > 1 ? *m : 1)) {
         *info = -11;
@@ -69,8 +85,49 @@ LAPACK_KERNEL FBR_EXPORT void zunmbr_(char *vect, char *side, char *trans, int *
     }
 
     if (want_q) {
-        zunmqr_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
-    } else {
-        zunmlq_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+        if (nq >= *k) {
+            zunmqr_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+            return;
+        }
+
+        if (nq <= 1) {
+            return;
+        }
+
+        reflector_count = nq - 1;
+        if (left) {
+            mi = *m - 1;
+            ni = *n;
+            c_sub = c + 1;
+        } else {
+            mi = *m;
+            ni = *n - 1;
+            c_sub = c + *ldc;
+        }
+        a_sub = a + 1;
+        zunmqr_(side, trans, &mi, &ni, &reflector_count, a_sub, lda, tau, c_sub, ldc, work, lwork, info);
+        return;
     }
+
+    if (nq > *k) {
+        zunmlq_(side, &transt, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+        return;
+    }
+
+    if (nq <= 1) {
+        return;
+    }
+
+    reflector_count = nq - 1;
+    if (left) {
+        mi = *m - 1;
+        ni = *n;
+        c_sub = c + 1;
+    } else {
+        mi = *m;
+        ni = *n - 1;
+        c_sub = c + *ldc;
+    }
+    a_sub = a + *lda;
+    zunmlq_(side, &transt, &mi, &ni, &reflector_count, a_sub, lda, tau, c_sub, ldc, work, lwork, info);
 }

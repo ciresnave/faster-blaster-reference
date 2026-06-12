@@ -1,70 +1,262 @@
+/* Deterministic tests for zhegv_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <math.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zhegv_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda,
+                   double _Complex *b, int *ldb, double *w, double _Complex *work, int *lwork, double *rwork,
+                   int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double _Complex make_cd(double real_part, double imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static double complex_abs_sq_d(double _Complex value) {
+    const double real_part = __real__ value;
+    const double imag_part = __imag__ value;
+    return (real_part * real_part) + (imag_part * imag_part);
+}
 
-typedef float _Complex float_complex;
+static void assert_type1_vector_solution(double _Complex x, double a_value, double b_value, double eigenvalue,
+                                         const char *label) {
+    const double b_norm = complex_abs_sq_d(x) * b_value;
+    const double residual_real = (a_value * (__real__ x)) - (eigenvalue * b_value * (__real__ x));
+    const double residual_imag = (a_value * (__imag__ x)) - (eigenvalue * b_value * (__imag__ x));
+    char norm_message[128];
+    char residual_real_message[128];
+    char residual_imag_message[128];
 
-typedef double _Complex double_complex;
+    snprintf(norm_message, sizeof(norm_message), "%s B-normalized", label);
+    snprintf(residual_real_message, sizeof(residual_real_message), "%s residual real", label);
+    snprintf(residual_imag_message, sizeof(residual_imag_message), "%s residual imag", label);
+    ASSERT_EQ_DBL(b_norm, 1.0, 2.0E-10, norm_message);
+    ASSERT_EQ_DBL(residual_real, 0.0, 2.0E-10, residual_real_message);
+    ASSERT_EQ_DBL(residual_imag, 0.0, 2.0E-10, residual_imag_message);
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static void test_zhegv_basic(void) {
+    TEST_SUITE("zhegv_ basic");
 
-extern void zhegv_(int *itype, const char *jobz, const char *uplo,
-    int *n, double _Complex *a, int *lda, double _Complex *b, int *ldb,
-    double *w, double _Complex *work, int *lwork, double *rwork, int *info);
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        double _Complex a[1] = {make_cd(6.0, 0.0)};
+        int lda = 1;
+        double _Complex b[1] = {make_cd(2.0, 0.0)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[2] = {0};
+        int lwork = 2;
+        double rwork[3] = {0.0};
+        int info = 0;
 
-int main() {
-    static int itype[2001] = {0};
-    static const char jobz[2001] = {0};
-    static const char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static double _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static double w[2001] = {0};
-    static double _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static double rwork[2001] = {0};
-    static int info[2001] = {0};
-    zhegv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, info);
-    printf("zhegv passed\n");
-    return 0;
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "zhegv invalid itype");
+    }
+
+    TEST_CASE("Invalid jobz returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'X';
+        char uplo = 'U';
+        int n = 1;
+        double _Complex a[1] = {make_cd(6.0, 0.0)};
+        int lda = 1;
+        double _Complex b[1] = {make_cd(2.0, 0.0)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[2] = {0};
+        int lwork = 2;
+        double rwork[3] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -2, "zhegv invalid jobz");
+    }
+
+    TEST_CASE("Invalid uplo returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'X';
+        int n = 1;
+        double _Complex a[1] = {make_cd(6.0, 0.0)};
+        int lda = 1;
+        double _Complex b[1] = {make_cd(2.0, 0.0)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[2] = {0};
+        int lwork = 2;
+        double rwork[3] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -3, "zhegv invalid uplo");
+    }
+
+    TEST_CASE("Invalid lda and ldb are rejected");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        double _Complex a[4] = {make_cd(6.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(4.0, 0.0)};
+        int lda = 1;
+        double _Complex b[4] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(3.0, 0.0)};
+        int ldb = 2;
+        double w[2] = {0.0};
+        double _Complex work[8] = {0};
+        int lwork = 8;
+        double rwork[8] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -6, "zhegv invalid lda");
+
+        lda = 2;
+        ldb = 1;
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -8, "zhegv invalid ldb");
+    }
+
+    TEST_CASE("Insufficient lwork returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        double _Complex a[4] = {make_cd(6.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(4.0, 0.0)};
+        int lda = 2;
+        double _Complex b[4] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(3.0, 0.0)};
+        int ldb = 2;
+        double w[2] = {0.0};
+        double _Complex work[3] = {0};
+        int lwork = 3;
+        double rwork[8] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -11, "zhegv insufficient lwork");
+    }
+
+    TEST_CASE("Workspace query returns recommended size");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 2;
+        double _Complex a[4] = {0};
+        int lda = 2;
+        double _Complex b[4] = {0};
+        int ldb = 2;
+        double w[2] = {0.0};
+        double _Complex work[1] = {0};
+        int lwork = -1;
+        double rwork[8] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegv workspace query info");
+        ASSERT_EQ_DBL(__real__ work[0], 129.0, 1.0E-12, "zhegv workspace query lwork");
+    }
+
+    TEST_CASE("n=0 quick return succeeds");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 0;
+        double _Complex a[1] = {make_cd(1.0, 0.0)};
+        int lda = 1;
+        double _Complex b[1] = {make_cd(1.0, 0.0)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[1] = {0};
+        int lwork = 1;
+        double rwork[1] = {0.0};
+        int info = -1;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegv n=0 info");
+    }
+
+    TEST_CASE("Non positive definite B reports failure after factorization");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'L';
+        int n = 2;
+        double _Complex a[4] = {make_cd(6.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(4.0, 0.0)};
+        int lda = 2;
+        double _Complex b[4] = {make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(3.0, 0.0)};
+        int ldb = 2;
+        double w[2] = {0.0};
+        double _Complex work[8] = {0};
+        int lwork = 8;
+        double rwork[8] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 3, "zhegv reports non positive definite B as n plus potrf info");
+    }
+
+    TEST_CASE("Type 1 returns generalized eigenvalue and B-normalized eigenvector");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'L';
+        int n = 1;
+        double _Complex a[1] = {make_cd(6.0, 0.0)};
+        int lda = 1;
+        double _Complex b[1] = {make_cd(2.0, 0.0)};
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[4] = {0};
+        int lwork = 4;
+        double rwork[4] = {0.0};
+        int info = 0;
+
+        zhegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegv type1 info");
+        ASSERT_EQ_DBL(w[0], 3.0, 2.0E-10, "zhegv type1 eigenvalue");
+        assert_type1_vector_solution(a[0], 6.0, 2.0, w[0], "zhegv type1 vector");
+    }
+
+    TEST_CASE("Type 2 and type 3 apply the definite transform instead of a solve");
+    {
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        double w[1] = {0.0};
+        double _Complex work[4] = {0};
+        int lwork = 4;
+        double rwork[4] = {0.0};
+        int info = 0;
+        int itype = 2;
+        char jobz = 'N';
+        char uplo = 'U';
+        double _Complex a_type2[1] = {make_cd(6.0, 0.0)};
+        double _Complex b_type2[1] = {make_cd(2.0, 0.0)};
+        double _Complex a_type3[1] = {make_cd(6.0, 0.0)};
+        double _Complex b_type3[1] = {make_cd(2.0, 0.0)};
+
+        zhegv_(&itype, &jobz, &uplo, &n, a_type2, &lda, b_type2, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegv type2 info");
+        ASSERT_EQ_DBL(w[0], 12.0, 2.0E-10, "zhegv type2 eigenvalue");
+
+        itype = 3;
+        zhegv_(&itype, &jobz, &uplo, &n, a_type3, &lda, b_type3, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegv type3 info");
+        ASSERT_EQ_DBL(w[0], 12.0, 2.0E-10, "zhegv type3 eigenvalue");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zhegv_basic();
+    print_test_summary("zhegv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

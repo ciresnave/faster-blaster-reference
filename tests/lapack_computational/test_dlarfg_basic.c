@@ -1,8 +1,7 @@
 /* Tests for dlarfg_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dlarfg_(int *n, double *alpha, double *x, int *incx, double *tau);
 
 static void test_dlarfg_basic(void) {
     TEST_SUITE("dlarfg_ basic");

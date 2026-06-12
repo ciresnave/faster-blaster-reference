@@ -1,0 +1,9 @@
+
+fb_mpfr_version basic
+  fb_mpfr_version populates nonnegative components
+
+fb_mpfr_version Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

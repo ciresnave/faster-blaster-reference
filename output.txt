@@ -1,0 +1,1833 @@
+
+Missing Operations
+  caxpby (unimplemented)
+  caxpy_batch (unimplemented)
+  caxpy_batch_strided (unimplemented)
+  cbdsdc (unimplemented)
+  cbdsqr (unimplemented)
+  cblas_caxpby (unimplemented)
+  cblas_caxpy_batch (unimplemented)
+  cblas_caxpy_batch_strided (unimplemented)
+  cblas_ccopy_batch (unimplemented)
+  cblas_ccopy_batch_strided (unimplemented)
+  cblas_cdgmm_batch (unimplemented)
+  cblas_cdgmm_batch_strided (unimplemented)
+  cblas_cgemm3m_batch (unimplemented)
+  cblas_cgemm3m_batch_strided (unimplemented)
+  cblas_cgemm_batch (unimplemented)
+  cblas_cgemm_batch_strided (unimplemented)
+  cblas_cgemm_compute (unimplemented)
+  cblas_cgemm_pack (unimplemented)
+  cblas_cgemm_pack_get_size (unimplemented)
+  cblas_cgemmt (unimplemented)
+  cblas_cgemv_batch (unimplemented)
+  cblas_cgemv_batch_strided (unimplemented)
+  cblas_csymm_batch (unimplemented)
+  cblas_csyr2k_batch (unimplemented)
+  cblas_csyrk_batch (unimplemented)
+  cblas_ctrsm_batch (unimplemented)
+  cblas_ctrsm_batch_strided (unimplemented)
+  cblas_daxpby (unimplemented)
+  cblas_daxpy_batch (unimplemented)
+  cblas_daxpy_batch_strided (unimplemented)
+  cblas_dcopy_batch (unimplemented)
+  cblas_dcopy_batch_strided (unimplemented)
+  cblas_ddgmm_batch (unimplemented)
+  cblas_ddgmm_batch_strided (unimplemented)
+  cblas_dgemm3m_batch (unimplemented)
+  cblas_dgemm3m_batch_strided (unimplemented)
+  cblas_dgemm_batch (unimplemented)
+  cblas_dgemm_batch_strided (unimplemented)
+  cblas_dgemm_compute (unimplemented)
+  cblas_dgemm_pack (unimplemented)
+  cblas_dgemm_pack_get_size (unimplemented)
+  cblas_dgemmt (unimplemented)
+  cblas_dgemv_batch (unimplemented)
+  cblas_dgemv_batch_strided (unimplemented)
+  cblas_dsymm_batch (unimplemented)
+  cblas_dsyr2k_batch batched symmetric rank-2k update
+  cblas_dsyrk_batch (unimplemented)
+  cblas_dtrsm_batch (unimplemented)
+  cblas_dtrsm_batch_strided (unimplemented)
+  cblas_gemm_bf16bf16f32 (unimplemented)
+  cblas_gemm_e4m3e4m3f32 (unimplemented)
+  cblas_gemm_e5m2e5m2f32 (unimplemented)
+  cblas_gemm_f16f16f32 (unimplemented)
+  cblas_gemm_s8s8s32 (unimplemented)
+  cblas_gemm_s8u8s32 (unimplemented)
+  cblas_saxpby (unimplemented)
+  cblas_saxpy_batch (unimplemented)
+  cblas_saxpy_batch_strided (unimplemented)
+  cblas_scopy_batch (unimplemented)
+  cblas_scopy_batch_strided (unimplemented)
+  cblas_sdgmm_batch (unimplemented)
+  cblas_sdgmm_batch_strided (unimplemented)
+  cblas_sgemm3m_batch (unimplemented)
+  cblas_sgemm3m_batch_strided (unimplemented)
+  cblas_sgemm_batch (unimplemented)
+  cblas_sgemm_batch_strided (unimplemented)
+  cblas_sgemm_compute (unimplemented)
+  cblas_sgemm_pack (unimplemented)
+  cblas_sgemm_pack_get_size (unimplemented)
+  cblas_sgemmt (unimplemented)
+  cblas_sgemv_batch (unimplemented)
+  cblas_sgemv_batch_strided (unimplemented)
+  cblas_ssymm_batch (unimplemented)
+  cblas_ssyr2k_batch batched symmetric rank-2k update
+  cblas_ssyrk_batch (unimplemented)
+  cblas_strsm_batch (unimplemented)
+  cblas_strsm_batch_strided (unimplemented)
+  cblas_zaxpby (unimplemented)
+  cblas_zaxpy_batch (unimplemented)
+  cblas_zaxpy_batch_strided (unimplemented)
+  cblas_zcopy_batch (unimplemented)
+  cblas_zcopy_batch_strided (unimplemented)
+  cblas_zdgmm_batch (unimplemented)
+  cblas_zdgmm_batch_strided (unimplemented)
+  cblas_zgemm3m_batch (unimplemented)
+  cblas_zgemm3m_batch_strided (unimplemented)
+  cblas_zgemm_batch (unimplemented)
+  cblas_zgemm_batch_strided (unimplemented)
+  cblas_zgemm_compute (unimplemented)
+  cblas_zgemm_pack (unimplemented)
+  cblas_zgemm_pack_get_size (unimplemented)
+  cblas_zgemmt (unimplemented)
+  cblas_zgemv_batch (unimplemented)
+  cblas_zgemv_batch_strided (unimplemented)
+  cblas_zsymm_batch (unimplemented)
+  cblas_zsyr2k_batch (unimplemented)
+  cblas_zsyrk_batch (unimplemented)
+  cblas_ztrsm_batch (unimplemented)
+  cblas_ztrsm_batch_strided (unimplemented)
+  ccopy_batch (unimplemented)
+  ccopy_batch_strided (unimplemented)
+  cdgmm_batch multiplies each complex batch in place
+  cdgmm_batch_strided respects explicit strides and preserves gaps
+  cgbcon (unimplemented)
+  cgbequ (unimplemented)
+  cgbmv banded multiply produces expected complex result
+  cgbmvx transpose path does not conjugate
+  cgbrfs (unimplemented)
+  cgbsv (unimplemented)
+  cgbsvx (unimplemented)
+  cgbtrf (unimplemented)
+  cgeequ (unimplemented)
+  cgees (unimplemented)
+  cgeesx (unimplemented)
+  cgeevx (unimplemented)
+  cgels (unimplemented)
+  cgelsd (unimplemented)
+  cgelss (unimplemented)
+  cgelsy (unimplemented)
+  cgemm3m_batch multiplies each complex batch
+  cgemm3m_batch_strided respects explicit strides and preserves gaps
+  cgemm_compute accumulates complex product into C
+  cgemm_pack scales and copies packed complex data
+  cgemm_pack_get_size returns packed byte size
+  cgemm_ptr returns the direct compute entry point
+  cgemmt updates the complex triangular result
+  cgemv_batch multiplies complex vector batches
+  cgemv_batch_strided respects explicit strides and preserves gaps
+  cgeql2 (unimplemented)
+  cgeqlf (unimplemented)
+  cgeqp3 (unimplemented)
+  cgeqpf (unimplemented)
+  cgerfs
+  cgerq2 (unimplemented)
+  cgerqf (unimplemented)
+  cgesv (unimplemented)
+  cgesvx complex expert solve
+  cgesvxx complex expert solve
+  cgges (unimplemented)
+  cggesx (unimplemented)
+  cggev (unimplemented)
+  cgghrd (unimplemented)
+  cgglse (unimplemented)
+  cgtcon (unimplemented)
+  cgtrfs (unimplemented)
+  cgtsv (unimplemented)
+  cgtsvx (unimplemented)
+  chbev
+  chbevd
+  chbevx
+  chbgv
+  chbgvd
+  chbgvx
+  chbtrf (unimplemented)
+  cheevd
+  cheevr
+  cheevx
+  chegst
+  chegvd
+  chegvx
+  cherfs (unimplemented)
+  chesv (unimplemented)
+  chesvx (unimplemented)
+  chesvxx (unimplemented)
+  chetrf_rook (unimplemented)
+  chgeqz (unimplemented)
+  chpcon (unimplemented)
+  chpev
+  chpevd
+  chpevx
+  chpgv
+  chpgvd
+  chpgvx
+  chpmv (unimplemented)
+  chprfs (unimplemented)
+  chpsv (unimplemented)
+  chptrf (unimplemented)
+  chptri (unimplemented)
+  chptrs (unimplemented)
+  chseqr (unimplemented)
+  cimatcopy (unimplemented)
+  cimatcopy_batch (unimplemented)
+  cimatcopy_batch_strided (unimplemented)
+  cla_gbamv uses complex abs1 semantics
+  clabrd (unimplemented)
+  clacgv conjugates a complex single value
+  clacon iterative estimate
+  clacrm multiplies a complex matrix by a real matrix
+  clacrt applies plane rotation
+  claein (unimplemented)
+  claesy diagonal case sorts eigenvalues by magnitude
+  claexc (unimplemented)
+  clags2 (implemented)
+  clagtf factors a shifted complex tridiagonal without pivoting
+  clagv2 (unimplemented)
+  clahqr (unimplemented)
+  clahrd (unimplemented)
+  claic1 (unimplemented)
+  clange (unimplemented)
+  clapmt permutes complex columns
+  claqp2 (unimplemented)
+  claqps (unimplemented)
+  clarf left reflector
+  clarfb left block reflector
+  clarfg basic reflector
+  clarft basic triangular factor
+  clarfx applies left reflector
+  clargv
+  clarnv (unimplemented)
+  clartg generates complex plane rotation
+  clartv applies vector of complex plane rotations (single)
+  clarz (unimplemented)
+  clarzt (unimplemented)
+  clatbs (unimplemented)
+  clatdf (unimplemented)
+  clatps (unimplemented)
+  clatrd (unimplemented)
+  clatrs (unimplemented)
+  clatrz (unimplemented)
+  clauu2 (unimplemented)
+  clauum (unimplemented)
+  cnrm2 (unimplemented)
+  comatadd (unimplemented)
+  comatcopy (unimplemented)
+  comatcopy2 (unimplemented)
+  comatcopy_batch (unimplemented)
+  comatcopy_batch_strided (unimplemented)
+  cpbcon (unimplemented)
+  cpbequ (unimplemented)
+  cpbrfs (unimplemented)
+  cpbsv (unimplemented)
+  cpbsvx (unimplemented)
+  cpoequ (unimplemented)
+  cporfs (unimplemented)
+  cposv (unimplemented)
+  cposvx (unimplemented)
+  cposvxx (unimplemented)
+  cppcon (unimplemented)
+  cppequ (unimplemented)
+  cpprfs (unimplemented)
+  cppsv (unimplemented)
+  cppsvx (unimplemented)
+  cpptri (unimplemented)
+  cptcon (unimplemented)
+  cptrfs (unimplemented)
+  cptsv (unimplemented)
+  cptsvx (unimplemented)
+  crot applies complex plane rotation
+  csbmv (unimplemented)
+  cspcon (unimplemented)
+  cspmv (unimplemented)
+  cspr (unimplemented)
+  cspr2 (unimplemented)
+  csprfs (unimplemented)
+  cspsv (unimplemented)
+  csptrf (unimplemented)
+  csptri (unimplemented)
+  csptrs (unimplemented)
+  csrscl (unimplemented)
+  csscal (unimplemented)
+  csteqr
+  csygst
+  csygv
+  csygvd
+  csygvx
+  csymm_batch (unimplemented)
+  csymv upper symmetric complex multiply
+  csyr2k_batch (unimplemented)
+  csyrfs (unimplemented)
+  csyrk_batch (unimplemented)
+  csysv
+  csysvx
+  csysvxx
+  csytrd (unimplemented)
+  csytrf_rook (unimplemented)
+  csytri2 (unimplemented)
+  ctbcon (unimplemented)
+  ctbrfs (unimplemented)
+  ctbtrs (unimplemented)
+  ctgevc (unimplemented)
+  ctgex2 (unimplemented)
+  ctgexc (unimplemented)
+  ctgsen (unimplemented)
+  ctgsja (unimplemented)
+  ctgsy2 (unimplemented)
+  ctgsyl (unimplemented)
+  ctpcon (unimplemented)
+  ctprfs (unimplemented)
+  ctptri (unimplemented)
+  ctptrs (unimplemented)
+  ctrevc (unimplemented)
+  ctrrfs (unimplemented)
+  ctrsm_batch (unimplemented)
+  ctrsm_batch_strided (unimplemented)
+  ctzrzf (unimplemented)
+  cung2l (unimplemented)
+  cunghr
+  cungl2 (unimplemented)
+  cunglq (unimplemented)
+  cungql (unimplemented)
+  cungr2 (unimplemented)
+  cungrq (unimplemented)
+  cungtr (unimplemented)
+  cunmbr (unimplemented)
+  cunmhr
+  cunmlq (unimplemented)
+  cunmql (unimplemented)
+  cunmr3 (unimplemented)
+  cunmrq (unimplemented)
+  cunmrz (unimplemented)
+  daxpby (unimplemented)
+  daxpy_batch (unimplemented)
+  daxpy_batch_strided (unimplemented)
+  dbdsdc
+  dbdsqr (unimplemented)
+  dbmv real alias banded multiply
+  dcopy_batch (unimplemented)
+  dcopy_batch_strided (unimplemented)
+  ddgmm_batch (unimplemented)
+  ddgmm_batch_strided (unimplemented)
+  dgbmvx accepts conjugate code as transpose for real inputs
+  dgbrfs (unimplemented)
+  dgbsv (unimplemented)
+  dgbsvx (unimplemented)
+  dgbtrf (unimplemented)
+  dgbtrs (unimplemented)
+  dgees (unimplemented)
+  dgeesx (unimplemented)
+  dgeevx (unimplemented)
+  dgels (unimplemented)
+  dgelsd (unimplemented)
+  dgelss (unimplemented)
+  dgelsy (unimplemented)
+  dgemm3m_batch (unimplemented)
+  dgemm3m_batch_strided (unimplemented)
+  dgemm_compute (unimplemented)
+  dgemm_pack (unimplemented)
+  dgemm_pack_get_size (unimplemented)
+  dgemm_ptr (unimplemented)
+  dgemmt (unimplemented)
+  dgemv_batch (unimplemented)
+  dgemv_batch_strided (unimplemented)
+  dgeql2 (unimplemented)
+  dgeqlf (unimplemented)
+  dgeqp3 (unimplemented)
+  dgeqpf (unimplemented)
+  dgerfs (unimplemented)
+  dgerq2 (unimplemented)
+  dgerqf (unimplemented)
+  dgesv (unimplemented)
+  dgesvx real expert solve
+  dgesvxx real expert solve
+  dgges (unimplemented)
+  dggesx (unimplemented)
+  dggev (unimplemented)
+  dggevx (unimplemented)
+  dggglm (unimplemented)
+  dgghrd (unimplemented)
+  dgglse (unimplemented)
+  dggsvd (unimplemented)
+  dgtrfs (unimplemented)
+  dgtsv (unimplemented)
+  dgtsvx (unimplemented)
+  dhbmv real alias banded multiply
+  dher real alias rank-1 update
+  dher2 real alias rank-2 update
+  dhetd2 (unimplemented)
+  dhgeqz (unimplemented)
+  dhpmv real alias packed multiply
+  dhseqr (unimplemented)
+  dimatcopy (unimplemented)
+  dimatcopy_batch (unimplemented)
+  dimatcopy_batch_strided (unimplemented)
+  dla_gbamv applies transpose band traversal
+  dlabad keeps ordinary exponent-range inputs unchanged
+  dlabrd (unimplemented)
+  dlacon iterative estimate
+  dladiv divides complex values in real arithmetic
+  dlaebz counts eigenvalues in a diagonal interval
+  dlaed0 computes 2x2 tridiagonal eigenvalues
+  dlaed1 merges a 2x2 rank-one update
+  dlaed2 deflates and rescales correctly
+  dlaed3 expands a type-2 split eigenvector
+  dlaed4 computes the second 2x2 secular root
+  dlaed5 computes the upper 2x2 secular root
+  dlaed6 finds the upper three-pole root
+  dlaed7 reorders Q with a one-based permutation
+  dlaed8 fully deflates a tiny rank-one update
+  dlaed9 provides the Fortran-only secular update entry point
+  dlaeda assembles the base updating vector
+  dlaein (unimplemented)
+  dlaev2 (unimplemented)
+  dlaexc (unimplemented)
+  dlags2 (implemented)
+  dlagtf records pivoting information for a 3x3 tridiagonal
+  dlagv2 (unimplemented)
+  dlahqr (unimplemented)
+  dlahrd (unimplemented)
+  dlaic1 (unimplemented)
+  dlaln2 (unimplemented)
+  dlamch supports descriptive selectors
+  dlange (unimplemented)
+  dlapmt permutes real columns
+  dlapy2 preserves infinity
+  dlapy3 propagates NaN through the guarded path
+  dlaqp2 (unimplemented)
+  dlaqps (unimplemented)
+  dlaqr0 (unimplemented)
+  dlaqr1 (unimplemented)
+  dlaqr2 (unimplemented)
+  dlar1v
+  dlar2v (unimplemented)
+  dlarf left reflector
+  dlarfb left block reflector
+  dlarfg basic reflector
+  dlarft basic triangular factor
+  dlarfx applies left reflector
+  dlarge provides seeded orthogonal similarity
+  dlarnv (unimplemented)
+  dlarra
+  dlarrb
+  dlarrc
+  dlarrf
+  dlarrk
+  dlarrr
+  dlarrv
+  dlartg (unimplemented)
+  dlartv applies vector of real plane rotations (double)
+  dlarz (unimplemented)
+  dlarzt (unimplemented)
+  dlas2 (unimplemented)
+  dlasd0 exposes only the underscore LAPACK entry point
+  dlasd1 exposes only the underscore LAPACK entry point
+  dlasd2 exposes only the underscore LAPACK entry point
+  dlasd3 uses the underscore LAPACK entry point
+  dlasd4 uses the underscore LAPACK entry point
+  dlasd5 uses the underscore LAPACK entry point
+  dlasd6 uses the underscore LAPACK entry point
+  dlasd7_ reports invalid LDGCOL
+  dlasd8_ quick return stores the absolute singular value
+  dlasda uses the underscore LAPACK entry point
+  dlasdq uses the underscore LAPACK entry point
+  dlasdt uses the underscore LAPACK entry point
+  slasdx uses the underscore LAPACK entry point
+  dlasq1 (unimplemented)
+  dlasq2 (unimplemented)
+  dlasq3 (unimplemented)
+  dlasq4 uses the underscore LAPACK entry point
+  dlasq5 uses the underscore LAPACK entry point
+  dlasq6 uses the underscore LAPACK entry point
+  dlasr (unimplemented)
+  dlasrt
+  dlasv2 computes 2x2 triangular SVD
+  dlatbs (unimplemented)
+  dlatdf (unimplemented)
+  dlatps (unimplemented)
+  dlatrd (unimplemented)
+  dlatrs (unimplemented)
+  dlatrz (unimplemented)
+  dlauu2 (unimplemented)
+  dlauum (unimplemented)
+  domatadd (unimplemented)
+  domatcopy (unimplemented)
+  domatcopy2 (unimplemented)
+  domatcopy_batch (unimplemented)
+  domatcopy_batch_strided (unimplemented)
+  dorg2l (unimplemented)
+  dorghr
+  dorgl2 (unimplemented)
+  dorglq (unimplemented)
+  dorgql (unimplemented)
+  dorgr2 (unimplemented)
+  dorgrq (unimplemented)
+  dorgtr (unimplemented)
+  dormbr (unimplemented)
+  dormhr
+  dormql (unimplemented)
+  dormr3 (unimplemented)
+  dormrq (unimplemented)
+  dormrz (unimplemented)
+  dpbrfs (unimplemented)
+  dpbsv (unimplemented)
+  dpbsvx (unimplemented)
+  dpbtrs (unimplemented)
+  dporfs (unimplemented)
+  dposv (unimplemented)
+  dposvx (unimplemented)
+  dposvxx (unimplemented)
+  dppcon (unimplemented)
+  dpprfs (unimplemented)
+  dppsv (unimplemented)
+  dppsvx (unimplemented)
+  dpptri (unimplemented)
+  dpptrs (unimplemented)
+  dptrfs (unimplemented)
+  dptsv (unimplemented)
+  dptsvx (unimplemented)
+  drotm applies identity flag
+  drotmg returns a valid flag
+  drscl (unimplemented)
+  dsbev (unimplemented)
+  dsbevd (unimplemented)
+  dsbevx (unimplemented)
+  dsbgv
+  dsbgst
+  chbgst
+  zhbgst
+  dsbgvd
+  dsbgvx
+  dsbmv (unimplemented)
+  dsbtrf (unimplemented)
+  dsdot (unimplemented)
+  dspcon (unimplemented)
+  dspev (unimplemented)
+  dspevd (unimplemented)
+  dspevx (unimplemented)
+  dspgv
+  dspgvd
+  dspgvx
+  dspmv (unimplemented)
+  dspr (unimplemented)
+  dspr2 (unimplemented)
+  dsprfs (unimplemented)
+  dspsv (unimplemented)
+  dspsvx (unimplemented)
+  dsptrf (unimplemented)
+  dsptri (unimplemented)
+  dsptrs (unimplemented)
+  dstebz
+  dsteqr (unimplemented)
+  dsterf (unimplemented)
+  dstev (unimplemented)
+  dstevd
+  dsyevd
+  dsygst
+  dsygvd
+  dsygvx
+  dsymm_batch (unimplemented)
+  dsyr2k real symmetric rank-2k update
+  dsyr2k_batch batched symmetric rank-2k update
+  dsyrfs (unimplemented)
+  dsyrk_batch (unimplemented)
+  dsysv
+  dsysvx
+  dsysvxx
+  dsytrf_rook (unimplemented)
+  dsytri2 (unimplemented)
+  dtbmv (unimplemented)
+  dtbrfs (unimplemented)
+  dtbsv (unimplemented)
+  dtbtrs (unimplemented)
+  dtgevc (unimplemented)
+  dtgex2 (unimplemented)
+  dtgexc (unimplemented)
+  dtgsen (unimplemented)
+  dtgsja (unimplemented)
+  dtgsy2 (unimplemented)
+  dtgsyl (unimplemented)
+  dtpmv (unimplemented)
+  dtprfs (unimplemented)
+  dtpsv (unimplemented)
+  dtptri (unimplemented)
+  dtptrs (unimplemented)
+  dtrevc (unimplemented)
+  dtrrfs (unimplemented)
+  dtrsm_batch (unimplemented)
+  dtrsm_batch_strided (unimplemented)
+  dtzrzf (unimplemented)
+  dzsum1 (unimplemented)
+  fb_agglomerative_fit (unimplemented)
+  fb_batch_gemm_bf16 (unimplemented)
+  fb_batch_gemm_fp32 (unimplemented)
+  fb_batch_gemm_int8 (unimplemented)
+  fb_batch_gemm_strided_bf16 (unimplemented)
+  fb_batch_gemm_strided_fp32 (unimplemented)
+  fb_batch_gemm_strided_int8 (unimplemented)
+  fb_center_of_mass
+  fb_clebsch_gordan_coefficients
+  fb_coulomb_direct_energy
+  fb_coulomb_direct_forces
+  fb_covariance_matrix_equivariant
+  fb_dbscan_fit
+  fb_decision_tree_feature_importance
+  fb_decision_tree_fit
+  fb_decision_tree_predict
+  fb_dftd3_dispersion_energy
+  fb_dftd3_dispersion_forces
+  fb_dftd4_dispersion_energy
+  fb_dftd4_dispersion_forces
+  fb_dnn_adaptivepool
+  fb_dnn_avgpool_backward
+  fb_dnn_avgpool_forward
+  fb_dnn_batchnorm_backward
+  fb_dnn_batchnorm_forward_inference
+  fb_dnn_batchnorm_forward_training
+  fb_dnn_conv2d_forward
+  fb_dnn_conv3d_forward
+  fb_dnn_conv_backward_bias
+  fb_dnn_conv_backward_data
+  fb_dnn_conv_backward_filter
+  fb_dnn_conv_batchnorm_relu
+  fb_dnn_conv_bias_relu
+  fb_dnn_conv_depthwise
+  fb_dnn_conv_dilated
+  fb_dnn_conv_find_algorithm
+  fb_dnn_conv_grouped
+  fb_dnn_conv_transposed
+  fb_dnn_dropout_backward
+  fb_dnn_dropout_forward
+  fb_dnn_elu
+  fb_dnn_flash_attention_backward
+  fb_dnn_flash_attention_forward
+  fb_dnn_gelu
+  fb_dnn_globalpool
+  fb_dnn_groupnorm_forward
+  fb_dnn_gru_forward
+  fb_dnn_instancenorm_forward
+  fb_dnn_layernorm_backward
+  fb_dnn_layernorm_forward
+  fb_dnn_leaky_relu
+  fb_dnn_linear_gelu
+  fb_dnn_linear_relu
+  fb_dnn_logsoftmax_backward
+  fb_dnn_logsoftmax_forward
+  fb_dnn_lstm_forward
+  fb_dnn_maxpool_backward
+  fb_dnn_maxpool_forward
+  fb_dnn_mish
+  fb_dnn_multi_head_attention
+  fb_dnn_relu
+  fb_dnn_relu_backward
+  fb_dnn_residual_block
+  fb_dnn_rnn_backward_data
+  fb_dnn_rnn_backward_weights
+  fb_dnn_rnn_forward
+  fb_dnn_scaled_dot_product_attention
+  fb_dnn_sigmoid
+  fb_dnn_softmax_backward
+  fb_dnn_softmax_forward
+  fb_dnn_softplus
+  fb_dnn_swish
+  fb_dnn_tanh
+  fb_einsum
+  fb_elastic_net_fit
+  fb_equivariant_mlp
+  fb_equivariant_pooling
+  fb_ewald_energy
+  fb_ewald_forces
+  fb_feature_recursive_elimination
+  fb_feature_univariate_selection
+  fb_feature_variance_threshold
+  fb_fft_clear_callbacks
+  fb_fft_commit
+  fb_fft_create_plan_1d
+  fb_fft_create_plan_2d
+  fb_fft_create_plan_3d
+  fb_fft_create_plan_many
+  fb_fft_destroy
+  fb_fft_estimate_workspace_1d
+  fb_fft_execute_backward_c2c
+  fb_fft_execute_backward_c2r
+  fb_fft_execute_backward_z2d
+  fb_fft_execute_backward_z2z
+  fb_fft_execute_forward_c2c
+  fb_fft_execute_forward_d2z
+  fb_fft_execute_forward_r2c
+  fb_fft_execute_forward_z2z
+  fb_fft_execute_multi_gpu
+  fb_fft_execute_round_trip_d2z2d
+  fb_fft_execute_round_trip_r2c2r
+  fb_fft_free_distributed
+  fb_fft_get_backend_name
+  fb_fft_get_max_dimensions
+  fb_fft_get_optimal_size
+  fb_fft_get_supported_transforms
+  fb_fft_get_version
+  fb_fft_get_workspace_size
+  fb_fft_is_size_optimal
+  fb_fft_malloc_distributed
+  fb_fft_plan
+  fb_fft_set_gpus
+  fb_fft_set_load_callback
+  fb_fft_set_normalization
+  fb_fft_set_parameter
+  fb_fft_set_placement
+  fb_fft_set_scale
+  fb_fft_set_store_callback
+  fb_fft_set_stream
+  fb_fft_set_stride
+  fb_fft_wait_stream
+  fb_gemm_bias_bf16
+  fb_gemm_bias_fp32
+  fb_gemm_bias_gelu_bf16
+  fb_gemm_bias_gelu_fp32
+  fb_gemm_bias_int8
+  fb_gemm_bias_layernorm_bf16
+  fb_gemm_bias_layernorm_fp32
+  fb_gemm_bias_relu_bf16
+  fb_gemm_bias_relu_fp32
+  fb_gemm_bias_residual_relu_bf16
+  fb_gemm_bias_residual_relu_fp32
+  fb_gemm_bias_sigmoid_bf16
+  fb_gemm_bias_sigmoid_fp32
+  fb_gemm_bias_tanh_bf16
+  fb_gemm_bias_tanh_fp32
+  fb_gemm_fp8_e4m3
+  fb_gemm_fused_bias_add
+  fb_gemm_fused_gelu
+  fb_gemm_fused_relu
+  fb_gemm_fused_scale_act
+  fb_gemm_fused_silu
+  fb_gemm_fused_swish
+  fb_gemm_int4
+  fb_gemm_unified
+  fb_geometric_message_passing (unimplemented)
+  fb_group_action (unimplemented)
+  fb_hierarchical_cut (unimplemented)
+  fb_hierarchical_fit (unimplemented)
+  fb_impute_knn (unimplemented)
+  fb_impute_mean (unimplemented)
+  fb_impute_median (unimplemented)
+  fb_irrep_tensor_product (unimplemented)
+  fb_kfold_split (unimplemented)
+  fb_kmeans_fit (unimplemented)
+  fb_kmeans_inertia (unimplemented)
+  fb_kmeans_predict (unimplemented)
+  fb_lasso_regression_fit (unimplemented)
+  fb_linear_regression_fit (unimplemented)
+  fb_linear_regression_predict (unimplemented)
+  fb_linear_regression_score (unimplemented)
+  fb_logistic_regression_fit (unimplemented)
+  fb_logistic_regression_predict (unimplemented)
+  fb_logistic_regression_predict_proba (unimplemented)
+  fb_lpgemm_bf16 (unimplemented)
+  fb_lpgemm_bf16_bf16 (unimplemented)
+  fb_lpgemm_fp32 (unimplemented)
+  fb_lpgemm_int8 (unimplemented)
+  fb_lpgemm_int8_fp32 (unimplemented)
+  fb_min_max_scale (unimplemented)
+  fb_nccl_allgather (unimplemented)
+  fb_nccl_allreduce (unimplemented)
+  fb_nccl_alltoall (unimplemented)
+  fb_nccl_broadcast (unimplemented)
+  fb_nccl_comm_split (unimplemented)
+  fb_nccl_gather (unimplemented)
+  fb_nccl_group_end (unimplemented)
+  fb_nccl_group_start (unimplemented)
+  fb_nccl_recv (unimplemented)
+  fb_nccl_reduce (unimplemented)
+  fb_nccl_reducescatter (unimplemented)
+  fb_nccl_scatter (unimplemented)
+  fb_nccl_send (unimplemented)
+  fb_neighbor_list_allpairs (unimplemented)
+  fb_neighbor_list_celllist (unimplemented)
+  fb_neighbor_list_verlet (unimplemented)
+  fb_normalize (unimplemented)
+  fb_normalize_unified (unimplemented)
+  fb_parity_transform (unimplemented)
+  fb_pca_explained_variance (unimplemented)
+  fb_pca_fit (unimplemented)
+  fb_pca_fit_transform (unimplemented)
+  fb_pca_inverse_transform (unimplemented)
+  fb_pca_transform (unimplemented)
+  fb_permutation_equivariant_attention (unimplemented)
+  fb_permutation_invariant_aggregation (unimplemented)
+  fb_pme_auto_energy (unimplemented)
+  fb_pme_auto_forces (unimplemented)
+  fb_pme_energy (unimplemented)
+  fb_pme_forces (unimplemented)
+  fb_prim_adjacent_difference (unimplemented)
+  fb_prim_copy_if (unimplemented)
+  fb_prim_discontinuity (unimplemented)
+  fb_prim_exchange_block_to_striped (unimplemented)
+  fb_prim_exchange_striped_to_block (unimplemented)
+  fb_prim_gather (unimplemented)
+  fb_prim_histogram_even (unimplemented)
+  fb_prim_histogram_range (unimplemented)
+  fb_prim_merge (unimplemented)
+  fb_prim_merge_by_key (unimplemented)
+  fb_prim_merge_sort (unimplemented)
+  fb_prim_nth_element (unimplemented)
+  fb_prim_partial_sort (unimplemented)
+  fb_prim_partition (unimplemented)
+  fb_prim_partition_three_way (unimplemented)
+  fb_prim_radix_sort (unimplemented)
+  fb_prim_reduce (unimplemented)
+  fb_prim_reduce_block (unimplemented)
+  fb_prim_reduce_by_key (unimplemented)
+  fb_prim_reduce_device (unimplemented)
+  fb_prim_reduce_warp (unimplemented)
+  fb_prim_scan_by_key (unimplemented)
+  fb_prim_scan_exclusive (unimplemented)
+  fb_prim_scan_inclusive (unimplemented)
+  fb_prim_scatter (unimplemented)
+  fb_prim_select_flagged (unimplemented)
+  fb_prim_select_if (unimplemented)
+  fb_prim_shuffle_rotate (unimplemented)
+  fb_prim_shuffle_up (unimplemented)
+  fb_prim_sort_keys (unimplemented)
+  fb_prim_sort_pairs (unimplemented)
+  fb_prim_transform (unimplemented)
+  fb_prim_transform_if (unimplemented)
+  fb_prim_unique (unimplemented)
+  fb_prim_unique_by_key (unimplemented)
+  fb_qgemm_bias_gelu_int8 (unimplemented)
+  fb_qgemm_bias_relu_int8 (unimplemented)
+  fb_qgemm_int8_asymmetric (unimplemented)
+  fb_radial_basis_functions (unimplemented)
+  fb_reduce_unified (unimplemented)
+  fb_reflect_positions (unimplemented)
+  fb_ridge_regression_fit (unimplemented)
+  fb_rng_bernoulli (unimplemented)
+  fb_rng_beta (unimplemented)
+  fb_rng_binomial (unimplemented)
+  fb_rng_cauchy (unimplemented)
+  fb_rng_create_philox (unimplemented)
+  fb_rng_destroy (unimplemented)
+  fb_rng_exponential (unimplemented)
+  fb_rng_gamma (unimplemented)
+  fb_rng_gaussian (unimplemented)
+  fb_rng_get_state_size (unimplemented)
+  fb_rng_lognormal (unimplemented)
+  fb_rng_poisson (unimplemented)
+  fb_rng_set_seed (unimplemented)
+  fb_rng_skip_ahead (unimplemented)
+  fb_rng_uniform (unimplemented)
+  fb_rotate_irreps (unimplemented)
+  fb_rotate_spherical_harmonics (unimplemented)
+  fb_se3_convolution (unimplemented)
+  fb_sparse_add (unimplemented)
+  fb_sparse_bicg (unimplemented)
+  fb_sparse_bicgstab (unimplemented)
+  fb_sparse_cg (unimplemented)
+  fb_sparse_convert_bsr (unimplemented)
+  fb_sparse_convert_coo (unimplemented)
+  fb_sparse_convert_csr (unimplemented)
+  fb_sparse_copy (unimplemented)
+  fb_sparse_create_bsr (unimplemented)
+  fb_sparse_create_coo (unimplemented)
+  fb_sparse_create_csc (unimplemented)
+  fb_sparse_create_csr (unimplemented)
+  fb_sparse_destroy (unimplemented)
+  fb_sparse_export (unimplemented)
+  fb_sparse_fgmres (unimplemented)
+  fb_sparse_get_format (unimplemented)
+  fb_sparse_get_size (unimplemented)
+  fb_sparse_gmres (unimplemented)
+  fb_sparse_hermm (unimplemented)
+  fb_sparse_hermv (unimplemented)
+  fb_sparse_minres (unimplemented)
+  fb_sparse_mm (unimplemented)
+  fb_sparse_mv (unimplemented)
+  fb_sparse_optimize (unimplemented)
+  fb_sparse_precond_apply (unimplemented)
+  fb_sparse_precond_gs (unimplemented)
+  fb_sparse_precond_ic0_create (unimplemented)
+  fb_sparse_precond_ilu0_create (unimplemented)
+  fb_sparse_precond_ilup_create (unimplemented)
+  fb_sparse_precond_jacobi_create (unimplemented)
+  fb_sparse_precond_trsv_lower (unimplemented)
+  fb_sparse_prune_to_2_4 (unimplemented)
+  fb_sparse_qmr (unimplemented)
+  fb_sparse_set_diag_type (unimplemented)
+  fb_sparse_set_fill_mode (unimplemented)
+  fb_sparse_set_matrix_type (unimplemented)
+  fb_sparse_set_mm_hint (unimplemented)
+  fb_sparse_set_mv_hint (unimplemented)
+  fb_sparse_set_sv_hint (unimplemented)
+  fb_sparse_solver_destroy (unimplemented)
+  fb_sparse_solver_get_iters (unimplemented)
+  fb_sparse_solver_get_residual (unimplemented)
+  fb_sparse_solver_init (unimplemented)
+  fb_sparse_solver_set_maxiter (unimplemented)
+  fb_sparse_solver_set_precond (unimplemented)
+  fb_sparse_solver_set_tol (unimplemented)
+  fb_sparse_solver_solve (unimplemented)
+  fb_sparse_spmm (unimplemented)
+  fb_sparse_spmv (unimplemented)
+  fb_sparse_structured_create_2_4 (unimplemented)
+  fb_sparse_structured_get_compression_ratio (unimplemented)
+  fb_sparse_symm (unimplemented)
+  fb_sparse_symv (unimplemented)
+  fb_sparse_syr2k (unimplemented)
+  fb_sparse_syrk (unimplemented)
+  fb_sparse_tfqmr (unimplemented)
+  fb_sparse_trsm (unimplemented)
+  fb_sparse_trsv (unimplemented)
+  fb_spherical_harmonics (unimplemented)
+  fb_spherical_to_cartesian (unimplemented)
+  fb_spline_create_1d_akima (unimplemented)
+  fb_spline_create_1d_bessel (unimplemented)
+  fb_spline_create_1d_cubic (unimplemented)
+  fb_spline_create_1d_hermite (unimplemented)
+  fb_spline_create_1d_linear (unimplemented)
+  fb_spline_create_1d_quadratic (unimplemented)
+  fb_spline_create_2d_cubic (unimplemented)
+  fb_spline_create_2d_linear (unimplemented)
+  fb_spline_destroy (unimplemented)
+  fb_spline_eval (unimplemented)
+  fb_spline_eval_batch (unimplemented)
+  fb_spline_eval_derivative (unimplemented)
+  fb_spline_eval_integral (unimplemented)
+  fb_spline_get_breakpoints (unimplemented)
+  fb_spline_get_coefficients (unimplemented)
+  fb_spline_search_cell (unimplemented)
+  fb_standardize (unimplemented)
+  fb_stats_central_moments (unimplemented)
+  fb_stats_correlation (unimplemented)
+  fb_stats_correlation_matrix (unimplemented)
+  fb_stats_covariance (unimplemented)
+  fb_stats_covariance_matrix (unimplemented)
+  fb_stats_histogram (unimplemented)
+  fb_stats_iqr_outliers (unimplemented)
+  fb_stats_kde (unimplemented)
+  fb_stats_kurtosis (unimplemented)
+  fb_stats_mean (unimplemented)
+  fb_stats_median (unimplemented)
+  fb_stats_min_max (unimplemented)
+  fb_stats_modified_zscore (unimplemented)
+  fb_stats_percentile (unimplemented)
+  fb_stats_quantile (unimplemented)
+  fb_stats_quartiles (unimplemented)
+  fb_stats_raw_moments (unimplemented)
+  fb_stats_skewness (unimplemented)
+  fb_stats_std (unimplemented)
+  fb_stats_sum (unimplemented)
+  fb_stats_variance (unimplemented)
+  fb_stats_zscore (unimplemented)
+  fb_svd_truncated (unimplemented)
+  fb_tensor_add (unimplemented)
+  fb_tensor_contract (unimplemented)
+  fb_tensor_contract_batched (unimplemented)
+  fb_tensor_copy (unimplemented)
+  fb_tensor_gemm (unimplemented)
+  fb_tensor_hadamard (unimplemented)
+  fb_tensor_mttkrp (unimplemented)
+  fb_tensor_permute (unimplemented)
+  fb_tensor_reduce_max (unimplemented)
+  fb_tensor_reduce_min (unimplemented)
+  fb_tensor_reduce_norm (unimplemented)
+  fb_tensor_reduce_sum (unimplemented)
+  fb_tensor_reshape (unimplemented)
+  fb_tensor_scale (unimplemented)
+  fb_tensor_transpose (unimplemented)
+  fb_tensor_transpose_scale (unimplemented)
+  fb_tensor_ttm (unimplemented)
+  fb_tensor_ttv (unimplemented)
+  fb_tensor_view (unimplemented)
+  fb_train_test_split (unimplemented)
+  fb_translate_positions (unimplemented)
+  fb_vacos (unimplemented)
+  fb_vacosh (unimplemented)
+  fb_vasin (unimplemented)
+  fb_vasinh (unimplemented)
+  fb_vatan (unimplemented)
+  fb_vatanh (unimplemented)
+  fb_vcbrt (unimplemented)
+  fb_vcos (unimplemented)
+  fb_vcosh (unimplemented)
+  fb_verf (unimplemented)
+  fb_verfc (unimplemented)
+  fb_verfinv (unimplemented)
+  fb_vexp (unimplemented)
+  fb_vexp2 (unimplemented)
+  fb_vgamma (unimplemented)
+  fb_vinvcbrt (unimplemented)
+  fb_vinvsqrt (unimplemented)
+  fb_vj0 (unimplemented)
+  fb_vj1 (unimplemented)
+  fb_vlgamma (unimplemented)
+  fb_vlog (unimplemented)
+  fb_vlog10 (unimplemented)
+  fb_vlog2 (unimplemented)
+  fb_vpow (unimplemented)
+  fb_vpow2o3 (unimplemented)
+  fb_vpow3o2 (unimplemented)
+  fb_vsin (unimplemented)
+  fb_vsinh (unimplemented)
+  fb_vsqrt (unimplemented)
+  fb_vtan (unimplemented)
+  fb_vtanh (unimplemented)
+  fb_vy0 (unimplemented)
+  fb_vy1 (unimplemented)
+  fb_wigner_d_matrix (unimplemented)
+  mkl_cimatcopy (unimplemented)
+  mkl_cimatcopy_batch (unimplemented)
+  mkl_cimatcopy_batch_strided (unimplemented)
+  mkl_comatadd (unimplemented)
+  mkl_comatcopy (unimplemented)
+  mkl_comatcopy2 (unimplemented)
+  mkl_comatcopy_batch (unimplemented)
+  mkl_comatcopy_batch_strided (unimplemented)
+  mkl_dimatcopy (unimplemented)
+  mkl_dimatcopy_batch (unimplemented)
+  mkl_dimatcopy_batch_strided (unimplemented)
+  mkl_domatadd (unimplemented)
+  mkl_domatcopy (unimplemented)
+  mkl_domatcopy2 (unimplemented)
+  mkl_domatcopy_batch (unimplemented)
+  mkl_domatcopy_batch_strided (unimplemented)
+  mkl_jit_create_cgemm (unimplemented)
+  mkl_jit_create_dgemm (unimplemented)
+  mkl_jit_create_sgemm (unimplemented)
+  mkl_jit_create_zgemm (unimplemented)
+  mkl_jit_destroy (unimplemented)
+  mkl_jit_get_cgemm_ptr (unimplemented)
+  mkl_jit_get_dgemm_ptr (unimplemented)
+  mkl_jit_get_sgemm_ptr (unimplemented)
+  mkl_jit_get_zgemm_ptr (unimplemented)
+  mkl_simatcopy (unimplemented)
+  mkl_simatcopy_batch (unimplemented)
+  mkl_simatcopy_batch_strided (unimplemented)
+  mkl_somatadd (unimplemented)
+  mkl_somatcopy (unimplemented)
+  mkl_somatcopy2 (unimplemented)
+  mkl_somatcopy_batch (unimplemented)
+  mkl_somatcopy_batch_strided (unimplemented)
+  mkl_sparse_s_create_csr (unimplemented)
+  mkl_sparse_s_mv (unimplemented)
+  mkl_zimatcopy (unimplemented)
+  mkl_zimatcopy_batch (unimplemented)
+  mkl_zimatcopy_batch_strided (unimplemented)
+  mkl_zomatadd (unimplemented)
+  mkl_zomatcopy (unimplemented)
+  mkl_zomatcopy2 (unimplemented)
+  mkl_zomatcopy_batch (unimplemented)
+  mkl_zomatcopy_batch_strided (unimplemented)
+  pcamax (unimplemented)
+  pcasum (unimplemented)
+  pcaxpy (unimplemented)
+  pccopy (unimplemented)
+  pcdot (unimplemented)
+  pcgbsv (unimplemented)
+  pcgbtrf (unimplemented)
+  pcgbtrs (unimplemented)
+  pcgebrd (unimplemented)
+  pcgecon (unimplemented)
+  pcgeequ (unimplemented)
+  pcgeevx (unimplemented)
+  pcgehrd (unimplemented)
+  pcgelqf (unimplemented)
+  pcgels (unimplemented)
+  pcgelss (unimplemented)
+  pcgelsy (unimplemented)
+  pcgemm (unimplemented)
+  pcgemv (unimplemented)
+  pcgeqlf (unimplemented)
+  pcgeqrf (unimplemented)
+  pcger (unimplemented)
+  pcgerfs (unimplemented)
+  pcgerqf (unimplemented)
+  pcgesdd (unimplemented)
+  pcgesv (unimplemented)
+  pcgesvd (unimplemented)
+  pcgesvx (unimplemented)
+  pcgetrf (unimplemented)
+  pcgetri (unimplemented)
+  pcgetrs (unimplemented)
+  pcgghrd (unimplemented)
+  pcheequb
+  pcheev
+  pcheevd
+  pcheevx
+  pchegst
+  pchegv
+  pchesv (unimplemented)
+  pchetrd (unimplemented)
+  pchetrf (unimplemented)
+  pchetrs (unimplemented)
+  pcnrm2 (unimplemented)
+  pcpbsv (unimplemented)
+  pcpbtrf (unimplemented)
+  pcpbtrs (unimplemented)
+  pcpocon (unimplemented)
+  pcpoequ (unimplemented)
+  pcporfs (unimplemented)
+  pcposv (unimplemented)
+  pcposvx (unimplemented)
+  pcpotrf (unimplemented)
+  pcpotri (unimplemented)
+  pcpotrs (unimplemented)
+  pcppsv (unimplemented)
+  pcptsv (unimplemented)
+  pcpttrf (unimplemented)
+  pcpttrs (unimplemented)
+  pcscal (unimplemented)
+  pcswap (unimplemented)
+  pcsygst
+  pcsygv
+  pcsygvd
+  pcsygvx
+  pcsymm
+  pcsymv
+  pcsyr
+  pcsyr2
+  pcsyr2k
+  pcsyrk
+  pcsysv
+  pcsytrd
+  pcsytrf
+  pcsytrs
+  pctrcon (unimplemented)
+  pctrmm (unimplemented)
+  pctrmv (unimplemented)
+  pctrrfs (unimplemented)
+  pctrsm (unimplemented)
+  pctrsv (unimplemented)
+  pctrtri (unimplemented)
+  pctzrzf (unimplemented)
+  pcungqr (unimplemented)
+  pcunmqr (unimplemented)
+  pdamax (unimplemented)
+  pdasum (unimplemented)
+  pdaxpy (unimplemented)
+  pdcopy (unimplemented)
+  pddot (unimplemented)
+  pdgbsv (unimplemented)
+  pdgbtrf (unimplemented)
+  pdgbtrs (unimplemented)
+  pdgebrd (unimplemented)
+  pdgecon (unimplemented)
+  pdgeequ (unimplemented)
+  pdgeevx (unimplemented)
+  pdgehrd (unimplemented)
+  pdgelqf (unimplemented)
+  pdgels (unimplemented)
+  pdgelss (unimplemented)
+  pdgelsy (unimplemented)
+  pdgemm (unimplemented)
+  pdgemv (unimplemented)
+  pdgeqlf (unimplemented)
+  pdger (unimplemented)
+  pdgerfs (unimplemented)
+  pdgerqf (unimplemented)
+  pdgesdd (unimplemented)
+  pdgesv (unimplemented)
+  pdgesvd (unimplemented)
+  pdgesvx (unimplemented)
+  pdgetrf (unimplemented)
+  pdgetri (unimplemented)
+  pdgetrs (unimplemented)
+  pdgghrd (unimplemented)
+  pdnrm2 (unimplemented)
+  pdorgqr (unimplemented)
+  pdormqr (unimplemented)
+  pdpbsv (unimplemented)
+  pdpbtrf (unimplemented)
+  pdpbtrs (unimplemented)
+  pdpocon (unimplemented)
+  pdpoequ (unimplemented)
+  pdporfs (unimplemented)
+  pdposv (unimplemented)
+  pdposvx (unimplemented)
+  pdpotrf (unimplemented)
+  pdpotri (unimplemented)
+  pdpotrs (unimplemented)
+  pdppsv (unimplemented)
+  pdptsv (unimplemented)
+  pdpttrf (unimplemented)
+  pdpttrs (unimplemented)
+  pdscal (unimplemented)
+  pdswap (unimplemented)
+  pdsyequb (unimplemented)
+  pdsyev
+  pdsyevd
+  pdsyevx
+  pdsygst
+  pdsygv
+  pdsymm (unimplemented)
+  pdsymv (unimplemented)
+  pdsyr (unimplemented)
+  pdsyr2 (unimplemented)
+  pdsyr2k (unimplemented)
+  pdsyrk
+  pdsysv
+  pdsytrd
+  pdsytrf
+  pdsytrs
+  pdtrcon (unimplemented)
+  pdtrmm (unimplemented)
+  pdtrmv (unimplemented)
+  pdtrrfs (unimplemented)
+  pdtrsm (unimplemented)
+  pdtrsv (unimplemented)
+  pdtrtri (unimplemented)
+  pdtzrzf (unimplemented)
+  psamax (unimplemented)
+  psasum (unimplemented)
+  psaxpy (unimplemented)
+  pscopy (unimplemented)
+  psdot (unimplemented)
+  psgbsv (unimplemented)
+  psgbtrf (unimplemented)
+  psgbtrs (unimplemented)
+  psgebrd (unimplemented)
+  psgecon (unimplemented)
+  psgeequ (unimplemented)
+  psgeevx (unimplemented)
+  psgehrd (unimplemented)
+  psgelqf (unimplemented)
+  psgels (unimplemented)
+  psgelss (unimplemented)
+  psgelsy (unimplemented)
+  psgemm (unimplemented)
+  psgemv (unimplemented)
+  psgeqlf (unimplemented)
+  psger (unimplemented)
+  psgerfs (unimplemented)
+  psgerqf (unimplemented)
+  psgesdd (unimplemented)
+  psgesv (unimplemented)
+  psgesvd (unimplemented)
+  psgesvx (unimplemented)
+  psgetrf (unimplemented)
+  psgetri (unimplemented)
+  psgetrs (unimplemented)
+  psgghrd (unimplemented)
+  psnrm2 (unimplemented)
+  psorgqr (unimplemented)
+  psormqr (unimplemented)
+  pspbsv (unimplemented)
+  pspbtrf (unimplemented)
+  pspbtrs (unimplemented)
+  pspocon (unimplemented)
+  pspoequ (unimplemented)
+  psporfs (unimplemented)
+  psposv (unimplemented)
+  psposvx (unimplemented)
+  pspotrf (unimplemented)
+  pspotri (unimplemented)
+  pspotrs (unimplemented)
+  psppsv (unimplemented)
+  psptsv (unimplemented)
+  pspttrf (unimplemented)
+  pspttrs (unimplemented)
+  psscal (unimplemented)
+  psswap (unimplemented)
+  pssyequb (unimplemented)
+  pssyev
+  pssyevd
+  pssyevx
+  pssygst
+  pssygv
+  pssymm (unimplemented)
+  pssymv (unimplemented)
+  pssyr (unimplemented)
+  pssyr2 (unimplemented)
+  pssyr2k (unimplemented)
+  pssyrk
+  pssysv
+  pssytrd
+  pssytrf
+  pssytrs
+  pstrcon (unimplemented)
+  pstrmm (unimplemented)
+  pstrmv (unimplemented)
+  pstrrfs (unimplemented)
+  pstrsm (unimplemented)
+  pstrsv (unimplemented)
+  pstrtri (unimplemented)
+  pstzrzf (unimplemented)
+  pzamax (unimplemented)
+  pzasum (unimplemented)
+  pzaxpy (unimplemented)
+  pzcopy (unimplemented)
+  pzdot (unimplemented)
+  pzgbsv (unimplemented)
+  pzgbtrf (unimplemented)
+  pzgbtrs (unimplemented)
+  pzgebrd (unimplemented)
+  pzgecon (unimplemented)
+  pzgeequ (unimplemented)
+  pzgeevx (unimplemented)
+  pzgehrd (unimplemented)
+  pzgelqf (unimplemented)
+  pzgels (unimplemented)
+  pzgelss (unimplemented)
+  pzgelsy (unimplemented)
+  pzgemm (unimplemented)
+  pzgemv (unimplemented)
+  pzgeqlf (unimplemented)
+  pzgeqrf (unimplemented)
+  pzger (unimplemented)
+  pzgerfs (unimplemented)
+  pzgerqf (unimplemented)
+  pzgesdd (unimplemented)
+  pzgesv (unimplemented)
+  pzgesvd (unimplemented)
+  pzgesvx (unimplemented)
+  pzgetrf (unimplemented)
+  pzgetri (unimplemented)
+  pzgetrs (unimplemented)
+  pzgghrd (unimplemented)
+  pzheequb
+  pzheev
+  pzheevd
+  pzheevx
+  pzhegst
+  pzhegv
+  pzhesv (unimplemented)
+  pzhetrd (unimplemented)
+  pzhetrf (unimplemented)
+  pzhetrs (unimplemented)
+  pznrm2 (unimplemented)
+  pzpbsv (unimplemented)
+  pzpbtrf (unimplemented)
+  pzpbtrs (unimplemented)
+  pzpocon (unimplemented)
+  pzpoequ (unimplemented)
+  pzporfs (unimplemented)
+  pzposv (unimplemented)
+  pzposvx (unimplemented)
+  pzpotrf (unimplemented)
+  pzpotri (unimplemented)
+  pzpotrs (unimplemented)
+  pzppsv (unimplemented)
+  pzptsv (unimplemented)
+  pzpttrf (unimplemented)
+  pzpttrs (unimplemented)
+  pzscal (unimplemented)
+  pzswap (unimplemented)
+  pzsygst
+  pzsygv
+  pzsygvd
+  pzsygvx
+  pzsymm
+  pzsymv
+  pzsyr
+  pzsyr2
+  pzsyr2k
+  pzsyrk
+  pzsysv
+  pzsytrd
+  pzsytrf
+  pzsytrs
+  pztrcon (unimplemented)
+  pztrmm (unimplemented)
+  pztrmv (unimplemented)
+  pztrrfs (unimplemented)
+  pztrsm (unimplemented)
+  pztrsv (unimplemented)
+  pztrtri (unimplemented)
+  pztzrzf (unimplemented)
+  pzungqr (unimplemented)
+  pzunmqr (unimplemented)
+  saxpby (unimplemented)
+  saxpy_batch (unimplemented)
+  saxpy_batch_strided (unimplemented)
+  sbdsdc
+  sbdsqr (unimplemented)
+  sbmv (unimplemented)
+  scopy_batch (unimplemented)
+  scopy_batch_strided (unimplemented)
+  scsum1 (unimplemented)
+  sdgmm_batch (unimplemented)
+  sdgmm_batch_strided (unimplemented)
+  sdsdot (unimplemented)
+  sgbmvx applies banded multiply with beta scaling
+  sgbrfs (unimplemented)
+  sgbsv (unimplemented)
+  sgbsvx (unimplemented)
+  sgbtrf (unimplemented)
+  sgbtrs (unimplemented)
+  sgees (unimplemented)
+  sgeesx (unimplemented)
+  sgeevx (unimplemented)
+  sgels (unimplemented)
+  sgelsd (unimplemented)
+  sgelss (unimplemented)
+  sgelsy (unimplemented)
+  sgemm3m_batch (unimplemented)
+  sgemm3m_batch_strided (unimplemented)
+  sgemm_compute (unimplemented)
+  sgemm_pack (unimplemented)
+  sgemm_pack_get_size (unimplemented)
+  sgemm_ptr (unimplemented)
+  sgemmt (unimplemented)
+  sgemv_batch (unimplemented)
+  sgemv_batch_strided (unimplemented)
+  sgeql2 (unimplemented)
+  sgeqlf (unimplemented)
+  sgeqp3 (unimplemented)
+  sgeqpf (unimplemented)
+  sgerfs (unimplemented)
+  sgerq2 (unimplemented)
+  sgerqf (unimplemented)
+  sgesv (unimplemented)
+  sgesvx real expert solve
+  sgesvxx real expert solve
+  sgges (unimplemented)
+  sggesx (unimplemented)
+  sggev (unimplemented)
+  sggevx (unimplemented)
+  sggglm (unimplemented)
+  sgghrd (unimplemented)
+  sgglse (unimplemented)
+  sggsvd (unimplemented)
+  sgtrfs (unimplemented)
+  sgtsv (unimplemented)
+  sgtsvx (unimplemented)
+  shbmv real alias banded multiply
+  sher real alias rank-1 update
+  sher2 real alias rank-2 update
+  shetd2 (unimplemented)
+  shgeqz (unimplemented)
+  shpmv real alias packed multiply
+  shseqr (unimplemented)
+  simatcopy (unimplemented)
+  simatcopy_batch (unimplemented)
+  simatcopy_batch_strided (unimplemented)
+  sla_gbamv applies absolute banded no-trans multiply
+  slabad keeps ordinary exponent-range inputs unchanged
+  slabrd (unimplemented)
+  slacon iterative estimate
+  sladiv divides complex values in real arithmetic
+  slaebz counts eigenvalues in a diagonal interval
+  slaed0 computes 2x2 tridiagonal eigenvalues
+  slaed1 merges a 2x2 rank-one update
+  slaed2 deflates a tiny update
+  slaed3 builds a repaired 2x2 eigensystem
+  slaed4 computes the first 2x2 secular root
+  slaed5 computes the lower 2x2 secular root
+  slaed6 finds the lower three-pole root
+  slaed7 sorts eigenvalues with a one-based permutation
+  slaed8 fully deflates a tiny rank-one update
+  slaed9 provides the Fortran-only secular update entry point
+  slaeda assembles the base updating vector
+  slaein (unimplemented)
+  slaev2 (unimplemented)
+  slaexc (unimplemented)
+  slags2 (implemented)
+  slagtf factors a shifted real tridiagonal without pivoting
+  slagv2 (unimplemented)
+  slahqr (unimplemented)
+  slahrd (unimplemented)
+  slaic1 (unimplemented)
+  slaln2 (unimplemented)
+  slamch supports descriptive selectors
+  slange (unimplemented)
+  slapmt permutes real columns
+  slapy2 propagates NaN
+  slapy3 preserves infinity
+  slaqp2 (unimplemented)
+  slaqps (unimplemented)
+  slaqr0 (unimplemented)
+  slaqr1 (unimplemented)
+  slaqr2 (unimplemented)
+  slar1v
+  slar2v (unimplemented)
+  slarf left reflector
+  slarfb left block reflector
+  slarfg basic reflector
+  slarft basic triangular factor
+  slarfx applies left reflector
+  slarge provides seeded orthogonal similarity
+  slarnv (unimplemented)
+  slarra
+  slarrb
+  slarrc
+  slarrf
+  slarrj
+  slarrk
+  slarrr
+  slarrv
+  slartg (unimplemented)
+  slartv applies vector of real plane rotations (single)
+  slarz (unimplemented)
+  slarzt (unimplemented)
+  slas2 (unimplemented)
+  slasd0 exposes only the underscore LAPACK entry point
+  slasd1 exposes only the underscore LAPACK entry point
+  slasd2 exposes only the underscore LAPACK entry point
+  slasd3 uses the underscore LAPACK entry point
+  slasd4 uses the underscore LAPACK entry point
+  slasd5 uses the underscore LAPACK entry point
+  slasd6 uses the underscore LAPACK entry point
+  slasd7_ reports invalid SQRE
+  slasd8_ quick return stores the absolute singular value
+  slasda uses the underscore LAPACK entry point
+  slasdq uses the underscore LAPACK entry point
+  slasdt uses the underscore LAPACK entry point
+  dlasdx uses the underscore LAPACK entry point
+  slasq1 (unimplemented)
+  slasq2 (unimplemented)
+  slasq3 (unimplemented)
+  slasq4 uses the underscore LAPACK entry point
+  slasq5 uses the underscore LAPACK entry point
+  slasq6 uses the underscore LAPACK entry point
+  slasr (unimplemented)
+  slasrt
+  slasv2 computes 2x2 triangular SVD
+  slatbs (unimplemented)
+  slatdf (unimplemented)
+  slatps (unimplemented)
+  slatrd (unimplemented)
+  slatrs (unimplemented)
+  slatrz (unimplemented)
+  slauu2 (unimplemented)
+  slauum (unimplemented)
+  somatadd (unimplemented)
+  somatcopy (unimplemented)
+  somatcopy2 (unimplemented)
+  somatcopy_batch (unimplemented)
+  somatcopy_batch_strided (unimplemented)
+  sorg2l (unimplemented)
+  sorghr
+  sorgl2 (unimplemented)
+  sorglq (unimplemented)
+  sorgql (unimplemented)
+  sorgr2 (unimplemented)
+  sorgrq (unimplemented)
+  sorgtr (unimplemented)
+  sormbr (unimplemented)
+  sormhr
+  sormql (unimplemented)
+  sormr3 (unimplemented)
+  sormrq (unimplemented)
+  sormrz (unimplemented)
+  sparse (unimplemented)
+  spbrfs (unimplemented)
+  spbsv (unimplemented)
+  spbsvx (unimplemented)
+  spbtrs (unimplemented)
+  sporfs (unimplemented)
+  sposv (unimplemented)
+  sposvx (unimplemented)
+  sposvxx (unimplemented)
+  sppcon (unimplemented)
+  spprfs (unimplemented)
+  sppsv (unimplemented)
+  sppsvx (unimplemented)
+  spptri (unimplemented)
+  spptrs (unimplemented)
+  spteqr
+  sptrfs (unimplemented)
+  sptsv (unimplemented)
+  sptsvx (unimplemented)
+  srotm applies flag=1 modified rotation
+  srotmg zero input produces identity flag
+  srscl (unimplemented)
+  ssbev (unimplemented)
+  ssbevd (unimplemented)
+  ssbevx (unimplemented)
+  ssbgv
+  ssbgvd
+  ssbgst
+  ssbgvx
+  ssbtrf (unimplemented)
+  sspcon (unimplemented)
+  sspev (unimplemented)
+  sspevd (unimplemented)
+  sspevx (unimplemented)
+  sspgv
+  sspgvd
+  sspgvx
+  ssprfs (unimplemented)
+  sspsv (unimplemented)
+  sspsvx (unimplemented)
+  ssptrf (unimplemented)
+  ssptri (unimplemented)
+  ssptrs (unimplemented)
+  sstebz
+  ssteqr (unimplemented)
+  ssterf (unimplemented)
+  sstev (unimplemented)
+  sstevd
+  ssyevd
+  ssygst
+  ssygvd
+  ssygvx
+  ssymm (unimplemented)
+  ssymm_batch (unimplemented)
+  ssyr2k real symmetric rank-2k update
+  ssyr2k_batch batched symmetric rank-2k update
+  ssyrfs (unimplemented)
+  ssyrk (unimplemented)
+  ssyrk_batch (unimplemented)
+  ssysv
+  ssysvx
+  ssysvxx
+  ssytrf_aa (unimplemented)
+  ssytrf_rook (unimplemented)
+  ssytri2 (unimplemented)
+  stbrfs (unimplemented)
+  stbtrs (unimplemented)
+  stgevc (unimplemented)
+  stgex2 (unimplemented)
+  stgexc (unimplemented)
+  stgsen (unimplemented)
+  stgsja (unimplemented)
+  stgsy2 (unimplemented)
+  stgsyl (unimplemented)
+  stprfs (unimplemented)
+  stptri (unimplemented)
+  stptrs (unimplemented)
+  strevc (unimplemented)
+  strmm (unimplemented)
+  strrfs (unimplemented)
+  strsm (unimplemented)
+  strsm_batch (unimplemented)
+  strsm_batch_strided (unimplemented)
+  stzrzf (unimplemented)
+  zaxpby (unimplemented)
+  zaxpy_batch (unimplemented)
+  zaxpy_batch_strided (unimplemented)
+  zbdsdc (unimplemented)
+  zbdsqr (unimplemented)
+  zcopy_batch (unimplemented)
+  zcopy_batch_strided (unimplemented)
+  zdgmm_batch (unimplemented)
+  zdgmm_batch_strided (unimplemented)
+  zdrscl (unimplemented)
+  zdscal (unimplemented)
+  zgbcon (unimplemented)
+  zgbequ (unimplemented)
+  zgbmv banded multiply produces expected complex result
+  zgbmvx conjugate-transpose conjugates band entries
+  zgbrfs (unimplemented)
+  zgbsv (unimplemented)
+  zgbsvx (unimplemented)
+  zgbtrf (unimplemented)
+  zgeequ (unimplemented)
+  zgees (unimplemented)
+  zgeesx (unimplemented)
+  zgeevx (unimplemented)
+  zgels (unimplemented)
+  zgelsd (unimplemented)
+  zgelss (unimplemented)
+  zgelsy (unimplemented)
+  zgemm3m_batch (unimplemented)
+  zgemm3m_batch_strided (unimplemented)
+  zgemm_compute (unimplemented)
+  zgemm_pack (unimplemented)
+  zgemm_pack_get_size (unimplemented)
+  zgemm_ptr (unimplemented)
+  zgemmt (unimplemented)
+  zgemv_batch (unimplemented)
+  zgemv_batch_strided (unimplemented)
+  zgeql2 (unimplemented)
+  zgeqlf (unimplemented)
+  zgeqp3 (unimplemented)
+  zgeqpf (unimplemented)
+  zgerfs
+  zgerq2 (unimplemented)
+  zgerqf (unimplemented)
+  zgesv (unimplemented)
+  zgesvx complex expert solve
+  zgesvxx complex expert solve
+  zgges (unimplemented)
+  zggesx (unimplemented)
+  zggev (unimplemented)
+  zggevx (unimplemented)
+  zggglm (unimplemented)
+  zgghrd (unimplemented)
+  zgglse (unimplemented)
+  zggsvd (unimplemented)
+  zgtcon (unimplemented)
+  zgtrfs (unimplemented)
+  zgtsv (unimplemented)
+  zgtsvx (unimplemented)
+  zhbev
+  zhbevd
+  zhbevx
+  zhbgv
+  zhbgvd
+  zhbgvx
+  zhbmv (unimplemented)
+  zhbtrf (unimplemented)
+  zheevd
+  zheevr
+  zheevx
+  zhegst
+  zhegvd
+  zhegvx
+  zherfs (unimplemented)
+  zhesv (unimplemented)
+  zhesvx (unimplemented)
+  zhesvxx (unimplemented)
+  zhetrf_rook (unimplemented)
+  zhgeqz (unimplemented)
+  zhpcon (unimplemented)
+  zhpev
+  zhpevd
+  zhpevx
+  zhpgv
+  zhpgvd
+  zhpgvx
+  sspgst
+  dspgst
+  chpgst
+  zhpgst
+  zhpmv (unimplemented)
+  zhprfs (unimplemented)
+  zhpsv (unimplemented)
+  zhptrf (unimplemented)
+  zhptri (unimplemented)
+  zhptrs (unimplemented)
+  zhseqr (unimplemented)
+  zimatcopy (unimplemented)
+  zimatcopy_batch (unimplemented)
+  zimatcopy_batch_strided (unimplemented)
+  zla_gbamv accepts conjugate-transpose code
+  zlabrd (unimplemented)
+  zlacgv conjugates a complex double value
+  zlacon iterative estimate
+  zlacrm multiplies a complex matrix by a real matrix
+  zlacrt applies plane rotation
+  zlaein (unimplemented)
+  zlaesy diagonal case sorts eigenvalues by magnitude
+  zlaexc (unimplemented)
+  zlags2 (implemented)
+  zlagtf factors a shifted complex tridiagonal without pivoting
+  zlagv2 (unimplemented)
+  zlahqr (unimplemented)
+  zlahrd (unimplemented)
+  zlaic1 (unimplemented)
+  zlange (unimplemented)
+  zlapmt permutes complex double columns
+  zlaqp2 (unimplemented)
+  zlaqps (unimplemented)
+  zlarf left reflector
+  zlarfb left block reflector
+  zlarfg basic reflector
+  zlarft basic triangular factor
+  zlarfx applies left reflector
+  zlargv
+  zlarnv (unimplemented)
+  zlartg generates complex plane rotation
+  zlartv applies vector of complex plane rotations (double)
+  zlarz (unimplemented)
+  zlarzt (unimplemented)
+  zlatbs (unimplemented)
+  zlatdf (unimplemented)
+  zlatps (unimplemented)
+  zlatrd (unimplemented)
+  zlatrs (unimplemented)
+  zlatrz (unimplemented)
+  zlauu2 (unimplemented)
+  zlauum (unimplemented)
+  znrm2 (unimplemented)
+  zomatadd (unimplemented)
+  zomatcopy (unimplemented)
+  zomatcopy2 (unimplemented)
+  zomatcopy_batch (unimplemented)
+  zomatcopy_batch_strided (unimplemented)
+  zpbcon (unimplemented)
+  zpbequ (unimplemented)
+  zpbrfs (unimplemented)
+  zpbsv (unimplemented)
+  zpbsvx (unimplemented)
+  zpoequ (unimplemented)
+  zporfs (unimplemented)
+  zposv (unimplemented)
+  zposvx (unimplemented)
+  zposvxx (unimplemented)
+  zppcon (unimplemented)
+  zppequ (unimplemented)
+  zpprfs (unimplemented)
+  zppsv (unimplemented)
+  zppsvx (unimplemented)
+  zpptri (unimplemented)
+  zptcon (unimplemented)
+  zptrfs (unimplemented)
+  zptsv (unimplemented)
+  zptsvx (unimplemented)
+  zrot applies complex plane rotation
+  zsbmv (unimplemented)
+  zspcon (unimplemented)
+  zspmv (unimplemented)
+  zspr (unimplemented)
+  zspr2 (unimplemented)
+  zsprfs (unimplemented)
+  zspsv (unimplemented)
+  zsptrf (unimplemented)
+  zsptri (unimplemented)
+  zsptrs (unimplemented)
+  zsteqr
+  zsygst
+  zsygv
+  zsygvd
+  zsygvx
+  zsymm_batch (unimplemented)
+  zsymv upper symmetric complex multiply
+  zsyr2k_batch (unimplemented)
+  zsyrfs (unimplemented)
+  zsyrk_batch (unimplemented)
+  zsysv
+  zsysvx
+  zsysvxx
+  zsytrd (unimplemented)
+  zsytrf_rook (unimplemented)
+  ztbcon (unimplemented)
+  ztbrfs (unimplemented)
+  ztbtrs (unimplemented)
+  ztgevc (unimplemented)
+  ztgex2 (unimplemented)
+  ztgexc (unimplemented)
+  ztgsen (unimplemented)
+  ztgsja (unimplemented)
+  ztgsy2 (unimplemented)
+  ztgsyl (unimplemented)
+  ztpcon (unimplemented)
+  ztprfs (unimplemented)
+  ztptri (unimplemented)
+  ztptrs (unimplemented)
+  ztrevc (unimplemented)
+  ztrrfs (unimplemented)
+  ztrsm_batch (unimplemented)
+  ztrsm_batch_strided (unimplemented)
+  ztzrzf (unimplemented)
+  zung2l (unimplemented)
+  zunghr
+  zungl2 (unimplemented)
+  zunglq (unimplemented)
+  zungql (unimplemented)
+  zungr2 (unimplemented)
+  zungrq (unimplemented)
+  zungtr (unimplemented)
+  zunmbr (unimplemented)
+  zunmhr
+  zunmlq (unimplemented)
+  zunmql (unimplemented)
+  zunmr3 (unimplemented)
+  zunmrq (unimplemented)
+  zunmrz (unimplemented)
+
+test_missing_extensions Results:
+  Total:  4208
+  Passed: 3571
+  Failed: 637
+  Success Rate: 84.9%

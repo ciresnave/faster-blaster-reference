@@ -1,0 +1,10 @@
+
+fb_dnn_batchnorm_forward_training basic
+  fb_dnn_batchnorm_forward_training computes per-channel statistics and normalized output
+  fb_dnn_batchnorm_forward_training rejects invalid arguments
+
+fb_dnn_batchnorm_forward_training basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

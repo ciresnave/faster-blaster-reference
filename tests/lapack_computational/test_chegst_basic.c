@@ -1,7 +1,5 @@
 #include "../test_common.h"
-
-extern void chegst_(int *itype, char *uplo, int *n, float _Complex *a, int *lda, const float _Complex *b, int *ldb,
-                    int *info);
+#include <blas_reference.h>
 
 static float _Complex make_hcf(float real_part, float imag_part) {
     return real_part + (imag_part * _Complex_I);

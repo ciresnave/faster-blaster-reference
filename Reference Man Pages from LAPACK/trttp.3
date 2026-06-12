@@ -1,0 +1,416 @@
+.TH "trttp" 3 "Sun Jan 12 2025 15:13:37" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+trttp \- trttp: triangular matrix, full (tr) to packed (tp)
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBctrttp\fP (uplo, n, a, lda, ap, info)"
+.br
+.RI "\fBCTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&. "
+.ti -1c
+.RI "subroutine \fBdtrttp\fP (uplo, n, a, lda, ap, info)"
+.br
+.RI "\fBDTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&. "
+.ti -1c
+.RI "subroutine \fBstrttp\fP (uplo, n, a, lda, ap, info)"
+.br
+.RI "\fBSTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&. "
+.ti -1c
+.RI "subroutine \fBztrttp\fP (uplo, n, a, lda, ap, info)"
+.br
+.RI "\fBZTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "subroutine ctrttp (character uplo, integer n, complex, dimension( lda, * ) a, integer lda, complex, dimension( * ) ap, integer info)"
+
+.PP
+\fBCTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CTRTTP copies a triangular matrix A from full format (TR) to standard
+ packed format (TP)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          = 'U':  A is upper triangular;
+          = 'L':  A is lower triangular\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrices AP and A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA,N)
+          On entry, the triangular matrix A\&.  If UPLO = 'U', the leading
+          N-by-N upper triangular part of A contains the upper
+          triangular part of the matrix A, and the strictly lower
+          triangular part of A is not referenced\&.  If UPLO = 'L', the
+          leading N-by-N lower triangular part of A contains the lower
+          triangular part of the matrix A, and the strictly upper
+          triangular part of A is not referenced\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIAP\fP 
+.PP
+.nf
+          AP is COMPLEX array, dimension ( N*(N+1)/2 ),
+          On exit, the upper or lower triangular matrix A, packed
+          columnwise in a linear array\&. The j-th column of A is stored
+          in the array AP as follows:
+          if UPLO = 'U', AP(i + (j-1)*j/2) = A(i,j) for 1<=i<=j;
+          if UPLO = 'L', AP(i + (j-1)*(2n-j)/2) = A(i,j) for j<=i<=n\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB103\fP of file \fBctrttp\&.f\fP\&.
+.SS "subroutine dtrttp (character uplo, integer n, double precision, dimension( lda, * ) a, integer lda, double precision, dimension( * ) ap, integer info)"
+
+.PP
+\fBDTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DTRTTP copies a triangular matrix A from full format (TR) to standard
+ packed format (TP)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          = 'U':  A is upper triangular\&.
+          = 'L':  A is lower triangular\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrices AP and A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (LDA,N)
+          On exit, the triangular matrix A\&.  If UPLO = 'U', the leading
+          N-by-N upper triangular part of A contains the upper
+          triangular part of the matrix A, and the strictly lower
+          triangular part of A is not referenced\&.  If UPLO = 'L', the
+          leading N-by-N lower triangular part of A contains the lower
+          triangular part of the matrix A, and the strictly upper
+          triangular part of A is not referenced\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIAP\fP 
+.PP
+.nf
+          AP is DOUBLE PRECISION array, dimension (N*(N+1)/2)
+          On exit, the upper or lower triangular matrix A, packed
+          columnwise in a linear array\&. The j-th column of A is stored
+          in the array AP as follows:
+          if UPLO = 'U', AP(i + (j-1)*j/2) = A(i,j) for 1<=i<=j;
+          if UPLO = 'L', AP(i + (j-1)*(2n-j)/2) = A(i,j) for j<=i<=n\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB103\fP of file \fBdtrttp\&.f\fP\&.
+.SS "subroutine strttp (character uplo, integer n, real, dimension( lda, * ) a, integer lda, real, dimension( * ) ap, integer info)"
+
+.PP
+\fBSTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ STRTTP copies a triangular matrix A from full format (TR) to standard
+ packed format (TP)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          = 'U':  A is upper triangular\&.
+          = 'L':  A is lower triangular\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrices AP and A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (LDA,N)
+          On exit, the triangular matrix A\&.  If UPLO = 'U', the leading
+          N-by-N upper triangular part of A contains the upper
+          triangular part of the matrix A, and the strictly lower
+          triangular part of A is not referenced\&.  If UPLO = 'L', the
+          leading N-by-N lower triangular part of A contains the lower
+          triangular part of the matrix A, and the strictly upper
+          triangular part of A is not referenced\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIAP\fP 
+.PP
+.nf
+          AP is REAL array, dimension (N*(N+1)/2)
+          On exit, the upper or lower triangular matrix A, packed
+          columnwise in a linear array\&. The j-th column of A is stored
+          in the array AP as follows:
+          if UPLO = 'U', AP(i + (j-1)*j/2) = A(i,j) for 1<=i<=j;
+          if UPLO = 'L', AP(i + (j-1)*(2n-j)/2) = A(i,j) for j<=i<=n\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB103\fP of file \fBstrttp\&.f\fP\&.
+.SS "subroutine ztrttp (character uplo, integer n, complex*16, dimension( lda, * ) a, integer lda, complex*16, dimension( * ) ap, integer info)"
+
+.PP
+\fBZTRTTP\fP copies a triangular matrix from the standard full format (TR) to the standard packed format (TP)\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZTRTTP copies a triangular matrix A from full format (TR) to standard
+ packed format (TP)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          = 'U':  A is upper triangular;
+          = 'L':  A is lower triangular\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrices AP and A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,N)
+          On entry, the triangular matrix A\&.  If UPLO = 'U', the leading
+          N-by-N upper triangular part of A contains the upper
+          triangular part of the matrix A, and the strictly lower
+          triangular part of A is not referenced\&.  If UPLO = 'L', the
+          leading N-by-N lower triangular part of A contains the lower
+          triangular part of the matrix A, and the strictly upper
+          triangular part of A is not referenced\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIAP\fP 
+.PP
+.nf
+          AP is COMPLEX*16 array, dimension ( N*(N+1)/2 ),
+          On exit, the upper or lower triangular matrix A, packed
+          columnwise in a linear array\&. The j-th column of A is stored
+          in the array AP as follows:
+          if UPLO = 'U', AP(i + (j-1)*j/2) = A(i,j) for 1<=i<=j;
+          if UPLO = 'L', AP(i + (j-1)*(2n-j)/2) = A(i,j) for j<=i<=n\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB103\fP of file \fBztrttp\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

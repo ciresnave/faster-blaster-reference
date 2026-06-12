@@ -39,6 +39,10 @@ static void assert_complex_close_d(double_complex actual, double_complex expecte
     ASSERT_EQ_DBL(cimag(actual), cimag(expected), tol, imag_label);
 }
 
+static void assert_complex_ieee_equal_d(double_complex actual, double_complex expected, const char *label) {
+    ASSERT_TRUE(ieee_equal_complex_double(actual, expected, 0.0), label);
+}
+
 static void assert_vector_close_d(const double_complex *actual, const double_complex *expected, int n, int incy,
                                   double tol, const char *prefix) {
     int y_start = (incy > 0) ? 0 : (1 - n) * incy;
@@ -147,12 +151,57 @@ static void test_zspmv_zero_alpha_leaves_beta_scaled_y(void) {
     }
 }
 
+static void test_zspmv_zero_dimension_noop(void) {
+    TEST_CASE("cblas_zspmv: zero dimension quick return leaves y unchanged");
+    {
+        double_complex ap[3] = {zc(INFINITY, NAN), zc(NAN, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_zspmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, zc(1.5, -0.5), ap, x, 1, zc(-0.25, 0.75), y, 1);
+        assert_complex_ieee_equal_d(y[0], zc(NAN, -0.0), "zero-dimension y[0]");
+        assert_complex_ieee_equal_d(y[1], zc(INFINITY, -INFINITY), "zero-dimension y[1]");
+        assert_complex_ieee_equal_d(y[2], zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), "zero-dimension y[2]");
+    }
+}
+
+static void test_zspmv_offset_subset_windows(void) {
+    TEST_CASE("cblas_zspmv: offset subset uses only embedded packed, x, and y windows");
+    {
+        double_complex ap_storage[8] = {zc(90.0, 0.0), zc(3.0, 1.0),   zc(1.0, 2.0), zc(4.0, -3.0),
+                                        zc(-2.0, 1.5), zc(0.5, -0.25), zc(5.0, 2.0), zc(80.0, 0.0)};
+        double_complex x_storage[7] = {zc(95.0, 0.0), zc(1.0, -1.0),  zc(85.0, 0.0), zc(2.0, 0.5),
+                                       zc(75.0, 0.0), zc(-0.25, 3.0), zc(65.0, 0.0)};
+        double_complex y_storage[7] = {zc(50.0, 0.0), zc(1.0, 2.0),  zc(40.0, 0.0), zc(-2.0, 1.0),
+                                       zc(30.0, 0.0), zc(0.5, -1.5), zc(20.0, 0.0)};
+        double_complex expected_storage[7];
+        double_complex original_ap_storage[8];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        memcpy(original_ap_storage, ap_storage, sizeof(ap_storage));
+        apply_spmv_expected_d('U', 3, zc(1.5, -0.5), &ap_storage[1], &x_storage[1], 2, zc(-0.25, 0.75),
+                              &expected_storage[1], 2);
+
+        cblas_zspmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, zc(1.5, -0.5), &ap_storage[1], &x_storage[1], 2, zc(-0.25, 0.75),
+                    &y_storage[1], 2);
+        assert_vector_close_d(&y_storage[1], &expected_storage[1], 3, 2, 1.0e-12, "offset-subset");
+        assert_complex_close_d(ap_storage[0], original_ap_storage[0], 1.0e-12, "offset-subset guard ap[0]");
+        assert_complex_close_d(ap_storage[7], original_ap_storage[7], 1.0e-12, "offset-subset guard ap[7]");
+        assert_complex_close_d(y_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard y[0]");
+        assert_complex_close_d(y_storage[2], expected_storage[2], 1.0e-12, "offset-subset guard y[2]");
+        assert_complex_close_d(y_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard y[4]");
+        assert_complex_close_d(y_storage[6], expected_storage[6], 1.0e-12, "offset-subset guard y[6]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zspmv_upper_is_symmetric_not_hermitian();
     test_zspmv_lower_negative_strides();
     test_zspmv_row_major_flips_uplo();
     test_zspmv_zero_alpha_leaves_beta_scaled_y();
+    test_zspmv_zero_dimension_noop();
+    test_zspmv_offset_subset_windows();
     print_test_summary("zspmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

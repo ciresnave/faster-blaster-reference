@@ -150,23 +150,47 @@ extern double _Complex catan(double _Complex z);
 #endif
 
 /* IEEE 754 special values */
+#ifndef INFINITY
 #define INFINITY (__builtin_inf())
+#endif
+#ifndef NAN
 #define NAN (__builtin_nan(""))
+#endif
+
+/* FP_* classification constants (for fpclassify) */
+#ifndef FP_NAN
+#define FP_NAN 0
+#endif
+#ifndef FP_INFINITE
+#define FP_INFINITE 1
+#endif
+#ifndef FP_NORMAL
+#define FP_NORMAL 2
+#endif
+#ifndef FP_SUBNORMAL
+#define FP_SUBNORMAL 3
+#endif
+#ifndef FP_ZERO
+#define FP_ZERO 4
+#endif
 
 /* IEEE 754 classification macros (normally in <math.h>)
    Clang provides built-in support for these */
+#ifndef isnan
 #define isnan(x) __builtin_isnan(x)
+#endif
+#ifndef isinf
 #define isinf(x) __builtin_isinf(x)
+#endif
+#ifndef isfinite
 #define isfinite(x) __builtin_isfinite(x)
+#endif
+#ifndef isnormal
 #define isnormal(x) __builtin_isnormal(x)
+#endif
+#ifndef fpclassify
 #define fpclassify(x) __builtin_fpclassify(FP_NAN, FP_INFINITE, FP_NORMAL, FP_SUBNORMAL, FP_ZERO, x)
-
-/* FP_* classification constants (for fpclassify) */
-#define FP_NAN 0
-#define FP_INFINITE 1
-#define FP_NORMAL 2
-#define FP_SUBNORMAL 3
-#define FP_ZERO 4
+#endif
 
 /* <float.h> constants — IEEE 754 limits and epsilons */
 #ifndef FLT_EPSILON

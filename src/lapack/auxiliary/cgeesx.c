@@ -385,14 +385,22 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
-		}
+                    float ar = Cf(&x[i])._Val[0];
+                    float ai = Cf(&x[i])._Val[1];
+                    float br = Cf(&y[i])._Val[0];
+                    float bi = Cf(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
-		}
+                    float ar = Cf(&x[i * incx])._Val[0];
+                    float ai = Cf(&x[i * incx])._Val[1];
+                    float br = Cf(&y[i * incy])._Val[0];
+                    float bi = Cf(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	}
 	pCf(z) = zdotc;
 }
@@ -416,14 +424,22 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
-		}
+                    double ar = Cd(&x[i])._Val[0];
+                    double ai = Cd(&x[i])._Val[1];
+                    double br = Cd(&y[i])._Val[0];
+                    double bi = Cd(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
-		}
+                    double ar = Cd(&x[i * incx])._Val[0];
+                    double ai = Cd(&x[i * incx])._Val[1];
+                    double br = Cd(&y[i * incy])._Val[0];
+                    double bi = Cd(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	}
 	pCd(z) = zdotc;
 }
@@ -447,14 +463,22 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
-		}
+                    float ar = Cf(&x[i])._Val[0];
+                    float ai = Cf(&x[i])._Val[1];
+                    float br = Cf(&y[i])._Val[0];
+                    float bi = Cf(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
-		}
+                    float ar = Cf(&x[i * incx])._Val[0];
+                    float ai = Cf(&x[i * incx])._Val[1];
+                    float br = Cf(&y[i * incy])._Val[0];
+                    float bi = Cf(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	}
 	pCf(z) = zdotc;
 }
@@ -478,14 +502,22 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
-		}
+                    double ar = Cd(&x[i])._Val[0];
+                    double ai = Cd(&x[i])._Val[1];
+                    double br = Cd(&y[i])._Val[0];
+                    double bi = Cd(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
-		}
+                    double ar = Cd(&x[i * incx])._Val[0];
+                    double ai = Cd(&x[i * incx])._Val[1];
+                    double br = Cd(&y[i * incy])._Val[0];
+                    double bi = Cd(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	}
 	pCd(z) = zdotc;
 }
@@ -769,8 +801,7 @@ FBR_EXPORT void cgeesx_(char *jobvs, char *sort, logical (*select)(complex*),
 	    integer *, integer *, real *, integer *), slabad_(real *, 
 	    real *);
     logical scalea;
-    extern real clange_(char *, integer *, integer *, complex *, integer *, 
-	    real *);
+    extern real clange_(const char *, const integer *, const integer *, const complex *, const integer *, real *);
     real cscale;
     extern /* Subroutine */ void cgehrd_(integer *, integer *, integer *, 
 	    complex *, integer *, complex *, complex *, integer *, integer *),
@@ -840,15 +871,16 @@ FBR_EXPORT void cgeesx_(char *jobvs, char *sort, logical (*select)(complex*),
 	*info = -1;
     } else if (! wantst && ! lsame_(sort, "N")) {
 	*info = -2;
-    } else if (! (wantsn || wantse || wantsv || wantsb) || ! wantst && ! 
-	    wantsn) {
-	*info = -4;
+    } else if (wantst && select == NULL) {
+        *info = -3;
+    } else if (!(wantsn || wantse || wantsv || wantsb) || !wantst && !wantsn) {
+        *info = -4;
     } else if (*n < 0) {
-	*info = -5;
-    } else if (*lda < f2cmax(1,*n)) {
-	*info = -7;
+        *info = -5;
+    } else if (*lda < f2cmax(1, *n)) {
+        *info = -7;
     } else if (*ldvs < 1 || wantvs && *ldvs < *n) {
-	*info = -11;
+        *info = -11;
     }
 
 /*     Compute workspace */
@@ -914,6 +946,30 @@ FBR_EXPORT void cgeesx_(char *jobvs, char *sort, logical (*select)(complex*),
     if (*n == 0) {
 	*sdim = 0;
 	return;
+    }
+
+    if (*n == 1) {
+        w[1].r = a[a_offset].r;
+        w[1].i = a[a_offset].i;
+        a[a_offset].r = w[1].r;
+        a[a_offset].i = w[1].i;
+        if (wantvs) {
+            vs[vs_offset].r = 1.f;
+            vs[vs_offset].i = 0.f;
+        }
+        if (wantst) {
+            bwork[1] = (*select)(&w[1]);
+            *sdim = bwork[1] ? 1 : 0;
+        } else {
+            *sdim = 0;
+        }
+        if (wantse || wantsb) {
+            rconde[0] = 1.f;
+        }
+        if (wantsv || wantsb) {
+            rcondv[0] = 1.f;
+        }
+        return;
     }
 
 /*     Get machine constants */

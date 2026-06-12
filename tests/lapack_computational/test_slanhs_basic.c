@@ -1,9 +1,7 @@
 /* Tests for slanhs_ - norm of real upper Hessenberg matrix */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-/* NOLINTNEXTLINE(readability-identifier-naming) */
-extern float slanhs_(const char *norm, int *n, float *a, int *lda, float *work);
 
 static void test_slanhs_zero_size(void) {
     TEST_SUITE("slanhs_ quick return");

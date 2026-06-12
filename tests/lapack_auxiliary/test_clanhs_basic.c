@@ -1,9 +1,7 @@
 /* Tests for clanhs_ - norm of complex upper Hessenberg matrix */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-/* NOLINTNEXTLINE(readability-identifier-naming) */
-extern float clanhs_(char *norm, int *n, float _Complex *a, int *lda, float *work);
 
 static void test_clanhs_zero_size(void) {
     TEST_SUITE("clanhs_ quick return");

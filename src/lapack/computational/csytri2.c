@@ -1,14 +1,23 @@
 #include <blas_reference.h>
+
+extern void csytri_(char *uplo, int *n, float _Complex *a, int *lda, const int *ipiv, float _Complex *work,
+                    int *info);
 /* CSYTRI2 - Compute inverse using complex symmetric factorization (2 with lwork).
    const int *ipiv matches header. */
 LAPACK_KERNEL FBR_EXPORT void csytri2_(char *uplo, int *n, float _Complex *a, int *lda,
     const int *ipiv, float _Complex *work, int *lwork, int *info) {
-    if (!n || !info) return;
-    int n_val = *n, lda_val = *lda;
+    if (!info || !n || !lwork) return;
     *info = 0;
-    for (int k = 0; k < n_val; k++) {
-        if (a[k + k*lda_val] == 0.0f) { *info = k + 1; return; }
-        a[k + k*lda_val] = 1.0f / a[k + k*lda_val];
+    if (*lwork == -1) {
+        if (work) {
+            work[0] = (float _Complex)((*n > 0) ? *n : 1);
+        }
+        return;
     }
-    (void)uplo; (void)ipiv; (void)work; (void)lwork;
+    if (*lwork < ((*n > 0) ? *n : 1)) {
+        *info = -7;
+        return;
+    }
+
+    csytri_(uplo, n, a, lda, ipiv, work, info);
 }

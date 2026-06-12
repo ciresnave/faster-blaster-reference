@@ -4,12 +4,44 @@
 /* CPOTRS - Solve Hermitian positive-definite system using CPOTRF factorization */
 LAPACK_KERNEL FBR_EXPORT void cpotrs_(const char *uplo, const int *n, const int *nrhs,
     const float _Complex *A, const int *lda, float _Complex *B, const int *ldb, int *info) {
-    int n_val = *n, nrhs_val = *nrhs, lda_val = *lda, ldb_val = *ldb;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    if (!n || !nrhs || !lda || !ldb || !info) {
+        if (info) {
+            *info = 0;
+        }
+        return;
+    }
+
     *info = 0;
-    if (n_val < 0) { *info = -2; return; }
-    if (nrhs_val < 0) { *info = -3; return; }
-    if (n_val == 0 || nrhs_val == 0) return;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    int n_val = *n;
+    int nrhs_val = *nrhs;
+    int lda_val = *lda;
+    int ldb_val = *ldb;
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (nrhs_val < 0) {
+        *info = -3;
+        return;
+    }
+    if (lda_val < ((n_val > 1) ? n_val : 1)) {
+        *info = -5;
+        return;
+    }
+    if (ldb_val < ((n_val > 1) ? n_val : 1)) {
+        *info = -7;
+        return;
+    }
+    if (n_val == 0 || nrhs_val == 0 || !A || !B) {
+        return;
+    }
+
+    int is_lower = (*uplo == 'L' || *uplo == 'l');
 
     if (is_lower) {
         /* Solve L*Y = B */

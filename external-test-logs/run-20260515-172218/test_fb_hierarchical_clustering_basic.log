@@ -1,0 +1,10 @@
+
+fb_hierarchical_clustering basic
+  fb_hierarchical_clustering rejects invalid arguments
+  fb_hierarchical_clustering merges the closest pairs
+
+fb_hierarchical_clustering basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

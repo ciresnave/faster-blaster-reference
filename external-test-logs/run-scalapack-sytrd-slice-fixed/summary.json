@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:01:02",
+  "results": [
+    {
+      "target": "test_pssytrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssytrd_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.043,
+      "logFile": ".\\external-test-logs\\run-scalapack-sytrd-slice-fixed\\test_pssytrd_basic.log"
+    },
+    {
+      "target": "test_pdsytrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsytrd_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.037,
+      "logFile": ".\\external-test-logs\\run-scalapack-sytrd-slice-fixed\\test_pdsytrd_basic.log"
+    },
+    {
+      "target": "test_pcsytrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pcsytrd_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-scalapack-sytrd-slice-fixed\\test_pcsytrd_basic.log"
+    },
+    {
+      "target": "test_pzsytrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pzsytrd_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-scalapack-sytrd-slice-fixed\\test_pzsytrd_basic.log"
+    }
+  ]
+}

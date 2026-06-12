@@ -1,16 +1,94 @@
-/* slancb - Norm computation for banded matrix */
+/* slancb - single precision band matrix norm */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slancb_(char *norm, int *n, int *kl, int *ku, float *ab,
-                           int *ldab, float *work) {
-  float nrmval = 0.0f;
-  int n_val = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;
-  for (int j = 0; j < n_val; j++) {
-    int i_min = (kl_val > j) ? 0 : j - kl_val;
-    int i_max = (j + ku_val >= n_val) ? n_val - 1 : j + ku_val;
-    for (int i = i_min; i <= i_max; i++) {
-      float absval = fabs(ab[i - j + ku_val + j * ldab_val]);
-      if (absval > nrmval)
-        nrmval = absval;
+
+static char fb_ascii_upper(char ch) {
+    if (ch >= 'a' && ch <= 'z') {
+        return (char)(ch - ('a' - 'A'));
     }
-  }
+    return ch;
+}
+
+static int fb_min_int(int left, int right) {
+    return (left < right) ? left : right;
+}
+
+static int fb_max_int(int left, int right) {
+    return (left > right) ? left : right;
+}
+
+static int fb_band_index(int ku, int row, int col) {
+    return ku + row - col;
+}
+
+LAPACK_AUX FBR_EXPORT float slancb_(char *norm, int *n, int *kl, int *ku, float *ab, int *ldab, float *work) {
+    int nn = *n;
+    int lower = *kl;
+    int upper = *ku;
+    int rows = *ldab;
+    char norm_ch = fb_ascii_upper(*norm);
+    float value = 0.0F;
+
+    (void)work;
+
+    if (nn <= 0) {
+        return 0.0F;
+    }
+
+    if (norm_ch == 'M') {
+        for (int col = 0; col < nn; ++col) {
+            int row_start = fb_max_int(0, col - upper);
+            int row_end = fb_min_int(nn - 1, col + lower);
+            for (int row = row_start; row <= row_end; ++row) {
+                float magnitude = fabsf(ab[fb_band_index(upper, row, col) + col * rows]);
+                if (magnitude > value) {
+                    value = magnitude;
+                }
+            }
+        }
+    } else if (norm_ch == '1' || norm_ch == 'O') {
+        for (int col = 0; col < nn; ++col) {
+            float col_sum = 0.0F;
+            int row_start = fb_max_int(0, col - upper);
+            int row_end = fb_min_int(nn - 1, col + lower);
+            for (int row = row_start; row <= row_end; ++row) {
+                col_sum += fabsf(ab[fb_band_index(upper, row, col) + col * rows]);
+            }
+            if (col_sum > value) {
+                value = col_sum;
+            }
+        }
+    } else if (norm_ch == 'I') {
+        for (int row = 0; row < nn; ++row) {
+            float row_sum = 0.0F;
+            int col_start = fb_max_int(0, row - lower);
+            int col_end = fb_min_int(nn - 1, row + upper);
+            for (int col = col_start; col <= col_end; ++col) {
+                row_sum += fabsf(ab[fb_band_index(upper, row, col) + col * rows]);
+            }
+            if (row_sum > value) {
+                value = row_sum;
+            }
+        }
+    } else if (norm_ch == 'F' || norm_ch == 'E') {
+        float scale = 0.0F;
+        float sumsq = 1.0F;
+        for (int col = 0; col < nn; ++col) {
+            int row_start = fb_max_int(0, col - upper);
+            int row_end = fb_min_int(nn - 1, col + lower);
+            for (int row = row_start; row <= row_end; ++row) {
+                float magnitude = fabsf(ab[fb_band_index(upper, row, col) + col * rows]);
+                if (magnitude != 0.0F) {
+                    if (scale < magnitude) {
+                        sumsq = 1.0F + sumsq * (scale / magnitude) * (scale / magnitude);
+                        scale = magnitude;
+                    } else {
+                        sumsq += (magnitude / scale) * (magnitude / scale);
+                    }
+                }
+            }
+        }
+        value = (scale == 0.0F) ? 0.0F : scale * sqrtf(sumsq);
+    }
+
+    return value;
 }

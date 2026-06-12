@@ -1,10 +1,7 @@
 /* Tests for dormql_ - double-precision apply Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dormql_(const char *side, const char *trans, const int *m, const int *n, const int *k, const double *A,
-                    const int *lda, const double *tau, double *C, const int *ldc, double *work, const int *lwork,
-                    int *info);
 
 static void test_dormql_basic(void) {
     TEST_SUITE("dormql_ basic");

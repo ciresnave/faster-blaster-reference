@@ -1,63 +1,79 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
-
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+/* Deterministic tests for sposv_. */
+#include "../test_common.h"
 
 extern void sposv_(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info);
 
-int main() {
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float a[2001] = {0};
-    static int lda[2001] = {0};
-    static float b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    sposv_(uplo, n, nrhs, a, lda, b, ldb, info);
-    printf("sposv passed\n");
-    return 0;
+static void fill_spd_lower(float *a) {
+    a[0] = 4.0F;
+    a[1] = 1.0F;
+    a[2] = 0.0F;
+    a[3] = 5.0F;
+}
+
+static void test_sposv_basic(void) {
+    TEST_SUITE("sposv_ basic");
+
+    TEST_CASE("Solves a 2x2 symmetric positive definite system");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        float a[4];
+        float b[2] = {6.0F, 11.0F};
+
+        fill_spd_lower(a);
+        sposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 0, "sposv_ returns success");
+        ASSERT_EQ_FLT(b[0], 1.0F, 1.0e-5F, "sposv_ solves x[0]");
+        ASSERT_EQ_FLT(b[1], 2.0F, 1.0e-5F, "sposv_ solves x[1]");
+    }
+
+    TEST_CASE("Reports a non-SPD matrix during Cholesky factorization");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        float a[4] = {1.0F, 2.0F, 0.0F, 1.0F};
+        float b[2] = {7.0F, 3.0F};
+
+        sposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 2, "sposv_ reports the failing second pivot");
+        ASSERT_EQ_FLT(b[0], 7.0F, 0.0F, "sposv_ leaves B[0] unchanged on factorization failure");
+        ASSERT_EQ_FLT(b[1], 3.0F, 0.0F, "sposv_ leaves B[1] unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 1;
+        int info = 0;
+        float a[4];
+        float b[2] = {123.0F, -7.0F};
+
+        fill_spd_lower(a);
+        sposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, -7, "sposv_ reports an invalid leading dimension for B");
+        ASSERT_EQ_FLT(b[0], 123.0F, 0.0F, "sposv_ leaves B[0] unchanged on validation failure");
+        ASSERT_EQ_FLT(b[1], -7.0F, 0.0F, "sposv_ leaves B[1] unchanged on validation failure");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sposv_basic();
+    print_test_summary("sposv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

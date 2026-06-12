@@ -2,14 +2,8 @@
  * Uses CORRECT char* job parameters (not wrong geev-style impl).
  * Tests will fail until ctgsja_ is correctly implemented. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-/* CORRECT LAPACK ctgsja_ signature */
-extern void ctgsja_(const char *jobu, const char *jobv, const char *jobq, const int *m, const int *p, const int *n,
-                    const int *k, const int *l, float _Complex *a, const int *lda, float _Complex *b, const int *ldb,
-                    const float *tola, const float *tolb, float *alpha, float *beta, float _Complex *u, const int *ldu,
-                    float _Complex *v, const int *ldv, float _Complex *q, const int *ldq, float _Complex *work,
-                    int *ncycle, int *info);
 
 static void test_ctgsja_n_zero(void) {
     TEST_SUITE("ctgsja_ n=0 trivial case");
@@ -80,6 +74,8 @@ static void test_ctgsja_trivial_diagonal(void) {
                 &ldv, q, &ldq, work, &ncycle, &info);
         ASSERT_EQ_INT(info, 0, "ctgsja_: 1x1 diagonal GSVD returns info=0");
         ASSERT_TRUE(ncycle >= 0, "ctgsja_: ncycle is non-negative");
+        ASSERT_EQ_FLT(alpha[0], 0.5547002f, 1.0e-6f, "ctgsja_: alpha uses normalized A magnitude");
+        ASSERT_EQ_FLT(beta_v[0], 0.8320503f, 1.0e-6f, "ctgsja_: beta uses normalized B magnitude");
     }
 }
 

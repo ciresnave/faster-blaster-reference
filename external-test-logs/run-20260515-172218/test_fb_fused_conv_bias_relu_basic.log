@@ -1,0 +1,10 @@
+
+fb_fused_conv_bias_relu basic
+  fb_fused_conv_bias_relu fuses convolution, bias, and ReLU
+  fb_fused_conv_bias_relu rejects invalid arguments
+
+fb_fused_conv_bias_relu basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

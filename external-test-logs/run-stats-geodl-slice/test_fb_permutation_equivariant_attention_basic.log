@@ -1,0 +1,10 @@
+
+fb_permutation_equivariant_attention basic
+  fb_permutation_equivariant_attention reduces to the value tensor for a single atom
+  fb_permutation_equivariant_attention rejects invalid arguments
+
+fb_permutation_equivariant_attention basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

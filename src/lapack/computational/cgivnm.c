@@ -1,56 +1,15 @@
-/*
- * Minimal C23 implementation of cgivnm
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* cgivnm - complex Givens rotation with stable norm computation. */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void cgivnm_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+extern void clartg_(const float _Complex *f, const float _Complex *g, float *cs, float _Complex *sn, float _Complex *r);
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+LAPACK_KERNEL FBR_EXPORT void cgivnm_(float _Complex *a, float _Complex *b, float *c, float _Complex *s,
+                                      float _Complex *r) {
+    if (!a || !b || !c || !s || !r) {
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+    clartg_(a, b, c, s, r);
 }

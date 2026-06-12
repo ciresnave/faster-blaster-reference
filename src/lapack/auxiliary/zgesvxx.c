@@ -385,14 +385,22 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
-		}
+                    float ar = Cf(&x[i])._Val[0];
+                    float ai = Cf(&x[i])._Val[1];
+                    float br = Cf(&y[i])._Val[0];
+                    float bi = Cf(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
-		}
+                    float ar = Cf(&x[i * incx])._Val[0];
+                    float ai = Cf(&x[i * incx])._Val[1];
+                    float br = Cf(&y[i * incy])._Val[0];
+                    float bi = Cf(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	}
 	pCf(z) = zdotc;
 }
@@ -416,14 +424,22 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
-		}
+                    double ar = Cd(&x[i])._Val[0];
+                    double ai = Cd(&x[i])._Val[1];
+                    double br = Cd(&y[i])._Val[0];
+                    double bi = Cd(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
-		}
+                    double ar = Cd(&x[i * incx])._Val[0];
+                    double ai = Cd(&x[i * incx])._Val[1];
+                    double br = Cd(&y[i * incy])._Val[0];
+                    double bi = Cd(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br + ai * bi;
+                    zdotc._Val[1] += ar * bi - ai * br;
+                }
 	}
 	pCd(z) = zdotc;
 }
@@ -447,14 +463,22 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
-		}
+                    float ar = Cf(&x[i])._Val[0];
+                    float ai = Cf(&x[i])._Val[1];
+                    float br = Cf(&y[i])._Val[0];
+                    float bi = Cf(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
-		}
+                    float ar = Cf(&x[i * incx])._Val[0];
+                    float ai = Cf(&x[i * incx])._Val[1];
+                    float br = Cf(&y[i * incy])._Val[0];
+                    float bi = Cf(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	}
 	pCf(z) = zdotc;
 }
@@ -478,14 +502,22 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
-		}
+                    double ar = Cd(&x[i])._Val[0];
+                    double ai = Cd(&x[i])._Val[1];
+                    double br = Cd(&y[i])._Val[0];
+                    double bi = Cd(&y[i])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
-		}
+                    double ar = Cd(&x[i * incx])._Val[0];
+                    double ai = Cd(&x[i * incx])._Val[1];
+                    double br = Cd(&y[i * incy])._Val[0];
+                    double bi = Cd(&y[i * incy])._Val[1];
+                    zdotc._Val[0] += ar * br - ai * bi;
+                    zdotc._Val[1] += ar * bi + ai * br;
+                }
 	}
 	pCd(z) = zdotc;
 }
@@ -1044,15 +1076,12 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 /* > \ingroup complex16GEsolve */
 
 /*  ===================================================================== */
-FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
-	nrhs, doublecomplex *a, integer *lda, doublecomplex *af, integer *
-	ldaf, integer *ipiv, char *equed, doublereal *r__, doublereal *c__, 
-	doublecomplex *b, integer *ldb, doublecomplex *x, integer *ldx, 
-	doublereal *rcond, doublereal *rpvgrw, doublereal *berr, integer *
-	n_err_bnds__, doublereal *err_bnds_norm__, doublereal *
-	err_bnds_comp__, integer *nparams, doublereal *params, doublecomplex *
-	work, doublereal *rwork, integer *info)
-{
+FBR_EXPORT void zgesvxx_(const char *fact, const char *trans, integer *n, integer *nrhs, doublecomplex *a, integer *lda,
+                         doublecomplex *af, integer *ldaf, integer *ipiv, char *equed, doublereal *r__, doublereal *c__,
+                         doublecomplex *b, integer *ldb, doublecomplex *x, integer *ldx, doublereal *rcond,
+                         doublereal *rpvgrw, doublereal *berr, integer *n_err_bnds__, doublereal *err_bnds_norm__,
+                         doublereal *err_bnds_comp__, integer *nparams, doublereal *params, doublecomplex *work,
+                         doublereal *rwork, integer *info) {
     /* System generated locals */
     integer a_dim1, a_offset, af_dim1, af_offset, b_dim1, b_offset, x_dim1, 
 	    x_offset, err_bnds_norm_dim1, err_bnds_norm_offset, 
@@ -1087,6 +1116,8 @@ FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
 	    doublecomplex *, integer *, integer *, doublecomplex *, integer *,
 	     integer *);
     logical rowequ;
+    char fact_arg;
+    char trans_arg;
     extern /* Subroutine */ void zlascl2_(integer *, integer *, doublereal *, 
 	    doublecomplex *, integer *), zgeequb_(integer *, integer *, 
 	    doublecomplex *, integer *, doublereal *, doublereal *, 
@@ -1137,9 +1168,11 @@ FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
 
     /* Function Body */
     *info = 0;
-    nofact = lsame_(fact, "N");
-    equil = lsame_(fact, "E");
-    notran = lsame_(trans, "N");
+    fact_arg = fact ? *fact : '\0';
+    trans_arg = trans ? *trans : '\0';
+    nofact = lsame_(&fact_arg, "N");
+    equil = lsame_(&fact_arg, "E");
+    notran = lsame_(&trans_arg, "N");
     smlnum = dlamch_("Safe minimum");
     bignum = 1. / smlnum;
     if (nofact || equil) {
@@ -1161,24 +1194,22 @@ FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
 
 /*     Test the input parameters.  PARAMS is not tested until ZGERFSX. */
 
-    if (! nofact && ! equil && ! lsame_(fact, "F")) {
-	*info = -1;
-    } else if (! notran && ! lsame_(trans, "T") && ! 
-	    lsame_(trans, "C")) {
-	*info = -2;
+    if (!nofact && !equil && !lsame_(&fact_arg, "F")) {
+        *info = -1;
+    } else if (!notran && !lsame_(&trans_arg, "T") && !lsame_(&trans_arg, "C")) {
+        *info = -2;
     } else if (*n < 0) {
-	*info = -3;
+        *info = -3;
     } else if (*nrhs < 0) {
-	*info = -4;
-    } else if (*lda < f2cmax(1,*n)) {
-	*info = -6;
-    } else if (*ldaf < f2cmax(1,*n)) {
-	*info = -8;
-    } else if (lsame_(fact, "F") && ! (rowequ || colequ 
-	    || lsame_(equed, "N"))) {
-	*info = -10;
+        *info = -4;
+    } else if (*lda < f2cmax(1, *n)) {
+        *info = -6;
+    } else if (*ldaf < f2cmax(1, *n)) {
+        *info = -8;
+    } else if (lsame_(&fact_arg, "F") && !(rowequ || colequ || lsame_(equed, "N"))) {
+        *info = -10;
     } else {
-	if (rowequ) {
+        if (rowequ) {
 	    rcmin = bignum;
 	    rcmax = 0.;
 	    i__1 = *n;
@@ -1309,19 +1340,17 @@ FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
 /*     Compute the solution matrix X. */
 
     zlacpy_("Full", n, nrhs, &b[b_offset], ldb, &x[x_offset], ldx);
-    zgetrs_(trans, n, nrhs, &af[af_offset], ldaf, &ipiv[1], &x[x_offset], ldx,
-	     info);
+    zgetrs_(&trans_arg, n, nrhs, &af[af_offset], ldaf, &ipiv[1], &x[x_offset], ldx, info);
 
-/*     Use iterative refinement to improve the computed solution and */
-/*     compute error bounds and backward error estimates for it. */
+    /*     Use iterative refinement to improve the computed solution and */
+    /*     compute error bounds and backward error estimates for it. */
 
-    zgerfsx_(trans, equed, n, nrhs, &a[a_offset], lda, &af[af_offset], ldaf, &
-	    ipiv[1], &r__[1], &c__[1], &b[b_offset], ldb, &x[x_offset], ldx, 
-	    rcond, &berr[1], n_err_bnds__, &err_bnds_norm__[
-	    err_bnds_norm_offset], &err_bnds_comp__[err_bnds_comp_offset], 
-	    nparams, &params[1], &work[1], &rwork[1], info);
+    zgerfsx_(&trans_arg, equed, n, nrhs, &a[a_offset], lda, &af[af_offset], ldaf, &ipiv[1], &r__[1], &c__[1],
+             &b[b_offset], ldb, &x[x_offset], ldx, rcond, &berr[1], n_err_bnds__,
+             &err_bnds_norm__[err_bnds_norm_offset], &err_bnds_comp__[err_bnds_comp_offset], nparams, &params[1],
+             &work[1], &rwork[1], info);
 
-/*     Scale solutions. */
+    /*     Scale solutions. */
 
     if (colequ && notran) {
 	zlascl2_(n, nrhs, &c__[1], &x[x_offset], ldx);
@@ -1334,4 +1363,3 @@ FBR_EXPORT void zgesvxx_(char *fact, char *trans, integer *n, integer *
 /*     End of ZGESVXX */
 
 } /* zgesvxx_ */
-

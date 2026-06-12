@@ -1,65 +1,61 @@
+/* Deterministic tests for zgtsv_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+typedef struct {
+    double r;
+    double i;
+} lapack_complex_double;
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zgtsv_(int *n, int *nrhs, lapack_complex_double *dl, lapack_complex_double *d, lapack_complex_double *du,
+                   lapack_complex_double *b, int *ldb, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void test_zgtsv_basic(void) {
+    TEST_SUITE("zgtsv_ basic");
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    TEST_CASE("Solves a 2x2 complex tridiagonal system");
+    {
+        int n = 2;
+        int nrhs = 1;
+        int ldb = 2;
+        int info = -1;
+        lapack_complex_double dl[1] = {{1.0, 0.0}};
+        lapack_complex_double d[2] = {{4.0, 0.0}, {3.0, 0.0}};
+        lapack_complex_double du[1] = {{1.0, 0.0}};
+        lapack_complex_double b[2] = {{5.0, 0.0}, {4.0, 0.0}};
 
-typedef float _Complex float_complex;
+        zgtsv_(&n, &nrhs, dl, d, du, b, &ldb, &info);
 
-typedef double _Complex double_complex;
+        ASSERT_EQ_INT(info, 0, "zgtsv_ returns success");
+        ASSERT_EQ_DBL(b[0].r, 1.0, 1.0e-12, "zgtsv_ computes x[0].real");
+        ASSERT_EQ_DBL(b[0].i, 0.0, 1.0e-12, "zgtsv_ computes x[0].imag");
+        ASSERT_EQ_DBL(b[1].r, 1.0, 1.0e-12, "zgtsv_ computes x[1].real");
+        ASSERT_EQ_DBL(b[1].i, 0.0, 1.0e-12, "zgtsv_ computes x[1].imag");
+    }
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        int n = 2;
+        int nrhs = 1;
+        int ldb = 1;
+        int info = 0;
+        lapack_complex_double dl[1] = {{1.0, 0.0}};
+        lapack_complex_double d[2] = {{4.0, 0.0}, {3.0, 0.0}};
+        lapack_complex_double du[1] = {{1.0, 0.0}};
+        lapack_complex_double b[2] = {{5.0, 0.0}, {4.0, 0.0}};
 
-extern void zgtsv_(integer *n, integer *nrhs, doublecomplex *dl, 
-	doublecomplex *d__, doublecomplex *du, doublecomplex *b, integer *ldb,
-	 integer *info);
+        zgtsv_(&n, &nrhs, dl, d, du, b, &ldb, &info);
 
-int main() {
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublecomplex dl[2001] = {0};
-    static doublecomplex d__[2001] = {0};
-    static doublecomplex du[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static integer info[2001] = {0};
-    zgtsv_(n, nrhs, dl, d__, du, b, ldb, info);
-    printf("zgtsv passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, -7, "zgtsv_ reports an invalid leading dimension");
+        ASSERT_EQ_DBL(b[0].r, 5.0, 0.0, "zgtsv_ leaves the first RHS real entry unchanged on error");
+        ASSERT_EQ_DBL(b[0].i, 0.0, 0.0, "zgtsv_ leaves the first RHS imaginary entry unchanged on error");
+        ASSERT_EQ_DBL(b[1].r, 4.0, 0.0, "zgtsv_ leaves the second RHS real entry unchanged on error");
+        ASSERT_EQ_DBL(b[1].i, 0.0, 0.0, "zgtsv_ leaves the second RHS imaginary entry unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgtsv_basic();
+    print_test_summary("zgtsv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

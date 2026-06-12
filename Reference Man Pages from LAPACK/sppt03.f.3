@@ -1,0 +1,134 @@
+.TH "TESTING/LIN/sppt03.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/sppt03.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBsppt03\fP (uplo, n, a, ainv, work, ldwork, rwork, rcond, resid)"
+.br
+.RI "\fBSPPT03\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine sppt03 (character uplo, integer n, real, dimension( * ) a, real, dimension( * ) ainv, real, dimension( ldwork, * ) work, integer ldwork, real, dimension( * ) rwork, real rcond, real resid)"
+
+.PP
+\fBSPPT03\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SPPT03 computes the residual for a symmetric packed matrix times its
+ inverse:
+    norm( I - A*AINV ) / ( N * norm(A) * norm(AINV) * EPS ),
+ where EPS is the machine epsilon\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the upper or lower triangular part of the
+          symmetric matrix A is stored:
+          = 'U':  Upper triangular
+          = 'L':  Lower triangular
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of rows and columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (N*(N+1)/2)
+          The original symmetric matrix A, stored as a packed
+          triangular matrix\&.
+.fi
+.PP
+.br
+\fIAINV\fP 
+.PP
+.nf
+          AINV is REAL array, dimension (N*(N+1)/2)
+          The (symmetric) inverse of the matrix A, stored as a packed
+          triangular matrix\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is REAL array, dimension (LDWORK,N)
+.fi
+.PP
+.br
+\fILDWORK\fP 
+.PP
+.nf
+          LDWORK is INTEGER
+          The leading dimension of the array WORK\&.  LDWORK >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is REAL array, dimension (N)
+.fi
+.PP
+.br
+\fIRCOND\fP 
+.PP
+.nf
+          RCOND is REAL
+          The reciprocal of the condition number of A, computed as
+          ( 1/norm(A) ) / norm(AINV)\&.
+.fi
+.PP
+.br
+\fIRESID\fP 
+.PP
+.nf
+          RESID is REAL
+          norm(I - A*AINV) / ( N * norm(A) * norm(AINV) * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB108\fP of file \fBsppt03\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

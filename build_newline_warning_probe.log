@@ -1,0 +1,53 @@
+[0/2] Re-checking globbed directories...
+[1/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/ccopy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/ccopy.c:30:2: warning: no newline at end of file [-Wnewline-eof]
+   30 | }
+      |  ^
+1 warning generated.
+[2/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/cscal.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/cscal.c:27:2: warning: no newline at end of file [-Wnewline-eof]
+   27 | }
+      |  ^
+1 warning generated.
+[3/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/csscal.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/csscal.c:25:2: warning: no newline at end of file [-Wnewline-eof]
+   25 | }
+      |  ^
+1 warning generated.
+[4/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/cswap.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/cswap.c:27:2: warning: no newline at end of file [-Wnewline-eof]
+   27 | }
+      |  ^
+1 warning generated.
+[5/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zcopy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/zcopy.c:30:2: warning: no newline at end of file [-Wnewline-eof]
+   30 | }
+      |  ^
+1 warning generated.
+[6/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zdscal.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/zdscal.c:25:2: warning: no newline at end of file [-Wnewline-eof]
+   25 | }
+      |  ^
+1 warning generated.
+[7/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zscal.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/zscal.c:27:2: warning: no newline at end of file [-Wnewline-eof]
+   27 | }
+      |  ^
+1 warning generated.
+[8/19] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zswap.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/zswap.c:27:2: warning: no newline at end of file [-Wnewline-eof]
+   27 | }
+      |  ^
+1 warning generated.
+[9/19] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[10/19] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[11/19] Linking C executable tests\test_ccopy_basic.exe
+[12/19] Linking C executable tests\test_csscal_basic.exe
+[13/19] Linking C executable tests\test_cswap_basic.exe
+[14/19] Linking C executable tests\test_zcopy_basic.exe
+[15/19] Linking C executable tests\test_zdscal_basic.exe
+[16/19] Linking C executable tests\test_zscal_basic.exe
+[17/19] Linking C executable tests\test_zswap_basic.exe
+[18/19] Linking C executable tests\test_cscal_basic.exe

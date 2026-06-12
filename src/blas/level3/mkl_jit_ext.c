@@ -218,6 +218,9 @@ static void fb_jit_zgemm_kernel(void *jitter, const double _Complex *a, const do
 FBR_EXPORT int mkl_jit_create_sgemm(void **jitter, char transa, char transb, int m, int n, int k, float alpha, int lda,
                                     int ldb, float beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
+    if (!jitter) {
+        return -1;
+    }
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_SGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
     }
@@ -231,6 +234,9 @@ FBR_EXPORT int mkl_jit_create_sgemm(void **jitter, char transa, char transb, int
 FBR_EXPORT int mkl_jit_create_dgemm(void **jitter, char transa, char transb, int m, int n, int k, double alpha, int lda,
                                     int ldb, double beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
+    if (!jitter) {
+        return -1;
+    }
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_DGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
     }
@@ -244,6 +250,9 @@ FBR_EXPORT int mkl_jit_create_dgemm(void **jitter, char transa, char transb, int
 FBR_EXPORT int mkl_jit_create_cgemm(void **jitter, char transa, char transb, int m, int n, int k, float _Complex alpha,
                                     int lda, int ldb, float _Complex beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
+    if (!jitter) {
+        return -1;
+    }
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_CGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
     }
@@ -257,6 +266,9 @@ FBR_EXPORT int mkl_jit_create_cgemm(void **jitter, char transa, char transb, int
 FBR_EXPORT int mkl_jit_create_zgemm(void **jitter, char transa, char transb, int m, int n, int k, double _Complex alpha,
                                     int lda, int ldb, double _Complex beta, int ldc) {
     fb_mkl_jit_gemm_t *handle = NULL;
+    if (!jitter) {
+        return -1;
+    }
     if (fb_jit_gemm_common_init(&handle, FB_JIT_KIND_ZGEMM, transa, transb, m, n, k, lda, ldb, ldc) != 0) {
         return -1;
     }

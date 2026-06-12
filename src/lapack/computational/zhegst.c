@@ -194,7 +194,7 @@ static void fb_zhegst_store_hermitian_lower(double _Complex *dst, int lddst, con
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void zhegst_(int *itype, char *uplo, int *n, double _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void zhegst_(int *itype, const char *uplo, int *n, double _Complex *a, int *lda,
                                       const double _Complex *b, int *ldb, int *info) {
     const int nn = (n != NULL) ? *n : 0;
     const int upper = (uplo != NULL) && (uplo[0] == 'U' || uplo[0] == 'u');

@@ -1,0 +1,26 @@
+[0/2] Re-checking globbed directories...
+[1/8] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/8] Linking C executable tests\test_pdsytrd_basic.exe
+[3/8] Linking C executable tests\test_pssytrd_basic.exe
+[4/8] Building C object tests/CMakeFiles/test_pzsytrd_basic.dir/scalapack/test_pzsytrd_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pzsytrd_basic.c:26:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_psytrd_complex_test_template.h:268:2: warning: no newline at end of file [-Wnewline-eof]
+  268 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pzsytrd_basic.c:26:52: warning: no newline at end of file [-Wnewline-eof]
+   26 | #include "scalapack_psytrd_complex_test_template.h"
+      |                                                    ^
+2 warnings generated.
+[5/8] Building C object tests/CMakeFiles/test_pcsytrd_basic.dir/scalapack/test_pcsytrd_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pcsytrd_basic.c:26:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_psytrd_complex_test_template.h:268:2: warning: no newline at end of file [-Wnewline-eof]
+  268 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pcsytrd_basic.c:26:52: warning: no newline at end of file [-Wnewline-eof]
+   26 | #include "scalapack_psytrd_complex_test_template.h"
+      |                                                    ^
+2 warnings generated.
+[6/8] Linking C executable tests\test_pzsytrd_basic.exe
+[7/8] Linking C executable tests\test_pcsytrd_basic.exe

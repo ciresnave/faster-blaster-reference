@@ -1,9 +1,10 @@
 /* dlarfb - Apply block Householder reflector H = I - V*T*V' to matrix C (double) */
 #include <blas_reference.h>
 
-LAPACK_KERNEL FBR_EXPORT void dlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k,
-                                      double *v, int *ldv, double *t, int *ldt, double *c, int *ldc, double *work,
-                                      int *ldwork) {
+LAPACK_KERNEL FBR_EXPORT void dlarfb_(const char *side, const char *trans, const char *direct, const char *storev,
+                                      const int *m, const int *n, const int *k, const double *v, const int *ldv,
+                                      const double *t, const int *ldt, double *c, const int *ldc, double *work,
+                                      const int *ldwork) {
     int mm = *m, nn = *n, kk = *k;
     int lv = *ldv, lt = *ldt, lc = *ldc, lw = *ldwork;
     if (kk == 0 || mm == 0 || nn == 0)

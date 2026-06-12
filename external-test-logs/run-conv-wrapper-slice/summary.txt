@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=1
+failed=1
+test_fb_dnn_conv3d_forward_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv3d_forward_basic.exe log=.\external-test-logs\run-conv-wrapper-slice\test_fb_dnn_conv3d_forward_basic.log
+test_fb_dnn_conv_depthwise_basic exit=-1073741819 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_depthwise_basic.exe log=.\external-test-logs\run-conv-wrapper-slice\test_fb_dnn_conv_depthwise_basic.log

@@ -5,11 +5,20 @@
 LAPACK_KERNEL FBR_EXPORT void dpbtrf_(const char *uplo, const int *n, const int *kd,
     double *ab, const int *ldab, int *info) {
     int n_val = *n, kd_val = *kd, ldab_val = *ldab;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
     *info = 0;
+    if (!uplo || (uplo[0] != 'U' && uplo[0] != 'u' && uplo[0] != 'L' && uplo[0] != 'l')) {
+        *info = -1;
+        return;
+    }
     if (n_val < 0) { *info = -2; return; }
     if (kd_val < 0) { *info = -3; return; }
+    if (ldab_val < kd_val + 1) {
+        *info = -5;
+        return;
+    }
     if (n_val == 0) return;
+
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
 
     if (is_lower) {
         /* Lower triangular: AB[k + j*ldab] = A[j+k, j] for k=0,...,kd */

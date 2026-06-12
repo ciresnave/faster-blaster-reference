@@ -1,56 +1,54 @@
-/*
- * Minimal C23 implementation of zsy2tr
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* zsy2tr - Complex symmetric to triangular storage */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void zsy2tr_(char *uplo, int *n, double _Complex *a, int *lda, double _Complex *b, int *ldb,
+                                      int *info) {
+    int n_val;
+    int lda_val;
+    int ldb_val;
 
-LAPACK_KERNEL FBR_EXPORT void zsy2tr_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (info == NULL) {
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (uplo == NULL || n == NULL || a == NULL || lda == NULL || b == NULL || ldb == NULL) {
+        *info = -1;
+        return;
     }
-  }
 
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    n_val = *n;
+    lda_val = *lda;
+    ldb_val = *ldb;
+
+    if (*uplo != 'U' && *uplo != 'L') {
+        *info = -1;
+        return;
     }
-  }
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < n_val) {
+        *info = -4;
+        return;
+    }
+    if (ldb_val < n_val) {
+        *info = -6;
+        return;
+    }
 
-  /* Success */
-  if (info)
+    if (*uplo == 'U') {
+        for (int j = 0; j < n_val; ++j) {
+            for (int i = 0; i <= j; ++i) {
+                b[i + (j * ldb_val)] = a[i + (j * lda_val)];
+            }
+        }
+    } else {
+        for (int j = 0; j < n_val; ++j) {
+            for (int i = j; i < n_val; ++i) {
+                b[i + (j * ldb_val)] = a[i + (j * lda_val)];
+            }
+        }
+    }
+
     *info = 0;
 }

@@ -1,8 +1,7 @@
 /* Test for dgehd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void dgehd2_(int *n, int *ilo, int *ihi, double *a, int *lda, double *tau, double *work, int *info);
 
 static void build_explicit_result(const double *input, double tau, double v2, double *result) {
     const int n = 3;

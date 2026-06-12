@@ -1,17 +1,154 @@
-/* Test for chetrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void chetrs_(char * uplo, int * n, int * nrhs, float _Complex * a, int * lda, int * ipiv, float _Complex * b, int * ldb, int * info);
+static float _Complex make_cf(float real_part, float imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
 static void test_chetrs_basic(void) {
     TEST_SUITE("chetrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+
+    TEST_CASE("Invalid uplo returns argument error");
     {
-    int info = 0;
-        chetrs_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "chetrs_ smoke test (n=0)");
+        char uplo = 'X';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldb = 1;
+        int info = 0;
+        int ipiv[1] = {1};
+        float _Complex a[1] = {make_cf(4.0F, 0.0F)};
+        float _Complex b[1] = {make_cf(8.0F, 0.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(-1, info, "chetrs invalid uplo");
+    }
+
+    TEST_CASE("Negative n and nrhs return argument errors");
+    {
+        char uplo = 'L';
+        int n = -1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldb = 1;
+        int info = 0;
+        int ipiv[1] = {1};
+        float _Complex a[1] = {make_cf(4.0F, 0.0F)};
+        float _Complex b[1] = {make_cf(8.0F, 0.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(-2, info, "chetrs negative n");
+
+        n = 1;
+        nrhs = -1;
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(-3, info, "chetrs negative nrhs");
+    }
+
+    TEST_CASE("Invalid lda and ldb are rejected");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 1;
+        int ldb = 2;
+        int info = 0;
+        int ipiv[2] = {1, 2};
+        float _Complex a[4] = {make_cf(4.0F, 0.0F), make_cf(0.25F, -0.25F), make_cf(0.0F, 0.0F), make_cf(2.5F, 0.0F)};
+        float _Complex b[2] = {make_cf(5.0F, 1.0F), make_cf(4.0F, -1.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(-5, info, "chetrs invalid lda");
+
+        lda = 2;
+        ldb = 1;
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(-8, info, "chetrs invalid ldb");
+    }
+
+    TEST_CASE("Quick return for n=0 and nrhs=0 succeeds");
+    {
+        char uplo = 'U';
+        int n = 0;
+        int nrhs = 1;
+        int lda = 1;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        float _Complex a[1] = {make_cf(0.0F, 0.0F)};
+        float _Complex b[1] = {make_cf(0.0F, 0.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(0, info, "chetrs n=0 info");
+
+        n = 1;
+        nrhs = 0;
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(0, info, "chetrs nrhs=0 info");
+    }
+
+    TEST_CASE("Lower factorization solves a 2x2 system exactly");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        int ipiv[2] = {1, 2};
+        float _Complex a[4] = {make_cf(4.0F, 0.0F), make_cf(0.25F, -0.25F), make_cf(0.0F, 0.0F), make_cf(2.5F, 0.0F)};
+        float _Complex b[2] = {make_cf(5.0F, 1.0F), make_cf(4.0F, -1.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(0, info, "chetrs lower info");
+        ASSERT_EQ_FLT(1.0F, __real__ b[0], 1.0E-5F, "chetrs lower x0 real");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[0], 1.0E-5F, "chetrs lower x0 imag");
+        ASSERT_EQ_FLT(1.0F, __real__ b[1], 1.0E-5F, "chetrs lower x1 real");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[1], 1.0E-5F, "chetrs lower x1 imag");
+    }
+
+    TEST_CASE("Upper factorization solves a 2x2 system exactly");
+    {
+        char uplo = 'U';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        int ipiv[2] = {1, 2};
+        float _Complex a[4] = {make_cf(4.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.25F, 0.25F), make_cf(2.5F, 0.0F)};
+        float _Complex b[2] = {make_cf(5.0F, 1.0F), make_cf(4.0F, -1.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(0, info, "chetrs upper info");
+        ASSERT_EQ_FLT(1.0F, __real__ b[0], 1.0E-5F, "chetrs upper x0 real");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[0], 1.0E-5F, "chetrs upper x0 imag");
+        ASSERT_EQ_FLT(1.0F, __real__ b[1], 1.0E-5F, "chetrs upper x1 real");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[1], 1.0E-5F, "chetrs upper x1 imag");
+    }
+
+    TEST_CASE("Lower factorization handles multiple right-hand sides");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 2;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        int ipiv[2] = {1, 2};
+        float _Complex a[4] = {make_cf(4.0F, 0.0F), make_cf(0.25F, -0.25F), make_cf(0.0F, 0.0F), make_cf(2.5F, 0.0F)};
+        float _Complex b[4] = {make_cf(5.0F, 1.0F), make_cf(4.0F, -1.0F), make_cf(7.0F, -1.0F), make_cf(-1.0F, -2.0F)};
+
+        chetrs_(&uplo, &n, &nrhs, a, &lda, ipiv, b, &ldb, &info);
+        ASSERT_EQ_INT(0, info, "chetrs multi rhs info");
+        ASSERT_EQ_FLT(1.0F, __real__ b[0], 1.0E-5F, "chetrs rhs0 x0 real");
+        ASSERT_EQ_FLT(1.0F, __real__ b[1], 1.0E-5F, "chetrs rhs0 x1 real");
+        ASSERT_EQ_FLT(2.0F, __real__ b[2], 1.0E-5F, "chetrs rhs1 x0 real");
+        ASSERT_EQ_FLT(-1.0F, __real__ b[3], 1.0E-5F, "chetrs rhs1 x1 real");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[0], 1.0E-5F, "chetrs rhs0 x0 imag");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[1], 1.0E-5F, "chetrs rhs0 x1 imag");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[2], 1.0E-5F, "chetrs rhs1 x0 imag");
+        ASSERT_EQ_FLT(0.0F, __imag__ b[3], 1.0E-5F, "chetrs rhs1 x1 imag");
     }
 }
 

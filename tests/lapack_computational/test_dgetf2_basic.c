@@ -1,31 +1,64 @@
 /* Test for dgetf2_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void dgetf2_(const int *m, const int *n, double *A, const int *lda, double *work, const int *lwork, int *info);
-
 static void test_dgetf2_basic(void) {
     TEST_SUITE("dgetf2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("quick return with zero rows leaves the matrix unchanged");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_A[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_work[4] = {0.0};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        dgetf2_(
-        &_p_m,
-        &_p_n,
-        _buf_A,
-        &_p_lda,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dgetf2_ smoke test");
+        int m = 0;
+        int n = 2;
+        int lda = 1;
+        int lwork = 0;
+        int info = -1;
+        double a[2] = {7.0, 8.0};
+        double work[1] = {9.0};
+
+        dgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "dgetf2_ quick return succeeds");
+        ASSERT_EQ_DBL(a[0], 7.0, 0.0, "dgetf2_ quick return preserves first entry");
+        ASSERT_EQ_DBL(a[1], 8.0, 0.0, "dgetf2_ quick return preserves second entry");
+    }
+
+    TEST_CASE("computes a 2x2 LU factorization without pivoting");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int lwork = 0;
+        int info = -1;
+        double a[4] = {2.0, 4.0, 1.0, 3.0};
+        double work[1] = {0.0};
+
+        dgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "dgetf2_ factorization succeeds");
+        ASSERT_EQ_DBL(a[0], 2.0, 1.0E-12, "dgetf2_ stores U(0,0)");
+        ASSERT_EQ_DBL(a[1], 2.0, 1.0E-12, "dgetf2_ stores multiplier L(1,0)");
+        ASSERT_EQ_DBL(a[2], 1.0, 1.0E-12, "dgetf2_ stores U(0,1)");
+        ASSERT_EQ_DBL(a[3], 1.0, 1.0E-12, "dgetf2_ stores U(1,1)");
+    }
+
+    TEST_CASE("reports a zero pivot after updating the trailing submatrix");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int lwork = 0;
+        int info = -1;
+        double a[4] = {1.0, 1.0, 1.0, 1.0};
+        double work[1] = {0.0};
+
+        dgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(2, info, "dgetf2_ reports the second pivot failure");
+        ASSERT_EQ_DBL(a[0], 1.0, 1.0E-12, "dgetf2_ preserves the first pivot");
+        ASSERT_EQ_DBL(a[1], 1.0, 1.0E-12, "dgetf2_ stores the first multiplier before failing");
+        ASSERT_EQ_DBL(a[3], 0.0, 1.0E-12, "dgetf2_ updates the trailing pivot to zero before failing");
     }
 }
 

@@ -1,7 +1,6 @@
 /* Deterministic tests for dormrq_. */
 #include "../test_common.h"
-
-extern void dormrq_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *, int *);
+#include <blas_reference.h>
 
 static void test_dormrq_basic(void) {
     TEST_SUITE("dormrq_ basic");

@@ -1,0 +1,10 @@
+
+fb_ridge_regression basic
+  fb_ridge_regression rejects invalid arguments
+  fb_ridge_regression solves regularized normal equations
+
+fb_ridge_regression basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

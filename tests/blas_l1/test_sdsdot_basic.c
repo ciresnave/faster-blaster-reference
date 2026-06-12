@@ -26,6 +26,45 @@ static void test_sdsdot_basic(void) {
         double result = sdsdot_(&n, &sb, sx, &incx, sy, &incy);
         ASSERT_EQ_DBL(result, 16.0, 1e-10, "sdsdot(5, [1,2], [3,4]) == 16");
     }
+
+    {
+        TEST_CASE("zero length quick return preserves bias term with IEEE sentinels");
+        int n = 0;
+        int incx = 1;
+        int incy = 1;
+        float sb = 2.5f;
+        float sx[1] = {NAN};
+        float sy[1] = {INFINITY};
+        double result = sdsdot_(&n, &sb, sx, &incx, sy, &incy);
+
+        ASSERT_EQ_DBL(result, 2.5, 1e-10, "sdsdot zero length == bias");
+    }
+
+    {
+        TEST_CASE("negative strides follow reversed-start indexing");
+        int n = 2;
+        int incx = -2;
+        int incy = -2;
+        float sb = 1.0f;
+        float sx[3] = {1.0f, 99.0f, 2.0f};
+        float sy[3] = {4.0f, 77.0f, -1.0f};
+        double result = sdsdot_(&n, &sb, sx, &incx, sy, &incy);
+
+        ASSERT_EQ_DBL(result, 3.0, 1e-10, "sdsdot negative stride == 3");
+    }
+
+    {
+        TEST_CASE("offset subset dot product uses only embedded windows");
+        int n = 2;
+        int incx = 2;
+        int incy = 2;
+        float sb = -1.0f;
+        float sx[5] = {99.0f, 1.0f, 77.0f, -2.0f, 55.0f};
+        float sy[5] = {88.0f, 3.0f, 66.0f, 4.0f, 44.0f};
+        double result = sdsdot_(&n, &sb, &sx[1], &incx, &sy[1], &incy);
+
+        ASSERT_EQ_DBL(result, -6.0, 1e-10, "sdsdot offset subset == -6");
+    }
 }
 
 int main(void) {

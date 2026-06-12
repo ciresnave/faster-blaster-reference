@@ -7,31 +7,75 @@ extern void dorber_(int *m, int *n, double *a, int *lda, double *b, double *x, d
 
 static void test_dorber_basic(void) {
     TEST_SUITE("dorber_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid dimensions report the documented argument index through info");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_b[4] = {0.0};
-    static double _buf_x[4] = {0.0};
-    static double _buf_itol[4] = {0.0};
-    int _p_niter = 0;
-    static double _buf_residual[4] = {0.0};
-    static double _buf_info[4] = {0.0};
-        dorber_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        _buf_x,
-        _buf_itol,
-        &_p_niter,
-        _buf_residual,
-        _buf_info
-    );
-        ASSERT_TRUE(1, "dorber_ smoke test");
+        int m = -1;
+        int n = 0;
+        double a[1] = {1.0};
+        int lda = 1;
+        double b[1] = {2.0};
+        double x[1] = {3.0};
+        double itol = 1.0E-12;
+        int niter = 1;
+        double residual = -1.0;
+        double info = 0.0;
+
+        dorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_DBL(info, -1.0, 0.0, "dorber_ negative m info");
+
+        m = 1;
+        n = 2;
+        info = 0.0;
+        dorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_DBL(info, -2.0, 0.0, "dorber_ n greater than m info");
+
+        n = 1;
+        lda = 0;
+        info = 0.0;
+        dorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_DBL(info, -4.0, 0.0, "dorber_ short lda info");
+    }
+
+    TEST_CASE("empty system returns zero residual and preserves x storage when n is zero");
+    {
+        int m = 0;
+        int n = 0;
+        double a[1] = {1.0};
+        int lda = 1;
+        double b[1] = {2.0};
+        double x[1] = {3.0};
+        double itol = 1.0E-12;
+        int niter = 5;
+        double residual = -1.0;
+        double info = -1.0;
+
+        dorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+
+        ASSERT_EQ_DBL(info, 0.0, 0.0, "dorber_ empty system info");
+        ASSERT_EQ_DBL(residual, 0.0, 0.0, "dorber_ empty system residual");
+        ASSERT_EQ_DBL(x[0], 3.0, 0.0, "dorber_ empty system preserves x storage");
+    }
+
+    TEST_CASE("diagonal system converges in one Jacobi-like iteration");
+    {
+        int m = 2;
+        int n = 2;
+        double a[4] = {2.0, 0.0, 0.0, 4.0};
+        int lda = 2;
+        double b[2] = {4.0, 8.0};
+        double x[2] = {9.0, 9.0};
+        double itol = 0.0;
+        int niter = 1;
+        double residual = -1.0;
+        double info = -1.0;
+
+        dorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+
+        ASSERT_EQ_DBL(info, 0.0, 0.0, "dorber_ diagonal solve info");
+        ASSERT_EQ_DBL(x[0], 2.0, 1.0E-12, "dorber_ diagonal solve x[0]");
+        ASSERT_EQ_DBL(x[1], 2.0, 1.0E-12, "dorber_ diagonal solve x[1]");
+        ASSERT_EQ_DBL(residual, 0.0, 1.0E-12, "dorber_ diagonal solve residual");
     }
 }
 

@@ -1,0 +1,181 @@
+.TH "TESTING/EIG/zbdt01.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/zbdt01.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBzbdt01\fP (m, n, kd, a, lda, q, ldq, d, e, pt, ldpt, work, rwork, resid)"
+.br
+.RI "\fBZBDT01\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine zbdt01 (integer m, integer n, integer kd, complex*16, dimension( lda, * ) a, integer lda, complex*16, dimension( ldq, * ) q, integer ldq, double precision, dimension( * ) d, double precision, dimension( * ) e, complex*16, dimension( ldpt, * ) pt, integer ldpt, complex*16, dimension( * ) work, double precision, dimension( * ) rwork, double precision resid)"
+
+.PP
+\fBZBDT01\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZBDT01 reconstructs a general matrix A from its bidiagonal form
+    A = Q * B * P**H
+ where Q (m by min(m,n)) and P**H (min(m,n) by n) are unitary
+ matrices and B is bidiagonal\&.
+
+ The test ratio to test the reduction is
+    RESID = norm(A - Q * B * P**H) / ( n * norm(A) * EPS )
+ where EPS is the machine precision\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrices A and Q\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrices A and P**H\&.
+.fi
+.PP
+.br
+\fIKD\fP 
+.PP
+.nf
+          KD is INTEGER
+          If KD = 0, B is diagonal and the array E is not referenced\&.
+          If KD = 1, the reduction was performed by xGEBRD; B is upper
+          bidiagonal if M >= N, and lower bidiagonal if M < N\&.
+          If KD = -1, the reduction was performed by xGBBRD; B is
+          always upper bidiagonal\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,N)
+          The m by n matrix A\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,M)\&.
+.fi
+.PP
+.br
+\fIQ\fP 
+.PP
+.nf
+          Q is COMPLEX*16 array, dimension (LDQ,N)
+          The m by min(m,n) unitary matrix Q in the reduction
+          A = Q * B * P**H\&.
+.fi
+.PP
+.br
+\fILDQ\fP 
+.PP
+.nf
+          LDQ is INTEGER
+          The leading dimension of the array Q\&.  LDQ >= max(1,M)\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, dimension (min(M,N))
+          The diagonal elements of the bidiagonal matrix B\&.
+.fi
+.PP
+.br
+\fIE\fP 
+.PP
+.nf
+          E is DOUBLE PRECISION array, dimension (min(M,N)-1)
+          The superdiagonal elements of the bidiagonal matrix B if
+          m >= n, or the subdiagonal elements of B if m < n\&.
+.fi
+.PP
+.br
+\fIPT\fP 
+.PP
+.nf
+          PT is COMPLEX*16 array, dimension (LDPT,N)
+          The min(m,n) by n unitary matrix P**H in the reduction
+          A = Q * B * P**H\&.
+.fi
+.PP
+.br
+\fILDPT\fP 
+.PP
+.nf
+          LDPT is INTEGER
+          The leading dimension of the array PT\&.
+          LDPT >= max(1,min(M,N))\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX*16 array, dimension (M+N)
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (M)
+.fi
+.PP
+.br
+\fIRESID\fP 
+.PP
+.nf
+          RESID is DOUBLE PRECISION
+          The test ratio:
+          norm(A - Q * B * P**H) / ( n * norm(A) * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB145\fP of file \fBzbdt01\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

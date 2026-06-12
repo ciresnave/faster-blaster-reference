@@ -1,85 +1,148 @@
-/* Test for ssytrd_ - reduce real symmetric matrix to tridiagonal form (single) */
+/* Deterministic tests for ssytrd_. */
 #include "../test_common.h"
-#include <stdlib.h>
+#include <blas_reference.h>
 
-extern void ssytrd_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, float *work, int *lwork,
-                    int *info);
+static void test_ssytrd_basic(void) {
+    TEST_SUITE("ssytrd_ basic");
 
-static void test_ssytrd_input_validation(void) {
-    TEST_SUITE("ssytrd_ input validation");
-    TEST_CASE("n < 0 gives info < 0");
+    TEST_CASE("Invalid uplo is rejected");
+    {
+        char uplo = 'X';
+        int n = 1;
+        int lda = 1;
+        int lwork = 1;
+        int info = 0;
+        float a[1] = {5.0F};
+        float d[1] = {0.0F};
+        float e[1] = {0.0F};
+        float tau[1] = {0.0F};
+        float work[1] = {0.0F};
+
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(-1, info, "ssytrd rejects invalid uplo");
+    }
+
+    TEST_CASE("Invalid dimensions are rejected");
     {
         char uplo = 'U';
         int n = -1;
         int lda = 1;
-        int lwork = 4;
+        int lwork = 1;
         int info = 0;
-        float a[1] = {1.0f};
-        float d[1];
-        float e[1];
-        float tau[1];
-        float work[4];
-        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
-        ASSERT_TRUE(info < 0, "ssytrd_: n=-1 gives info < 0");
-    }
-}
+        float a[4] = {5.0F, 0.0F, 0.0F, 6.0F};
+        float d[2] = {0.0F, 0.0F};
+        float e[1] = {0.0F};
+        float tau[1] = {0.0F};
+        float work[2] = {0.0F, 0.0F};
 
-static void test_ssytrd_workspace_query(void) {
-    TEST_SUITE("ssytrd_ workspace query");
-    TEST_CASE("lwork=-1 returns info=0 and optimal work size");
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(-2, info, "ssytrd rejects negative n");
+
+        n = 2;
+        lda = 1;
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(-4, info, "ssytrd rejects too-small lda");
+    }
+
+    TEST_CASE("Insufficient work is rejected and query reports recommendation");
     {
-        char uplo = 'U';
-        int n = 4;
-        int lda = 4;
+        char uplo = 'L';
+        int n = 3;
+        int lda = 3;
         int lwork = -1;
         int info = 0;
-        float a[16] = {0};
-        float d[4];
-        float e[3];
-        float tau[3];
-        float work_q[1];
-        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work_q, &lwork, &info);
-        ASSERT_EQ_INT(info, 0, "ssytrd_: workspace query returns info=0");
-        ASSERT_TRUE(work_q[0] >= 1.0f, "ssytrd_: workspace query returns positive work size");
-    }
-}
+        float a[9] = {0.0F};
+        float d[3] = {0.0F, 0.0F, 0.0F};
+        float e[2] = {0.0F, 0.0F};
+        float tau[2] = {0.0F, 0.0F};
+        float work[3] = {0.0F, 0.0F, 0.0F};
 
-static void test_ssytrd_2x2_reduction(void) {
-    TEST_SUITE("ssytrd_ tridiagonalization");
-    TEST_CASE("2x2 symmetric [4,2;2,3] is already tridiagonal -> d=[4,3], e=[2]");
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrd workspace query info");
+        ASSERT_EQ_FLT(work[0], 96.0F, 1.0E-5F, "ssytrd workspace query size");
+
+        lwork = 2;
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(-9, info, "ssytrd rejects insufficient work");
+    }
+
+    TEST_CASE("n=0 quick return succeeds");
+    {
+        char uplo = 'U';
+        int n = 0;
+        int lda = 1;
+        int lwork = 1;
+        int info = -1;
+        float work[1] = {0.0F};
+
+        ssytrd_(&uplo, &n, NULL, &lda, NULL, NULL, NULL, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrd quick return info");
+    }
+
+    TEST_CASE("1x1 returns the diagonal entry");
+    {
+        char uplo = 'L';
+        int n = 1;
+        int lda = 1;
+        int lwork = 1;
+        int info = -1;
+        float a[1] = {5.0F};
+        float d[1] = {0.0F};
+        float e[1] = {-1.0F};
+        float tau[1] = {-1.0F};
+        float work[1] = {0.0F};
+
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrd 1x1 info");
+        ASSERT_EQ_FLT(d[0], 5.0F, 1.0E-6F, "ssytrd 1x1 diagonal");
+    }
+
+    TEST_CASE("2x2 upper symmetric matrix reduces to matching tridiagonal data");
     {
         char uplo = 'U';
         int n = 2;
         int lda = 2;
-        int lwork = -1;
-        int info = 0;
-        /* Column-major upper: A[0,0]=4, A[0,1]=2, A[1,1]=3 */
-        float a[4] = {4.0f, 0.0f, 2.0f, 3.0f};
-        float d[2];
-        float e[1];
-        float tau[1];
-        float work_q[1];
-        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work_q, &lwork, &info);
-        int opt = (int)work_q[0];
-        if (opt < 1) {
-            opt = 1;
-        }
-        float *work = (float *)malloc((size_t)opt * sizeof(float));
-        float a2[4] = {4.0f, 0.0f, 2.0f, 3.0f};
-        ssytrd_(&uplo, &n, a2, &lda, d, e, tau, work, &opt, &info);
-        free(work);
-        ASSERT_EQ_INT(info, 0, "ssytrd_: 2x2 reduction returns info=0");
-        ASSERT_EQ_FLT(d[0], 4.0f, 1e-5f, "ssytrd_: d[0] = 4.0");
-        ASSERT_EQ_FLT(d[1], 3.0f, 1e-5f, "ssytrd_: d[1] = 3.0");
-        ASSERT_EQ_FLT(e[0], 2.0f, 1e-5f, "ssytrd_: e[0] = 2.0");
+        int lwork = 2;
+        int info = -1;
+        float a[4] = {4.0F, 0.0F, 1.5F, 3.0F};
+        float d[2] = {0.0F, 0.0F};
+        float e[1] = {0.0F};
+        float tau[1] = {9.0F};
+        float work[2] = {0.0F, 0.0F};
+
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrd upper 2x2 info");
+        ASSERT_EQ_FLT(d[0], 4.0F, 1.0E-6F, "ssytrd upper d0");
+        ASSERT_EQ_FLT(d[1], 3.0F, 1.0E-6F, "ssytrd upper d1");
+        ASSERT_EQ_FLT(e[0], 1.5F, 1.0E-6F, "ssytrd upper e0");
+        ASSERT_EQ_FLT(tau[0], 0.0F, 1.0E-6F, "ssytrd upper tau");
+    }
+
+    TEST_CASE("2x2 lower symmetric matrix reduces to matching tridiagonal data");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int lda = 2;
+        int lwork = 2;
+        int info = -1;
+        float a[4] = {4.0F, 1.5F, 0.0F, 3.0F};
+        float d[2] = {0.0F, 0.0F};
+        float e[1] = {0.0F};
+        float tau[1] = {9.0F};
+        float work[2] = {0.0F, 0.0F};
+
+        ssytrd_(&uplo, &n, a, &lda, d, e, tau, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrd lower 2x2 info");
+        ASSERT_EQ_FLT(d[0], 4.0F, 1.0E-6F, "ssytrd lower d0");
+        ASSERT_EQ_FLT(d[1], 3.0F, 1.0E-6F, "ssytrd lower d1");
+        ASSERT_EQ_FLT(e[0], 1.5F, 1.0E-6F, "ssytrd lower e0");
+        ASSERT_EQ_FLT(tau[0], 0.0F, 1.0E-6F, "ssytrd lower tau");
     }
 }
 
 int main(void) {
     srand(42);
-    test_ssytrd_input_validation();
-    test_ssytrd_workspace_query();
-    test_ssytrd_2x2_reduction();
+    test_ssytrd_basic();
     print_test_summary("ssytrd_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

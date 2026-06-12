@@ -1,0 +1,58 @@
+[0/2] Re-checking globbed directories...
+[1/32] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/32] Building C object tests/CMakeFiles/test_dpptrf_basic.dir/lapack_computational/test_dpptrf_basic.c.obj
+[3/32] Building C object tests/CMakeFiles/test_spptri_basic.dir/lapack_computational/test_spptri_basic.c.obj
+[4/32] Building C object tests/CMakeFiles/test_spptrf_basic.dir/lapack_computational/test_spptrf_basic.c.obj
+[5/32] Building C object tests/CMakeFiles/test_dppcon_basic.dir/lapack_computational/test_dppcon_basic.c.obj
+[6/32] Building C object tests/CMakeFiles/test_dpptri_basic.dir/lapack_computational/test_dpptri_basic.c.obj
+[7/32] Building C object tests/CMakeFiles/test_dppequ_basic.dir/lapack_computational/test_dppequ_basic.c.obj
+[8/32] Building C object tests/CMakeFiles/test_dpprfs_basic.dir/lapack_computational/test_dpprfs_basic.c.obj
+[9/32] Building C object tests/CMakeFiles/test_sppequ_basic.dir/lapack_computational/test_sppequ_basic.c.obj
+[10/32] Building C object tests/CMakeFiles/test_spprfs_basic.dir/lapack_computational/test_spprfs_basic.c.obj
+[11/32] Building C object tests/CMakeFiles/test_sppcon_basic.dir/lapack_computational/test_sppcon_basic.c.obj
+[12/32] Building C object tests/CMakeFiles/test_dpptrs_basic.dir/lapack_computational/test_dpptrs_basic.c.obj
+[13/32] Building C object tests/CMakeFiles/test_spptrs_basic.dir/lapack_computational/test_spptrs_basic.c.obj
+[14/32] Building C object tests/CMakeFiles/test_pdpbsv_basic.dir/scalapack/test_pdpbsv_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbsv_basic.c:14:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_ppbsv_test_template.h:200:2: warning: no newline at end of file [-Wnewline-eof]
+  200 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbsv_basic.c:14:43: warning: no newline at end of file [-Wnewline-eof]
+   14 | #include "scalapack_ppbsv_test_template.h"
+      |                                           ^
+2 warnings generated.
+[15/32] Building C object tests/CMakeFiles/test_pdpbtrs_basic.dir/scalapack/test_pdpbtrs_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbtrs_basic.c:14:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_ppbtrs_test_template.h:175:2: warning: no newline at end of file [-Wnewline-eof]
+  175 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbtrs_basic.c:14:44: warning: no newline at end of file [-Wnewline-eof]
+   14 | #include "scalapack_ppbtrs_test_template.h"
+      |                                            ^
+2 warnings generated.
+[16/32] Building C object tests/CMakeFiles/test_pdpbtrf_basic.dir/scalapack/test_pdpbtrf_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbtrf_basic.c:14:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_ppbtrf_test_template.h:143:2: warning: no newline at end of file [-Wnewline-eof]
+  143 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdpbtrf_basic.c:14:44: warning: no newline at end of file [-Wnewline-eof]
+   14 | #include "scalapack_ppbtrf_test_template.h"
+      |                                            ^
+2 warnings generated.
+[17/32] Linking C executable tests\test_spptrf_basic.exe
+[18/32] Linking C executable tests\test_dpptrf_basic.exe
+[19/32] Linking C executable tests\test_spptri_basic.exe
+[20/32] Linking C executable tests\test_dppcon_basic.exe
+[21/32] Linking C executable tests\test_dpptri_basic.exe
+[22/32] Linking C executable tests\test_dppequ_basic.exe
+[23/32] Linking C executable tests\test_sppequ_basic.exe
+[24/32] Linking C executable tests\test_spprfs_basic.exe
+[25/32] Linking C executable tests\test_sppcon_basic.exe
+[26/32] Linking C executable tests\test_dpprfs_basic.exe
+[27/32] Linking C executable tests\test_dpptrs_basic.exe
+[28/32] Linking C executable tests\test_spptrs_basic.exe
+[29/32] Linking C executable tests\test_pdpbsv_basic.exe
+[30/32] Linking C executable tests\test_pdpbtrs_basic.exe
+[31/32] Linking C executable tests\test_pdpbtrf_basic.exe

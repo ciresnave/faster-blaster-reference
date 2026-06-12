@@ -1,0 +1,168 @@
+.TH "TESTING/LIN/slqt02.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/slqt02.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBslqt02\fP (m, n, k, a, af, q, l, lda, tau, work, lwork, rwork, result)"
+.br
+.RI "\fBSLQT02\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine slqt02 (integer m, integer n, integer k, real, dimension( lda, * ) a, real, dimension( lda, * ) af, real, dimension( lda, * ) q, real, dimension( lda, * ) l, integer lda, real, dimension( * ) tau, real, dimension( lwork ) work, integer lwork, real, dimension( * ) rwork, real, dimension( * ) result)"
+
+.PP
+\fBSLQT02\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLQT02 tests SORGLQ, which generates an m-by-n matrix Q with
+ orthonormal rows that is defined as the product of k elementary
+ reflectors\&.
+
+ Given the LQ factorization of an m-by-n matrix A, SLQT02 generates
+ the orthogonal matrix Q defined by the factorization of the first k
+ rows of A; it compares L(1:k,1:m) with A(1:k,1:n)*Q(1:m,1:n)', and
+ checks that the rows of Q are orthonormal\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix Q to be generated\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix Q to be generated\&.
+          N >= M >= 0\&.
+.fi
+.PP
+.br
+\fIK\fP 
+.PP
+.nf
+          K is INTEGER
+          The number of elementary reflectors whose product defines the
+          matrix Q\&. M >= K >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (LDA,N)
+          The m-by-n matrix A which was factorized by SLQT01\&.
+.fi
+.PP
+.br
+\fIAF\fP 
+.PP
+.nf
+          AF is REAL array, dimension (LDA,N)
+          Details of the LQ factorization of A, as returned by SGELQF\&.
+          See SGELQF for further details\&.
+.fi
+.PP
+.br
+\fIQ\fP 
+.PP
+.nf
+          Q is REAL array, dimension (LDA,N)
+.fi
+.PP
+.br
+\fIL\fP 
+.PP
+.nf
+          L is REAL array, dimension (LDA,M)
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the arrays A, AF, Q and L\&. LDA >= N\&.
+.fi
+.PP
+.br
+\fITAU\fP 
+.PP
+.nf
+          TAU is REAL array, dimension (M)
+          The scalar factors of the elementary reflectors corresponding
+          to the LQ factorization in AF\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is REAL array, dimension (LWORK)
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is REAL array, dimension (M)
+.fi
+.PP
+.br
+\fIRESULT\fP 
+.PP
+.nf
+          RESULT is REAL array, dimension (2)
+          The test ratios:
+          RESULT(1) = norm( L - A*Q' ) / ( N * norm(A) * EPS )
+          RESULT(2) = norm( I - Q*Q' ) / ( N * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB133\fP of file \fBslqt02\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

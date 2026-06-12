@@ -1,9 +1,8 @@
 /* Test for slarfx2_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-extern void slarfx2_(char *side, int *m, int *n, float *v, float *tau, float *c, int *ldc, float *work);
 
 static void test_slarfx2_basic(void) {
     TEST_SUITE("slarfx2_ basic");

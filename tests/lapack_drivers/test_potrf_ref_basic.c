@@ -8,7 +8,7 @@ static void test_spotrf_basic(void) {
     TEST_SUITE("spotrf_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char uplo = 'N';
+    char uplo = 'L';
     int n = 0;
     float a[1] = {0};
     int lda = 1;

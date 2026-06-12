@@ -31,6 +31,10 @@ static void assert_complex_close_f(float_complex actual, float_complex expected,
     ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), tol, imag_label);
 }
 
+static void assert_complex_ieee_equal_f(float_complex actual, float_complex expected, const char *label) {
+    ASSERT_TRUE(ieee_equal_complex_float(actual, expected, 0.0F), label);
+}
+
 static void assert_vector_close_f(const float_complex *actual, const float_complex *expected, int n, int incy,
                                   float tol, const char *prefix) {
     int y_start = (incy > 0) ? 0 : (1 - n) * incy;
@@ -112,11 +116,64 @@ static void test_chemv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_chemv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_chemv: zero dimension quick return leaves y unchanged");
+    {
+        float_complex alpha = fc(1.5F, -0.5F);
+        float_complex beta = fc(-0.25F, 0.75F);
+        float_complex a[1] = {fc(INFINITY, NAN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_chemv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, alpha, a, 1, x, 1, beta, y, 1);
+        assert_complex_ieee_equal_f(y[0], fc(NAN, -0.0F), "zero-dimension y[0]");
+        assert_complex_ieee_equal_f(y[1], fc(INFINITY, -INFINITY), "zero-dimension y[1]");
+        assert_complex_ieee_equal_f(y[2], fc(FLT_TRUE_MIN, -FLT_TRUE_MIN), "zero-dimension y[2]");
+    }
+}
+
+static void test_chemv_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_chemv: offset x/y and embedded Hermitian matrix window match expected result");
+    {
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        float_complex alpha = fc(-0.5F, 1.25F);
+        float_complex beta = fc(0.5F, -0.25F);
+        float_complex x_storage[5] = {fc(-9.0F, 1.0F), fc(3.0F, -1.0F), fc(8.0F, -3.0F), fc(-2.0F, 0.5F),
+                                      fc(7.0F, 4.0F)};
+        float_complex y_storage[5] = {fc(-7.0F, 2.0F), fc(1.0F, -3.0F), fc(5.0F, -4.0F), fc(2.0F, 4.0F),
+                                      fc(4.0F, 3.0F)};
+        float_complex a_storage[8] = {fc(50.0F, 0.0F), fc(2.0F, 4.0F),   fc(1.0F, -2.0F), fc(51.0F, 0.0F),
+                                      fc(52.0F, 0.0F), fc(12.0F, 12.0F), fc(3.0F, 5.0F),  fc(53.0F, 0.0F)};
+        float_complex expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_hemv_expected_f('U', n, alpha, &a_storage[1], lda, &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_chemv(CBLAS_COL_MAJOR, CBLAS_UPPER, n, alpha, &a_storage[1], lda, &x_storage[1], incx, beta,
+                    &y_storage[1], incy);
+
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], n, incy, 1.0e-5F, "offset window");
+        assert_complex_close_f(a_storage[0], fc(50.0F, 0.0F), 1.0e-5F, "a guard 0");
+        assert_complex_close_f(a_storage[3], fc(51.0F, 0.0F), 1.0e-5F, "a guard 3");
+        assert_complex_close_f(a_storage[4], fc(52.0F, 0.0F), 1.0e-5F, "a guard 4");
+        assert_complex_close_f(a_storage[7], fc(53.0F, 0.0F), 1.0e-5F, "a guard 7");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-5F, "x guard before");
+        assert_complex_close_f(x_storage[4], fc(7.0F, 4.0F), 1.0e-5F, "x guard after");
+        assert_complex_close_f(y_storage[0], fc(-7.0F, 2.0F), 1.0e-5F, "y guard before");
+        assert_complex_close_f(y_storage[4], fc(4.0F, 3.0F), 1.0e-5F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_chemv_upper_ignores_imag_diagonal();
     test_chemv_lower_negative_strides();
     test_chemv_row_major_flips_uplo();
+    test_chemv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_chemv_offset_windows_match_expected();
     print_test_summary("chemv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

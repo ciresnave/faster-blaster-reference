@@ -7,13 +7,6 @@
 #include <blas_reference.h>
 
 /**
- * Complex double precision multiplication
- */
-static inline double _Complex zmul_d(double _Complex a, double _Complex b) {
-    return (a * b);
-}
-
-/**
  * Complex double precision vector y := alpha*x + y
  */
 BLAS_L1_KERNEL

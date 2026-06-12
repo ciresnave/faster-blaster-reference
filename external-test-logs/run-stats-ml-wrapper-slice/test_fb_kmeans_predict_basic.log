@@ -1,0 +1,10 @@
+
+fb_kmeans_predict basic
+  fb_kmeans_predict assigns each sample to its nearest centroid
+  fb_kmeans_predict rejects invalid arguments
+
+fb_kmeans_predict basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

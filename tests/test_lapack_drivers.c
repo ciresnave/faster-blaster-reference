@@ -22,8 +22,10 @@ extern void sbdsdc_(char *uplo, char *compq, int *n, float *d, float *e, float *
                     float *q, int *iq, float *work, int *iwork, int *info);
 extern void dbdsdc_(char *uplo, char *compq, int *n, double *d, double *e, double *u, int *ldu, double *vt, int *ldvt,
                     double *q, int *iq, double *work, int *iwork, int *info);
-extern void cbdsdc_(void);
-extern void zbdsdc_(void);
+extern void cbdsdc_(char *uplo, char *compq, int *n, float *d, float *e, float _Complex *u, int *ldu,
+                    float _Complex *vt, int *ldvt, float *q, int *iq, float *work, int *iwork, int *info);
+extern void zbdsdc_(char *uplo, char *compq, int *n, double *d, double *e, double _Complex *u, int *ldu,
+                    double _Complex *vt, int *ldvt, double *q, int *iq, double *work, int *iwork, int *info);
 extern void ssytd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
 extern void shetd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
 extern void cgeesx_(char *jobvs, char *sort, int (*select)(float _Complex *), char *sense, int *n, float _Complex *a,
@@ -41,9 +43,10 @@ extern void sposvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float *a,
 extern void ssysvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float *a, blasint *lda, float *af, blasint *ldaf,
                     blasint *ipiv, float *b, blasint *ldb, float *x, blasint *ldx, float *rcond, float *ferr,
                     float *berr, float *work, blasint *lwork, blasint *iwork, blasint *info);
-extern void chesvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float _Complex *a, blasint *lda, float _Complex *af, blasint *ldaf,
-                    blasint *ipiv, float _Complex *b, blasint *ldb, float _Complex *x, blasint *ldx, float *rcond, float *ferr,
-                    float *berr, float _Complex *work, blasint *lwork, float *rwork, blasint *iwork, blasint *info);
+extern void chesvx_(char *fact, char *uplo, blasint *n, blasint *nrhs, float _Complex *a, blasint *lda,
+                    float _Complex *af, blasint *ldaf, blasint *ipiv, float _Complex *b, blasint *ldb,
+                    float _Complex *x, blasint *ldx, float *rcond, float *ferr, float *berr, float _Complex *work,
+                    blasint *lwork, float *rwork, blasint *info);
 
 extern void sgelsy_(blasint *m, blasint *n, blasint *nrhs, float *a, blasint *lda, float *b, blasint *ldb,
                     blasint *jpvt, float *rcond, blasint *rank, float *work, blasint *lwork, blasint *info);
@@ -105,9 +108,9 @@ void test_lin_solvers(void) {
         blasint n = 2, nrhs = 1, lda = 2, ldaf = 2, ldb = 2, ldx = 2, lwork = 6, info = -1;
         float _Complex a[4] = {1, 2, 2, 1}, af[4] = {0}, b[2] = {1, 1}, x[2] = {0}, work[6];
         float rcond = 0, ferr = 0, berr = 0, rwork[2] = {0};
-        blasint ipiv[2] = {0}, iwork[2];
+        blasint ipiv[2] = {0};
         chesvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, &ferr, &berr, work, &lwork,
-                rwork, iwork, &info);
+                rwork, &info);
         ASSERT_EQ_INT(info, 0, "chesvx info is zero");
         ASSERT_TRUE(crealf(x[0]) != 0.0f, "chesvx modifies x");
     }
@@ -186,8 +189,8 @@ void test_svd(void) {
     TEST_CASE("sgesvd_");
     {
         char jobu = 'N', jobvt = 'N';
-        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 6, info = -1;
-        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[6];
+        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 64, info = -1;
+        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[64];
         sgesvd_(&jobu, &jobvt, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, &info);
         ASSERT_EQ_INT(info, 0, "sgesvd info is zero");
         /* SVD of all-ones matrix should have singular values 2 and 0 */
@@ -197,9 +200,9 @@ void test_svd(void) {
     TEST_CASE("sgesdd_");
     {
         char jobz = 'N';
-        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 6, info = -1;
-        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[6];
-        blasint iwork[8];
+        blasint m = 2, n = 2, lda = 2, ldu = 1, ldvt = 1, lwork = 64, info = -1;
+        float a[4] = {1, 1, 1, 1}, s[2] = {0}, u[1], vt[1], work[64];
+        blasint iwork[16] = {0};
         sgesdd_(&jobz, &m, &n, a, &lda, s, u, &ldu, vt, &ldvt, work, &lwork, iwork, &info);
         ASSERT_EQ_INT(info, 0, "sgesdd info is zero");
         /* SVD of all-ones matrix should have singular values 2 and 0 */
@@ -503,14 +506,36 @@ void test_svd_support_drivers(void) {
 
     TEST_CASE("cbdsdc_");
     {
-        cbdsdc_();
-        ASSERT_TRUE(1, "cbdsdc smoke test");
+        char uplo = 'U', compq = 'N';
+        int n = 2, ldu = 1, ldvt = 1, info = -1;
+        float d[2] = {3.0f, 1.0f};
+        float e[1] = {0.0f};
+        float _Complex u[1] = {0.0f + 0.0f * _Complex_I};
+        float _Complex vt[1] = {0.0f + 0.0f * _Complex_I};
+        float q[1] = {0.0f}, work[8] = {0.0f};
+        int iq[1] = {0}, iwork[8] = {0};
+
+        cbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
+        ASSERT_EQ_INT(0, info, "cbdsdc info should be 0");
+        ASSERT_EQ_FLT(d[0], 1.0f, 1e-6f, "cbdsdc smallest singular value is correct");
+        ASSERT_EQ_FLT(d[1], 3.0f, 1e-6f, "cbdsdc largest singular value is correct");
     }
 
     TEST_CASE("zbdsdc_");
     {
-        zbdsdc_();
-        ASSERT_TRUE(1, "zbdsdc smoke test");
+        char uplo = 'U', compq = 'N';
+        int n = 2, ldu = 1, ldvt = 1, info = -1;
+        double d[2] = {3.0, 1.0};
+        double e[1] = {0.0};
+        double _Complex u[1] = {0.0 + 0.0 * _Complex_I};
+        double _Complex vt[1] = {0.0 + 0.0 * _Complex_I};
+        double q[1] = {0.0}, work[8] = {0.0};
+        int iq[1] = {0}, iwork[8] = {0};
+
+        zbdsdc_(&uplo, &compq, &n, d, e, u, &ldu, vt, &ldvt, q, iq, work, iwork, &info);
+        ASSERT_EQ_INT(0, info, "zbdsdc info should be 0");
+        ASSERT_EQ_DBL(d[0], 1.0, 1e-12, "zbdsdc smallest singular value is correct");
+        ASSERT_EQ_DBL(d[1], 3.0, 1e-12, "zbdsdc largest singular value is correct");
     }
 
     TEST_CASE("ssytd2_ / shetd2_");

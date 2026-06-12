@@ -1,23 +1,16 @@
-/* Test for zgbequ_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zgbequ_(int *m, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info);
-
-static void test_zgbequ_basic(void) {
-    TEST_SUITE("zgbequ_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0, n = 0, kl = 0, ku = 0, ldab = 1, info = 0; double r = 0., c = 0., rowcnd = 0., colcnd = 0., amax = 0.;
-    zgbequ_(&m, &n, &kl, &ku, NULL, &ldab, &r, &c, &rowcnd, &colcnd, &amax, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "zgbequ_ smoke test (n=0)");
-    }
+static void assert_zgbequ_near(double actual, double expected, const char *label) {
+    ASSERT_EQ_DBL(actual, expected, 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_zgbequ_basic();
-    print_test_summary("zgbequ_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBEQU_FN zgbequ_
+#define GBEQU_LABEL "zgbequ_"
+#define GBEQU_MATRIX_TYPE double _Complex
+#define GBEQU_REAL_TYPE double
+#define GBEQU_MATRIX_VALUE(real_part, imag_part)                                                                       \
+    ((double _Complex)((double)(real_part) + (double)(imag_part) * _Complex_I))
+#define GBEQU_ASSERT_NEAR(actual, expected, label) assert_zgbequ_near((actual), (expected), (label))
+
+#include "gbequ_complex_test_template.h"

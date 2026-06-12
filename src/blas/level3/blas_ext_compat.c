@@ -457,7 +457,7 @@ FBR_EXPORT void *zgemm_ptr(void) { return (void *) zgemm_compute; }
 
 FBR_EXPORT void sgemm3m_batch(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
                    const float *b, int ldb, float beta, float *c, int ldc, int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
 
@@ -466,8 +466,8 @@ FBR_EXPORT void sgemm3m_batch(char transa, char transb, int m, int n, int k, flo
     long long stride_c = fb_gemm_c_size(ldc, n);
 
     for (int batch = 0; batch < batch_count; batch++) {
-        const float *a_batch = a + (batch * stride_a);
-        const float *b_batch = b + (batch * stride_b);
+        const float *a_batch = a ? a + (batch * stride_a) : NULL;
+        const float *b_batch = b ? b + (batch * stride_b) : NULL;
         float *c_batch = c + (batch * stride_c);
         sgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
     }
@@ -475,7 +475,7 @@ FBR_EXPORT void sgemm3m_batch(char transa, char transb, int m, int n, int k, flo
 
 FBR_EXPORT void dgemm3m_batch(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
                    const double *b, int ldb, double beta, double *c, int ldc, int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
 
@@ -484,8 +484,8 @@ FBR_EXPORT void dgemm3m_batch(char transa, char transb, int m, int n, int k, dou
     long long stride_c = fb_gemm_c_size(ldc, n);
 
     for (int batch = 0; batch < batch_count; batch++) {
-        const double *a_batch = a + (batch * stride_a);
-        const double *b_batch = b + (batch * stride_b);
+        const double *a_batch = a ? a + (batch * stride_a) : NULL;
+        const double *b_batch = b ? b + (batch * stride_b) : NULL;
         double *c_batch = c + (batch * stride_c);
         dgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
     }
@@ -494,7 +494,7 @@ FBR_EXPORT void dgemm3m_batch(char transa, char transb, int m, int n, int k, dou
 FBR_EXPORT void cgemm3m_batch(char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a,
                    int lda, const float _Complex *b, int ldb, float _Complex beta, float _Complex *c, int ldc,
                    int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
 
@@ -503,8 +503,8 @@ FBR_EXPORT void cgemm3m_batch(char transa, char transb, int m, int n, int k, flo
     long long stride_c = fb_gemm_c_size(ldc, n);
 
     for (int batch = 0; batch < batch_count; batch++) {
-        const float _Complex *a_batch = a + (batch * stride_a);
-        const float _Complex *b_batch = b + (batch * stride_b);
+        const float _Complex *a_batch = a ? a + (batch * stride_a) : NULL;
+        const float _Complex *b_batch = b ? b + (batch * stride_b) : NULL;
         float _Complex *c_batch = c + (batch * stride_c);
         cgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
     }
@@ -513,7 +513,7 @@ FBR_EXPORT void cgemm3m_batch(char transa, char transb, int m, int n, int k, flo
 FBR_EXPORT void zgemm3m_batch(char transa, char transb, int m, int n, int k, double _Complex alpha, const double _Complex *a,
                    int lda, const double _Complex *b, int ldb, double _Complex beta, double _Complex *c, int ldc,
                    int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
 
@@ -522,8 +522,8 @@ FBR_EXPORT void zgemm3m_batch(char transa, char transb, int m, int n, int k, dou
     long long stride_c = fb_gemm_c_size(ldc, n);
 
     for (int batch = 0; batch < batch_count; batch++) {
-        const double _Complex *a_batch = a + (batch * stride_a);
-        const double _Complex *b_batch = b + (batch * stride_b);
+        const double _Complex *a_batch = a ? a + (batch * stride_a) : NULL;
+        const double _Complex *b_batch = b ? b + (batch * stride_b) : NULL;
         double _Complex *c_batch = c + (batch * stride_c);
         zgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c_batch, ldc);
     }
@@ -532,24 +532,28 @@ FBR_EXPORT void zgemm3m_batch(char transa, char transb, int m, int n, int k, dou
 FBR_EXPORT void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda,
                            long long stridea, const float *b, int ldb, long long strideb, float beta, float *c,
                            int ldc, long long stridec, int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
     for (int batch = 0; batch < batch_count; batch++) {
-        sgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
-                  c + (batch * stridec), ldc);
+        const float *a_batch = a ? a + (batch * stridea) : NULL;
+        const float *b_batch = b ? b + (batch * strideb) : NULL;
+
+        sgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c + (batch * stridec), ldc);
     }
 }
 
 FBR_EXPORT void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda,
                            long long stridea, const double *b, int ldb, long long strideb, double beta, double *c,
                            int ldc, long long stridec, int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
     for (int batch = 0; batch < batch_count; batch++) {
-        dgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
-                  c + (batch * stridec), ldc);
+        const double *a_batch = a ? a + (batch * stridea) : NULL;
+        const double *b_batch = b ? b + (batch * strideb) : NULL;
+
+        dgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c + (batch * stridec), ldc);
     }
 }
 
@@ -557,12 +561,14 @@ FBR_EXPORT void cgemm3m_batch_strided(char transa, char transb, int m, int n, in
                            const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb,
                            long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec,
                            int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
     for (int batch = 0; batch < batch_count; batch++) {
-        cgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
-                  c + (batch * stridec), ldc);
+        const float _Complex *a_batch = a ? a + (batch * stridea) : NULL;
+        const float _Complex *b_batch = b ? b + (batch * strideb) : NULL;
+
+        cgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c + (batch * stridec), ldc);
     }
 }
 
@@ -570,12 +576,14 @@ FBR_EXPORT void zgemm3m_batch_strided(char transa, char transb, int m, int n, in
                            const double _Complex *a, int lda, long long stridea, const double _Complex *b, int ldb,
                            long long strideb, double _Complex beta, double _Complex *c, int ldc, long long stridec,
                            int batch_count) {
-    if (!a || !b || !c || batch_count <= 0) {
+    if (!c || batch_count <= 0) {
         return;
     }
     for (int batch = 0; batch < batch_count; batch++) {
-        zgemm_ref(transa, transb, m, n, k, alpha, a + (batch * stridea), lda, b + (batch * strideb), ldb, beta,
-                  c + (batch * stridec), ldc);
+        const double _Complex *a_batch = a ? a + (batch * stridea) : NULL;
+        const double _Complex *b_batch = b ? b + (batch * strideb) : NULL;
+
+        zgemm_ref(transa, transb, m, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c + (batch * stridec), ldc);
     }
 }
 
@@ -826,8 +834,16 @@ FBR_EXPORT void cblas_zgemmt(char uplo, char transa, char transb, int n, int k,
 FBR_EXPORT void sgemv_batch(char trans, int m, int n, float alpha,
                  const float **a, int lda, const float **x, int incx,
                  float beta, float **y, int incy, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        sgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a[i] : NULL;
+        const float *x_batch = x ? x[i] : NULL;
+
+        sgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y[i], incy);
+    }
 }
 FBR_EXPORT void sgemv_batch_(char *trans, int *m, int *n, float *alpha,
                   const float **a, int *lda, const float **x, int *incx,
@@ -845,9 +861,16 @@ FBR_EXPORT void sgemv_batch_strided(char trans, int m, int n, float alpha,
                          const float *x, int incx, long long stridex,
                          float beta, float *y, int incy, long long stridey,
                          int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        sgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
-                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a + (long long)i * stridea : NULL;
+        const float *x_batch = x ? x + (long long)i * stridex : NULL;
+
+        sgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y + (long long)i * stridey, incy);
+    }
 }
 FBR_EXPORT void sgemv_batch_strided_(char *trans, int *m, int *n, float *alpha,
                           const float *a, int *lda, long long *stridea,
@@ -871,8 +894,16 @@ FBR_EXPORT void cblas_sgemv_batch_strided(char trans, int m, int n, float alpha,
 FBR_EXPORT void dgemv_batch(char trans, int m, int n, double alpha,
                  const double **a, int lda, const double **x, int incx,
                  double beta, double **y, int incy, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a[i] : NULL;
+        const double *x_batch = x ? x[i] : NULL;
+
+        dgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y[i], incy);
+    }
 }
 FBR_EXPORT void dgemv_batch_(char *trans, int *m, int *n, double *alpha,
                   const double **a, int *lda, const double **x, int *incx,
@@ -890,9 +921,16 @@ FBR_EXPORT void dgemv_batch_strided(char trans, int m, int n, double alpha,
                          const double *x, int incx, long long stridex,
                          double beta, double *y, int incy, long long stridey,
                          int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
-                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a + (long long)i * stridea : NULL;
+        const double *x_batch = x ? x + (long long)i * stridex : NULL;
+
+        dgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y + (long long)i * stridey, incy);
+    }
 }
 FBR_EXPORT void dgemv_batch_strided_(char *trans, int *m, int *n, double *alpha,
                           const double *a, int *lda, long long *stridea,
@@ -916,8 +954,16 @@ FBR_EXPORT void cblas_dgemv_batch_strided(char trans, int m, int n, double alpha
 FBR_EXPORT void cgemv_batch(char trans, int m, int n, float _Complex alpha,
                  const float _Complex **a, int lda, const float _Complex **x, int incx,
                  float _Complex beta, float _Complex **y, int incy, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        cgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a[i] : NULL;
+        const float _Complex *x_batch = x ? x[i] : NULL;
+
+        cgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y[i], incy);
+    }
 }
 FBR_EXPORT void cgemv_batch_(char *trans, int *m, int *n, float _Complex *alpha,
                   const float _Complex **a, int *lda, const float _Complex **x, int *incx,
@@ -935,9 +981,16 @@ FBR_EXPORT void cgemv_batch_strided(char trans, int m, int n, float _Complex alp
                          const float _Complex *x, int incx, long long stridex,
                          float _Complex beta, float _Complex *y, int incy, long long stridey,
                          int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        cgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
-                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a + (long long)i * stridea : NULL;
+        const float _Complex *x_batch = x ? x + (long long)i * stridex : NULL;
+
+        cgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y + (long long)i * stridey, incy);
+    }
 }
 FBR_EXPORT void cgemv_batch_strided_(char *trans, int *m, int *n, float _Complex *alpha,
                           const float _Complex *a, int *lda, long long *stridea,
@@ -961,8 +1014,16 @@ FBR_EXPORT void cblas_cgemv_batch_strided(char trans, int m, int n, float _Compl
 FBR_EXPORT void zgemv_batch(char trans, int m, int n, double _Complex alpha,
                  const double _Complex **a, int lda, const double _Complex **x, int incx,
                  double _Complex beta, double _Complex **y, int incy, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        zgemv_ref(trans, m, n, alpha, a[i], lda, x[i], incx, beta, y[i], incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a[i] : NULL;
+        const double _Complex *x_batch = x ? x[i] : NULL;
+
+        zgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y[i], incy);
+    }
 }
 FBR_EXPORT void zgemv_batch_(char *trans, int *m, int *n, double _Complex *alpha,
                   const double _Complex **a, int *lda, const double _Complex **x, int *incx,
@@ -980,9 +1041,16 @@ FBR_EXPORT void zgemv_batch_strided(char trans, int m, int n, double _Complex al
                          const double _Complex *x, int incx, long long stridex,
                          double _Complex beta, double _Complex *y, int incy, long long stridey,
                          int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        zgemv_ref(trans, m, n, alpha, a + (long long)i*stridea, lda,
-                  x + (long long)i*stridex, incx, beta, y + (long long)i*stridey, incy);
+    if (!y || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a + (long long)i * stridea : NULL;
+        const double _Complex *x_batch = x ? x + (long long)i * stridex : NULL;
+
+        zgemv_ref(trans, m, n, alpha, a_batch, lda, x_batch, incx, beta, y + (long long)i * stridey, incy);
+    }
 }
 FBR_EXPORT void zgemv_batch_strided_(char *trans, int *m, int *n, double _Complex *alpha,
                           const double _Complex *a, int *lda, long long *stridea,
@@ -1008,8 +1076,16 @@ FBR_EXPORT void cblas_zgemv_batch_strided(char trans, int m, int n, double _Comp
 FBR_EXPORT void strsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  float alpha, const float **a, int lda, float **b, int ldb,
                  int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        strsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a[i] : NULL;
+        float *b_batch = b[i];
+
+        strsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b_batch, ldb);
+    }
 }
 FBR_EXPORT void strsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   float *alpha, const float **a, int *lda, float **b, int *ldb, int *batch_count) {
@@ -1022,9 +1098,15 @@ FBR_EXPORT void cblas_strsm_batch(char side, char uplo, char trans, char diag, i
 FBR_EXPORT void strsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          float alpha, const float *a, int lda, long long stridea,
                          float *b, int ldb, long long strideb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        strsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
-                  b + (long long)i * strideb, ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a + (long long)i * stridea : NULL;
+
+        strsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b + (long long)i * strideb, ldb);
+    }
 }
 FBR_EXPORT void strsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           float *alpha, const float *a, int *lda, long long *stridea,
@@ -1040,8 +1122,16 @@ FBR_EXPORT void cblas_strsm_batch_strided(char side, char uplo, char trans, char
 
 FBR_EXPORT void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  double alpha, const double **a, int lda, double **b, int ldb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a[i] : NULL;
+        double *b_batch = b[i];
+
+        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b_batch, ldb);
+    }
 }
 FBR_EXPORT void dtrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   double *alpha, const double **a, int *lda, double **b, int *ldb, int *batch_count) {
@@ -1054,9 +1144,15 @@ FBR_EXPORT void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, i
 FBR_EXPORT void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          double alpha, const double *a, int lda, long long stridea,
                          double *b, int ldb, long long strideb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
-                  b + (long long)i * strideb, ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a + (long long)i * stridea : NULL;
+
+        dtrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b + (long long)i * strideb, ldb);
+    }
 }
 FBR_EXPORT void dtrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           double *alpha, const double *a, int *lda, long long *stridea,
@@ -1073,8 +1169,16 @@ FBR_EXPORT void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char
 FBR_EXPORT void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  float _Complex alpha, const float _Complex **a, int lda,
                  float _Complex **b, int ldb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a[i] : NULL;
+        float _Complex *b_batch = b[i];
+
+        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b_batch, ldb);
+    }
 }
 FBR_EXPORT void ctrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   float _Complex *alpha, const float _Complex **a, int *lda,
@@ -1089,9 +1193,15 @@ FBR_EXPORT void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, i
 FBR_EXPORT void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          float _Complex alpha, const float _Complex *a, int lda, long long stridea,
                          float _Complex *b, int ldb, long long strideb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
-                  b + (long long)i * strideb, ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a + (long long)i * stridea : NULL;
+
+        ctrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b + (long long)i * strideb, ldb);
+    }
 }
 FBR_EXPORT void ctrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           float _Complex *alpha, const float _Complex *a, int *lda, long long *stridea,
@@ -1108,8 +1218,16 @@ FBR_EXPORT void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char
 FBR_EXPORT void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n,
                  double _Complex alpha, const double _Complex **a, int lda,
                  double _Complex **b, int ldb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a[i], lda, b[i], ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a[i] : NULL;
+        double _Complex *b_batch = b[i];
+
+        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b_batch, ldb);
+    }
 }
 FBR_EXPORT void ztrsm_batch_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                   double _Complex *alpha, const double _Complex **a, int *lda,
@@ -1124,9 +1242,15 @@ FBR_EXPORT void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, i
 FBR_EXPORT void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n,
                          double _Complex alpha, const double _Complex *a, int lda, long long stridea,
                          double _Complex *b, int ldb, long long strideb, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a + (long long)i * stridea, lda,
-                  b + (long long)i * strideb, ldb);
+    if (!b || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a + (long long)i * stridea : NULL;
+
+        ztrsm_ref(side, uplo, trans, diag, m, n, alpha, a_batch, lda, b + (long long)i * strideb, ldb);
+    }
 }
 FBR_EXPORT void ztrsm_batch_strided_(char *side, char *uplo, char *trans, char *diag, int *m, int *n,
                           double _Complex *alpha, const double _Complex *a, int *lda, long long *stridea,
@@ -1147,8 +1271,16 @@ FBR_EXPORT void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char
 FBR_EXPORT void ssymm_batch(char side, char uplo, int m, int n, float alpha,
                  const float **a, int lda, const float **b, int ldb,
                  float beta, float **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ssymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a[i] : NULL;
+        const float *b_batch = b ? b[i] : NULL;
+
+        ssymm_ref(side, uplo, m, n, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void ssymm_batch_(char *side, char *uplo, int *m, int *n, float *alpha,
                   const float **a, int *lda, const float **b, int *ldb,
@@ -1164,8 +1296,16 @@ FBR_EXPORT void cblas_ssymm_batch(char side, char uplo, int m, int n, float alph
 FBR_EXPORT void dsymm_batch(char side, char uplo, int m, int n, double alpha,
                  const double **a, int lda, const double **b, int ldb,
                  double beta, double **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a[i] : NULL;
+        const double *b_batch = b ? b[i] : NULL;
+
+        dsymm_ref(side, uplo, m, n, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void dsymm_batch_(char *side, char *uplo, int *m, int *n, double *alpha,
                   const double **a, int *lda, const double **b, int *ldb,
@@ -1181,8 +1321,16 @@ FBR_EXPORT void cblas_dsymm_batch(char side, char uplo, int m, int n, double alp
 FBR_EXPORT void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha,
                  const float _Complex **a, int lda, const float _Complex **b, int ldb,
                  float _Complex beta, float _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        csymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a[i] : NULL;
+        const float _Complex *b_batch = b ? b[i] : NULL;
+
+        csymm_ref(side, uplo, m, n, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void csymm_batch_(char *side, char *uplo, int *m, int *n, float _Complex *alpha,
                   const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
@@ -1198,8 +1346,16 @@ FBR_EXPORT void cblas_csymm_batch(char side, char uplo, int m, int n, float _Com
 FBR_EXPORT void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha,
                  const double _Complex **a, int lda, const double _Complex **b, int ldb,
                  double _Complex beta, double _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        zsymm_ref(side, uplo, m, n, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a[i] : NULL;
+        const double _Complex *b_batch = b ? b[i] : NULL;
+
+        zsymm_ref(side, uplo, m, n, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void zsymm_batch_(char *side, char *uplo, int *m, int *n, double _Complex *alpha,
                   const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
@@ -1218,8 +1374,15 @@ FBR_EXPORT void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Co
 
 FBR_EXPORT void ssyrk_batch(char uplo, char trans, int n, int k, float alpha,
                  const float **a, int lda, float beta, float **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ssyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a[i] : NULL;
+
+        ssyrk_ref(uplo, trans, n, k, alpha, a_batch, lda, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void ssyrk_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
                   const float **a, int *lda, float *beta, float **c, int *ldc, int *batch_count) {
@@ -1232,8 +1395,15 @@ FBR_EXPORT void cblas_ssyrk_batch(char uplo, char trans, int n, int k, float alp
 
 FBR_EXPORT void dsyrk_batch(char uplo, char trans, int n, int k, double alpha,
                  const double **a, int lda, double beta, double **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a[i] : NULL;
+
+        dsyrk_ref(uplo, trans, n, k, alpha, a_batch, lda, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void dsyrk_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
                   const double **a, int *lda, double *beta, double **c, int *ldc, int *batch_count) {
@@ -1247,8 +1417,15 @@ FBR_EXPORT void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double al
 FBR_EXPORT void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha,
                  const float _Complex **a, int lda, float _Complex beta,
                  float _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        csyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a[i] : NULL;
+
+        csyrk_ref(uplo, trans, n, k, alpha, a_batch, lda, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void csyrk_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
                   const float _Complex **a, int *lda, float _Complex *beta,
@@ -1264,8 +1441,15 @@ FBR_EXPORT void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Co
 FBR_EXPORT void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha,
                  const double _Complex **a, int lda, double _Complex beta,
                  double _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        zsyrk_ref(uplo, trans, n, k, alpha, a[i], lda, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a[i] : NULL;
+
+        zsyrk_ref(uplo, trans, n, k, alpha, a_batch, lda, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void zsyrk_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
                   const double _Complex **a, int *lda, double _Complex *beta,
@@ -1285,8 +1469,16 @@ FBR_EXPORT void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _C
 FBR_EXPORT void ssyr2k_batch(char uplo, char trans, int n, int k, float alpha,
                   const float **a, int lda, const float **b, int ldb,
                   float beta, float **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        ssyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float *a_batch = a ? a[i] : NULL;
+        const float *b_batch = b ? b[i] : NULL;
+
+        ssyr2k_ref(uplo, trans, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void ssyr2k_batch_(char *uplo, char *trans, int *n, int *k, float *alpha,
                    const float **a, int *lda, const float **b, int *ldb,
@@ -1302,8 +1494,16 @@ FBR_EXPORT void cblas_ssyr2k_batch(char uplo, char trans, int n, int k, float al
 FBR_EXPORT void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha,
                   const double **a, int lda, const double **b, int ldb,
                   double beta, double **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        dsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double *a_batch = a ? a[i] : NULL;
+        const double *b_batch = b ? b[i] : NULL;
+
+        dsyr2k_ref(uplo, trans, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void dsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double *alpha,
                    const double **a, int *lda, const double **b, int *ldb,
@@ -1319,8 +1519,16 @@ FBR_EXPORT void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double a
 FBR_EXPORT void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha,
                   const float _Complex **a, int lda, const float _Complex **b, int ldb,
                   float _Complex beta, float _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        csyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const float _Complex *a_batch = a ? a[i] : NULL;
+        const float _Complex *b_batch = b ? b[i] : NULL;
+
+        csyr2k_ref(uplo, trans, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void csyr2k_batch_(char *uplo, char *trans, int *n, int *k, float _Complex *alpha,
                    const float _Complex **a, int *lda, const float _Complex **b, int *ldb,
@@ -1336,8 +1544,16 @@ FBR_EXPORT void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _C
 FBR_EXPORT void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha,
                   const double _Complex **a, int lda, const double _Complex **b, int ldb,
                   double _Complex beta, double _Complex **c, int ldc, int batch_count) {
-    for (int i = 0; i < batch_count; i++)
-        zsyr2k_ref(uplo, trans, n, k, alpha, a[i], lda, b[i], ldb, beta, c[i], ldc);
+    if (!c || batch_count <= 0) {
+        return;
+    }
+
+    for (int i = 0; i < batch_count; i++) {
+        const double _Complex *a_batch = a ? a[i] : NULL;
+        const double _Complex *b_batch = b ? b[i] : NULL;
+
+        zsyr2k_ref(uplo, trans, n, k, alpha, a_batch, lda, b_batch, ldb, beta, c[i], ldc);
+    }
 }
 FBR_EXPORT void zsyr2k_batch_(char *uplo, char *trans, int *n, int *k, double _Complex *alpha,
                    const double _Complex **a, int *lda, const double _Complex **b, int *ldb,
@@ -1470,6 +1686,11 @@ FBR_EXPORT void cblas_gemm_bf16bf16f32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
     float *af = convert_u16_to_f32(a, m, ka, lda, /*bf16*/1);
@@ -1491,6 +1712,11 @@ FBR_EXPORT void cblas_gemm_f16f16f32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
     float *af = convert_u16_to_f32(a, m, ka, lda, /*fp16*/0);
@@ -1512,6 +1738,11 @@ FBR_EXPORT void cblas_gemm_s8s8s32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     /* column-major: A is lda×ka, B is ldb×kb */
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
@@ -1545,6 +1776,11 @@ FBR_EXPORT void cblas_gemm_s8u8s32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
     float *af = (float *)malloc((size_t)lda * (size_t)ka * sizeof(float));
@@ -1576,6 +1812,11 @@ FBR_EXPORT void cblas_gemm_e4m3e4m3f32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
     float *af = convert_u8_to_f32_fp8(a, m, ka, lda, /*e4m3*/1);
@@ -1597,6 +1838,11 @@ FBR_EXPORT void cblas_gemm_e5m2e5m2f32(int order,
     (void)order;
     char ta = fb_cblas_trans_to_char(transa);
     char tb = fb_cblas_trans_to_char(transb);
+
+    if (m <= 0 || n <= 0 || !c || ldc < m) {
+        return;
+    }
+
     int ka = (ta == 'N') ? k : m;
     int kb = (tb == 'N') ? n : k;
     float *af = convert_u8_to_f32_fp8(a, m, ka, lda, /*e5m2*/0);

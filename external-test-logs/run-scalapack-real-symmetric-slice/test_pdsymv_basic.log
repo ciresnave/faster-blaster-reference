@@ -1,0 +1,12 @@
+
+pdsymv basic
+  pdsymv: upper path mirrors symmetric entries and ignores offsets
+  pdsymv: lower path supports negative strides
+  pdsymv: zero alpha scales existing y by beta only
+  pdsymv: n = 0 quick return leaves y unchanged
+
+pdsymv Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

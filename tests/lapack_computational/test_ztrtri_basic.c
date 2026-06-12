@@ -1,30 +1,25 @@
-/* Test for ztrtri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ztrtri_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+#define TRTRI_LABEL "ztrtri"
+#define TRTRI_MATRIX_TYPE double _Complex
+#define TRTRI_CALL ztrtri_
+#define TRTRI_COMPLEX_ZERO (0.0 + (0.0 * _Complex_I))
+#define TRTRI_COMPLEX_ONE (1.0 + (0.0 * _Complex_I))
+#define TRTRI_COMPLEX_ONE_PLUS_I (1.0 + (1.0 * _Complex_I))
+#define TRTRI_COMPLEX_TWO (2.0 + (0.0 * _Complex_I))
+#define TRTRI_COMPLEX_TWO_MINUS_I (2.0 - (1.0 * _Complex_I))
+#define TRTRI_COMPLEX_HALF_MINUS_HALF_I (0.5 - (0.5 * _Complex_I))
+#define TRTRI_COMPLEX_POINT4_PLUS_POINT2_I (0.4 + (0.2 * _Complex_I))
+#define TRTRI_COMPLEX_MINUS_POINT6_PLUS_POINT2_I (-0.6 + (0.2 * _Complex_I))
+#define TRTRI_COMPLEX_MINUS_ONE_MINUS_I (-1.0 - (1.0 * _Complex_I))
+#define TRTRI_ASSERT_COMPLEX_EQ(actual, expected, label)                                                               \
+    ASSERT_TRUE(ieee_equal_complex_double((actual), (expected), 1.0E-12), (label))
 
-static void test_ztrtri_basic(void) {
-    TEST_SUITE("ztrtri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char jobvl = 'N';
-    char jobvr = 'N';
-    int n = 0;
-    int lda = 1;
-    int ldvl = 1;
-    int ldvr = 1;
-    int lwork = 1;
-    double rwork[1] = {0.0};
-    int info = 0;
-        ztrtri_(&jobvl, &jobvr, &n, NULL, &lda, NULL, NULL, &ldvl, NULL, &ldvr, NULL, &lwork, rwork, &info);
-    ASSERT_TRUE(info == 0, "ztrtri_ smoke test (n=0)");
-    }
-}
+#include "trtri_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ztrtri_basic();
+    TRTRI_RUN_COMPLEX_TESTS();
     print_test_summary("ztrtri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

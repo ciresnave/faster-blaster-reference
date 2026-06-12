@@ -1,0 +1,4 @@
+
+fb_dnn_conv_depthwise basic
+  fb_dnn_conv_depthwise applies one filter per channel
+  fb_dnn_conv_depthwise rejects invalid arguments

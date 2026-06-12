@@ -1,0 +1,108 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_missing_extensions.dir/test_missing_extensions.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:10:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\lpgemm/lpgemm_test_helpers.h:34:7: warning: no newline at end of file [-Wnewline-eof]
+   34 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:382:12: warning: 'fb_agglomerative_fit' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  382 | extern int fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_stats.h:160:24: note: previous declaration is here
+  160 | FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_stats.h:160:1: note: previous attribute is here
+  160 | FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:384:12: warning: 'fb_batch_gemm_bf16' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  384 | extern int fb_batch_gemm_bf16(int batch, int M, int N, int K, float alpha, const void **A, const void **B, float beta,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:50:24: note: previous declaration is here
+   50 | FBR_EXPORT fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:50:1: note: previous attribute is here
+   50 | FBR_EXPORT fb_status_t fb_batch_gemm_bf16(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:386:12: warning: 'fb_batch_gemm_fp32' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  386 | extern int fb_batch_gemm_fp32(int batch, int M, int N, int K, float alpha, const float **A, const float **B, float beta,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:47:24: note: previous declaration is here
+   47 | FBR_EXPORT fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:47:1: note: previous attribute is here
+   47 | FBR_EXPORT fb_status_t fb_batch_gemm_fp32(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:388:12: warning: 'fb_batch_gemm_int8' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  388 | extern int fb_batch_gemm_int8(int batch, int M, int N, int K, float alpha, const int8_t **A, const int8_t **B,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:53:24: note: previous declaration is here
+   53 | FBR_EXPORT fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:53:1: note: previous attribute is here
+   53 | FBR_EXPORT fb_status_t fb_batch_gemm_int8(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:390:12: warning: 'fb_batch_gemm_strided_bf16' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  390 | extern int fb_batch_gemm_strided_bf16(int batch, int M, int N, int K, float alpha, const void *A, int strideA,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:61:24: note: previous declaration is here
+   61 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:61:1: note: previous attribute is here
+   61 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_bf16(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:392:12: warning: 'fb_batch_gemm_strided_fp32' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  392 | extern int fb_batch_gemm_strided_fp32(int batch, int M, int N, int K, float alpha, const float *A, int strideA,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:57:24: note: previous declaration is here
+   57 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:57:1: note: previous attribute is here
+   57 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_fp32(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:394:12: warning: 'fb_batch_gemm_strided_int8' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  394 | extern int fb_batch_gemm_strided_int8(int batch, int M, int N, int K, float alpha, const int8_t *A, int strideA,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:65:24: note: previous declaration is here
+   65 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_lpgemm.h:65:1: note: previous attribute is here
+   65 | FBR_EXPORT fb_status_t fb_batch_gemm_strided_int8(int batch, int M, int N, int K,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:10:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\lpgemm/lpgemm_test_helpers.h:15:14: warning: unused function 'lpgemm_test_bf16_to_f32' [-Wunused-function]
+   15 | static float lpgemm_test_bf16_to_f32(uint16_t value) {
+      |              ^~~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\lpgemm/lpgemm_test_helpers.h:22:14: warning: unused function 'lpgemm_test_gelu' [-Wunused-function]
+   22 | static float lpgemm_test_gelu(float value) {
+      |              ^~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\lpgemm/lpgemm_test_helpers.h:26:14: warning: unused function 'lpgemm_test_sigmoid' [-Wunused-function]
+   26 | static float lpgemm_test_sigmoid(float value) {
+      |              ^~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\lpgemm/lpgemm_test_helpers.h:30:14: warning: unused function 'lpgemm_test_silu' [-Wunused-function]
+   30 | static float lpgemm_test_silu(float value) {
+      |              ^~~~~~~~~~~~~~~~
+12 warnings generated.
+[3/4] Linking C executable tests\test_missing_extensions.exe

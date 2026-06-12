@@ -1,34 +1,84 @@
 /* ZPTCON: Condition of positive definite tridiagonal matrix from PTTRF factors */
 #include <blas_reference.h>
-#include <math.h>
 #include <float.h>
+#include <math.h>
+#include <stdlib.h>
+
+static double fb_zptcon_inverse_one_norm(int n, const double *d, const double _Complex *e, double _Complex *scratch) {
+    double max_column_sum = 0.0;
+
+    for (int column = 0; column < n; ++column) {
+        double column_sum = 0.0;
+
+        for (int row = 0; row < n; ++row) {
+            scratch[row] = 0.0;
+        }
+        scratch[column] = 1.0;
+
+        for (int row = 1; row < n; ++row) {
+            scratch[row] -= e[row - 1] * scratch[row - 1];
+        }
+        for (int row = 0; row < n; ++row) {
+            scratch[row] /= d[row];
+        }
+        for (int row = n - 2; row >= 0; --row) {
+            scratch[row] -= conj(e[row]) * scratch[row + 1];
+        }
+
+        for (int row = 0; row < n; ++row) {
+            column_sum += cabs(scratch[row]);
+        }
+        if (column_sum > max_column_sum) {
+            max_column_sum = column_sum;
+        }
+    }
+
+    return max_column_sum;
+}
 
 LAPACK_KERNEL FBR_EXPORT void zptcon_(const int *n, const double *d, const double _Complex *e,
         const double *anorm, double *rcond, double *work, int *info) {
-    /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    double ainv_norm;
+    double _Complex *scratch;
+
+    if (!n) {
         if (info) *info = 0;
         return;
     }
 
     int nn = *n;
+
+    if (!info || !rcond || !anorm) {
+        return;
+    }
+
     *info = 0;
     *rcond = (double)0;
     if (nn < 0) { *info = -1; return; }
     if (nn == 0) { *rcond = (double)1; return; }
     if (*anorm == (double)0) return;
+    if (!d || (nn > 1 && !e))
+        return;
 
-    /* Compute 1-norm of inv(A) using the factored form.
-     * Since A = L*D*L^H (pivoted Cholesky-like), we estimate via back-substitution.
-     * Simple approach: norm of D^-1 * (I + ...) - use work array for accumulation. */
-    (void)e; (void)work;
-    double dmin = (double)DBL_MAX;
     for (int i = 0; i < nn; i++) {
-        if (d[i] <= (double)0) return;
-        if (d[i] < dmin) dmin = d[i];
+        if (d[i] <= (double)0)
+            return;
     }
-    if (dmin > (double)0) {
-        *rcond = (dmin / *anorm > (double)1) ? (double)1 : dmin / *anorm;
+
+    scratch = (double _Complex *)malloc((size_t)nn * sizeof(*scratch));
+    if (!scratch) {
+        return;
     }
+
+    ainv_norm = fb_zptcon_inverse_one_norm(nn, d, e, scratch);
+    free(scratch);
+
+    if (ainv_norm > 0.0) {
+        double estimate = 1.0 / ((*anorm) * ainv_norm);
+
+        *rcond = (estimate > 1.0) ? 1.0 : estimate;
+    }
+
+    (void)work;
 }
 

@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:05:50",
+  "results": [
+    {
+      "target": "test_pssygst_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssygst_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.045,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygst-slice-fixed\\test_pssygst_basic.log"
+    },
+    {
+      "target": "test_pdsygst_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsygst_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygst-slice-fixed\\test_pdsygst_basic.log"
+    },
+    {
+      "target": "test_pcsygst_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pcsygst_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygst-slice-fixed\\test_pcsygst_basic.log"
+    },
+    {
+      "target": "test_pzsygst_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pzsygst_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygst-slice-fixed\\test_pzsygst_basic.log"
+    }
+  ]
+}

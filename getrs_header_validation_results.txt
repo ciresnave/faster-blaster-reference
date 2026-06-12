@@ -1,0 +1,64 @@
+
+sgetrs_ basic
+  sgetrs_: invalid trans is rejected
+  sgetrs_: negative n is rejected
+  sgetrs_: negative nrhs is rejected
+  sgetrs_: invalid lda is rejected
+  sgetrs_: invalid ldb is rejected
+  sgetrs_: n=0 quick return preserves buffers
+  sgetrs_: solves AX=B from getrf factorization
+  sgetrs_: solves adjoint system from getrf factorization
+
+sgetrs_ Results:
+  Total:  18
+  Passed: 18
+  Failed: 0
+  Success Rate: 100.0%
+
+dgetrs_ basic
+  dgetrs_: invalid trans is rejected
+  dgetrs_: negative n is rejected
+  dgetrs_: negative nrhs is rejected
+  dgetrs_: invalid lda is rejected
+  dgetrs_: invalid ldb is rejected
+  dgetrs_: n=0 quick return preserves buffers
+  dgetrs_: solves AX=B from getrf factorization
+  dgetrs_: solves adjoint system from getrf factorization
+
+dgetrs_ Results:
+  Total:  18
+  Passed: 18
+  Failed: 0
+  Success Rate: 100.0%
+
+cgetrs_ basic
+  cgetrs_: invalid trans is rejected
+  cgetrs_: negative n is rejected
+  cgetrs_: negative nrhs is rejected
+  cgetrs_: invalid lda is rejected
+  cgetrs_: invalid ldb is rejected
+  cgetrs_: n=0 quick return preserves buffers
+  cgetrs_: solves AX=B from getrf factorization
+  cgetrs_: solves adjoint system from getrf factorization
+
+cgetrs_ Results:
+  Total:  23
+  Passed: 23
+  Failed: 0
+  Success Rate: 100.0%
+
+zgetrs_ basic
+  zgetrs_: invalid trans is rejected
+  zgetrs_: negative n is rejected
+  zgetrs_: negative nrhs is rejected
+  zgetrs_: invalid lda is rejected
+  zgetrs_: invalid ldb is rejected
+  zgetrs_: n=0 quick return preserves buffers
+  zgetrs_: solves AX=B from getrf factorization
+  zgetrs_: solves adjoint system from getrf factorization
+
+zgetrs_ Results:
+  Total:  23
+  Passed: 23
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,9 @@
+buildExitCode=0
+passed=6
+failed=0
+test_fb_normalize_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_normalize_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_normalize_basic.log
+test_fb_pca_fit_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_pca_fit_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_pca_fit_basic.log
+test_fb_pca_transform_basic exit=0 durationSeconds=0.029 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_pca_transform_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_pca_transform_basic.log
+test_fb_pca_fit_transform_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_pca_fit_transform_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_pca_fit_transform_basic.log
+test_fb_pca_inverse_transform_basic exit=0 durationSeconds=0.06 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_pca_inverse_transform_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_pca_inverse_transform_basic.log
+test_fb_pca_explained_variance_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_pca_explained_variance_basic.exe log=.\external-test-logs\run-pca-direct-slice-rerun2\test_fb_pca_explained_variance_basic.log

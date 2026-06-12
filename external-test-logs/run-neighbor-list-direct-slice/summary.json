@@ -1,0 +1,29 @@
+{
+  "buildExitCode": 0,
+  "passed": 3,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:50:41",
+  "results": [
+    {
+      "target": "test_fb_neighbor_list_allpairs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_neighbor_list_allpairs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-neighbor-list-direct-slice\\test_fb_neighbor_list_allpairs_basic.log"
+    },
+    {
+      "target": "test_fb_neighbor_list_celllist_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_neighbor_list_celllist_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-neighbor-list-direct-slice\\test_fb_neighbor_list_celllist_basic.log"
+    },
+    {
+      "target": "test_fb_neighbor_list_verlet_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_neighbor_list_verlet_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\run-neighbor-list-direct-slice\\test_fb_neighbor_list_verlet_basic.log"
+    }
+  ]
+}

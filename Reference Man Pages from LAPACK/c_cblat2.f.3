@@ -1,0 +1,108 @@
+.TH "CBLAS/testing/c_cblat2.f" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/testing/c_cblat2.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "program \fBcblat2\fP"
+.br
+.ti -1c
+.RI "subroutine \fBcchk1\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcchk2\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcchk3\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, xt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcchk4\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcchk5\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcchk6\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBcmvch\fP (trans, m, n, alpha, a, nmax, x, incx, beta, y, incy, yt, g, yy, eps, err, fatal, nout, mv)"
+.br
+.ti -1c
+.RI "logical function \fBlce\fP (ri, rj, lr)"
+.br
+.ti -1c
+.RI "logical function \fBlceres\fP (type, uplo, m, n, aa, as, lda)"
+.br
+.ti -1c
+.RI "complex function \fBcbeg\fP (reset)"
+.br
+.ti -1c
+.RI "real function \fBsdiff\fP (x, y)"
+.br
+.ti -1c
+.RI "subroutine \fBcmake\fP (type, uplo, diag, m, n, a, nmax, aa, lda, kl, ku, reset, transl)"
+.br
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "complex function cbeg (logical reset)"
+
+.PP
+Definition at line \fB2673\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "program cblat2"
+
+.PP
+Definition at line \fB1\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk1 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, complex, dimension( nalf ) alf, integer nbet, complex, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) y, complex, dimension( nmax*incmax ) yy, complex, dimension( nmax*incmax ) ys, complex, dimension( nmax ) yt, real, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB462\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk2 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, complex, dimension( nalf ) alf, integer nbet, complex, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) y, complex, dimension( nmax*incmax ) yy, complex, dimension( nmax*incmax ) ys, complex, dimension( nmax ) yt, real, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB817\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk3 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) xt, real, dimension( nmax ) g, complex, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1173\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk4 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) y, complex, dimension( nmax*incmax ) yy, complex, dimension( nmax*incmax ) ys, complex, dimension( nmax ) yt, real, dimension( nmax ) g, complex, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1554\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk5 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) y, complex, dimension( nmax*incmax ) yy, complex, dimension( nmax*incmax ) ys, complex, dimension( nmax ) yt, real, dimension( nmax ) g, complex, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1831\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cchk6 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex, dimension( nmax, nmax ) a, complex, dimension( nmax*nmax ) aa, complex, dimension( nmax*nmax ) as, complex, dimension( nmax ) x, complex, dimension( nmax*incmax ) xx, complex, dimension( nmax*incmax ) xs, complex, dimension( nmax ) y, complex, dimension( nmax*incmax ) yy, complex, dimension( nmax*incmax ) ys, complex, dimension( nmax ) yt, real, dimension( nmax ) g, complex, dimension( nmax, 2 ) z, integer iorder)"
+
+.PP
+Definition at line \fB2124\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cmake (character*2 type, character*1 uplo, character*1 diag, integer m, integer n, complex, dimension( nmax, * ) a, integer nmax, complex, dimension( * ) aa, integer lda, integer kl, integer ku, logical reset, complex transl)"
+
+.PP
+Definition at line \fB2741\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "subroutine cmvch (character*1 trans, integer m, integer n, complex alpha, complex, dimension( nmax, * ) a, integer nmax, complex, dimension( * ) x, integer incx, complex beta, complex, dimension( * ) y, integer incy, complex, dimension( * ) yt, real, dimension( * ) g, complex, dimension( * ) yy, real eps, real err, logical fatal, integer nout, logical mv)"
+
+.PP
+Definition at line \fB2451\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "logical function lce (complex, dimension( * ) ri, complex, dimension( * ) rj, integer lr)"
+
+.PP
+Definition at line \fB2583\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "logical function lceres (character*2 type, character*1 uplo, integer m, integer n, complex, dimension( lda, * ) aa, complex, dimension( lda, * ) as, integer lda)"
+
+.PP
+Definition at line \fB2613\fP of file \fBc_cblat2\&.f\fP\&.
+.SS "real function sdiff (real x, real y)"
+
+.PP
+Definition at line \fB2725\fP of file \fBc_cblat2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

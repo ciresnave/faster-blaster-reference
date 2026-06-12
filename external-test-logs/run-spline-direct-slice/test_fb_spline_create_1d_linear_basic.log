@@ -1,0 +1,10 @@
+
+fb_spline_create_1d_linear basic
+  fb_spline_create_1d_linear creates an evaluable linear spline
+  fb_spline_create_1d_linear rejects invalid arguments
+
+fb_spline_create_1d_linear basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

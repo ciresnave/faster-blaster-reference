@@ -1,0 +1,43 @@
+{
+  "buildExitCode": 0,
+  "passed": 5,
+  "failed": 0,
+  "generatedAt": "2026-05-15T12:35:10",
+  "results": [
+    {
+      "target": "test_fb_clamp_s_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_clamp_s_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-clamp-compress-copysign-fixed-2\\test_fb_clamp_s_basic.log"
+    },
+    {
+      "target": "test_fb_clamp_d_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_clamp_d_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.031,
+      "logFile": ".\\external-test-logs\\run-clamp-compress-copysign-fixed-2\\test_fb_clamp_d_basic.log"
+    },
+    {
+      "target": "test_fb_compress_s_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_compress_s_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.031,
+      "logFile": ".\\external-test-logs\\run-clamp-compress-copysign-fixed-2\\test_fb_compress_s_basic.log"
+    },
+    {
+      "target": "test_fb_compress_d_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_compress_d_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-clamp-compress-copysign-fixed-2\\test_fb_compress_d_basic.log"
+    },
+    {
+      "target": "test_fb_copysign_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_copysign_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-clamp-compress-copysign-fixed-2\\test_fb_copysign_basic.log"
+    }
+  ]
+}

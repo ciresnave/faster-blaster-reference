@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T09:53:37",
+  "results": [
+    {
+      "target": "test_psgeevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgeevx_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.068,
+      "logFile": ".\\external-test-logs\\run-scalapack-geevx-slice\\test_psgeevx_basic.log"
+    }
+  ]
+}

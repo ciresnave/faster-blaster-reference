@@ -1,82 +1,171 @@
-
-#include <stdio.h>
+#include "../test_common.h"
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
+typedef int integer;
 typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+typedef double doublereal;
 
-typedef float _Complex float_complex;
+typedef struct {
+    doublereal r;
+    doublereal i;
+} dcomplex_t;
 
-typedef double _Complex double_complex;
+typedef logical (*zgges_sel_t)(dcomplex_t *, dcomplex_t *);
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+extern void zgges_(char *jobvsl, char *jobvsr, char *sort, zgges_sel_t selctg, integer *n, dcomplex_t *a, integer *lda,
+                   dcomplex_t *b, integer *ldb, integer *sdim, dcomplex_t *alpha, dcomplex_t *beta, dcomplex_t *vsl,
+                   integer *ldvsl, dcomplex_t *vsr, integer *ldvsr, dcomplex_t *work, integer *lwork, doublereal *rwork,
+                   logical *bwork, integer *info);
 
-extern void zgges_(char *jobvsl, char *jobvsr, char *sort, logical 
-	(*selctg)(doublecomplex*,doublecomplex*), integer *n, doublecomplex *a,
-       	integer *lda, doublecomplex *b, 
-	integer *ldb, integer *sdim, doublecomplex *alpha, doublecomplex *
-	beta, doublecomplex *vsl, integer *ldvsl, doublecomplex *vsr, integer 
-	*ldvsr, doublecomplex *work, integer *lwork, doublereal *rwork, 
-	logical *bwork, integer *info);
+static logical fb_select_positive_ratio(dcomplex_t *alpha, dcomplex_t *beta) {
+    return fabs(beta->r) > 1.0E-12 && fabs(beta->i) <= 1.0E-12 && (alpha->r / beta->r) > 0.0;
+}
 
-int main() {
-    static char jobvsl[2001] = {0};
-    static char jobvsr[2001] = {0};
-    static char sort[2001] = {0};
-    void* selctg = NULL;
-    static integer n[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static integer sdim[2001] = {0};
-    static doublecomplex alpha[2001] = {0};
-    static doublecomplex beta[2001] = {0};
-    static doublecomplex vsl[2001] = {0};
-    static integer ldvsl[2001] = {0};
-    static doublecomplex vsr[2001] = {0};
-    static integer ldvsr[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static logical bwork[2001] = {0};
-    static integer info[2001] = {0};
-    zgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alpha, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, rwork, bwork, info);
-    printf("zgges passed\n");
-    return 0;
+static logical fb_select_negative_ratio(dcomplex_t *alpha, dcomplex_t *beta) {
+    return fabs(beta->r) > 1.0E-12 && fabs(beta->i) <= 1.0E-12 && (alpha->r / beta->r) < 0.0;
+}
+
+static void test_zgges_basic(void) {
+    TEST_SUITE("zgges_ basic");
+
+    TEST_CASE("Workspace query");
+    {
+        char jobvsl = 'N';
+        char jobvsr = 'N';
+        char sort = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = 0;
+        integer lwork = -1;
+        integer info = -1;
+        dcomplex_t a[1] = {{2.0, 0.0}};
+        dcomplex_t b[1] = {{1.0, 0.0}};
+        dcomplex_t alpha[1] = {{0.0, 0.0}};
+        dcomplex_t beta[1] = {{0.0, 0.0}};
+        dcomplex_t vsl[1] = {{0.0, 0.0}};
+        dcomplex_t vsr[1] = {{0.0, 0.0}};
+        dcomplex_t work[1] = {{0.0, 0.0}};
+        doublereal rwork[8] = {0.0};
+        logical bwork[1] = {0};
+
+        zgges_(&jobvsl, &jobvsr, &sort, NULL, &n, a, &lda, b, &ldb, &sdim, alpha, beta, vsl, &ldvsl, vsr, &ldvsr, work,
+               &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zgges_ workspace query succeeds");
+        ASSERT_TRUE(work[0].r >= 1.0, "zgges_ reports workspace");
+        ASSERT_EQ_DBL(work[0].i, 0.0, 1.0E-12, "zgges_ workspace query keeps imaginary part zero");
+    }
+
+    TEST_CASE("Sorting requires select callback");
+    {
+        char jobvsl = 'N';
+        char jobvsr = 'N';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = 0;
+        integer lwork = 8;
+        integer info = -1;
+        dcomplex_t a[1] = {{2.0, 0.0}};
+        dcomplex_t b[1] = {{1.0, 0.0}};
+        dcomplex_t alpha[1] = {{0.0, 0.0}};
+        dcomplex_t beta[1] = {{0.0, 0.0}};
+        dcomplex_t vsl[1] = {{0.0, 0.0}};
+        dcomplex_t vsr[1] = {{0.0, 0.0}};
+        dcomplex_t work[8] = {{0.0, 0.0}};
+        doublereal rwork[8] = {0.0};
+        logical bwork[1] = {0};
+
+        zgges_(&jobvsl, &jobvsr, &sort, NULL, &n, a, &lda, b, &ldb, &sdim, alpha, beta, vsl, &ldvsl, vsr, &ldvsr, work,
+               &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, -4, "zgges_ rejects sorting without a select callback");
+    }
+
+    TEST_CASE("1x1 generalized Schur fallback with selected ratio");
+    {
+        char jobvsl = 'V';
+        char jobvsr = 'V';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = -1;
+        integer lwork = 8;
+        integer info = -1;
+        dcomplex_t a[1] = {{6.0, 0.0}};
+        dcomplex_t b[1] = {{2.0, 0.0}};
+        dcomplex_t alpha[1] = {{0.0, 0.0}};
+        dcomplex_t beta[1] = {{0.0, 0.0}};
+        dcomplex_t vsl[1] = {{0.0, 0.0}};
+        dcomplex_t vsr[1] = {{0.0, 0.0}};
+        dcomplex_t work[8] = {{0.0, 0.0}};
+        doublereal rwork[8] = {0.0};
+        logical bwork[1] = {0};
+
+        zgges_(&jobvsl, &jobvsr, &sort, fb_select_positive_ratio, &n, a, &lda, b, &ldb, &sdim, alpha, beta, vsl, &ldvsl,
+               vsr, &ldvsr, work, &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zgges_ selected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 1, "zgges_ counts selected eigenvalues");
+        ASSERT_EQ_DBL(alpha[0].r, 6.0, 1.0E-12, "zgges_ returns alpha real part");
+        ASSERT_EQ_DBL(alpha[0].i, 0.0, 1.0E-12, "zgges_ returns alpha imaginary part");
+        ASSERT_EQ_DBL(beta[0].r, 2.0, 1.0E-12, "zgges_ returns beta real part");
+        ASSERT_EQ_DBL(beta[0].i, 0.0, 1.0E-12, "zgges_ returns beta imaginary part");
+        ASSERT_EQ_DBL(vsl[0].r, 1.0, 1.0E-12, "zgges_ returns left Schur vector real part");
+        ASSERT_EQ_DBL(vsl[0].i, 0.0, 1.0E-12, "zgges_ returns left Schur vector imaginary part");
+        ASSERT_EQ_DBL(vsr[0].r, 1.0, 1.0E-12, "zgges_ returns right Schur vector real part");
+        ASSERT_EQ_DBL(vsr[0].i, 0.0, 1.0E-12, "zgges_ returns right Schur vector imaginary part");
+        ASSERT_EQ_INT(bwork[0], 1, "zgges_ marks selected eigenvalue in bwork");
+    }
+
+    TEST_CASE("1x1 generalized Schur fallback with rejected ratio");
+    {
+        char jobvsl = 'V';
+        char jobvsr = 'V';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = -1;
+        integer lwork = 8;
+        integer info = -1;
+        dcomplex_t a[1] = {{6.0, 0.0}};
+        dcomplex_t b[1] = {{2.0, 0.0}};
+        dcomplex_t alpha[1] = {{0.0, 0.0}};
+        dcomplex_t beta[1] = {{0.0, 0.0}};
+        dcomplex_t vsl[1] = {{0.0, 0.0}};
+        dcomplex_t vsr[1] = {{0.0, 0.0}};
+        dcomplex_t work[8] = {{0.0, 0.0}};
+        doublereal rwork[8] = {0.0};
+        logical bwork[1] = {0};
+
+        zgges_(&jobvsl, &jobvsr, &sort, fb_select_negative_ratio, &n, a, &lda, b, &ldb, &sdim, alpha, beta, vsl, &ldvsl,
+               vsr, &ldvsr, work, &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zgges_ rejected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 0, "zgges_ reports no selected eigenvalues");
+        ASSERT_EQ_DBL(alpha[0].r, 6.0, 1.0E-12, "zgges_ preserves rejected alpha real part");
+        ASSERT_EQ_DBL(beta[0].r, 2.0, 1.0E-12, "zgges_ preserves rejected beta real part");
+        ASSERT_EQ_DBL(vsl[0].r, 1.0, 1.0E-12, "zgges_ keeps left Schur vector identity real part");
+        ASSERT_EQ_DBL(vsr[0].r, 1.0, 1.0E-12, "zgges_ keeps right Schur vector identity real part");
+        ASSERT_EQ_INT(bwork[0], 0, "zgges_ marks rejected eigenvalue in bwork");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgges_basic();
+    print_test_summary("zgges_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

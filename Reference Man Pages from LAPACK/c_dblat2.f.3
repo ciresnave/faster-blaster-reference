@@ -1,0 +1,108 @@
+.TH "CBLAS/testing/c_dblat2.f" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/testing/c_dblat2.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "program \fBdblat2\fP"
+.br
+.ti -1c
+.RI "subroutine \fBdchk1\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdchk2\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdchk3\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, xt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdchk4\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdchk5\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdchk6\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBdmake\fP (type, uplo, diag, m, n, a, nmax, aa, lda, kl, ku, reset, transl)"
+.br
+.ti -1c
+.RI "subroutine \fBdmvch\fP (trans, m, n, alpha, a, nmax, x, incx, beta, y, incy, yt, g, yy, eps, err, fatal, nout, mv)"
+.br
+.ti -1c
+.RI "logical function \fBlde\fP (ri, rj, lr)"
+.br
+.ti -1c
+.RI "logical function \fBlderes\fP (type, uplo, m, n, aa, as, lda)"
+.br
+.ti -1c
+.RI "double precision function \fBdbeg\fP (reset)"
+.br
+.ti -1c
+.RI "double precision function \fBddiff\fP (x, y)"
+.br
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "double precision function dbeg (logical reset)"
+
+.PP
+Definition at line \fB2846\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "program dblat2"
+
+.PP
+Definition at line \fB1\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk1 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, double precision, dimension( nalf ) alf, integer nbet, double precision, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) y, double precision, dimension( nmax*incmax ) yy, double precision, dimension( nmax*incmax ) ys, double precision, dimension( nmax ) yt, double precision, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB456\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk2 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, double precision, dimension( nalf ) alf, integer nbet, double precision, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) y, double precision, dimension( nmax*incmax ) yy, double precision, dimension( nmax*incmax ) ys, double precision, dimension( nmax ) yt, double precision, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB816\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk3 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) xt, double precision, dimension( nmax ) g, double precision, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1176\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk4 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, double precision, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) y, double precision, dimension( nmax*incmax ) yy, double precision, dimension( nmax*incmax ) ys, double precision, dimension( nmax ) yt, double precision, dimension( nmax ) g, double precision, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1563\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk5 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, double precision, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) y, double precision, dimension( nmax*incmax ) yy, double precision, dimension( nmax*incmax ) ys, double precision, dimension( nmax ) yt, double precision, dimension( nmax ) g, double precision, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1835\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dchk6 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, double precision, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, double precision, dimension( nmax, nmax ) a, double precision, dimension( nmax*nmax ) aa, double precision, dimension( nmax*nmax ) as, double precision, dimension( nmax ) x, double precision, dimension( nmax*incmax ) xx, double precision, dimension( nmax*incmax ) xs, double precision, dimension( nmax ) y, double precision, dimension( nmax*incmax ) yy, double precision, dimension( nmax*incmax ) ys, double precision, dimension( nmax ) yt, double precision, dimension( nmax ) g, double precision, dimension( nmax, 2 ) z, integer iorder)"
+
+.PP
+Definition at line \fB2131\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "double precision function ddiff (double precision x, double precision y)"
+
+.PP
+Definition at line \fB2892\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dmake (character*2 type, character*1 uplo, character*1 diag, integer m, integer n, double precision, dimension( nmax, * ) a, integer nmax, double precision, dimension( * ) aa, integer lda, integer kl, integer ku, logical reset, double precision transl)"
+
+.PP
+Definition at line \fB2463\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "subroutine dmvch (character*1 trans, integer m, integer n, double precision alpha, double precision, dimension( nmax, * ) a, integer nmax, double precision, dimension( * ) x, integer incx, double precision beta, double precision, dimension( * ) y, integer incy, double precision, dimension( * ) yt, double precision, dimension( * ) g, double precision, dimension( * ) yy, double precision eps, double precision err, logical fatal, integer nout, logical mv)"
+
+.PP
+Definition at line \fB2639\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "logical function lde (double precision, dimension( * ) ri, double precision, dimension( * ) rj, integer lr)"
+
+.PP
+Definition at line \fB2756\fP of file \fBc_dblat2\&.f\fP\&.
+.SS "logical function lderes (character*2 type, character*1 uplo, integer m, integer n, double precision, dimension( lda, * ) aa, double precision, dimension( lda, * ) as, integer lda)"
+
+.PP
+Definition at line \fB2786\fP of file \fBc_dblat2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

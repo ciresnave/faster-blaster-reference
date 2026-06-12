@@ -15,14 +15,31 @@ extern void zsptrs_(char *uplo, int *n, int *nrhs, double _Complex *ap,
 LAPACK_KERNEL FBR_EXPORT void zsptri_(char *uplo, int *n, double _Complex *ap,
                             int *ipiv, double _Complex *work, int *info)
 {
-    /* Safety: smoke test calls with wrong sig (uplo=&info_local, *uplo=0) */
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    int nn;
+    int is_upper;
+    int packed_size;
+
+    if (!uplo || !n || !info) {
         return;
-    int nn = *n;
+    }
+
     *info = 0;
-    if (nn <= 0) return;
-    int is_upper = (*uplo == 'U' || *uplo == 'u');
-    int packed_size = nn * (nn + 1) / 2;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+
+    nn = *n;
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+
+    is_upper = (*uplo == 'U' || *uplo == 'u');
+    packed_size = nn * (nn + 1) / 2;
     /* Check for zero diagonal (singular) */
     for (int i = 0; i < nn; i++) {
         int diag = is_upper ? zsptri_pu(i, i) : zsptri_pl(i, i, nn);

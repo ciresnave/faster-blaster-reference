@@ -3,8 +3,6 @@
  */
 #include "fb_sparse.h"
 #include "test_common.h"
-#include "complex_math_builtins.h"
-
 
 int main(void) {
     printf("=== fb_sparse SpMV tests ===\n");
@@ -26,14 +24,18 @@ int main(void) {
     ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "create_csr status");
     ASSERT_TRUE(mat != NULL, "mat non-NULL");
 
+    float alpha = 1.0f;
+    float beta = 0.0f;
     float x[3] = {1.0f, 2.0f, 3.0f};
     float y[3] = {0.0f, 0.0f, 0.0f};
 
-    st = fb_sparse_s_mv(mat, FB_SPARSE_NON_TRANSPOSE, 1.0f, x, 0.0f, y);
+    st = fb_sparse_spmv(mat, FB_SPARSE_NON_TRANSPOSE, &alpha, x, &beta, y);
     ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "spmv status");
     ASSERT_EQ_FLT(y[0], 7.0f, 1e-5f, "y[0]=7");
     ASSERT_EQ_FLT(y[1], 6.0f, 1e-5f, "y[1]=6");
     ASSERT_EQ_FLT(y[2], 19.0f, 1e-5f, "y[2]=19");
+    st = fb_sparse_spmv(mat, FB_SPARSE_NON_TRANSPOSE, &alpha, x, &beta, NULL);
+    ASSERT_EQ_INT((int)st, (int)FB_STATUS_INVALID_ARG, "spmv null y rejected");
 
     fb_sparse_destroy(mat);
 

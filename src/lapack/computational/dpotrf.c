@@ -2,13 +2,33 @@
 
 LAPACK_KERNEL FBR_EXPORT void dpotrf_(char *uplo, int *n, double *A, int *lda,
              int *info) {
+    if (!n || !lda || !info) {
+        if (info) {
+            *info = 0;
+        }
+        return;
+    }
+
   int i, j, k;
   double ajj, inv_diag, aij;
-  int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
 
   *info = 0;
-  if (*n <= 0)
-    return;
+  if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+      *info = -1;
+      return;
+  }
+  if (*n < 0) {
+      *info = -2;
+      return;
+  }
+  if (*lda < ((*n > 1) ? *n : 1)) {
+      *info = -4;
+      return;
+  }
+  if (*n == 0 || !A)
+      return;
+
+  int is_lower = (*uplo == 'L' || *uplo == 'l');
 
   if (is_lower) {
     /* Cholesky factorization of lower triangular */

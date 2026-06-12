@@ -100,8 +100,8 @@ static void clascl_apply(char type, int kl, int m, int n, float scale, float _Co
     }
 }
 
-LAPACK_AUX FBR_EXPORT void clascl_(char *type, int *kl, int *ku, float *cfrom, float *cto, int *m, int *n,
-                                   float _Complex *a, int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void clascl_(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
+                                   const int *m, const int *n, float _Complex *a, const int *lda, int *info) {
     char matrix_type = clascl_upper(type[0]);
     int kl_value = *kl;
     int ku_value = *ku;

@@ -1,0 +1,10 @@
+
+fb_dnn_multi_head_attention basic
+  fb_dnn_multi_head_attention reduces to the input value for a single-token single-head case
+  fb_dnn_multi_head_attention rejects invalid arguments
+
+fb_dnn_multi_head_attention basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

@@ -7,15 +7,16 @@ extern void slasq_(int *n, int *info);
 
 static void test_slasq_basic(void) {
     TEST_SUITE("slasq_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("current implementation is a no-op for caller-owned state");
     {
-    int _p_n = 0;
-    int _p_info = 0;
-        slasq_(
-        &_p_n,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slasq_ smoke test");
+        int n = -7;
+        int info = 42;
+
+        slasq_(&n, &info);
+
+        ASSERT_EQ_INT(-7, n, "slasq_ leaves n unchanged");
+        ASSERT_EQ_INT(42, info, "slasq_ leaves info unchanged");
     }
 }
 

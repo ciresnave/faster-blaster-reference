@@ -58,6 +58,48 @@ typedef blasint logical;
 typedef char logical1;
 typedef char integer1;
 
+static inline complex claesy_make_complex(real real_part, real imag_part) {
+    complex value = {real_part, imag_part};
+    return value;
+}
+
+static inline complex claesy_add(complex lhs, complex rhs) {
+    return claesy_make_complex(lhs.r + rhs.r, lhs.i + rhs.i);
+}
+
+static inline complex claesy_sub(complex lhs, complex rhs) {
+    return claesy_make_complex(lhs.r - rhs.r, lhs.i - rhs.i);
+}
+
+static inline complex claesy_scale(complex value, real scale) {
+    return claesy_make_complex(value.r * scale, value.i * scale);
+}
+
+static inline complex claesy_mul(complex lhs, complex rhs) {
+    return claesy_make_complex(lhs.r * rhs.r - lhs.i * rhs.i, lhs.r * rhs.i + lhs.i * rhs.r);
+}
+
+static inline complex claesy_div(complex lhs, complex rhs) {
+    real denom = rhs.r * rhs.r + rhs.i * rhs.i;
+    return claesy_make_complex((lhs.r * rhs.r + lhs.i * rhs.i) / denom, (lhs.i * rhs.r - lhs.r * rhs.i) / denom);
+}
+
+static inline real claesy_abs_value(complex value) {
+    return hypotf(value.r, value.i);
+}
+
+static inline complex claesy_sqrt_value(complex value) {
+    real magnitude = hypotf(value.r, value.i);
+    real sqrt_real = sqrtf(fmaxf((magnitude + value.r) * .5f, 0.f));
+    real sqrt_imag = sqrtf(fmaxf((magnitude - value.r) * .5f, 0.f));
+
+    if (value.i < 0.f) {
+        sqrt_imag = -sqrt_imag;
+    }
+
+    return claesy_make_complex(sqrt_real, sqrt_imag);
+}
+
 #define TRUE_ (1)
 #define FALSE_ (0)
 
@@ -383,13 +425,21 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -414,13 +464,21 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -445,13 +503,21 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -476,13 +542,21 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -505,12 +579,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
    You must link the resulting object file with the libraries:
 	-lf2c -lm   (in that order)
 */
-
-
-/* Table of constant values */
-
-static complex c_b1 = {1.f,0.f};
-static integer c__2 = 2;
 
 /* > \brief \b CLAESY computes the eigenvalues and eigenvectors of a 2-by-2 complex symmetric matrix. */
 
@@ -631,126 +699,83 @@ f"> */
 FBR_EXPORT void claesy_(complex *a, complex *b, complex *c__, complex *
 	rt1, complex *rt2, complex *evscal, complex *cs1, complex *sn1)
 {
-    /* System generated locals */
-    real r__1, r__2;
-    complex q__1, q__2, q__3, q__4, q__5, q__6, q__7;
+    complex a_val = *a;
+    complex b_val = *b;
+    complex c_val = *c__;
+    complex rt1_val;
+    complex rt2_val;
+    complex s_val;
+    complex t_val;
+    complex sn1_val;
+    complex evscal_val;
+    complex one = claesy_make_complex(1.f, 0.f);
+    complex zero = claesy_make_complex(0.f, 0.f);
+    real scale;
+    real tabs;
+    real evnorm;
 
-    /* Local variables */
-    real babs, tabs;
-    complex s, t;
-    real z__, evnorm;
-    complex tmp;
-
-
-/*  -- LAPACK auxiliary routine (version 3.7.0) -- */
-/*  -- LAPACK is a software package provided by Univ. of Tennessee,    -- */
-/*  -- Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..-- */
-/*     December 2016 */
-
-
-/* ===================================================================== */
-
-
-/*     Special case:  The matrix is actually diagonal. */
-/*     To avoid divide by zero later, we treat this case separately. */
-
-    if (c_abs(b) == 0.f) {
-	rt1->r = a->r, rt1->i = a->i;
-	rt2->r = c__->r, rt2->i = c__->i;
-	if (c_abs(rt1) < c_abs(rt2)) {
-	    tmp.r = rt1->r, tmp.i = rt1->i;
-	    rt1->r = rt2->r, rt1->i = rt2->i;
-	    rt2->r = tmp.r, rt2->i = tmp.i;
-	    cs1->r = 0.f, cs1->i = 0.f;
-	    sn1->r = 1.f, sn1->i = 0.f;
-	} else {
-	    cs1->r = 1.f, cs1->i = 0.f;
-	    sn1->r = 0.f, sn1->i = 0.f;
-	}
-    } else {
-
-/*        Compute the eigenvalues and eigenvectors. */
-/*        The characteristic equation is */
-/*           lambda **2 - (A+C) lambda + (A*C - B*B) */
-/*        and we solve it using the quadratic formula. */
-
-	q__2.r = a->r + c__->r, q__2.i = a->i + c__->i;
-	q__1.r = q__2.r * .5f, q__1.i = q__2.i * .5f;
-	s.r = q__1.r, s.i = q__1.i;
-	q__2.r = a->r - c__->r, q__2.i = a->i - c__->i;
-	q__1.r = q__2.r * .5f, q__1.i = q__2.i * .5f;
-	t.r = q__1.r, t.i = q__1.i;
-
-/*        Take the square root carefully to avoid over/under flow. */
-
-	babs = c_abs(b);
-	tabs = c_abs(&t);
-	z__ = f2cmax(babs,tabs);
-	if (z__ > 0.f) {
-	    q__5.r = t.r / z__, q__5.i = t.i / z__;
-	    pow_ci(&q__4, &q__5, &c__2);
-	    q__7.r = b->r / z__, q__7.i = b->i / z__;
-	    pow_ci(&q__6, &q__7, &c__2);
-	    q__3.r = q__4.r + q__6.r, q__3.i = q__4.i + q__6.i;
-	    c_sqrt(&q__2, &q__3);
-	    q__1.r = z__ * q__2.r, q__1.i = z__ * q__2.i;
-	    t.r = q__1.r, t.i = q__1.i;
-	}
-
-/*        Compute the two eigenvalues.  RT1 and RT2 are exchanged */
-/*        if necessary so that RT1 will have the greater magnitude. */
-
-	q__1.r = s.r + t.r, q__1.i = s.i + t.i;
-	rt1->r = q__1.r, rt1->i = q__1.i;
-	q__1.r = s.r - t.r, q__1.i = s.i - t.i;
-	rt2->r = q__1.r, rt2->i = q__1.i;
-	if (c_abs(rt1) < c_abs(rt2)) {
-	    tmp.r = rt1->r, tmp.i = rt1->i;
-	    rt1->r = rt2->r, rt1->i = rt2->i;
-	    rt2->r = tmp.r, rt2->i = tmp.i;
-	}
-
-/*        Choose CS1 = 1 and SN1 to satisfy the first equation, then */
-/*        scale the components of this eigenvector so that the matrix */
-/*        of eigenvectors X satisfies  X * X**T = I .  (No scaling is */
-/*        done if the norm of the eigenvalue matrix is less than THRESH.) */
-
-	q__2.r = rt1->r - a->r, q__2.i = rt1->i - a->i;
-	c_div(&q__1, &q__2, b);
-	sn1->r = q__1.r, sn1->i = q__1.i;
-	tabs = c_abs(sn1);
-	if (tabs > 1.f) {
-/* Computing 2nd power */
-	    r__2 = 1.f / tabs;
-	    r__1 = r__2 * r__2;
-	    q__5.r = sn1->r / tabs, q__5.i = sn1->i / tabs;
-	    pow_ci(&q__4, &q__5, &c__2);
-	    q__3.r = r__1 + q__4.r, q__3.i = q__4.i;
-	    c_sqrt(&q__2, &q__3);
-	    q__1.r = tabs * q__2.r, q__1.i = tabs * q__2.i;
-	    t.r = q__1.r, t.i = q__1.i;
-	} else {
-	    q__3.r = sn1->r * sn1->r - sn1->i * sn1->i, q__3.i = sn1->r * 
-		    sn1->i + sn1->i * sn1->r;
-	    q__2.r = q__3.r + 1.f, q__2.i = q__3.i + 0.f;
-	    c_sqrt(&q__1, &q__2);
-	    t.r = q__1.r, t.i = q__1.i;
-	}
-	evnorm = c_abs(&t);
-	if (evnorm >= .1f) {
-	    c_div(&q__1, &c_b1, &t);
-	    evscal->r = q__1.r, evscal->i = q__1.i;
-	    cs1->r = evscal->r, cs1->i = evscal->i;
-	    q__1.r = sn1->r * evscal->r - sn1->i * evscal->i, q__1.i = sn1->r 
-		    * evscal->i + sn1->i * evscal->r;
-	    sn1->r = q__1.r, sn1->i = q__1.i;
-	} else {
-	    evscal->r = 0.f, evscal->i = 0.f;
-	}
+    if (claesy_abs_value(b_val) == 0.f) {
+        rt1_val = a_val;
+        rt2_val = c_val;
+        if (claesy_abs_value(rt1_val) < claesy_abs_value(rt2_val)) {
+            complex tmp = rt1_val;
+            rt1_val = rt2_val;
+            rt2_val = tmp;
+            *cs1 = zero;
+            *sn1 = one;
+        } else {
+            *cs1 = one;
+            *sn1 = zero;
+        }
+        *rt1 = rt1_val;
+        *rt2 = rt2_val;
+        *evscal = one;
+        return;
     }
-    return;
 
-/*     End of CLAESY */
+    s_val = claesy_scale(claesy_add(a_val, c_val), .5f);
+    t_val = claesy_scale(claesy_sub(a_val, c_val), .5f);
+    scale = fmaxf(claesy_abs_value(b_val), claesy_abs_value(t_val));
+    if (scale > 0.f) {
+        complex scaled_t = claesy_scale(t_val, 1.f / scale);
+        complex scaled_b = claesy_scale(b_val, 1.f / scale);
+        t_val = claesy_scale(
+            claesy_sqrt_value(claesy_add(claesy_mul(scaled_t, scaled_t), claesy_mul(scaled_b, scaled_b))), scale);
+    }
 
+    rt1_val = claesy_add(s_val, t_val);
+    rt2_val = claesy_sub(s_val, t_val);
+    if (claesy_abs_value(rt1_val) < claesy_abs_value(rt2_val)) {
+        complex tmp = rt1_val;
+        rt1_val = rt2_val;
+        rt2_val = tmp;
+    }
+
+    sn1_val = claesy_div(claesy_sub(rt1_val, a_val), b_val);
+    tabs = claesy_abs_value(sn1_val);
+    if (tabs > 1.f) {
+        real inv_tabs = 1.f / tabs;
+        complex scaled_sn1 = claesy_scale(sn1_val, inv_tabs);
+        t_val = claesy_scale(claesy_sqrt_value(claesy_add(claesy_make_complex(inv_tabs * inv_tabs, 0.f),
+                                                          claesy_mul(scaled_sn1, scaled_sn1))),
+                             tabs);
+    } else {
+        t_val = claesy_sqrt_value(claesy_add(one, claesy_mul(sn1_val, sn1_val)));
+    }
+
+    evnorm = claesy_abs_value(t_val);
+    if (evnorm >= .1f) {
+        evscal_val = claesy_div(one, t_val);
+        *evscal = evscal_val;
+        *cs1 = evscal_val;
+        *sn1 = claesy_mul(sn1_val, evscal_val);
+    } else {
+        *evscal = zero;
+        *cs1 = zero;
+        *sn1 = zero;
+    }
+
+    *rt1 = rt1_val;
+    *rt2 = rt2_val;
 } /* claesy_ */
 

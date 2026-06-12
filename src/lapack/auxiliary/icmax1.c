@@ -1,20 +1,34 @@
-/* icmax1 - Index of max complex value (stub) */
+/* icmax1 - Index of first maximum complex magnitude. */
+#include <stdint.h>
+
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT int icmax1_(int *n, float _Complex *cx, int *incx) {
-    int nn = n ? *n : 0;
-    int inc = incx ? *incx : 1;
-    int maxidx = 1;
-    float maxval = 0.0f;
-    for (int i = 0; i < nn; i++) {
-        float re = __real__(cx[i * inc]);
-        float im = __imag__(cx[i * inc]);
-        float val = fabsf(re) + fabsf(im);
-        if (val > maxval) {
-            maxval = val;
-            maxidx = i + 1;
-        }
+    int count = (n != NULL) ? *n : 0;
+    int stride = (incx != NULL) ? *incx : 1;
+    int index;
+    int max_index = 1;
+    float max_value;
+
+    if (count < 1 || stride <= 0 || cx == NULL) {
+        return 0;
     }
-    return maxidx;
+
+    max_value = cabsf(cx[0]);
+    if (count == 1) {
+        return 1;
+    }
+
+    index = stride;
+    for (int i = 2; i <= count; ++i) {
+        float value = cabsf(cx[index]);
+        if (value > max_value) {
+            max_value = value;
+            max_index = i;
+        }
+        index += stride;
+    }
+
+    return max_index;
 }
 

@@ -1,0 +1,15 @@
+[1/5] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/5] Building C object tests/CMakeFiles/test_fb_prim_reduce_by_key_basic.dir/parallel/test_fb_prim_reduce_by_key_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_reduce_by_key_basic.c:33:2: warning: no newline at end of file [-Wnewline-eof]
+   33 | }
+      |  ^
+1 warning generated.
+[3/5] Building C object tests/CMakeFiles/test_fb_prim_scan_by_key_basic.dir/parallel/test_fb_prim_scan_by_key_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_scan_by_key_basic.c:28:2: warning: no newline at end of file [-Wnewline-eof]
+   28 | }
+      |  ^
+1 warning generated.
+[4/5] Linking C executable tests\test_fb_prim_reduce_by_key_basic.exe
+[5/5] Linking C executable tests\test_fb_prim_scan_by_key_basic.exe

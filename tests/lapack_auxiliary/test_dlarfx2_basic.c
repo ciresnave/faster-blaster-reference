@@ -1,9 +1,8 @@
 /* Test for dlarfx2_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-extern void dlarfx2_(char *side, int *m, int *n, double *v, double *tau, double *c, int *ldc, double *work);
 
 static void test_dlarfx2_basic(void) {
     TEST_SUITE("dlarfx2_ basic");

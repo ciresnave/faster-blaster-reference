@@ -157,6 +157,33 @@ static void test_strsv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_strsv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_strsv: zero-dimension quick return leaves x unchanged");
+    {
+        float a[1] = {INFINITY};
+        float x[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+        float original[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_float_array_ieee(x, original, 3, 0.0F), "zero-dimension x");
+    }
+}
+
+static void test_strsv_offset_storage_window_reconstructs_rhs(void) {
+    TEST_CASE("cblas_strsv: offset storage window with stride two reconstructs rhs");
+    {
+        float a[9] = {2.5F, 0.0F, 0.0F, -1.0F, 3.0F, 0.0F, 0.5F, 1.25F, 4.0F};
+        float rhs_storage[7] = {-9.0F, 1.0F, 8.0F, 2.5F, 7.0F, -0.75F, 6.0F};
+        float reconstructed[3];
+
+        cblas_strsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a, 3, &rhs_storage[1], 2);
+        apply_trsv_operator_f('U', 'T', 'N', 3, a, 3, &rhs_storage[1], 2, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float[]){1.0F, 2.5F, -0.75F}, 3, 1.0e-5F, "offset reconstruct");
+        ASSERT_EQ_FLT(rhs_storage[0], -9.0F, 1.0e-6F, "offset guard before");
+        ASSERT_EQ_FLT(rhs_storage[6], 6.0F, 1.0e-6F, "offset guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_strsv_upper_unit_diagonal_ignores_stored_diagonal();
@@ -164,6 +191,8 @@ int main(void) {
     test_strsv_upper_transpose_matches_expected();
     test_strsv_lower_negative_stride();
     test_strsv_row_major_flips_uplo_and_transpose();
+    test_strsv_zero_dimension_quick_return_leaves_x_unchanged();
+    test_strsv_offset_storage_window_reconstructs_rhs();
     print_test_summary("strsv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

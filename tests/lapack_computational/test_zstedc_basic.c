@@ -1,10 +1,8 @@
 /* Tests for zstedc_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <stdio.h>
-
-extern void zstedc_(char *compz, int *n, double *d, double *e, double _Complex *z, int *ldz, double _Complex *work,
-                    int *lwork, double *rwork, int *lrwork, int *iwork, int *liwork, int *info);
 
 static void assert_complex_column_normalized(const double _Complex *z, int n, int ldz, int column, const char *label) {
     double norm_sq = 0.0;

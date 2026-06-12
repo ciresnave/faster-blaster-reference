@@ -19,6 +19,10 @@ static void assert_complex_close_f(float_complex actual, float_complex expected,
     ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), tol, imag_label);
 }
 
+static void assert_complex_ieee_equal_f(float_complex actual, float_complex expected, const char *label) {
+    ASSERT_TRUE(ieee_equal_complex_float(actual, expected, 0.0F), label);
+}
+
 static void assert_vector_close_f(const float_complex *actual, const float_complex *expected, int n, int inc, float tol,
                                   const char *label_prefix) {
     int index = (inc > 0) ? 0 : (1 - n) * inc;
@@ -240,12 +244,62 @@ static void test_cgemv_row_major_conj_trans(void) {
     }
 }
 
+static void test_cgemv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_cgemv: zero dimension quick return leaves y unchanged");
+    {
+        float_complex alpha = fc(1.5F, -0.75F);
+        float_complex beta = fc(-0.5F, 0.25F);
+        float_complex a[1] = {fc(INFINITY, NAN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_cgemv(CBLAS_COL_MAJOR, CBLAS_NO_TRANS, 0, 2, alpha, a, 1, x, 1, beta, y, 1);
+        assert_complex_ieee_equal_f(y[0], fc(NAN, -0.0F), "zero-dimension y[0]");
+        assert_complex_ieee_equal_f(y[1], fc(INFINITY, -INFINITY), "zero-dimension y[1]");
+        assert_complex_ieee_equal_f(y[2], fc(FLT_TRUE_MIN, -FLT_TRUE_MIN), "zero-dimension y[2]");
+    }
+}
+
+static void test_cgemv_offset_storage_window_matches_expected(void) {
+    TEST_CASE("cblas_cgemv: offset storage windows with stride two match expected result");
+    {
+        int m = 2;
+        int n = 3;
+        int lda = 2;
+        int incx = 2;
+        int incy = 2;
+        float_complex alpha = fc(-0.75F, 1.25F);
+        float_complex beta = fc(0.5F, -0.25F);
+        float_complex a[6] = {fc(2.0F, -1.0F), fc(1.0F, 3.0F),  fc(-4.0F, 0.5F),
+                              fc(2.5F, -2.0F), fc(0.25F, 1.5F), fc(-3.0F, -0.5F)};
+        float_complex x_storage[7] = {fc(-9.0F, 1.0F), fc(1.0F, 2.0F),  fc(8.0F, -3.0F), fc(-2.0F, 0.75F),
+                                      fc(7.0F, 4.0F),  fc(0.5F, -1.5F), fc(6.0F, 6.0F)};
+        float_complex y_storage[7] = {fc(-7.0F, 2.0F), fc(0.5F, 0.25F), fc(5.0F, -4.0F), fc(-1.0F, 1.5F),
+                                      fc(4.0F, 3.0F),  fc(2.0F, -0.5F), fc(3.5F, -2.5F)};
+        float_complex expected_storage[7];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_gemv_expected_f('C', m, n, alpha, a, lda, &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_cgemv(CBLAS_COL_MAJOR, CBLAS_CONJ_TRANS, m, n, alpha, a, lda, &x_storage[1], incx, beta, &y_storage[1],
+                    incy);
+
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], 3, incy, 1.0e-5F, "offset window");
+        assert_complex_close_f(y_storage[0], fc(-7.0F, 2.0F), 1.0e-5F, "y guard before");
+        assert_complex_close_f(y_storage[6], fc(3.5F, -2.5F), 1.0e-5F, "y guard after");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-5F, "x guard before");
+        assert_complex_close_f(x_storage[6], fc(6.0F, 6.0F), 1.0e-5F, "x guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_cgemv_no_transpose_with_beta();
     test_cgemv_conj_trans_negative_strides();
     test_cgemv_zero_alpha_scales_y_only();
     test_cgemv_row_major_conj_trans();
+    test_cgemv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_cgemv_offset_storage_window_matches_expected();
     print_test_summary("cgemv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

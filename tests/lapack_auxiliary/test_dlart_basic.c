@@ -1,29 +1,42 @@
-/* Test for dlart_ - smoke test */
+/* Tests for dlart_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dlart_(int *m, int *n, double *c, double *s, double *a, int *lda);
 
 static void test_dlart_basic(void) {
     TEST_SUITE("dlart_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rotates the first active column against column n");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_c[4] = {0.0};
-    static double _buf_s[4] = {0.0};
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-        dlart_(
-        &_p_m,
-        &_p_n,
-        _buf_c,
-        _buf_s,
-        _buf_a,
-        &_p_lda
-    );
-        ASSERT_TRUE(1, "dlart_ smoke test");
+        int m = 2;
+        int n = 1;
+        int lda = 2;
+        double c = 0.0;
+        double s = 1.0;
+        double a[4] = {1.0, 2.0, 3.0, 4.0};
+
+        dlart_(&m, &n, &c, &s, a, &lda);
+
+        ASSERT_EQ_DBL(a[0], 3.0, 0.0, "dlart rotated col0 row0");
+        ASSERT_EQ_DBL(a[1], 4.0, 0.0, "dlart rotated col0 row1");
+        ASSERT_EQ_DBL(a[2], -1.0, 0.0, "dlart rotated partner col row0");
+        ASSERT_EQ_DBL(a[3], -2.0, 0.0, "dlart rotated partner col row1");
+    }
+
+    TEST_CASE("Nonpositive dimensions leave the matrix unchanged");
+    {
+        int m = 0;
+        int n = 1;
+        int lda = 1;
+        double c = 0.6;
+        double s = 0.8;
+        double a[2] = {5.0, 6.0};
+
+        dlart_(&m, &n, &c, &s, a, &lda);
+
+        ASSERT_EQ_DBL(a[0], 5.0, 0.0, "dlart quick return a0");
+        ASSERT_EQ_DBL(a[1], 6.0, 0.0, "dlart quick return a1");
     }
 }
 

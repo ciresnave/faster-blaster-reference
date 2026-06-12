@@ -1,71 +1,19 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#define GELSY_LABEL "dgelsy"
+#define GELSY_TYPE double
+#define GELSY_REAL_TYPE double
+#define GELSY_CALL dgelsy_
+#define GELSY_VALUE(real_part, imag_part) ((double)(real_part))
+#define GELSY_QUERY_VALUE(buffer) ((buffer)[0])
+#define GELSY_ASSERT_VALUE_EQ(actual, expected, tolerance)                                                             \
+    ASSERT_EQ_DBL((actual), (expected), (tolerance), GELSY_LABEL " value mismatch")
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#include "gelsy_real_test_template.h"
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dgelsy_(integer *m, integer *n, integer *nrhs, 
-	doublereal *a, integer *lda, doublereal *b, integer *ldb, integer *
-	jpvt, doublereal *rcond, integer *rank, doublereal *work, integer *
-	lwork, integer *info);
-
-int main() {
-    static integer m[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublereal a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublereal b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static integer jpvt[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static integer rank[2001] = {0};
-    static doublereal work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static integer info[2001] = {0};
-    dgelsy_(m, n, nrhs, a, lda, b, ldb, jpvt, rcond, rank, work, lwork, info);
-    printf("dgelsy passed\n");
-    return 0;
+int main(void) {
+    GELSY_RUN_REAL_TESTS();
+    print_test_summary("dgelsy");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

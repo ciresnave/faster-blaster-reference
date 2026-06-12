@@ -1,0 +1,273 @@
+[0/2] Re-checking globbed directories...
+[1/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahd.c.obj
+[2/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlacul.c.obj
+[3/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahq.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahq.c:3:76: warning: unused parameter 'work' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahq_(int *n, double *tau, double *cs, double *work,
+      |                                                                            ^
+1 warning generated.
+[4/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlacsf.c.obj
+[5/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagge.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagge.c:3:57: warning: unused parameter 'kl' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
+      |                                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagge.c:3:66: warning: unused parameter 'ku' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
+      |                                                                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagge.c:3:78: warning: unused parameter 'd' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlagge_(int *m, int *n, int *kl, int *ku, double *d,
+      |                                                                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagge.c:4:54: warning: unused parameter 'iseed' [-Wunused-parameter]
+    4 |                            double *a, int *lda, int *iseed, double *work,
+      |                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagge.c:4:69: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                            double *a, int *lda, int *iseed, double *work,
+      |                                                                     ^
+5 warnings generated.
+[6/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaesy.c.obj
+[7/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahp.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahp.c:5:19: warning: unused variable 'lda_val' [-Wunused-variable]
+    5 |   int n_val = *n, lda_val = *lda, ldy_val = *ldy;
+      |                   ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahp.c:5:35: warning: unused variable 'ldy_val' [-Wunused-variable]
+    5 |   int n_val = *n, lda_val = *lda, ldy_val = *ldy;
+      |                                   ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahp.c:3:59: warning: unused parameter 'a' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
+      |                                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahp.c:3:80: warning: unused parameter 'tau' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahp_(int *n, int *k, double *a, int *lda, double *tau,
+      |                                                                                ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahp.c:4:35: warning: unused parameter 'y' [-Wunused-parameter]
+    4 |                           double *y, int *ldy, int *info) {
+      |                                   ^
+5 warnings generated.
+[8/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagsy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagsy.c:4:33: warning: unused parameter 'iseed' [-Wunused-parameter]
+    4 |                            int *iseed, double *work, int *info) {
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlagsy.c:4:48: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                            int *iseed, double *work, int *info) {
+      |                                                ^
+2 warnings generated.
+[9/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaic1.c.obj
+[10/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahy.c:3:51: warning: unused parameter 'tau' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
+      |                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahy.c:3:64: warning: unused parameter 'c' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
+      |                                                                ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahy.c:3:75: warning: unused parameter 'x' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahy_(int *n, double *tau, double *c, double *x, int *ldx,
+      |                                                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahy.c:4:35: warning: unused parameter 'h' [-Wunused-parameter]
+    4 |                           double *h, int *ldh, int *info) {
+      |                                   ^
+4 warnings generated.
+[11/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaebz.c.obj
+[12/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahv.c.obj
+[13/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlactx.c.obj
+[14/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/csysvx.c.obj
+FAILED: [code=1] CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/csysvx.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\lib\clang\19/include -MD -MT CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/csysvx.c.obj -MF CMakeFiles\faster_blaster_reference.dir\src\lapack\auxiliary\csysvx.c.obj.d -o CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/csysvx.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/csysvx.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/csysvx.c:6:13: error: conflicting types for 'csytrf_'
+    6 | extern void csytrf_(const char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *lwork,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:407:6: note: previous declaration is here
+  407 | void csytrf_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *lwork, int *info);
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/csysvx.c:8:13: error: conflicting types for 'csytrs_'
+    8 | extern void csytrs_(const char *uplo, int *n, int *nrhs, const float _Complex *a, int *lda, const int *ipiv,
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:409:6: note: previous declaration is here
+  409 | void csytrs_(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv, float _Complex *b, int *ldb,
+      |      ^
+2 errors generated.
+[15/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahz.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahz.c:3:51: warning: unused parameter 'a' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
+      |                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahz.c:3:72: warning: unused parameter 'h' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahz_(int *n, double *a, int *lda, double *h, int *ldh,
+      |                                                                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahz.c:4:35: warning: unused parameter 'tau' [-Wunused-parameter]
+    4 |                           double *tau, double *c, int *ldc, int *info) {
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahz.c:4:48: warning: unused parameter 'c' [-Wunused-parameter]
+    4 |                           double *tau, double *c, int *ldc, int *info) {
+      |                                                ^
+4 warnings generated.
+[16/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlafex.c.obj
+[17/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlag2s.c.obj
+[18/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagtm.c.obj
+[19/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlae2.c.obj
+[20/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dladiv.c.obj
+[21/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaev2.c.obj
+[22/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:5:33: warning: unused variable 'lda_val' [-Wunused-variable]
+    5 |   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
+      |                                 ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:5:49: warning: unused variable 'ldt_val' [-Wunused-variable]
+    5 |   int n_val = *n, nb_val = *nb, lda_val = *lda, ldt_val = *ldt;
+      |                                                 ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:3:60: warning: unused parameter 'a' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
+      |                                                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:3:81: warning: unused parameter 'tau' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahb_(int *n, int *nb, double *a, int *lda, double *tau,
+      |                                                                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:4:35: warning: unused parameter 't' [-Wunused-parameter]
+    4 |                           double *t, int *ldt, double *work, int *info) {
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahb.c:4:56: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                           double *t, int *ldt, double *work, int *info) {
+      |                                                        ^
+6 warnings generated.
+[23/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahr.c.obj
+[24/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagtf.c.obj
+[25/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaexc.c.obj
+[26/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlakf2.c.obj
+[27/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlags2.c.obj
+[28/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlakn.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakn.c:3:73: warning: unused parameter 'e2' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakn_(int *n, double *d, double *e, double *e2,
+      |                                                                         ^
+1 warning generated.
+[29/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlahs.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:6:19: warning: unused variable 'n_val' [-Wunused-variable]
+    6 |   int m_val = *m, n_val = *n, ldh_val = *ldh, ldc_val = *ldc;
+      |                   ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:6:31: warning: unused variable 'ldh_val' [-Wunused-variable]
+    6 |   int m_val = *m, n_val = *n, ldh_val = *ldh, ldc_val = *ldc;
+      |                               ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:6:47: warning: unused variable 'ldc_val' [-Wunused-variable]
+    6 |   int m_val = *m, n_val = *n, ldh_val = *ldh, ldc_val = *ldc;
+      |                                               ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:3:41: warning: unused parameter 'side' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahs_(char *side, char *trans, int *m, int *n, double *h,
+      |                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:3:53: warning: unused parameter 'trans' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahs_(char *side, char *trans, int *m, int *n, double *h,
+      |                                                     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:3:84: warning: unused parameter 'h' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlahs_(char *side, char *trans, int *m, int *n, double *h,
+      |                                                                                    ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:4:45: warning: unused parameter 'tau' [-Wunused-parameter]
+    4 |                           int *ldh, double *tau, double *c, int *ldc,
+      |                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlahs.c:4:58: warning: unused parameter 'c' [-Wunused-parameter]
+    4 |                           int *ldh, double *tau, double *c, int *ldc,
+      |                                                          ^
+8 warnings generated.
+[30/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagn2.c.obj
+[31/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaevx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlaevx.c:3:63: warning: unused parameter 'e' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlaevx_(int *n, double *d, double *e, double *e2, int *m,
+      |                                                               ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlaevx.c:3:74: warning: unused parameter 'e2' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlaevx_(int *n, double *d, double *e, double *e2, int *m,
+      |                                                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlaevx.c:4:57: warning: unused parameter 'isplit' [-Wunused-parameter]
+    4 |                            double *w, int *iblock, int *isplit, double *work,
+      |                                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlaevx.c:4:73: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                            double *w, int *iblock, int *isplit, double *work,
+      |                                                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlaevx.c:5:33: warning: unused parameter 'iwork' [-Wunused-parameter]
+    5 |                            int *iwork, int *info) {
+      |                                 ^
+5 warnings generated.
+[32/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagts.c.obj
+[33/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlagv2.c.obj
+[34/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaein.c.obj
+[35/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlakp.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakp.c:3:51: warning: unused parameter 'd' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *z,
+      |                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakp.c:3:62: warning: unused parameter 'e' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *z,
+      |                                                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakp.c:3:70: warning: unused parameter 'k' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *z,
+      |                                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakp.c:3:81: warning: unused parameter 'z' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakp_(int *n, double *d, double *e, int *k, double *z,
+      |                                                                                 ^
+4 warnings generated.
+[36/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaks.c.obj
+[37/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaks2.c.obj
+[38/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlakz.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakz.c:22:10: warning: unused variable 'lower' [-Wunused-variable]
+   22 |   double lower = (kk > 0) ? d[kk - 1] : d_k - 1.0;
+      |          ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakz.c:24:10: warning: unused variable 'upper' [-Wunused-variable]
+   24 |   double upper = (kk < nn - 1) ? d[kk + 1] : d_k + 1.0;
+      |          ^~~~~
+2 warnings generated.
+[39/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlalsd2.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:3:43: warning: unused parameter 'uplo' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlalsd2_(char *uplo, int *smlsiz, int *n, int *nrhs,
+      |                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:3:54: warning: unused parameter 'smlsiz' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlalsd2_(char *uplo, int *smlsiz, int *n, int *nrhs,
+      |                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:3:67: warning: unused parameter 'n' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlalsd2_(char *uplo, int *smlsiz, int *n, int *nrhs,
+      |                                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:3:75: warning: unused parameter 'nrhs' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlalsd2_(char *uplo, int *smlsiz, int *n, int *nrhs,
+      |                                                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:4:67: warning: unused parameter 'ldb' [-Wunused-parameter]
+    4 |                             double *d, double *e, double *b, int *ldb,
+      |                                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:5:37: warning: unused parameter 'rcond' [-Wunused-parameter]
+    5 |                             double *rcond, int *rank, double *work, int *lwork,
+      |                                     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:5:63: warning: unused parameter 'work' [-Wunused-parameter]
+    5 |                             double *rcond, int *rank, double *work, int *lwork,
+      |                                                               ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:5:74: warning: unused parameter 'lwork' [-Wunused-parameter]
+    5 |                             double *rcond, int *rank, double *work, int *lwork,
+      |                                                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlalsd2.c:6:34: warning: unused parameter 'iwork' [-Wunused-parameter]
+    6 |                             int *iwork, int *info) {
+      |                                  ^
+9 warnings generated.
+[40/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlancb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlancb.c:3:42: warning: unused parameter 'norm' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlancb_(char *norm, int *n, int *kl, int *ku, double *ab,
+      |                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlancb.c:4:47: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                            int *ldab, double *work) {
+      |                                               ^
+2 warnings generated.
+[41/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlakx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakx.c:3:51: warning: unused parameter 'd' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakx_(int *n, double *d, double *e, int *k, double *c,
+      |                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakx.c:3:62: warning: unused parameter 'e' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakx_(int *n, double *d, double *e, int *k, double *c,
+      |                                                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlakx.c:3:70: warning: unused parameter 'k' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlakx_(int *n, double *d, double *e, int *k, double *c,
+      |                                                                      ^
+3 warnings generated.
+[42/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlaneg.c.obj
+[43/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlannb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlannb.c:3:42: warning: unused parameter 'norm' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void dlannb_(char *norm, int *n, int *k, double *ab, int *ldab,
+      |                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlannb.c:4:36: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                            double *work) {
+      |                                    ^
+2 warnings generated.
+[44/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlangb.c.obj
+[45/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlangg.c.obj
+[46/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlanbs.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/dlanbs.c:17:59: warning: unused parameter 'work' [-Wunused-parameter]
+   17 |                const double *AB, const int *ldab, double *work) {
+      |                                                           ^
+1 warning generated.
+[47/568] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/dlanhe.c.obj
+ninja: build stopped: subcommand failed.

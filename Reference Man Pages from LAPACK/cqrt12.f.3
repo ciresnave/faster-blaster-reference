@@ -1,0 +1,121 @@
+.TH "TESTING/LIN/cqrt12.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/cqrt12.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "real function \fBcqrt12\fP (m, n, a, lda, s, work, lwork, rwork)"
+.br
+.RI "\fBCQRT12\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "real function cqrt12 (integer m, integer n, complex, dimension( lda, * ) a, integer lda, real, dimension( * ) s, complex, dimension( lwork ) work, integer lwork, real, dimension( * ) rwork)"
+
+.PP
+\fBCQRT12\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CQRT12 computes the singular values `svlues' of the upper trapezoid
+ of A(1:M,1:N) and returns the ratio
+
+      || svlues -s ||/( ||s||*eps*max(M,N) )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix A\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix A\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA,N)
+          The M-by-N matrix A\&. Only the upper trapezoid is referenced\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.
+.fi
+.PP
+.br
+\fIS\fP 
+.PP
+.nf
+          S is REAL array, dimension (min(M,N))
+          The singular values of the matrix A\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX array, dimension (LWORK)
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The length of the array WORK\&. LWORK >= M*N + 2*min(M,N) +
+          max(M,N)\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is REAL array, dimension (4*min(M,N))
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB95\fP of file \fBcqrt12\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

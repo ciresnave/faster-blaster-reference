@@ -6,7 +6,7 @@
 LAPACK_KERNEL FBR_EXPORT void dpoequ_(const int *n, const double *A, const int *lda, double *s,
              double *scond, double *amax, int *info) {
     /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    if (!n) {
         if (info) *info = 0;
         return;
     }

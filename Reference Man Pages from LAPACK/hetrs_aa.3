@@ -1,0 +1,818 @@
+.TH "hetrs_aa" 3 "Sun Jan 12 2025 15:13:36" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+hetrs_aa \- {he,sy}trs_aa: triangular solve using factor
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBchetrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBCHETRS_AA\fP "
+.ti -1c
+.RI "subroutine \fBcsytrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBCSYTRS_AA\fP "
+.ti -1c
+.RI "subroutine \fBdsytrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBDSYTRS_AA\fP "
+.ti -1c
+.RI "subroutine \fBssytrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBSSYTRS_AA\fP "
+.ti -1c
+.RI "subroutine \fBzhetrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBZHETRS_AA\fP "
+.ti -1c
+.RI "subroutine \fBzsytrs_aa\fP (uplo, n, nrhs, a, lda, ipiv, b, ldb, work, lwork, info)"
+.br
+.RI "\fBZSYTRS_AA\fP "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "subroutine chetrs_aa (character uplo, integer n, integer nrhs, complex, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, complex, dimension( ldb, * ) b, integer ldb, complex, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBCHETRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CHETRS_AA solves a system of linear equations A*X = B with a complex
+ hermitian matrix A using the factorization A = U**H*T*U or
+ A = L*T*L**H computed by CHETRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**H*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**H\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA,N)
+          Details of factors computed by CHETRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by CHETRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB129\fP of file \fBchetrs_aa\&.f\fP\&.
+.SS "subroutine csytrs_aa (character uplo, integer n, integer nrhs, complex, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, complex, dimension( ldb, * ) b, integer ldb, complex, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBCSYTRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CSYTRS_AA solves a system of linear equations A*X = B with a complex
+ symmetric matrix A using the factorization A = U**T*T*U or
+ A = L*T*L**T computed by CSYTRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**T*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**T\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA,N)
+          Details of factors computed by CSYTRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by CSYTRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB129\fP of file \fBcsytrs_aa\&.f\fP\&.
+.SS "subroutine dsytrs_aa (character uplo, integer n, integer nrhs, double precision, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, double precision, dimension( ldb, * ) b, integer ldb, double precision, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBDSYTRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DSYTRS_AA solves a system of linear equations A*X = B with a real
+ symmetric matrix A using the factorization A = U**T*T*U or
+ A = L*T*L**T computed by DSYTRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**T*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**T\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (LDA,N)
+          Details of factors computed by DSYTRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by DSYTRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is DOUBLE PRECISION array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is DOUBLE PRECISION array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB129\fP of file \fBdsytrs_aa\&.f\fP\&.
+.SS "subroutine ssytrs_aa (character uplo, integer n, integer nrhs, real, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, real, dimension( ldb, * ) b, integer ldb, real, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBSSYTRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SSYTRS_AA solves a system of linear equations A*X = B with a real
+ symmetric matrix A using the factorization A = U**T*T*U or
+ A = L*T*L**T computed by SSYTRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**T*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**T\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (LDA,N)
+          Details of factors computed by SSYTRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by SSYTRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is REAL array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is REAL array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB129\fP of file \fBssytrs_aa\&.f\fP\&.
+.SS "subroutine zhetrs_aa (character uplo, integer n, integer nrhs, complex*16, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, complex*16, dimension( ldb, * ) b, integer ldb, complex*16, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBZHETRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZHETRS_AA solves a system of linear equations A*X = B with a complex
+ hermitian matrix A using the factorization A = U**H*T*U or
+ A = L*T*L**H computed by ZHETRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**H*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**H\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,N)
+          Details of factors computed by ZHETRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by ZHETRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX*16 array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX*16 array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB130\fP of file \fBzhetrs_aa\&.f\fP\&.
+.SS "subroutine zsytrs_aa (character uplo, integer n, integer nrhs, complex*16, dimension( lda, * ) a, integer lda, integer, dimension( * ) ipiv, complex*16, dimension( ldb, * ) b, integer ldb, complex*16, dimension( * ) work, integer lwork, integer info)"
+
+.PP
+\fBZSYTRS_AA\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZSYTRS_AA solves a system of linear equations A*X = B with a complex
+ symmetric matrix A using the factorization A = U**T*T*U or
+ A = L*T*L**T computed by ZSYTRF_AA\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the details of the factorization are stored
+          as an upper or lower triangular matrix\&.
+          = 'U':  Upper triangular, form is A = U**T*T*U;
+          = 'L':  Lower triangular, form is A = L*T*L**T\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrix B\&.  NRHS >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,N)
+          Details of factors computed by ZSYTRF_AA\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          Details of the interchanges as computed by ZSYTRF_AA\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX*16 array, dimension (LDB,NRHS)
+          On entry, the right hand side matrix B\&.
+          On exit, the solution matrix X\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX*16 array, dimension (MAX(1,LWORK))
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&. LWORK >= max(1,3*N-2)\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB129\fP of file \fBzsytrs_aa\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

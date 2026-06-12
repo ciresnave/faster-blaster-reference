@@ -1,0 +1,10 @@
+
+fb_decision_tree_fit basic
+  fb_decision_tree_fit builds a shallow split model
+  fb_decision_tree_fit rejects invalid arguments
+
+fb_decision_tree_fit basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

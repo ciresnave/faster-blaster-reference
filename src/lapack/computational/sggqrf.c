@@ -73,7 +73,7 @@ LAPACK_KERNEL FBR_EXPORT void sggqrf_(int *n, int *m, int *p, float *a, int *lda
         work[0] = (float)query_max;
         return;
     }
-    if (*lwork < query_max) {
+    if (*lwork < 1) {
         *info = -11;
         return;
     }

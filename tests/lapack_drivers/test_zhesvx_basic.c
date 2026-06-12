@@ -1,79 +1,146 @@
+/* Deterministic tests for zhesvx_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void zhesvx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af,
+                    int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *rcond,
+                    double *ferr, double *berr, double _Complex *work, int *lwork, double *rwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static double _Complex make_complex_double(double real_part, double imag_part) {
+    double _Complex value = 0.0;
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void test_zhesvx_basic(void) {
+    TEST_SUITE("zhesvx_ basic");
 
-typedef float _Complex float_complex;
+    TEST_CASE("Solves a 2x2 diagonal Hermitian indefinite system with expert outputs");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int lwork = 2;
+        int info = -1;
+        int ipiv[2] = {0, 0};
+        double _Complex a[4] = {
+            make_complex_double(2.0, 0.0),
+            make_complex_double(0.0, 0.0),
+            make_complex_double(0.0, 0.0),
+            make_complex_double(-1.0, 0.0),
+        };
+        double _Complex af[4] = {0};
+        double _Complex b[2] = {
+            make_complex_double(2.0, 2.0),
+            make_complex_double(2.0, -3.0),
+        };
+        double _Complex x[2] = {0};
+        double rcond = 0.0;
+        double ferr[1] = {0.0};
+        double berr[1] = {0.0};
+        double _Complex work[2] = {0};
+        double rwork[2] = {0.0, 0.0};
 
-typedef double _Complex double_complex;
+        zhesvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr, work, &lwork,
+                rwork, &info);
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        ASSERT_EQ_INT(info, 0, "zhesvx_ returns success");
+        ASSERT_EQ_DBL(__real__ x[0], 1.0, 1.0e-12, "zhesvx_ solves x[0].real");
+        ASSERT_EQ_DBL(__imag__ x[0], 1.0, 1.0e-12, "zhesvx_ solves x[0].imag");
+        ASSERT_EQ_DBL(__real__ x[1], -2.0, 1.0e-12, "zhesvx_ solves x[1].real");
+        ASSERT_EQ_DBL(__imag__ x[1], 3.0, 1.0e-12, "zhesvx_ solves x[1].imag");
+        ASSERT_EQ_DBL(__real__ b[0], 2.0, 0.0, "zhesvx_ leaves B[0].real unchanged");
+        ASSERT_EQ_DBL(__imag__ b[0], 2.0, 0.0, "zhesvx_ leaves B[0].imag unchanged");
+        ASSERT_TRUE(rcond > 0.0, "zhesvx_ reports a positive reciprocal condition estimate");
+        ASSERT_EQ_DBL(ferr[0], 0.0, 0.0, "zhesvx_ reports zero forward error in the reduced path");
+        ASSERT_EQ_DBL(berr[0], 0.0, 0.0, "zhesvx_ reports zero backward error in the reduced path");
+    }
 
-extern void zhesvx_(char *fact, char *uplo, int *n, int *nrhs, float *a,
-                           int *lda, float *af, int *ldaf, int *ipiv, float *b,
-                           int *ldb, float *x, int *ldx, float *rcond,
-                           float *ferr, float *berr, float *work, int *lwork,
-                           float *rwork, int *info);
+    TEST_CASE("Reports a singular factorization failure without clobbering X");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int lwork = 1;
+        int info = -1;
+        int ipiv[1] = {0};
+        double _Complex a[1] = {make_complex_double(0.0, 0.0)};
+        double _Complex af[1] = {make_complex_double(0.0, 0.0)};
+        double _Complex b[1] = {make_complex_double(7.0, -2.0)};
+        double _Complex x[1] = {make_complex_double(123.0, 5.0)};
+        double rcond = 3.0;
+        double ferr[1] = {4.0};
+        double berr[1] = {5.0};
+        double _Complex work[1] = {0};
+        double rwork[1] = {0.0};
 
-int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float a[2001] = {0};
-    static int lda[2001] = {0};
-    static float af[2001] = {0};
-    static int ldaf[2001] = {0};
-    static int ipiv[2001] = {0};
-    static float b[2001] = {0};
-    static int ldb[2001] = {0};
-    static float x[2001] = {0};
-    static int ldx[2001] = {0};
-    static float rcond[2001] = {0};
-    static float ferr[2001] = {0};
-    static float berr[2001] = {0};
-    static float work[2001] = {0};
-    static int lwork[2001] = {0};
-    static float rwork[2001] = {0};
-    static int info[2001] = {0};
-    zhesvx_(fact, uplo, n, nrhs, a, lda, af, ldaf, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, lwork, rwork, info);
-    printf("zhesvx passed\n");
-    return 0;
+        zhesvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr, work, &lwork,
+                rwork, &info);
+
+        ASSERT_EQ_INT(info, 1, "zhesvx_ reports the failing first pivot");
+        ASSERT_EQ_DBL(__real__ x[0], 123.0, 0.0, "zhesvx_ leaves X.real unchanged on factorization failure");
+        ASSERT_EQ_DBL(__imag__ x[0], 5.0, 0.0, "zhesvx_ leaves X.imag unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short solution leading dimension");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 1;
+        int lwork = 2;
+        int info = 0;
+        int ipiv[2] = {0, 0};
+        double _Complex a[4] = {
+            make_complex_double(2.0, 0.0),
+            make_complex_double(0.0, 0.0),
+            make_complex_double(0.0, 0.0),
+            make_complex_double(-1.0, 0.0),
+        };
+        double _Complex af[4] = {0};
+        double _Complex b[2] = {
+            make_complex_double(2.0, 2.0),
+            make_complex_double(2.0, -3.0),
+        };
+        double _Complex x[2] = {
+            make_complex_double(123.0, -7.0),
+            make_complex_double(5.0, 6.0),
+        };
+        double rcond = 0.0;
+        double ferr[1] = {0.0};
+        double berr[1] = {0.0};
+        double _Complex work[2] = {0};
+        double rwork[2] = {0.0, 0.0};
+
+        zhesvx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr, work, &lwork,
+                rwork, &info);
+
+        ASSERT_EQ_INT(info, -13, "zhesvx_ reports an invalid leading dimension for X");
+        ASSERT_EQ_DBL(__real__ x[0], 123.0, 0.0, "zhesvx_ leaves X[0].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ x[0], -7.0, 0.0, "zhesvx_ leaves X[0].imag unchanged on error");
+        ASSERT_EQ_DBL(__real__ x[1], 5.0, 0.0, "zhesvx_ leaves X[1].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ x[1], 6.0, 0.0, "zhesvx_ leaves X[1].imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zhesvx_basic();
+    print_test_summary("zhesvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -7,6 +7,22 @@
 
 #define SAFE_MIN 1e-15F
 
+static int trsm_side_valid(char side) {
+    return side == 'L' || side == 'l' || side == 'R' || side == 'r';
+}
+
+static int trsm_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int trsm_real_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
+static int trsm_diag_valid(char diag) {
+    return diag == 'U' || diag == 'u' || diag == 'N' || diag == 'n';
+}
+
 BLAS_L3_KERNEL
 void strsm_ref(char side, char uplo, char trans, char diag, int m, int n, float alpha,
                const float *A, int lda, float *B, int ldb)
@@ -17,11 +33,29 @@ void strsm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
     int left = (side == 'L' || side == 'l');
     int upper = (uplo == 'U' || uplo == 'u');
     int notrans = (trans == 'N' || trans == 'n');
-    
-    if (m <= 0 || n <= 0) {
+
+    if (!B || m <= 0 || n <= 0) {
         return;
     }
-    
+
+    if (!trsm_side_valid(side) || !trsm_uplo_valid(uplo) || !trsm_real_trans_valid(trans) || !trsm_diag_valid(diag) ||
+        ldb < m) {
+        return;
+    }
+
+    if (alpha == 0.0F) {
+        for (j = 0; j < n; ++j) {
+            for (i = 0; i < m; ++i) {
+                B[i + j * ldb] = 0.0F;
+            }
+        }
+        return;
+    }
+
+    if (!A || lda < (left ? m : n)) {
+        return;
+    }
+
     if (alpha != 1.0F) {
         for (j = 0; j < n; ++j) {
             for (i = 0; i < m; ++i) {

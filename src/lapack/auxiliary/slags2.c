@@ -18,7 +18,7 @@
 
 extern void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax, float *snr, float *csr, float *snl,
                     float *csl);
-extern void slartg_(float *f, float *g, float *cs, float *sn, float *r);
+extern void slartg_(const float *f, const float *g, float *cs, float *sn, float *r);
 
 LAPACK_AUX FBR_EXPORT void slags2_(int *upper, float *a1, float *a2, float *a3, float *b1, float *b2, float *b3,
                                    float *csu, float *snu, float *csv, float *snv, float *csq, float *snq) {

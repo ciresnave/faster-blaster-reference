@@ -5,7 +5,13 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
 {
     int i, j;
     float scale, sum, max_val = 0.0f;
-    
+
+    (void)work;
+
+    if (m <= 0 || n <= 0) {
+        return 0.0f;
+    }
+
     if (norm == 'M' || norm == 'm') {
         /* Maximum absolute value */
         for (j = 0; j < n; j++) {
@@ -22,6 +28,9 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
         for (j = 0; j < n; j++) {
             for (i = 0; i < m; i++) {
                 float val = fabsf(a[i + j*lda]);
+                if (val == 0.0f) {
+                    continue;
+                }
                 if (scale < val) {
                     sum = 1.0f + sum * (scale / val) * (scale / val);
                     scale = val;
@@ -29,6 +38,9 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
                     sum += (val / scale) * (val / scale);
                 }
             }
+        }
+        if (scale == 0.0f) {
+            return 0.0f;
         }
         return scale * sqrtf(sum);
     } else if (norm == 'I' || norm == 'i') {
@@ -52,5 +64,5 @@ float slange_ref(char norm, int m, int n, const float *a, int lda, float *work)
         }
         return max_val;
     }
-    return 0.0f;
+    return -1.0f;
 }

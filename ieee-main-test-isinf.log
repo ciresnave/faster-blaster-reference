@@ -1,0 +1,9 @@
+
+fb_isinf basic
+  fb_isinf detects infinite values
+
+fb_isinf basic Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

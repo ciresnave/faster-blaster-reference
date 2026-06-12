@@ -1,27 +1,20 @@
 /* Test for dsycon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dsycon_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *anorm, double *rcond, double *work, int *iwork, int *info);
+#define SYCON_LABEL "dsycon"
+#define SYCON_SCALAR_TYPE double
+#define SYCON_CALL dsycon_
+#define SYCON_ZERO 0.0
+#define SYCON_ONE 1.0
+#define SYCON_TWO 2.0
+#define SYCON_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-12, (label))
 
-static void test_dsycon_basic(void) {
-    TEST_SUITE("dsycon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    dsycon_(&_cv0, &_iv0, NULL, &_iv1, &_iv2, NULL, NULL, NULL, &_iv3, &_iv4);
-    ASSERT_TRUE(1, "dsycon_ smoke test (n=0)");
-    }
-}
+#include "sycon_real_test_template.h"
 
 int main(void) {
     srand(42);
-    test_dsycon_basic();
+    SYCON_RUN_REAL_TESTS();
     print_test_summary("dsycon_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

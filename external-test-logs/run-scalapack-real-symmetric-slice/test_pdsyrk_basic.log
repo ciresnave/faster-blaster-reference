@@ -1,0 +1,12 @@
+
+pdsyrk basic
+  pdsyrk: upper no-trans ignores offsets and descriptors
+  pdsyrk: lower trans uses k-based lda and updates stored triangle
+  pdsyrk: k = 0 scales stored triangle by beta
+  pdsyrk: n = 0 quick return leaves C unchanged
+
+pdsyrk Results:
+  Total:  22
+  Passed: 22
+  Failed: 0
+  Success Rate: 100.0%

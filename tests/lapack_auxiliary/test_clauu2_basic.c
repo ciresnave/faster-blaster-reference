@@ -1,25 +1,19 @@
-/* Test for clauu2_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
 
 extern void clauu2_(char *uplo, int *n, float _Complex *a, int *lda, int *info);
 
-static void test_clauu2_basic(void) {
-    TEST_SUITE("clauu2_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    clauu2_(&_cv0, &_iv0, NULL, &_iv1, &_iv2);
-    ASSERT_TRUE(1, "clauu2_ smoke test");
-    }
-}
+#define LAUU2_LABEL "clauu2"
+#define LAUU2_SCALAR_TYPE float _Complex
+#define LAUU2_CALL clauu2_
+#define LAUU2_VALUE(real, imag) csetf((float)(real), (float)(imag))
+#define LAUU2_REAL_PART(value) crealf(value)
+#define LAUU2_IMAG_PART(value) cimagf(value)
+#define LAUU2_ASSERT_PART_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (float)(expected), 1.0e-5F, (label))
+
+#include "lauu2_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_clauu2_basic();
+    LAUU2_RUN_COMPLEX_TESTS();
     print_test_summary("clauu2_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

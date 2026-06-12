@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T11:04:37",
+  "results": [
+    {
+      "target": "test_pssygst_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssygst_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.116,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygst-slice\\test_pssygst_basic.log"
+    }
+  ]
+}

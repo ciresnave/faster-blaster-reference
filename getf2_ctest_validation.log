@@ -1,0 +1,12 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+    Start 1649: test_dgetf2_basic
+1/2 Test #1649: test_dgetf2_basic ................   Passed    0.04 sec
+    Start 1909: test_sgetf2_basic
+2/2 Test #1909: test_sgetf2_basic ................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+lapack_computational    =   0.06 sec*proc (2 tests)
+
+Total Test time (real) =   0.24 sec

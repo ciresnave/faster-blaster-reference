@@ -6,8 +6,6 @@
 extern void sstebz_(const char *range, const char *order, const int *n, const float *vl, const float *vu, const int *il,
                     const int *iu, const float *abstol, const float *d, const float *e, int *m, int *nsplit, float *w,
                     int *iblock, int *isplit, float *work, int *iwork, int *info);
-extern void cstein_(int *n, const float *d, const float *e, int *m, const float *w, const int *iblock,
-                    const int *isplit, float _Complex *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
 
 static char fb_cstegr_upper(char value) {
     if (value >= 'a' && value <= 'z') {

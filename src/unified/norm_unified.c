@@ -32,6 +32,20 @@ static void mean_var_d(const double *x, int n, double *mu_out, double *var_out) 
     *var_out = s2 / n - mu * mu;
 }
 
+static inline void store_stats_f(float *mean_out, float *var_out, int idx, float mu, float var) {
+    if (mean_out)
+        mean_out[idx] = mu;
+    if (var_out)
+        var_out[idx] = var;
+}
+
+static inline void store_stats_d(double *mean_out, double *var_out, int idx, double mu, double var) {
+    if (mean_out)
+        mean_out[idx] = mu;
+    if (var_out)
+        var_out[idx] = var;
+}
+
 FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
                             size_t rows, size_t cols, size_t num_groups, float eps, const void *gamma,
                             const void *beta_p, void *mean_out, void *var_out) {
@@ -44,13 +58,13 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
     int channels = (int)cols;
     int spatial = 1; /* no separate spatial dim in this signature */
     int n_groups = (int)(num_groups > 0 ? num_groups : 1);
-    (void)mean_out;
-    (void)var_out; /* not populated in reference impl */
 
-    if (!x || !y)
+    if (!x || !y || rows == 0 || cols == 0)
         return FB_STATUS_INVALID_ARG;
     if (eps <= 0.0f)
         eps = 1e-5f;
+    if (norm_type == FB_NORM_GROUP && (num_groups == 0 || (cols % num_groups) != 0))
+        return FB_STATUS_INVALID_ARG;
 
     /* BF16/FP16: expand to FP32, run FP32 path, compress output back */
     if (precision == FB_PREC_BF16 || precision == FB_PREC_FP16) {
@@ -83,6 +97,8 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
         float *py = (float *)y;
         const float *gamma = (const float *)gamma_ptr;
         const float *beta = (const float *)beta_ptr;
+        float *mean_stats = (float *)mean_out;
+        float *var_stats = (float *)var_out;
 
         switch (norm_type) {
         case FB_NORM_BATCH:
@@ -100,6 +116,7 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                         tmp[k++] = px[(b * channels + c) * spatial + s];
                 mean_var(tmp, cnt, &mu, &var);
                 free(tmp);
+                store_stats_f(mean_stats, var_stats, c, mu, var);
                 float inv_std = 1.0f / sqrtf(var + eps);
                 float g = gamma ? gamma[c] : 1.0f;
                 float bt = beta ? beta[c] : 0.0f;
@@ -117,6 +134,7 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                 int n = channels * spatial;
                 float mu, var;
                 mean_var(px + b * n, n, &mu, &var);
+                store_stats_f(mean_stats, var_stats, b, mu, var);
                 float inv_std = 1.0f / sqrtf(var + eps);
                 for (int i = 0; i < n; ++i) {
                     int idx = b * n + i;
@@ -135,6 +153,7 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                     const float *xbc = px + (b * channels + c) * spatial;
                     float *ybc = py + (b * channels + c) * spatial;
                     mean_var(xbc, spatial, &mu, &var);
+                    store_stats_f(mean_stats, var_stats, (b * channels) + c, mu, var);
                     float inv_std = 1.0f / sqrtf(var + eps);
                     float g = gamma ? gamma[c] : 1.0f;
                     float bt = beta ? beta[c] : 0.0f;
@@ -158,6 +177,7 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                     float mu, var;
                     mean_var(tmp, cnt, &mu, &var);
                     free(tmp);
+                    store_stats_f(mean_stats, var_stats, (b * n_groups) + g_idx, mu, var);
                     float inv_std = 1.0f / sqrtf(var + eps);
                     k = 0;
                     for (int c = g_idx * group_ch; c < (g_idx + 1) * group_ch; ++c)
@@ -237,6 +257,7 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
         case FB_NORM_ZSCORE: {
             float mu, var;
             mean_var(px, total, &mu, &var);
+            store_stats_f(mean_stats, var_stats, 0, mu, var);
             float inv_std = 1.0f / sqrtf(var + eps);
             for (int i = 0; i < total; ++i)
                 py[i] = (px[i] - mu) * inv_std;
@@ -254,13 +275,41 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
         double *py = (double *)y;
         const double *gamma = (const double *)gamma_ptr;
         const double *beta = (const double *)beta_ptr;
+        double *mean_stats = (double *)mean_out;
+        double *var_stats = (double *)var_out;
 
         switch (norm_type) {
+        case FB_NORM_BATCH:
+            for (int c = 0; c < channels; ++c) {
+                double mu;
+                double var;
+                int cnt = batch_size * spatial;
+                double *tmp = (double *)malloc((size_t)cnt * sizeof(double));
+                if (!tmp)
+                    return FB_STATUS_ALLOC_FAILED;
+                int k = 0;
+                for (int b = 0; b < batch_size; ++b)
+                    for (int s = 0; s < spatial; ++s)
+                        tmp[k++] = px[(b * channels + c) * spatial + s];
+                mean_var_d(tmp, cnt, &mu, &var);
+                free(tmp);
+                store_stats_d(mean_stats, var_stats, c, mu, var);
+                double inv_std = 1.0 / sqrt(var + eps);
+                double g = gamma ? gamma[c] : 1.0;
+                double bt = beta ? beta[c] : 0.0;
+                for (int b = 0; b < batch_size; ++b)
+                    for (int s = 0; s < spatial; ++s) {
+                        int idx = (b * channels + c) * spatial + s;
+                        py[idx] = g * (px[idx] - mu) * inv_std + bt;
+                    }
+            }
+            return FB_STATUS_SUCCESS;
         case FB_NORM_LAYER:
             for (int b = 0; b < batch_size; ++b) {
                 int n = channels * spatial;
                 double mu, var;
                 mean_var_d(px + b * n, n, &mu, &var);
+                store_stats_d(mean_stats, var_stats, b, mu, var);
                 double inv_std = 1.0 / sqrt(var + eps);
                 for (int i = 0; i < n; ++i) {
                     int idx = b * n + i;
@@ -270,9 +319,77 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                 }
             }
             return FB_STATUS_SUCCESS;
+        case FB_NORM_INSTANCE:
+            for (int b = 0; b < batch_size; ++b)
+                for (int c = 0; c < channels; ++c) {
+                    double mu;
+                    double var;
+                    const double *xbc = px + (b * channels + c) * spatial;
+                    double *ybc = py + (b * channels + c) * spatial;
+                    mean_var_d(xbc, spatial, &mu, &var);
+                    store_stats_d(mean_stats, var_stats, (b * channels) + c, mu, var);
+                    double inv_std = 1.0 / sqrt(var + eps);
+                    double g = gamma ? gamma[c] : 1.0;
+                    double bt = beta ? beta[c] : 0.0;
+                    for (int s = 0; s < spatial; ++s)
+                        ybc[s] = g * (xbc[s] - mu) * inv_std + bt;
+                }
+            return FB_STATUS_SUCCESS;
+        case FB_NORM_GROUP: {
+            int group_ch = channels / n_groups;
+            for (int b = 0; b < batch_size; ++b)
+                for (int g_idx = 0; g_idx < n_groups; ++g_idx) {
+                    int cnt = group_ch * spatial;
+                    double *tmp = (double *)malloc((size_t)cnt * sizeof(double));
+                    if (!tmp)
+                        return FB_STATUS_ALLOC_FAILED;
+                    int k = 0;
+                    for (int c = g_idx * group_ch; c < (g_idx + 1) * group_ch; ++c)
+                        for (int s = 0; s < spatial; ++s)
+                            tmp[k++] = px[(b * channels + c) * spatial + s];
+                    double mu;
+                    double var;
+                    mean_var_d(tmp, cnt, &mu, &var);
+                    free(tmp);
+                    store_stats_d(mean_stats, var_stats, (b * n_groups) + g_idx, mu, var);
+                    double inv_std = 1.0 / sqrt(var + eps);
+                    for (int c = g_idx * group_ch; c < (g_idx + 1) * group_ch; ++c)
+                        for (int s = 0; s < spatial; ++s) {
+                            int idx = (b * channels + c) * spatial + s;
+                            double g = gamma ? gamma[c] : 1.0;
+                            double bt = beta ? beta[c] : 0.0;
+                            py[idx] = g * (px[idx] - mu) * inv_std + bt;
+                        }
+                }
+            return FB_STATUS_SUCCESS;
+        }
+        case FB_NORM_RMS:
+            for (int b = 0; b < batch_size; ++b) {
+                int n = channels * spatial;
+                double ss = 0.0;
+                for (int i = 0; i < n; ++i)
+                    ss += px[b * n + i] * px[b * n + i];
+                double inv_rms = 1.0 / sqrt(ss / n + eps);
+                for (int i = 0; i < n; ++i) {
+                    double g = gamma ? gamma[i] : 1.0;
+                    py[b * n + i] = g * px[b * n + i] * inv_rms;
+                }
+            }
+            return FB_STATUS_SUCCESS;
+        case FB_NORM_L1: {
+            double norm = 0.0;
+            for (int i = 0; i < total; ++i)
+                norm += fabs(px[i]);
+            if (norm == 0.0)
+                norm = 1.0;
+            for (int i = 0; i < total; ++i)
+                py[i] = px[i] / norm;
+            return FB_STATUS_SUCCESS;
+        }
         case FB_NORM_ZSCORE: {
             double mu, var;
             mean_var_d(px, total, &mu, &var);
+            store_stats_d(mean_stats, var_stats, 0, mu, var);
             double inv_std = 1.0 / sqrt(var + eps);
             for (int i = 0; i < total; ++i)
                 py[i] = (px[i] - mu) * inv_std;
@@ -287,6 +404,17 @@ FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t 
                 norm = 1.0;
             for (int i = 0; i < total; ++i)
                 py[i] = px[i] / norm;
+            return FB_STATUS_SUCCESS;
+        }
+        case FB_NORM_MAX: {
+            double mx = 0.0;
+            for (int i = 0; i < total; ++i)
+                if (fabs(px[i]) > mx)
+                    mx = fabs(px[i]);
+            if (mx == 0.0)
+                mx = 1.0;
+            for (int i = 0; i < total; ++i)
+                py[i] = px[i] / mx;
             return FB_STATUS_SUCCESS;
         }
         case FB_NORM_MINMAX: {

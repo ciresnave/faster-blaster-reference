@@ -1,0 +1,6 @@
+buildExitCode=0
+passed=3
+failed=0
+test_fb_impute_mean_basic exit=0 durationSeconds=0.027 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_impute_mean_basic.exe log=.\external-test-logs\run-impute-direct-slice\test_fb_impute_mean_basic.log
+test_fb_impute_median_basic exit=0 durationSeconds=0.022 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_impute_median_basic.exe log=.\external-test-logs\run-impute-direct-slice\test_fb_impute_median_basic.log
+test_fb_impute_knn_basic exit=0 durationSeconds=0.024 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_impute_knn_basic.exe log=.\external-test-logs\run-impute-direct-slice\test_fb_impute_knn_basic.log

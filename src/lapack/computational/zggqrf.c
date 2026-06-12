@@ -1,12 +1,5 @@
 #include <blas_reference.h>
 
-extern void zgeqrf_(int *, int *, double _Complex *, int *, double _Complex *, double _Complex *, int *, int *);
-extern void zunmqr_(char *, char *, int *, int *, int *,
-                    double _Complex *, int *, double _Complex *,
-                    double _Complex *, int *, double _Complex *, int *, int *);
-extern void zgerqf_(int *, int *, double _Complex *, int *,
-                    double _Complex *, double _Complex *, int *, int *);
-
 LAPACK_KERNEL FBR_EXPORT void zggqrf_(int *n, int *m, int *p, double _Complex *a, int *lda, double _Complex *taua,
                                       double _Complex *b, int *ldb, double _Complex *taub, double _Complex *work,
                                       int *lwork, int *info) {
@@ -75,7 +68,7 @@ LAPACK_KERNEL FBR_EXPORT void zggqrf_(int *n, int *m, int *p, double _Complex *a
         work[0] = (double)query_max + (0.0 * _Complex_I);
         return;
     }
-    if (*lwork < query_max) {
+    if (*lwork < 1) {
         *info = -11;
         return;
     }

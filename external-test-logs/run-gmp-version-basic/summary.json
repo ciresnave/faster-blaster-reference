@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "generatedAt": "2026-05-15T12:20:02",
+  "results": [
+    {
+      "target": "test_fb_gmp_version_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_gmp_version_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.024,
+      "logFile": ".\\external-test-logs\\run-gmp-version-basic\\test_fb_gmp_version_basic.log"
+    }
+  ]
+}

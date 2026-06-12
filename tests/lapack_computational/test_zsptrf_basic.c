@@ -1,8 +1,6 @@
 /* Test for zsptrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void zsptrf_(char *uplo, int *n, double _Complex *ap, int *ipiv, int *info);
+#include <blas_reference.h>
 
 static void test_zsptrf_basic(void) {
     TEST_SUITE("zsptrf_ basic");

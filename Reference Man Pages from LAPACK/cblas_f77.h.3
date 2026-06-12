@@ -1,0 +1,2936 @@
+.TH "CBLAS/include/cblas_f77.h" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/include/cblas_f77.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <stdarg\&.h>\fP
+.br
+\fC#include <stdint\&.h>\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBBLAS_FORTRAN_STRLEN_END\fP"
+.br
+.ti -1c
+.RI "#define \fBF77_INT\fP   int32_t"
+.br
+.ti -1c
+.RI "#define \fBFCHAR\fP   char *"
+.br
+.ti -1c
+.RI "#define \fBFINT\fP   const \fBF77_INT\fP *"
+.br
+.ti -1c
+.RI "#define \fBFINT2\fP   \fBF77_INT\fP *"
+.br
+.ti -1c
+.RI "#define \fBAPI_SUFFIX\fP(a)   a"
+.br
+.ti -1c
+.RI "#define \fBF77_GLOBAL_SUFFIX\fP(a,  b)   \fBF77_GLOBAL_SUFFIX_\fP(\fBAPI_SUFFIX\fP(a),\fBAPI_SUFFIX\fP(b))"
+.br
+.ti -1c
+.RI "#define \fBF77_GLOBAL_SUFFIX_\fP(a,  b)   F77_GLOBAL(a,b)"
+.br
+.ti -1c
+.RI "#define \fBF77_xerbla_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBxerbla\fP,XERBLA)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotg\fP,SROTG)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotmg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotmg\fP,SROTMG)"
+.br
+.ti -1c
+.RI "#define \fBF77_srot_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsrot\fP,SROT)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotm\fP,SROTM)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotg\fP,DROTG)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotmg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotmg\fP,DROTMG)"
+.br
+.ti -1c
+.RI "#define \fBF77_drot_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdrot\fP,DROT)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotm\fP,DROTM)"
+.br
+.ti -1c
+.RI "#define \fBF77_sswap_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsswap\fP,SSWAP)"
+.br
+.ti -1c
+.RI "#define \fBF77_scopy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBscopy\fP,SCOPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_saxpy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsaxpy\fP,SAXPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_isamax_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBisamaxsub\fP,ISAMAXSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dswap_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdswap\fP,DSWAP)"
+.br
+.ti -1c
+.RI "#define \fBF77_dcopy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdcopy\fP,DCOPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_daxpy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdaxpy\fP,DAXPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_idamax_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBidamaxsub\fP,IDAMAXSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_cswap_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcswap\fP,CSWAP)"
+.br
+.ti -1c
+.RI "#define \fBF77_ccopy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBccopy\fP,CCOPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_caxpy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcaxpy\fP,CAXPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_icamax_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBicamaxsub\fP,ICAMAXSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_zswap_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzswap\fP,ZSWAP)"
+.br
+.ti -1c
+.RI "#define \fBF77_zcopy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzcopy\fP,ZCOPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_zaxpy_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzaxpy\fP,ZAXPY)"
+.br
+.ti -1c
+.RI "#define \fBF77_izamax_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBizamaxsub\fP,IZAMAXSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdot_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsdotsub\fP,SDOTSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_ddot_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBddotsub\fP,DDOTSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsdot_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsdotsub\fP,DSDOTSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_sscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsscal\fP,SSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_dscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdscal\fP,DSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_cscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcscal\fP,CSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_zscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzscal\fP,ZSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_csscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcsscal\fP,CSSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdscal_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzdscal\fP,ZDSCAL)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotu_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcdotusub\fP,CDOTUSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotc_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcdotcsub\fP,CDOTCSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotu_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzdotusub\fP,ZDOTUSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotc_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzdotcsub\fP,ZDOTCSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_snrm2_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsnrm2sub\fP,SNRM2SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_sasum_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsasumsub\fP,SASUMSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dnrm2_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdnrm2sub\fP,DNRM2SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dasum_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdasumsub\fP,DASUMSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_scnrm2_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBscnrm2sub\fP,SCNRM2SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_scasum_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBscasumsub\fP,SCASUMSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dznrm2_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdznrm2sub\fP,DZNRM2SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dzasum_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdzasumsub\fP,DZASUMSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdsdot_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsdsdotsub\fP,SDSDOTSUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_crotg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcrotg\fP, CROTG)"
+.br
+.ti -1c
+.RI "#define \fBF77_csrot_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcsrot\fP, CSROT)"
+.br
+.ti -1c
+.RI "#define \fBF77_zrotg_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzrotg\fP, ZROTG)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdrot_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzdrot\fP, ZDROT)"
+.br
+.ti -1c
+.RI "#define \fBF77_scabs1_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBscabs1sub\fP, SCABS1SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_dcabs1_sub_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdcabs1sub\fP, DCABS1SUB)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssymv\fP,SSYMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssbmv\fP,SSBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsspmv\fP,SSPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sger_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsger\fP,SGER)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr\fP,SSYR)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsspr\fP,SSPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr2\fP,SSYR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsspr2\fP,SSPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsymv\fP,DSYMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsbmv\fP,DSBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdspmv\fP,DSPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dger_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdger\fP,DGER)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr\fP,DSYR)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdspr\fP,DSPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr2\fP,DSYR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdspr2\fP,DSPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchemv\fP,CHEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_chbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchbmv\fP,CHBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchpmv\fP,CHPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgeru_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcgeru\fP,CGERU)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgerc_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcgerc\fP,CGERC)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcher\fP,CHER)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchpr\fP,CHPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcher2\fP,CHER2)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchpr2\fP,CHPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhemv\fP,ZHEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhbmv\fP,ZHBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpmv\fP,ZHPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgeru_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzgeru\fP,ZGERU)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgerc_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzgerc\fP,ZGERC)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzher\fP,ZHER)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpr\fP,ZHPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzher2\fP,ZHER2)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr2_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpr2\fP,ZHPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsgemv\fP,SGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsgbmv\fP,SGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstrmv\fP,STRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstbmv\fP,STBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstpmv\fP,STPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstrsv\fP,STRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstbsv\fP,STBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstpsv\fP,STPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdgemv\fP,DGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdgbmv\fP,DGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrmv\fP,DTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtbmv\fP,DTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtpmv\fP,DTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrsv\fP,DTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtbsv\fP,DTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtpsv\fP,DTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcgemv\fP,CGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcgbmv\fP,CGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctrmv\fP,CTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctbmv\fP,CTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctpmv\fP,CTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctrsv\fP,CTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctbsv\fP,CTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctpsv\fP,CTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzgemv\fP,ZGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzgbmv\fP,ZGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztrmv\fP,ZTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztbmv\fP,ZTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpmv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztpmv\fP,ZTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztrsv\fP,ZTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztbsv\fP,ZTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpsv_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztpsv\fP,ZTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBchemm\fP,CHEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_cherk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcherk\fP,CHERK)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcher2k\fP,CHER2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzhemm\fP,ZHEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zherk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzherk\fP,ZHERK)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzher2k\fP,ZHER2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBsgemm\fP,SGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssymm\fP,SSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyrk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssyrk\fP,SSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr2k\fP,SSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstrmm\fP,STRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBstrsm\fP,STRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdgemm\fP,DGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsymm\fP,DSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyrk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyrk\fP,DSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr2k\fP,DSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrmm\fP,DTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrsm\fP,DTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcgemm\fP,CGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_csymm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcsymm\fP,CSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyrk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcsyrk\fP,CSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyr2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBcsyr2k\fP,CSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctrmm\fP,CTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBctrsm\fP,CTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzgemm\fP,ZGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsymm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzsymm\fP,ZSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyrk_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzsyrk\fP,ZSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyr2k_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBzsyr2k\fP,ZSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztrmm\fP,ZTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsm_base\fP   \fBF77_GLOBAL_SUFFIX\fP(\fBztrsm\fP,ZTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_srot\fP(\&.\&.\&.)   \fBF77_srot_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotg\fP(\&.\&.\&.)   \fBF77_srotg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotm\fP(\&.\&.\&.)   \fBF77_srotm_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotmg\fP(\&.\&.\&.)   \fBF77_srotmg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sswap\fP(\&.\&.\&.)   \fBF77_sswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_scopy\fP(\&.\&.\&.)   \fBF77_scopy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_saxpy\fP(\&.\&.\&.)   \fBF77_saxpy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdot_sub\fP(\&.\&.\&.)   \fBF77_sdot_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdsdot_sub\fP(\&.\&.\&.)   \fBF77_sdsdot_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sscal\fP(\&.\&.\&.)   \fBF77_sscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_snrm2_sub\fP(\&.\&.\&.)   \fBF77_snrm2_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sasum_sub\fP(\&.\&.\&.)   \fBF77_sasum_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_isamax_sub\fP(\&.\&.\&.)   \fBF77_isamax_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_scabs1_sub\fP(\&.\&.\&.)   \fBF77_scabs1_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_drot\fP(\&.\&.\&.)   \fBF77_drot_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotg\fP(\&.\&.\&.)   \fBF77_drotg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotm\fP(\&.\&.\&.)   \fBF77_drotm_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotmg\fP(\&.\&.\&.)   \fBF77_drotmg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dswap\fP(\&.\&.\&.)   \fBF77_dswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dcopy\fP(\&.\&.\&.)   \fBF77_dcopy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_daxpy\fP(\&.\&.\&.)   \fBF77_daxpy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dswap\fP(\&.\&.\&.)   \fBF77_dswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsdot_sub\fP(\&.\&.\&.)   \fBF77_dsdot_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_ddot_sub\fP(\&.\&.\&.)   \fBF77_ddot_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dscal\fP(\&.\&.\&.)   \fBF77_dscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dnrm2_sub\fP(\&.\&.\&.)   \fBF77_dnrm2_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dasum_sub\fP(\&.\&.\&.)   \fBF77_dasum_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_idamax_sub\fP(\&.\&.\&.)   \fBF77_idamax_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dcabs1_sub\fP(\&.\&.\&.)   \fBF77_dcabs1_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_crotg\fP(\&.\&.\&.)   \fBF77_crotg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_csrot\fP(\&.\&.\&.)   \fBF77_csrot_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cswap\fP(\&.\&.\&.)   \fBF77_cswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_ccopy\fP(\&.\&.\&.)   \fBF77_ccopy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_caxpy\fP(\&.\&.\&.)   \fBF77_caxpy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cswap\fP(\&.\&.\&.)   \fBF77_cswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotc_sub\fP(\&.\&.\&.)   \fBF77_cdotc_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotu_sub\fP(\&.\&.\&.)   \fBF77_cdotu_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cscal\fP(\&.\&.\&.)   \fBF77_cscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_icamax_sub\fP(\&.\&.\&.)   \fBF77_icamax_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_csscal\fP(\&.\&.\&.)   \fBF77_csscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_scnrm2_sub\fP(\&.\&.\&.)   \fBF77_scnrm2_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_scasum_sub\fP(\&.\&.\&.)   \fBF77_scasum_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zrotg\fP(\&.\&.\&.)   \fBF77_zrotg_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdrot\fP(\&.\&.\&.)   \fBF77_zdrot_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zswap\fP(\&.\&.\&.)   \fBF77_zswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zcopy\fP(\&.\&.\&.)   \fBF77_zcopy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zaxpy\fP(\&.\&.\&.)   \fBF77_zaxpy_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zswap\fP(\&.\&.\&.)   \fBF77_zswap_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotc_sub\fP(\&.\&.\&.)   \fBF77_zdotc_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotu_sub\fP(\&.\&.\&.)   \fBF77_zdotu_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdscal\fP(\&.\&.\&.)   \fBF77_zdscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zscal\fP(\&.\&.\&.)   \fBF77_zscal_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dznrm2_sub\fP(\&.\&.\&.)   \fBF77_dznrm2_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dzasum_sub\fP(\&.\&.\&.)   \fBF77_dzasum_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_izamax_sub\fP(\&.\&.\&.)   \fBF77_izamax_sub_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sger\fP(\&.\&.\&.)   \fBF77_sger_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_dger\fP(\&.\&.\&.)   \fBF77_dger_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgerc\fP(\&.\&.\&.)   \fBF77_cgerc_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgeru\fP(\&.\&.\&.)   \fBF77_cgeru_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgerc\fP(\&.\&.\&.)   \fBF77_zgerc_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgeru\fP(\&.\&.\&.)   \fBF77_zgeru_base\fP(__VA_ARGS__)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemv\fP(\&.\&.\&.)   \fBF77_sgemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgbmv\fP(\&.\&.\&.)   \fBF77_sgbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymv\fP(\&.\&.\&.)   \fBF77_ssymv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssbmv\fP(\&.\&.\&.)   \fBF77_ssbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspmv\fP(\&.\&.\&.)   \fBF77_sspmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmv\fP(\&.\&.\&.)   \fBF77_strmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbmv\fP(\&.\&.\&.)   \fBF77_stbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsv\fP(\&.\&.\&.)   \fBF77_strsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbsv\fP(\&.\&.\&.)   \fBF77_stbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpmv\fP(\&.\&.\&.)   \fBF77_stpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpsv\fP(\&.\&.\&.)   \fBF77_stpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr\fP(\&.\&.\&.)   \fBF77_ssyr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr\fP(\&.\&.\&.)   \fBF77_sspr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr2\fP(\&.\&.\&.)   \fBF77_sspr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2\fP(\&.\&.\&.)   \fBF77_ssyr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemv\fP(\&.\&.\&.)   \fBF77_dgemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgbmv\fP(\&.\&.\&.)   \fBF77_dgbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymv\fP(\&.\&.\&.)   \fBF77_dsymv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsbmv\fP(\&.\&.\&.)   \fBF77_dsbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspmv\fP(\&.\&.\&.)   \fBF77_dspmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmv\fP(\&.\&.\&.)   \fBF77_dtrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbmv\fP(\&.\&.\&.)   \fBF77_dtbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsv\fP(\&.\&.\&.)   \fBF77_dtrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbsv\fP(\&.\&.\&.)   \fBF77_dtbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpmv\fP(\&.\&.\&.)   \fBF77_dtpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpsv\fP(\&.\&.\&.)   \fBF77_dtpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr\fP(\&.\&.\&.)   \fBF77_dsyr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr\fP(\&.\&.\&.)   \fBF77_dspr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr2\fP(\&.\&.\&.)   \fBF77_dspr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2\fP(\&.\&.\&.)   \fBF77_dsyr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemv\fP(\&.\&.\&.)   \fBF77_cgemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgbmv\fP(\&.\&.\&.)   \fBF77_cgbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemv\fP(\&.\&.\&.)   \fBF77_chemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chbmv\fP(\&.\&.\&.)   \fBF77_chbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpmv\fP(\&.\&.\&.)   \fBF77_chpmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmv\fP(\&.\&.\&.)   \fBF77_ctrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbmv\fP(\&.\&.\&.)   \fBF77_ctbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpmv\fP(\&.\&.\&.)   \fBF77_ctpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsv\fP(\&.\&.\&.)   \fBF77_ctrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbsv\fP(\&.\&.\&.)   \fBF77_ctbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpsv\fP(\&.\&.\&.)   \fBF77_ctpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher\fP(\&.\&.\&.)   \fBF77_cher_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2\fP(\&.\&.\&.)   \fBF77_cher2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr\fP(\&.\&.\&.)   \fBF77_chpr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr2\fP(\&.\&.\&.)   \fBF77_chpr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemv\fP(\&.\&.\&.)   \fBF77_zgemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgbmv\fP(\&.\&.\&.)   \fBF77_zgbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemv\fP(\&.\&.\&.)   \fBF77_zhemv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhbmv\fP(\&.\&.\&.)   \fBF77_zhbmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpmv\fP(\&.\&.\&.)   \fBF77_zhpmv_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmv\fP(\&.\&.\&.)   \fBF77_ztrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbmv\fP(\&.\&.\&.)   \fBF77_ztbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpmv\fP(\&.\&.\&.)   \fBF77_ztpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsv\fP(\&.\&.\&.)   \fBF77_ztrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbsv\fP(\&.\&.\&.)   \fBF77_ztbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpsv\fP(\&.\&.\&.)   \fBF77_ztpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher\fP(\&.\&.\&.)   \fBF77_zher_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2\fP(\&.\&.\&.)   \fBF77_zher2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr\fP(\&.\&.\&.)   \fBF77_zhpr_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr2\fP(\&.\&.\&.)   \fBF77_zhpr2_base\fP(__VA_ARGS__, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemm\fP(\&.\&.\&.)   \fBF77_sgemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymm\fP(\&.\&.\&.)   \fBF77_ssymm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyrk\fP(\&.\&.\&.)   \fBF77_ssyrk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2k\fP(\&.\&.\&.)   \fBF77_ssyr2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmm\fP(\&.\&.\&.)   \fBF77_strmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsm\fP(\&.\&.\&.)   \fBF77_strsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemm\fP(\&.\&.\&.)   \fBF77_dgemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymm\fP(\&.\&.\&.)   \fBF77_dsymm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyrk\fP(\&.\&.\&.)   \fBF77_dsyrk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2k\fP(\&.\&.\&.)   \fBF77_dsyr2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmm\fP(\&.\&.\&.)   \fBF77_dtrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsm\fP(\&.\&.\&.)   \fBF77_dtrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemm\fP(\&.\&.\&.)   \fBF77_cgemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_csymm\fP(\&.\&.\&.)   \fBF77_csymm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemm\fP(\&.\&.\&.)   \fBF77_chemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyrk\fP(\&.\&.\&.)   \fBF77_csyrk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cherk\fP(\&.\&.\&.)   \fBF77_cherk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyr2k\fP(\&.\&.\&.)   \fBF77_csyr2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2k\fP(\&.\&.\&.)   \fBF77_cher2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmm\fP(\&.\&.\&.)   \fBF77_ctrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsm\fP(\&.\&.\&.)   \fBF77_ctrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemm\fP(\&.\&.\&.)   \fBF77_zgemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsymm\fP(\&.\&.\&.)   \fBF77_zsymm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemm\fP(\&.\&.\&.)   \fBF77_zhemm_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyrk\fP(\&.\&.\&.)   \fBF77_zsyrk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zherk\fP(\&.\&.\&.)   \fBF77_zherk_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyr2k\fP(\&.\&.\&.)   \fBF77_zsyr2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2k\fP(\&.\&.\&.)   \fBF77_zher2k_base\fP(__VA_ARGS__, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmm\fP(\&.\&.\&.)   \fBF77_ztrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsm\fP(\&.\&.\&.)   \fBF77_ztrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+.br
+.ti -1c
+.RI "#define \fBF77_xerbla\fP(\&.\&.\&.)   \fBF77_xerbla_base\fP(__VA_ARGS__, 1)"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBF77_xerbla_base\fP (\fBFCHAR\fP, void *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_srot_base\fP (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP, const float *, const float *)"
+.br
+.ti -1c
+.RI "void \fBF77_srotg_base\fP (float *, float *, float *, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_srotm_base\fP (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP, const float *)"
+.br
+.ti -1c
+.RI "void \fBF77_srotmg_base\fP (float *, float *, float *, const float *, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_sswap_base\fP (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_scopy_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_saxpy_base\fP (\fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_sdot_sub_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_sdsdot_sub_base\fP (\fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_sscal_base\fP (\fBFINT\fP, const float *, float *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_snrm2_sub_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_sasum_sub_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_isamax_sub_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, \fBFINT2\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_drot_base\fP (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP, const double *, const double *)"
+.br
+.ti -1c
+.RI "void \fBF77_drotg_base\fP (double *, double *, double *, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_drotm_base\fP (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP, const double *)"
+.br
+.ti -1c
+.RI "void \fBF77_drotmg_base\fP (double *, double *, double *, const double *, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_dswap_base\fP (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dcopy_base\fP (\fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_daxpy_base\fP (\fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dsdot_sub_base\fP (\fBFINT\fP, const float *, \fBFINT\fP, const float *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_ddot_sub_base\fP (\fBFINT\fP, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_dscal_base\fP (\fBFINT\fP, const double *, double *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dnrm2_sub_base\fP (\fBFINT\fP, const double *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_dasum_sub_base\fP (\fBFINT\fP, const double *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_idamax_sub_base\fP (\fBFINT\fP, const double *, \fBFINT\fP, \fBFINT2\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_crotg_base\fP (void *, void *, float *, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_csrot_base\fP (\fBFINT\fP, void *X, \fBFINT\fP, void *, \fBFINT\fP, const float *, const float *)"
+.br
+.ti -1c
+.RI "void \fBF77_cswap_base\fP (\fBFINT\fP, void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_ccopy_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_caxpy_base\fP (\fBFINT\fP, const void *, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_cdotc_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_cdotu_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_cscal_base\fP (\fBFINT\fP, const void *, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_icamax_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, \fBFINT2\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_csscal_base\fP (\fBFINT\fP, const float *, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_scnrm2_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_scasum_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_scabs1_sub_base\fP (const void *, float *)"
+.br
+.ti -1c
+.RI "void \fBF77_zrotg_base\fP (void *, void *, double *, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_zdrot_base\fP (\fBFINT\fP, void *X, \fBFINT\fP, void *, \fBFINT\fP, const double *, const double *)"
+.br
+.ti -1c
+.RI "void \fBF77_zswap_base\fP (\fBFINT\fP, void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zcopy_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zaxpy_base\fP (\fBFINT\fP, const void *, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zdotc_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_zdotu_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+.br
+.ti -1c
+.RI "void \fBF77_zdscal_base\fP (\fBFINT\fP, const double *, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zscal_base\fP (\fBFINT\fP, const void *, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dznrm2_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_dzasum_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_izamax_sub_base\fP (\fBFINT\fP, const void *, \fBFINT\fP, \fBFINT2\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dcabs1_sub_base\fP (const void *, double *)"
+.br
+.ti -1c
+.RI "void \fBF77_sgemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sgbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssymv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sspmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_strmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_stbmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_strsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_stbsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_stpmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_stpsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sger_base\fP (\fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_ssyr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sspr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sspr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssyr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dgemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dgbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsymv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dspmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtrmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtbmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtrsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtbsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtpmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtpsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dger_base\fP (\fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_dsyr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dspr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dspr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsyr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cgemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cgbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chpmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctbmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctpmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctbsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctpsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cgerc_base\fP (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_cgeru_base\fP (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_cher_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cher2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chpr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, void *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chpr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zgemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zgbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhemv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhbmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhpmv_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztrmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztbmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztpmv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztrsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztbsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztpsv_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zgerc_base\fP (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zgeru_base\fP (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+.br
+.ti -1c
+.RI "void \fBF77_zher_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zher2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhpr_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, void *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhpr2_base\fP (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_sgemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssymm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssyrk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ssyr2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_strmm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_strsm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dgemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsymm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsyrk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dsyr2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtrmm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_dtrsm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cgemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_csymm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_chemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_csyrk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cherk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_csyr2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_cher2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrmm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrsm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zgemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zsymm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zhemm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zsyrk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zherk_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zsyr2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_zher2k_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztrmm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.ti -1c
+.RI "void \fBF77_ztrsm_base\fP (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define API_SUFFIX(a)   a"
+
+.PP
+Definition at line \fB52\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define BLAS_FORTRAN_STRLEN_END"
+
+.PP
+Definition at line \fB18\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_caxpy( \&.\&.\&.)   \fBF77_caxpy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB266\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_caxpy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcaxpy\fP,CAXPY)"
+
+.PP
+Definition at line \fB82\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ccopy( \&.\&.\&.)   \fBF77_ccopy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB265\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ccopy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBccopy\fP,CCOPY)"
+
+.PP
+Definition at line \fB81\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cdotc_sub( \&.\&.\&.)   \fBF77_cdotc_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB268\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cdotc_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcdotcsub\fP,CDOTCSUB)"
+
+.PP
+Definition at line \fB98\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cdotu_sub( \&.\&.\&.)   \fBF77_cdotu_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB269\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cdotu_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcdotusub\fP,CDOTUSUB)"
+
+.PP
+Definition at line \fB97\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgbmv( \&.\&.\&.)   \fBF77_cgbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB348\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcgbmv\fP,CGBMV)"
+
+.PP
+Definition at line \fB171\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgemm( \&.\&.\&.)   \fBF77_cgemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB405\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcgemm\fP,CGEMM)"
+
+.PP
+Definition at line \fB207\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgemv( \&.\&.\&.)   \fBF77_cgemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB347\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcgemv\fP,CGEMV)"
+
+.PP
+Definition at line \fB170\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgerc( \&.\&.\&.)   \fBF77_cgerc_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB298\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgerc_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcgerc\fP,CGERC)"
+
+.PP
+Definition at line \fB140\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgeru( \&.\&.\&.)   \fBF77_cgeru_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB299\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cgeru_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcgeru\fP,CGERU)"
+
+.PP
+Definition at line \fB139\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chbmv( \&.\&.\&.)   \fBF77_chbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB350\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchbmv\fP,CHBMV)"
+
+.PP
+Definition at line \fB137\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chemm( \&.\&.\&.)   \fBF77_chemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB407\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchemm\fP,CHEMM)"
+
+.PP
+Definition at line \fB189\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chemv( \&.\&.\&.)   \fBF77_chemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB349\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchemv\fP,CHEMV)"
+
+.PP
+Definition at line \fB136\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher( \&.\&.\&.)   \fBF77_cher_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB358\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher2( \&.\&.\&.)   \fBF77_cher2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB359\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcher2\fP,CHER2)"
+
+.PP
+Definition at line \fB143\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher2k( \&.\&.\&.)   \fBF77_cher2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB411\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcher2k\fP,CHER2K)"
+
+.PP
+Definition at line \fB191\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cher_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcher\fP,CHER)"
+
+.PP
+Definition at line \fB141\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cherk( \&.\&.\&.)   \fBF77_cherk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB409\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cherk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcherk\fP,CHERK)"
+
+.PP
+Definition at line \fB190\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpmv( \&.\&.\&.)   \fBF77_chpmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB351\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchpmv\fP,CHPMV)"
+
+.PP
+Definition at line \fB138\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpr( \&.\&.\&.)   \fBF77_chpr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB360\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpr2( \&.\&.\&.)   \fBF77_chpr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB361\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchpr2\fP,CHPR2)"
+
+.PP
+Definition at line \fB144\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_chpr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBchpr\fP,CHPR)"
+
+.PP
+Definition at line \fB142\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_crotg( \&.\&.\&.)   \fBF77_crotg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB262\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_crotg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcrotg\fP, CROTG)"
+
+.PP
+Definition at line \fB110\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cscal( \&.\&.\&.)   \fBF77_cscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB270\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcscal\fP,CSCAL)"
+
+.PP
+Definition at line \fB93\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csrot( \&.\&.\&.)   \fBF77_csrot_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB263\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csrot_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcsrot\fP, CSROT)"
+
+.PP
+Definition at line \fB111\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csscal( \&.\&.\&.)   \fBF77_csscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB272\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcsscal\fP,CSSCAL)"
+
+.PP
+Definition at line \fB95\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cswap( \&.\&.\&.)   \fBF77_cswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB264\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cswap( \&.\&.\&.)   \fBF77_cswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB264\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_cswap_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcswap\fP,CSWAP)"
+
+.PP
+Definition at line \fB80\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csymm( \&.\&.\&.)   \fBF77_csymm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB406\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csymm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcsymm\fP,CSYMM)"
+
+.PP
+Definition at line \fB208\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csyr2k( \&.\&.\&.)   \fBF77_csyr2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB410\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csyr2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcsyr2k\fP,CSYR2K)"
+
+.PP
+Definition at line \fB210\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csyrk( \&.\&.\&.)   \fBF77_csyrk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB408\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_csyrk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBcsyrk\fP,CSYRK)"
+
+.PP
+Definition at line \fB209\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctbmv( \&.\&.\&.)   \fBF77_ctbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB353\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctbmv\fP,CTBMV)"
+
+.PP
+Definition at line \fB173\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctbsv( \&.\&.\&.)   \fBF77_ctbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB356\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctbsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctbsv\fP,CTBSV)"
+
+.PP
+Definition at line \fB176\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctpmv( \&.\&.\&.)   \fBF77_ctpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB354\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctpmv\fP,CTPMV)"
+
+.PP
+Definition at line \fB174\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctpsv( \&.\&.\&.)   \fBF77_ctpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB357\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctpsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctpsv\fP,CTPSV)"
+
+.PP
+Definition at line \fB177\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrmm( \&.\&.\&.)   \fBF77_ctrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB412\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrmm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctrmm\fP,CTRMM)"
+
+.PP
+Definition at line \fB211\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrmv( \&.\&.\&.)   \fBF77_ctrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB352\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctrmv\fP,CTRMV)"
+
+.PP
+Definition at line \fB172\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrsm( \&.\&.\&.)   \fBF77_ctrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB413\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrsm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctrsm\fP,CTRSM)"
+
+.PP
+Definition at line \fB212\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrsv( \&.\&.\&.)   \fBF77_ctrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB355\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ctrsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBctrsv\fP,CTRSV)"
+
+.PP
+Definition at line \fB175\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dasum_sub( \&.\&.\&.)   \fBF77_dasum_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB256\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dasum_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdasumsub\fP,DASUMSUB)"
+
+.PP
+Definition at line \fB104\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_daxpy( \&.\&.\&.)   \fBF77_daxpy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB250\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_daxpy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdaxpy\fP,DAXPY)"
+
+.PP
+Definition at line \fB78\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dcabs1_sub( \&.\&.\&.)   \fBF77_dcabs1_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB258\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dcabs1_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdcabs1sub\fP, DCABS1SUB)"
+
+.PP
+Definition at line \fB115\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dcopy( \&.\&.\&.)   \fBF77_dcopy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB249\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dcopy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdcopy\fP,DCOPY)"
+
+.PP
+Definition at line \fB77\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ddot_sub( \&.\&.\&.)   \fBF77_ddot_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB253\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ddot_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBddotsub\fP,DDOTSUB)"
+
+.PP
+Definition at line \fB89\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgbmv( \&.\&.\&.)   \fBF77_dgbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB330\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdgbmv\fP,DGBMV)"
+
+.PP
+Definition at line \fB163\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgemm( \&.\&.\&.)   \fBF77_dgemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB396\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdgemm\fP,DGEMM)"
+
+.PP
+Definition at line \fB201\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgemv( \&.\&.\&.)   \fBF77_dgemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB329\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dgemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdgemv\fP,DGEMV)"
+
+.PP
+Definition at line \fB162\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dger( \&.\&.\&.)   \fBF77_dger_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB297\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dger_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdger\fP,DGER)"
+
+.PP
+Definition at line \fB131\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dnrm2_sub( \&.\&.\&.)   \fBF77_dnrm2_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB255\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dnrm2_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdnrm2sub\fP,DNRM2SUB)"
+
+.PP
+Definition at line \fB103\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drot( \&.\&.\&.)   \fBF77_drot_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB244\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drot_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdrot\fP,DROT)"
+
+.PP
+Definition at line \fB70\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotg( \&.\&.\&.)   \fBF77_drotg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB245\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotg\fP,DROTG)"
+
+.PP
+Definition at line \fB68\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotm( \&.\&.\&.)   \fBF77_drotm_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB246\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotm\fP,DROTM)"
+
+.PP
+Definition at line \fB71\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotmg( \&.\&.\&.)   \fBF77_drotmg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB247\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_drotmg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdrotmg\fP,DROTMG)"
+
+.PP
+Definition at line \fB69\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsbmv( \&.\&.\&.)   \fBF77_dsbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB332\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsbmv\fP,DSBMV)"
+
+.PP
+Definition at line \fB129\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dscal( \&.\&.\&.)   \fBF77_dscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB254\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdscal\fP,DSCAL)"
+
+.PP
+Definition at line \fB92\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsdot_sub( \&.\&.\&.)   \fBF77_dsdot_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB252\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsdot_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsdotsub\fP,DSDOTSUB)"
+
+.PP
+Definition at line \fB90\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspmv( \&.\&.\&.)   \fBF77_dspmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB333\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdspmv\fP,DSPMV)"
+
+.PP
+Definition at line \fB130\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspr( \&.\&.\&.)   \fBF77_dspr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB341\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspr2( \&.\&.\&.)   \fBF77_dspr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB342\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdspr2\fP,DSPR2)"
+
+.PP
+Definition at line \fB135\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dspr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdspr\fP,DSPR)"
+
+.PP
+Definition at line \fB133\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dswap( \&.\&.\&.)   \fBF77_dswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB248\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dswap( \&.\&.\&.)   \fBF77_dswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB248\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dswap_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdswap\fP,DSWAP)"
+
+.PP
+Definition at line \fB76\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsymm( \&.\&.\&.)   \fBF77_dsymm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB397\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsymm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsymm\fP,DSYMM)"
+
+.PP
+Definition at line \fB202\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsymv( \&.\&.\&.)   \fBF77_dsymv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB331\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsymv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsymv\fP,DSYMV)"
+
+.PP
+Definition at line \fB128\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr( \&.\&.\&.)   \fBF77_dsyr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB340\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr2( \&.\&.\&.)   \fBF77_dsyr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB343\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr2\fP,DSYR2)"
+
+.PP
+Definition at line \fB134\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr2k( \&.\&.\&.)   \fBF77_dsyr2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB399\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr2k\fP,DSYR2K)"
+
+.PP
+Definition at line \fB204\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyr\fP,DSYR)"
+
+.PP
+Definition at line \fB132\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyrk( \&.\&.\&.)   \fBF77_dsyrk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB398\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dsyrk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdsyrk\fP,DSYRK)"
+
+.PP
+Definition at line \fB203\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtbmv( \&.\&.\&.)   \fBF77_dtbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB335\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtbmv\fP,DTBMV)"
+
+.PP
+Definition at line \fB165\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtbsv( \&.\&.\&.)   \fBF77_dtbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB337\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtbsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtbsv\fP,DTBSV)"
+
+.PP
+Definition at line \fB168\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtpmv( \&.\&.\&.)   \fBF77_dtpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB338\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtpmv\fP,DTPMV)"
+
+.PP
+Definition at line \fB166\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtpsv( \&.\&.\&.)   \fBF77_dtpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB339\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtpsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtpsv\fP,DTPSV)"
+
+.PP
+Definition at line \fB169\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrmm( \&.\&.\&.)   \fBF77_dtrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB400\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrmm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrmm\fP,DTRMM)"
+
+.PP
+Definition at line \fB205\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrmv( \&.\&.\&.)   \fBF77_dtrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB334\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrmv\fP,DTRMV)"
+
+.PP
+Definition at line \fB164\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrsm( \&.\&.\&.)   \fBF77_dtrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB401\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrsm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrsm\fP,DTRSM)"
+
+.PP
+Definition at line \fB206\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrsv( \&.\&.\&.)   \fBF77_dtrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB336\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dtrsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdtrsv\fP,DTRSV)"
+
+.PP
+Definition at line \fB167\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dzasum_sub( \&.\&.\&.)   \fBF77_dzasum_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB289\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dzasum_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdzasumsub\fP,DZASUMSUB)"
+
+.PP
+Definition at line \fB108\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dznrm2_sub( \&.\&.\&.)   \fBF77_dznrm2_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB288\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_dznrm2_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBdznrm2sub\fP,DZNRM2SUB)"
+
+.PP
+Definition at line \fB107\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_GLOBAL_SUFFIX(a, b)   \fBF77_GLOBAL_SUFFIX_\fP(\fBAPI_SUFFIX\fP(a),\fBAPI_SUFFIX\fP(b))"
+
+.PP
+Definition at line \fB56\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_GLOBAL_SUFFIX_(a, b)   F77_GLOBAL(a,b)"
+
+.PP
+Definition at line \fB57\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_icamax_sub( \&.\&.\&.)   \fBF77_icamax_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB271\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_icamax_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBicamaxsub\fP,ICAMAXSUB)"
+
+.PP
+Definition at line \fB83\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_idamax_sub( \&.\&.\&.)   \fBF77_idamax_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB257\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_idamax_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBidamaxsub\fP,IDAMAXSUB)"
+
+.PP
+Definition at line \fB79\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_INT   int32_t"
+
+.PP
+Definition at line \fB32\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_isamax_sub( \&.\&.\&.)   \fBF77_isamax_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB239\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_isamax_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBisamaxsub\fP,ISAMAXSUB)"
+
+.PP
+Definition at line \fB75\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_izamax_sub( \&.\&.\&.)   \fBF77_izamax_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB290\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_izamax_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBizamaxsub\fP,IZAMAXSUB)"
+
+.PP
+Definition at line \fB87\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sasum_sub( \&.\&.\&.)   \fBF77_sasum_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB238\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sasum_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsasumsub\fP,SASUMSUB)"
+
+.PP
+Definition at line \fB102\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_saxpy( \&.\&.\&.)   \fBF77_saxpy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB233\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_saxpy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsaxpy\fP,SAXPY)"
+
+.PP
+Definition at line \fB74\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scabs1_sub( \&.\&.\&.)   \fBF77_scabs1_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB240\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scabs1_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBscabs1sub\fP, SCABS1SUB)"
+
+.PP
+Definition at line \fB114\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scasum_sub( \&.\&.\&.)   \fBF77_scasum_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB274\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scasum_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBscasumsub\fP,SCASUMSUB)"
+
+.PP
+Definition at line \fB106\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scnrm2_sub( \&.\&.\&.)   \fBF77_scnrm2_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB273\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scnrm2_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBscnrm2sub\fP,SCNRM2SUB)"
+
+.PP
+Definition at line \fB105\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scopy( \&.\&.\&.)   \fBF77_scopy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB232\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_scopy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBscopy\fP,SCOPY)"
+
+.PP
+Definition at line \fB73\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sdot_sub( \&.\&.\&.)   \fBF77_sdot_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB234\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sdot_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsdotsub\fP,SDOTSUB)"
+
+.PP
+Definition at line \fB88\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sdsdot_sub( \&.\&.\&.)   \fBF77_sdsdot_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB235\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sdsdot_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsdsdotsub\fP,SDSDOTSUB)"
+
+.PP
+Definition at line \fB109\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgbmv( \&.\&.\&.)   \fBF77_sgbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB312\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsgbmv\fP,SGBMV)"
+
+.PP
+Definition at line \fB155\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgemm( \&.\&.\&.)   \fBF77_sgemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB387\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsgemm\fP,SGEMM)"
+
+.PP
+Definition at line \fB195\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgemv( \&.\&.\&.)   \fBF77_sgemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB311\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sgemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsgemv\fP,SGEMV)"
+
+.PP
+Definition at line \fB154\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sger( \&.\&.\&.)   \fBF77_sger_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB296\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sger_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsger\fP,SGER)"
+
+.PP
+Definition at line \fB123\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_snrm2_sub( \&.\&.\&.)   \fBF77_snrm2_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB237\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_snrm2_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsnrm2sub\fP,SNRM2SUB)"
+
+.PP
+Definition at line \fB101\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srot( \&.\&.\&.)   \fBF77_srot_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB227\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srot_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsrot\fP,SROT)"
+
+.PP
+Definition at line \fB66\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotg( \&.\&.\&.)   \fBF77_srotg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB228\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotg\fP,SROTG)"
+
+.PP
+Definition at line \fB64\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotm( \&.\&.\&.)   \fBF77_srotm_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB229\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotm\fP,SROTM)"
+
+.PP
+Definition at line \fB67\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotmg( \&.\&.\&.)   \fBF77_srotmg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB230\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_srotmg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsrotmg\fP,SROTMG)"
+
+.PP
+Definition at line \fB65\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssbmv( \&.\&.\&.)   \fBF77_ssbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB314\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssbmv\fP,SSBMV)"
+
+.PP
+Definition at line \fB121\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sscal( \&.\&.\&.)   \fBF77_sscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB236\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsscal\fP,SSCAL)"
+
+.PP
+Definition at line \fB91\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspmv( \&.\&.\&.)   \fBF77_sspmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB315\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsspmv\fP,SSPMV)"
+
+.PP
+Definition at line \fB122\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspr( \&.\&.\&.)   \fBF77_sspr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB323\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspr2( \&.\&.\&.)   \fBF77_sspr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB324\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsspr2\fP,SSPR2)"
+
+.PP
+Definition at line \fB127\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sspr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsspr\fP,SSPR)"
+
+.PP
+Definition at line \fB125\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sswap( \&.\&.\&.)   \fBF77_sswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB231\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_sswap_base   \fBF77_GLOBAL_SUFFIX\fP(\fBsswap\fP,SSWAP)"
+
+.PP
+Definition at line \fB72\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssymm( \&.\&.\&.)   \fBF77_ssymm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB388\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssymm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssymm\fP,SSYMM)"
+
+.PP
+Definition at line \fB196\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssymv( \&.\&.\&.)   \fBF77_ssymv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB313\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssymv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssymv\fP,SSYMV)"
+
+.PP
+Definition at line \fB120\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr( \&.\&.\&.)   \fBF77_ssyr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB322\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr2( \&.\&.\&.)   \fBF77_ssyr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB325\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr2\fP,SSYR2)"
+
+.PP
+Definition at line \fB126\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr2k( \&.\&.\&.)   \fBF77_ssyr2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB390\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr2k\fP,SSYR2K)"
+
+.PP
+Definition at line \fB198\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssyr\fP,SSYR)"
+
+.PP
+Definition at line \fB124\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyrk( \&.\&.\&.)   \fBF77_ssyrk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB389\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ssyrk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBssyrk\fP,SSYRK)"
+
+.PP
+Definition at line \fB197\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stbmv( \&.\&.\&.)   \fBF77_stbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB317\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstbmv\fP,STBMV)"
+
+.PP
+Definition at line \fB157\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stbsv( \&.\&.\&.)   \fBF77_stbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB319\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stbsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstbsv\fP,STBSV)"
+
+.PP
+Definition at line \fB160\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stpmv( \&.\&.\&.)   \fBF77_stpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB320\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstpmv\fP,STPMV)"
+
+.PP
+Definition at line \fB158\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stpsv( \&.\&.\&.)   \fBF77_stpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB321\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_stpsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstpsv\fP,STPSV)"
+
+.PP
+Definition at line \fB161\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strmm( \&.\&.\&.)   \fBF77_strmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB391\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strmm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstrmm\fP,STRMM)"
+
+.PP
+Definition at line \fB199\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strmv( \&.\&.\&.)   \fBF77_strmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB316\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstrmv\fP,STRMV)"
+
+.PP
+Definition at line \fB156\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strsm( \&.\&.\&.)   \fBF77_strsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB392\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strsm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstrsm\fP,STRSM)"
+
+.PP
+Definition at line \fB200\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strsv( \&.\&.\&.)   \fBF77_strsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB318\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_strsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBstrsv\fP,STRSV)"
+
+.PP
+Definition at line \fB159\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_xerbla( \&.\&.\&.)   \fBF77_xerbla_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB562\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_xerbla_base   \fBF77_GLOBAL_SUFFIX\fP(\fBxerbla\fP,XERBLA)"
+
+.PP
+Definition at line \fB63\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zaxpy( \&.\&.\&.)   \fBF77_zaxpy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB282\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zaxpy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzaxpy\fP,ZAXPY)"
+
+.PP
+Definition at line \fB86\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zcopy( \&.\&.\&.)   \fBF77_zcopy_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB281\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zcopy_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzcopy\fP,ZCOPY)"
+
+.PP
+Definition at line \fB85\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdotc_sub( \&.\&.\&.)   \fBF77_zdotc_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB284\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdotc_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzdotcsub\fP,ZDOTCSUB)"
+
+.PP
+Definition at line \fB100\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdotu_sub( \&.\&.\&.)   \fBF77_zdotu_sub_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB285\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdotu_sub_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzdotusub\fP,ZDOTUSUB)"
+
+.PP
+Definition at line \fB99\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdrot( \&.\&.\&.)   \fBF77_zdrot_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB279\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdrot_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzdrot\fP, ZDROT)"
+
+.PP
+Definition at line \fB113\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdscal( \&.\&.\&.)   \fBF77_zdscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB286\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zdscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzdscal\fP,ZDSCAL)"
+
+.PP
+Definition at line \fB96\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgbmv( \&.\&.\&.)   \fBF77_zgbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB366\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzgbmv\fP,ZGBMV)"
+
+.PP
+Definition at line \fB179\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgemm( \&.\&.\&.)   \fBF77_zgemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB417\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzgemm\fP,ZGEMM)"
+
+.PP
+Definition at line \fB213\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgemv( \&.\&.\&.)   \fBF77_zgemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB365\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzgemv\fP,ZGEMV)"
+
+.PP
+Definition at line \fB178\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgerc( \&.\&.\&.)   \fBF77_zgerc_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB300\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgerc_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzgerc\fP,ZGERC)"
+
+.PP
+Definition at line \fB149\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgeru( \&.\&.\&.)   \fBF77_zgeru_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB301\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zgeru_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzgeru\fP,ZGERU)"
+
+.PP
+Definition at line \fB148\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhbmv( \&.\&.\&.)   \fBF77_zhbmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB368\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhbmv\fP,ZHBMV)"
+
+.PP
+Definition at line \fB146\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhemm( \&.\&.\&.)   \fBF77_zhemm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB419\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhemm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhemm\fP,ZHEMM)"
+
+.PP
+Definition at line \fB192\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhemv( \&.\&.\&.)   \fBF77_zhemv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB367\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhemv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhemv\fP,ZHEMV)"
+
+.PP
+Definition at line \fB145\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher( \&.\&.\&.)   \fBF77_zher_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB376\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher2( \&.\&.\&.)   \fBF77_zher2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB377\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzher2\fP,ZHER2)"
+
+.PP
+Definition at line \fB152\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher2k( \&.\&.\&.)   \fBF77_zher2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB423\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzher2k\fP,ZHER2K)"
+
+.PP
+Definition at line \fB194\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zher_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzher\fP,ZHER)"
+
+.PP
+Definition at line \fB150\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zherk( \&.\&.\&.)   \fBF77_zherk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB421\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zherk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzherk\fP,ZHERK)"
+
+.PP
+Definition at line \fB193\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpmv( \&.\&.\&.)   \fBF77_zhpmv_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB369\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpmv\fP,ZHPMV)"
+
+.PP
+Definition at line \fB147\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpr( \&.\&.\&.)   \fBF77_zhpr_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB378\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpr2( \&.\&.\&.)   \fBF77_zhpr2_base\fP(__VA_ARGS__, 1)"
+
+.PP
+Definition at line \fB379\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpr2_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpr2\fP,ZHPR2)"
+
+.PP
+Definition at line \fB153\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zhpr_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzhpr\fP,ZHPR)"
+
+.PP
+Definition at line \fB151\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zrotg( \&.\&.\&.)   \fBF77_zrotg_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB278\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zrotg_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzrotg\fP, ZROTG)"
+
+.PP
+Definition at line \fB112\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zscal( \&.\&.\&.)   \fBF77_zscal_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB287\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zscal_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzscal\fP,ZSCAL)"
+
+.PP
+Definition at line \fB94\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zswap( \&.\&.\&.)   \fBF77_zswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB280\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zswap( \&.\&.\&.)   \fBF77_zswap_base\fP(__VA_ARGS__)"
+
+.PP
+Definition at line \fB280\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zswap_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzswap\fP,ZSWAP)"
+
+.PP
+Definition at line \fB84\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsymm( \&.\&.\&.)   \fBF77_zsymm_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB418\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsymm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzsymm\fP,ZSYMM)"
+
+.PP
+Definition at line \fB214\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsyr2k( \&.\&.\&.)   \fBF77_zsyr2k_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB422\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsyr2k_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzsyr2k\fP,ZSYR2K)"
+
+.PP
+Definition at line \fB216\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsyrk( \&.\&.\&.)   \fBF77_zsyrk_base\fP(__VA_ARGS__, 1, 1)"
+
+.PP
+Definition at line \fB420\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_zsyrk_base   \fBF77_GLOBAL_SUFFIX\fP(\fBzsyrk\fP,ZSYRK)"
+
+.PP
+Definition at line \fB215\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztbmv( \&.\&.\&.)   \fBF77_ztbmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB371\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztbmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztbmv\fP,ZTBMV)"
+
+.PP
+Definition at line \fB181\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztbsv( \&.\&.\&.)   \fBF77_ztbsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB374\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztbsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztbsv\fP,ZTBSV)"
+
+.PP
+Definition at line \fB184\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztpmv( \&.\&.\&.)   \fBF77_ztpmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB372\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztpmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztpmv\fP,ZTPMV)"
+
+.PP
+Definition at line \fB182\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztpsv( \&.\&.\&.)   \fBF77_ztpsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB375\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztpsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztpsv\fP,ZTPSV)"
+
+.PP
+Definition at line \fB185\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrmm( \&.\&.\&.)   \fBF77_ztrmm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB424\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrmm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztrmm\fP,ZTRMM)"
+
+.PP
+Definition at line \fB217\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrmv( \&.\&.\&.)   \fBF77_ztrmv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB370\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrmv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztrmv\fP,ZTRMV)"
+
+.PP
+Definition at line \fB180\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrsm( \&.\&.\&.)   \fBF77_ztrsm_base\fP(__VA_ARGS__, 1, 1, 1, 1)"
+
+.PP
+Definition at line \fB425\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrsm_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztrsm\fP,ZTRSM)"
+
+.PP
+Definition at line \fB218\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrsv( \&.\&.\&.)   \fBF77_ztrsv_base\fP(__VA_ARGS__, 1, 1, 1)"
+
+.PP
+Definition at line \fB373\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define F77_ztrsv_base   \fBF77_GLOBAL_SUFFIX\fP(\fBztrsv\fP,ZTRSV)"
+
+.PP
+Definition at line \fB183\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define FCHAR   char *"
+
+.PP
+Definition at line \fB39\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define FINT   const \fBF77_INT\fP *"
+
+.PP
+Definition at line \fB42\fP of file \fBcblas_f77\&.h\fP\&.
+.SS "#define FINT2   \fBF77_INT\fP *"
+
+.PP
+Definition at line \fB43\fP of file \fBcblas_f77\&.h\fP\&.
+.SH "Function Documentation"
+.PP 
+.SS "void F77_caxpy_base (\fBFINT\fP, const void *, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_ccopy_base (\fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_cdotc_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+
+.SS "void F77_cdotu_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+
+.SS "void F77_cgbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_cgemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_cgemv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_cgerc_base (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_cgeru_base (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_chbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_chemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_chemv_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_cher2_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_cher2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_cher_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_cherk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_chpmv_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_chpr2_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, size_t)"
+
+.SS "void F77_chpr_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const void *, \fBFINT\fP, void *, size_t)"
+
+.SS "void F77_crotg_base (void *, void *, float *, void *)"
+
+.SS "void F77_cscal_base (\fBFINT\fP, const void *, void *, \fBFINT\fP)"
+
+.SS "void F77_csrot_base (\fBFINT\fP, void * X, \fBFINT\fP, void *, \fBFINT\fP, const float *, const float *)"
+
+.SS "void F77_csscal_base (\fBFINT\fP, const float *, void *, \fBFINT\fP)"
+
+.SS "void F77_cswap_base (\fBFINT\fP, void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_csymm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_csyr2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_csyrk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_ctbmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ctbsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ctpmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ctpsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ctrmm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_ctrmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ctrsm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_ctrsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dasum_sub_base (\fBFINT\fP, const double *, \fBFINT\fP, double *)"
+
+.SS "void F77_daxpy_base (\fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+
+.SS "void F77_dcabs1_sub_base (const void *, double *)"
+
+.SS "void F77_dcopy_base (\fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+
+.SS "void F77_ddot_sub_base (\fBFINT\fP, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *)"
+
+.SS "void F77_dgbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dgemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_dgemv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dger_base (\fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP)"
+
+.SS "void F77_dnrm2_sub_base (\fBFINT\fP, const double *, \fBFINT\fP, double *)"
+
+.SS "void F77_drot_base (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP, const double *, const double *)"
+
+.SS "void F77_drotg_base (double *, double *, double *, double *)"
+
+.SS "void F77_drotm_base (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP, const double *)"
+
+.SS "void F77_drotmg_base (double *, double *, double *, const double *, double *)"
+
+.SS "void F77_dsbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dscal_base (\fBFINT\fP, const double *, double *, \fBFINT\fP)"
+
+.SS "void F77_dsdot_sub_base (\fBFINT\fP, const float *, \fBFINT\fP, const float *, \fBFINT\fP, double *)"
+
+.SS "void F77_dspmv_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dspr2_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, size_t)"
+
+.SS "void F77_dspr_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, size_t)"
+
+.SS "void F77_dswap_base (\fBFINT\fP, double *, \fBFINT\fP, double *, \fBFINT\fP)"
+
+.SS "void F77_dsymm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_dsymv_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dsyr2_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dsyr2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_dsyr_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t)"
+
+.SS "void F77_dsyrk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_dtbmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dtbsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dtpmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dtpsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dtrmm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_dtrmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dtrsm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_dtrsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_dzasum_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, double *)"
+
+.SS "void F77_dznrm2_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, double *)"
+
+.SS "void F77_icamax_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, \fBFINT2\fP)"
+
+.SS "void F77_idamax_sub_base (\fBFINT\fP, const double *, \fBFINT\fP, \fBFINT2\fP)"
+
+.SS "void F77_isamax_sub_base (\fBFINT\fP, const float *, \fBFINT\fP, \fBFINT2\fP)"
+
+.SS "void F77_izamax_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, \fBFINT2\fP)"
+
+.SS "void F77_sasum_sub_base (\fBFINT\fP, const float *, \fBFINT\fP, float *)"
+
+.SS "void F77_saxpy_base (\fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+
+.SS "void F77_scabs1_sub_base (const void *, float *)"
+
+.SS "void F77_scasum_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, float *)"
+
+.SS "void F77_scnrm2_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, float *)"
+
+.SS "void F77_scopy_base (\fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+
+.SS "void F77_sdot_sub_base (\fBFINT\fP, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *)"
+
+.SS "void F77_sdsdot_sub_base (\fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *)"
+
+.SS "void F77_sgbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_sgemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_sgemv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_sger_base (\fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP)"
+
+.SS "void F77_snrm2_sub_base (\fBFINT\fP, const float *, \fBFINT\fP, float *)"
+
+.SS "void F77_srot_base (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP, const float *, const float *)"
+
+.SS "void F77_srotg_base (float *, float *, float *, float *)"
+
+.SS "void F77_srotm_base (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP, const float *)"
+
+.SS "void F77_srotmg_base (float *, float *, float *, const float *, float *)"
+
+.SS "void F77_ssbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_sscal_base (\fBFINT\fP, const float *, float *, \fBFINT\fP)"
+
+.SS "void F77_sspmv_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_sspr2_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, size_t)"
+
+.SS "void F77_sspr_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, size_t)"
+
+.SS "void F77_sswap_base (\fBFINT\fP, float *, \fBFINT\fP, float *, \fBFINT\fP)"
+
+.SS "void F77_ssymm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_ssymv_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_ssyr2_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_ssyr2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_ssyr_base (\fBFCHAR\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t)"
+
+.SS "void F77_ssyrk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_stbmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_stbsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_stpmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_stpsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_strmm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_strmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_strsm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const float *, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_strsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const float *, \fBFINT\fP, float *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_xerbla_base (\fBFCHAR\fP, void *, size_t)"
+
+.SS "void F77_zaxpy_base (\fBFINT\fP, const void *, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_zcopy_base (\fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_zdotc_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+
+.SS "void F77_zdotu_sub_base (\fBFINT\fP, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *)"
+
+.SS "void F77_zdrot_base (\fBFINT\fP, void * X, \fBFINT\fP, void *, \fBFINT\fP, const double *, const double *)"
+
+.SS "void F77_zdscal_base (\fBFINT\fP, const double *, void *, \fBFINT\fP)"
+
+.SS "void F77_zgbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zgemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zgemv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zgerc_base (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_zgeru_base (\fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_zhbmv_base (\fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zhemm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zhemv_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zher2_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zher2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zher_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zherk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zhpmv_base (\fBFCHAR\fP, \fBFINT\fP, const void *, const void *, const void *, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t)"
+
+.SS "void F77_zhpr2_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, const void *, \fBFINT\fP, void *, size_t)"
+
+.SS "void F77_zhpr_base (\fBFCHAR\fP, \fBFINT\fP, const double *, const void *, \fBFINT\fP, void *, size_t)"
+
+.SS "void F77_zrotg_base (void *, void *, double *, void *)"
+
+.SS "void F77_zscal_base (\fBFINT\fP, const void *, void *, \fBFINT\fP)"
+
+.SS "void F77_zswap_base (\fBFINT\fP, void *, \fBFINT\fP, void *, \fBFINT\fP)"
+
+.SS "void F77_zsymm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zsyr2k_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_zsyrk_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, const double *, double *, \fBFINT\fP, size_t, size_t)"
+
+.SS "void F77_ztbmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ztbsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ztpmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ztpsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ztrmm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_ztrmv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SS "void F77_ztrsm_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, \fBFINT\fP, const double *, const double *, \fBFINT\fP, double *, \fBFINT\fP, size_t, size_t, size_t, size_t)"
+
+.SS "void F77_ztrsv_base (\fBFCHAR\fP, \fBFCHAR\fP, \fBFCHAR\fP, \fBFINT\fP, const void *, \fBFINT\fP, void *, \fBFINT\fP, size_t, size_t, size_t)"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

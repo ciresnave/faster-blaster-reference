@@ -5,18 +5,25 @@
 #include <blas_reference.h>
 
 static inline int chptrf_pu(int i, int j) { return j * (j + 1) / 2 + i; }
-static inline int chptrf_pl(int i, int j, int n) { return i * (2 * n - i + 1) / 2 + j; }
+static inline int chptrf_pl(int i, int j, int n) {
+    return j * (2 * n - j + 1) / 2 + (i - j);
+}
 
 LAPACK_KERNEL FBR_EXPORT void chptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info)
 {
-    /* Safety: smoke test calls with wrong sig (uplo=&info_local, *uplo=0) */
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    int nn;
+    int upper;
+
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
         return;
-    int nn = *n;
+    }
+
+    nn = *n;
     *info = 0;
     if (nn < 0) { *info = -2; return; }
     if (nn == 0) return;
-    int upper = (*uplo == 'U' || *uplo == 'u');
+    upper = (*uplo == 'U' || *uplo == 'u');
     if (upper) {
         /* Upper Hermitian: factorize U*D*U^H from right to left */
         for (int k = nn - 1; k >= 0; k--) {

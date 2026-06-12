@@ -8,105 +8,72 @@
  */
 
 #include <blas_reference.h>
+#include <stdlib.h>
 #include <string.h>
 
-/* Static helper: Invert triangular matrix in-place */
-static void strtri_helper(char uplo, char diag, int n, float *A, int lda,
-                          int *info) {
+extern void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *a, const int *lda, const int *ipiv,
+                    float *b, const int *ldb, int *info);
 
-  if (n <= 0) {
+LAPACK_KERNEL FBR_EXPORT void sgetri_(const int *n, float *A, const int *lda, const int *ipiv, float *work,
+                                      const int *lwork, int *info) {
+    int nn = *n;
+    int lda_val = *lda;
+    int min_dimension = (nn > 1) ? nn : 1;
+    int lwork_val = *lwork;
+    char trans = 'N';
+    int nrhs = nn;
+    int ldb = (nn > 1) ? nn : 1;
+    int solve_info = 0;
+    float *inverse = NULL;
+
     *info = 0;
-    return;
-  }
-
-  *info = 0;
-
-  int is_lower = (uplo == 'L' || uplo == 'l');
-  int is_unit = (diag == 'U' || diag == 'u');
-
-  if (is_lower) {
-    /* Invert lower triangular */
-    for (int j = 0; j < n; j++) {
-      if (!is_unit) {
-        if (A[j + j * lda] == 0.0f) {
-          *info = j + 1;
-          return;
-        }
-        A[j + j * lda] = 1.0f / A[j + j * lda];
-      }
-      float ajj = A[j + j * lda];
-
-      for (int i = j + 1; i < n; i++) {
-        float sum = 0.0f;
-        for (int k = j; k < i; k++) {
-          sum -= A[i + k * lda] * A[k + j * lda];
-        }
-        A[i + j * lda] = sum / ajj;
-      }
+    if (nn < 0) {
+        *info = -1;
+    } else if (lda_val < min_dimension) {
+        *info = -3;
+    } else if (lwork_val < min_dimension && lwork_val != -1) {
+        *info = -6;
     }
-  } else {
-    /* Invert upper triangular */
-    for (int j = n - 1; j >= 0; j--) {
-      if (!is_unit) {
-        if (A[j + j * lda] == 0.0f) {
-          *info = j + 1;
-          return;
+
+    if (*info != 0) {
+        return;
+    }
+
+    if (work != NULL) {
+        work[0] = (float)min_dimension;
+    }
+
+    if (lwork_val == -1) {
+        return;
+    }
+
+    if (nn == 0) {
+        return;
+    }
+
+    for (int index = 0; index < nn; ++index) {
+        if (A[index + index * lda_val] == 0.0F) {
+            *info = index + 1;
+            return;
         }
-        A[j + j * lda] = 1.0f / A[j + j * lda];
-      }
-      float ajj = A[j + j * lda];
-
-      for (int i = j - 1; i >= 0; i--) {
-        float sum = 0.0f;
-        for (int k = i + 1; k <= j; k++) {
-          sum -= A[i + k * lda] * A[k + j * lda];
-        }
-        A[i + j * lda] = sum / ajj;
-      }
     }
-  }
-}
 
-LAPACK_KERNEL FBR_EXPORT void sgetri_(const int *n, float *A, const int *lda, const int *ipiv,
-             float *work, const int *lwork, int *info) {
-  (void)work; (void)lwork;
-  int nn = *n;
-  int lda_val = *lda;
-
-  if (nn <= 0) {
-    *info = 0;
-    return;
-  }
-
-  *info = 0;
-
-  /* Invert the upper triangular matrix U from LU factorization */
-  strtri_helper('U', 'N', nn, A, lda_val, info);
-
-  if (*info != 0)
-    return;
-
-  /* Solve L*X = I to get inverse */
-  /* Working backward from the LU factorization */
-  for (int k = nn - 2; k >= 0; k--) {
-    /* Compute L[k:n, k:n]^(-1) and update rest */
-    for (int i = k + 1; i < nn; i++) {
-      for (int j = 0; j < nn; j++) {
-        A[i + j * lda_val] -= A[k + j * lda_val] * A[i + k * lda_val];
-      }
+    inverse = (float *)malloc((size_t)nn * (size_t)nn * sizeof(float));
+    if (inverse == NULL) {
+        *info = -6;
+        return;
     }
-  }
 
-  /* Apply row permutations in reverse order */
-  for (int i = nn - 1; i >= 0; i--) {
-    int ipiv_i = ipiv[i] - 1; /* Convert from 1-based to 0-based */
-    if (ipiv_i != i) {
-      /* Swap rows i and ipiv_i */
-      for (int j = 0; j < nn; j++) {
-        float temp = A[i + j * lda_val];
-        A[i + j * lda_val] = A[ipiv_i + j * lda_val];
-        A[ipiv_i + j * lda_val] = temp;
-      }
+    memset(inverse, 0, (size_t)nn * (size_t)nn * sizeof(float));
+    for (int column = 0; column < nn; ++column) {
+        inverse[column + column * ldb] = 1.0F;
     }
-  }
+
+    sgetrs_(&trans, &nn, &nrhs, A, &lda_val, ipiv, inverse, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(A, inverse, (size_t)nn * (size_t)nn * sizeof(float));
+    }
+
+    free(inverse);
+    *info = solve_info;
 }

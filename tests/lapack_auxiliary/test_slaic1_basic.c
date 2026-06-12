@@ -1,20 +1,48 @@
-/* Test for slaic1_ - smoke test (n=0 quick-return) */
+/* Test for slaic1_ */
 #include "../test_common.h"
 #include <stdio.h>
 
-extern void slaic1_(int *n, float *x, float *y, float *z, int *info);
+extern void slaic1_(int *job, int *j, float *x, float *sest, float *w, float *gamma, float *sestpr, float *s,
+                    float *c__);
 
 static void test_slaic1_basic(void) {
     TEST_SUITE("slaic1_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("Largest singular value special case");
     {
-    int n = 0;
-    float x[1] = {0.0f};
-    float y[1] = {0.0f};
-    float z[1] = {0.0f};
-    int info = 0;
-        slaic1_(&n, x, y, z, &info);
-    ASSERT_TRUE(info == 0, "slaic1_ smoke test (n=0)");
+        int job = 1;
+        int j = 1;
+        float x[1] = {1.0f};
+        float sest = 0.0f;
+        float w[1] = {3.0f};
+        float gamma = 4.0f;
+        float sestpr = -1.0f;
+        float s = 0.0f;
+        float c = 0.0f;
+
+        slaic1_(&job, &j, x, &sest, w, &gamma, &sestpr, &s, &c);
+
+        ASSERT_EQ_FLT(sestpr, 5.0f, 1.0e-6f, "largest sestpr");
+        ASSERT_EQ_FLT(s, 0.6f, 1.0e-6f, "largest s");
+        ASSERT_EQ_FLT(c, 0.8f, 1.0e-6f, "largest c");
+    }
+
+    TEST_CASE("Smallest singular value special case");
+    {
+        int job = 2;
+        int j = 1;
+        float x[1] = {1.0f};
+        float sest = 0.0f;
+        float w[1] = {3.0f};
+        float gamma = 4.0f;
+        float sestpr = -1.0f;
+        float s = 0.0f;
+        float c = 0.0f;
+
+        slaic1_(&job, &j, x, &sest, w, &gamma, &sestpr, &s, &c);
+
+        ASSERT_EQ_FLT(sestpr, 0.0f, 1.0e-6f, "smallest sestpr");
+        ASSERT_EQ_FLT(s, -0.8f, 1.0e-6f, "smallest s");
+        ASSERT_EQ_FLT(c, 0.6f, 1.0e-6f, "smallest c");
     }
 }
 

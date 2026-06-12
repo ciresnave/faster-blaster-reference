@@ -1,0 +1,13 @@
+
+pdsygst basic
+  pdsygst: upper type1 path matches direct call while offsets, descriptors, and scale are ignored
+  pdsygst: lower type2 path matches direct call and leaves scale untouched
+  pdsygst: invalid uplo matches direct error path and preserves scale
+  pdsygst: n=0 quick return matches direct call and preserves scale
+  pdsygst: singleton type3 path matches direct call and leaves scale untouched
+
+pdsygst Results:
+  Total:  58
+  Passed: 58
+  Failed: 0
+  Success Rate: 100.0%

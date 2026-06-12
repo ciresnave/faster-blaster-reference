@@ -72,14 +72,14 @@ static void apply_trmm_expected_f(char side, char uplo, char transa, char diag, 
 
 static void test_strmm_alpha_zero_zeros_output(void) {
     TEST_SUITE("STRMM basic");
-    TEST_CASE("cblas_strmm: alpha zero clears the output matrix");
+    TEST_CASE("cblas_strmm: alpha zero clears the output matrix without requiring A");
     {
-        float a[4] = {7.0F, 0.0F, -1.0F, 3.0F};
-        float b[4] = {1.0F, 3.0F, -2.0F, 4.0F};
+        float b[4] = {NAN, -0.0F, INFINITY, -INFINITY};
         float expected[4] = {0.0F, 0.0F, 0.0F, 0.0F};
 
-        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 0.0F, a, 2, b, 2);
-        assert_matrix_close_f(b, expected, 2, 2, 2, 1.0e-6F, "alpha zero");
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 0.0F, NULL, 0, b,
+                    2);
+        ASSERT_TRUE(compare_float_array_ieee(b, expected, 4, 0.0F), "alpha zero");
     }
 }
 
@@ -143,6 +143,62 @@ static void test_strmm_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_strmm_zero_dimension_quick_return_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_strmm: zero dimension quick return leaves B unchanged");
+    {
+        float a[4] = {7.0F, 0.0F, -1.0F, 3.0F};
+        float b[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+        float original[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 2, 1.5F, a, 2, b, 2);
+        ASSERT_TRUE(compare_float_array_ieee(b, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_strmm_invalid_ldb_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_strmm: invalid ldb leaves B unchanged");
+    {
+        float a[4] = {7.0F, 0.0F, -1.0F, 3.0F};
+        float b[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+        float original[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 1.5F, a, 2, b, 0);
+        ASSERT_TRUE(compare_float_array_ieee(b, original, 4, 0.0F), "invalid ldb");
+    }
+}
+
+static void test_strmm_offset_submatrices_match_expected(void) {
+    TEST_CASE("cblas_strmm: offset submatrices with non-unit leading dimensions match expected");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int ldb = 4;
+        float a_storage[10] = {50.0F, 2.0F, 51.0F, 52.0F, 53.0F, -1.0F, 3.0F, 54.0F, 55.0F, 56.0F};
+        float b_storage[10] = {60.0F, 1.0F, -2.0F, 61.0F, 62.0F, 0.75F, -1.5F, 63.0F, 64.0F, 65.0F};
+        float a_expected[10];
+        float b_expected[10];
+        float original_storage[10];
+        float expected[4];
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(original_storage, b_storage, sizeof(b_storage));
+        apply_trmm_expected_f('L', 'U', 'N', 'N', m, n, 1.25F, &a_storage[1], lda, &original_storage[1], ldb, expected);
+        b_expected[1] = expected[0];
+        b_expected[2] = expected[1];
+        b_expected[5] = expected[2];
+        b_expected[6] = expected[3];
+
+        cblas_strmm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, m, n, 1.25F,
+                    &a_storage[1], lda, &b_storage[1], ldb);
+
+        ASSERT_TRUE(compare_float_array_ieee(a_storage, a_expected, 10, 0.0F), "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_float_array_ieee(b_storage, b_expected, 10, 1.0e-5F),
+                    "offset submatrix B storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_strmm_alpha_zero_zeros_output();
@@ -150,6 +206,9 @@ int main(void) {
     test_strmm_left_upper_transpose();
     test_strmm_right_lower_nonunit();
     test_strmm_row_major_flip_matches_col_major();
+    test_strmm_zero_dimension_quick_return_leaves_b_unchanged();
+    test_strmm_invalid_ldb_leaves_b_unchanged();
+    test_strmm_offset_submatrices_match_expected();
     print_test_summary("strmm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

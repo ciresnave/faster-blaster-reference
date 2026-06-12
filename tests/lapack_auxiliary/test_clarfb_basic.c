@@ -1,10 +1,7 @@
 /* Tests for clarfb_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void clarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, float _Complex *v,
-                    int *ldv, float _Complex *t, int *ldt, float _Complex *c, int *ldc, float _Complex *work,
-                    int *ldwork);
 
 static void test_clarfb_basic(void) {
     TEST_SUITE("clarfb_ basic");

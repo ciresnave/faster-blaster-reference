@@ -4,6 +4,10 @@ LAPACK_AUX FBR_EXPORT void zlacrm_(int *m, int *n, double _Complex *a, int *lda,
                         int *ldc) {
     int mm = *m, nn = *n, ldav = *lda, ldbv = *ldb, ldcv = *ldc;
 
+    if (mm <= 0 || nn <= 0) {
+        return;
+    }
+
     for (int j = 0; j < nn; j++) {
         for (int i = 0; i < mm; i++) {
             double _Complex sum = 0.0;

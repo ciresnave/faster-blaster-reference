@@ -3,12 +3,30 @@
 
 LAPACK_KERNEL FBR_EXPORT void dgetrf_(int *m, int *n, double *A, int *lda, int *ipiv,
              int *info) {
+    if (!m || !n || !lda || !info) {
+        return;
+    }
+
   int i, j, k, minmn, ipiv_k;
   double pivot_val, abs_val, inv_diag, temp, akj;
 
   *info = 0;
+  if (*m < 0) {
+      *info = -1;
+      return;
+  }
+  if (*n < 0) {
+      *info = -2;
+      return;
+  }
+  if (*lda < ((*m > 0) ? *m : 1)) {
+      *info = -4;
+      return;
+  }
   if (*m <= 0 || *n <= 0)
     return;
+  if (!A || !ipiv)
+      return;
 
   minmn = (*m < *n) ? *m : *n;
 

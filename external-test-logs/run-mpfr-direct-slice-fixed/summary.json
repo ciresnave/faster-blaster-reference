@@ -1,0 +1,43 @@
+{
+  "buildExitCode": 0,
+  "passed": 5,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:53:52",
+  "results": [
+    {
+      "target": "test_fb_mpfr_config_default_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_mpfr_config_default_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.049,
+      "logFile": ".\\external-test-logs\\run-mpfr-direct-slice-fixed\\test_fb_mpfr_config_default_basic.log"
+    },
+    {
+      "target": "test_fb_mpfr_config_custom_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_mpfr_config_custom_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-mpfr-direct-slice-fixed\\test_fb_mpfr_config_custom_basic.log"
+    },
+    {
+      "target": "test_fb_mpfr_config_high_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_mpfr_config_high_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.045,
+      "logFile": ".\\external-test-logs\\run-mpfr-direct-slice-fixed\\test_fb_mpfr_config_high_basic.log"
+    },
+    {
+      "target": "test_fb_mpfr_config_validate_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_mpfr_config_validate_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.037,
+      "logFile": ".\\external-test-logs\\run-mpfr-direct-slice-fixed\\test_fb_mpfr_config_validate_basic.log"
+    },
+    {
+      "target": "test_fb_mpfr_version_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_mpfr_version_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.048,
+      "logFile": ".\\external-test-logs\\run-mpfr-direct-slice-fixed\\test_fb_mpfr_version_basic.log"
+    }
+  ]
+}

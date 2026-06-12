@@ -1,0 +1,58 @@
+[0/2] Re-checking globbed directories...
+[1/20] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/20] Building C object tests/CMakeFiles/test_fb_dnn_flash_attention_backward_basic.dir/dnn/test_fb_dnn_flash_attention_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_flash_attention_backward_basic.c:56:2: warning: no newline at end of file [-Wnewline-eof]
+   56 | }
+      |  ^
+1 warning generated.
+[3/20] Building C object tests/CMakeFiles/test_fb_dnn_gru_forward_basic.dir/dnn/test_fb_dnn_gru_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_gru_forward_basic.c:46:2: warning: no newline at end of file [-Wnewline-eof]
+   46 | }
+      |  ^
+1 warning generated.
+[4/20] Building C object tests/CMakeFiles/test_fb_dnn_rnn_backward_data_basic.dir/dnn/test_fb_dnn_rnn_backward_data_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_rnn_backward_data_basic.c:44:2: warning: no newline at end of file [-Wnewline-eof]
+   44 | }
+      |  ^
+1 warning generated.
+[5/20] Building C object tests/CMakeFiles/test_fb_dnn_flash_attention_forward_basic.dir/dnn/test_fb_dnn_flash_attention_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_flash_attention_forward_basic.c:43:2: warning: no newline at end of file [-Wnewline-eof]
+   43 | }
+      |  ^
+1 warning generated.
+[6/20] Building C object tests/CMakeFiles/test_fb_dnn_lstm_forward_basic.dir/dnn/test_fb_dnn_lstm_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_lstm_forward_basic.c:52:2: warning: no newline at end of file [-Wnewline-eof]
+   52 | }
+      |  ^
+1 warning generated.
+[7/20] Building C object tests/CMakeFiles/test_fb_dnn_multi_head_attention_basic.dir/dnn/test_fb_dnn_multi_head_attention_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_multi_head_attention_basic.c:42:2: warning: no newline at end of file [-Wnewline-eof]
+   42 | }
+      |  ^
+1 warning generated.
+[8/20] Building C object tests/CMakeFiles/test_fb_dnn_rnn_backward_weights_basic.dir/dnn/test_fb_dnn_rnn_backward_weights_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_rnn_backward_weights_basic.c:48:2: warning: no newline at end of file [-Wnewline-eof]
+   48 | }
+      |  ^
+1 warning generated.
+[9/20] Building C object tests/CMakeFiles/test_fb_dnn_scaled_dot_product_attention_basic.dir/dnn/test_fb_dnn_scaled_dot_product_attention_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_scaled_dot_product_attention_basic.c:43:2: warning: no newline at end of file [-Wnewline-eof]
+   43 | }
+      |  ^
+1 warning generated.
+[10/20] Building C object tests/CMakeFiles/test_fb_dnn_rnn_forward_basic.dir/dnn/test_fb_dnn_rnn_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_rnn_forward_basic.c:49:2: warning: no newline at end of file [-Wnewline-eof]
+   49 | }
+      |  ^
+1 warning generated.
+[11/20] Linking C executable tests\test_fb_dnn_flash_attention_backward_basic.exe
+[12/20] Linking C executable tests\test_fb_dnn_gru_forward_basic.exe
+[13/20] Linking C executable tests\test_fb_dnn_rnn_backward_data_basic.exe
+[14/20] Linking C executable tests\test_fb_dnn_flash_attention_forward_basic.exe
+[15/20] Linking C executable tests\test_fb_dnn_lstm_forward_basic.exe
+[16/20] Linking C executable tests\test_fb_dnn_multi_head_attention_basic.exe
+[17/20] Linking C executable tests\test_fb_dnn_rnn_backward_weights_basic.exe
+[18/20] Linking C executable tests\test_fb_dnn_scaled_dot_product_attention_basic.exe
+[19/20] Linking C executable tests\test_fb_dnn_rnn_forward_basic.exe

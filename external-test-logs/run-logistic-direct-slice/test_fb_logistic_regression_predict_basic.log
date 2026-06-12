@@ -1,0 +1,10 @@
+
+fb_logistic_regression_predict basic
+  fb_logistic_regression_predict rejects invalid arguments
+  fb_logistic_regression_predict thresholds probabilities at 0.5
+
+fb_logistic_regression_predict Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

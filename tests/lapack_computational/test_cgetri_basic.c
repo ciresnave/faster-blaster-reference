@@ -1,22 +1,16 @@
-/* Test for cgetri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void cgetri_(int *n, float _Complex *a, int *lda, const int *ipiv, float _Complex *work, int *lwork, int *info);
-
-static void test_cgetri_basic(void) {
-    TEST_SUITE("cgetri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int n0=0,lda0=1,lwork0=1; int ipiv0[1]={0}; int info0=0;
-    cgetri_(&n0,NULL,&lda0,ipiv0,NULL,&lwork0,&info0);;
-    ASSERT_TRUE(info0 == 0, "cgetri_ smoke test (n=0)");
-    }
+static void assert_cgetri_eq(float _Complex actual, float _Complex expected, const char *label) {
+    ASSERT_EQ_FLT(crealf(actual), crealf(expected), 1.0e-5F, label);
+    ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), 1.0e-5F, label);
 }
 
-int main(void) {
-    srand(42);
-    test_cgetri_basic();
-    print_test_summary("cgetri_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GETRI_LABEL "cgetri"
+#define GETRI_TYPE float _Complex
+#define GETRI_VALUE(real_part, imag_part) csetf((float)(real_part), (float)(imag_part))
+#define GETRI_ASSERT_EQ(actual, expected, label) assert_cgetri_eq((actual), (expected), (label))
+#define GETRI_GETRF_CALL(m, n, a, lda, ipiv, info) cgetrf_((m), (n), (a), (lda), (ipiv), (info))
+#define GETRI_GETRI_CALL(n, a, lda, ipiv, work, lwork, info) cgetri_((n), (a), (lda), (ipiv), (work), (lwork), (info))
+
+#include "getri_test_template.h"

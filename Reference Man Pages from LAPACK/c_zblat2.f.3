@@ -1,0 +1,108 @@
+.TH "CBLAS/testing/c_zblat2.f" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/testing/c_zblat2.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "program \fBzblat2\fP"
+.br
+.ti -1c
+.RI "subroutine \fBzchk1\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzchk2\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, nalf, alf, nbet, bet, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzchk3\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nkb, kb, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, xt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzchk4\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzchk5\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzchk6\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, ninc, inc, nmax, incmax, a, aa, as, x, xx, xs, y, yy, ys, yt, g, z, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBzmvch\fP (trans, m, n, alpha, a, nmax, x, incx, beta, y, incy, yt, g, yy, eps, err, fatal, nout, mv)"
+.br
+.ti -1c
+.RI "logical function \fBlze\fP (ri, rj, lr)"
+.br
+.ti -1c
+.RI "logical function \fBlzeres\fP (type, uplo, m, n, aa, as, lda)"
+.br
+.ti -1c
+.RI "complex *16 function \fBzbeg\fP (reset)"
+.br
+.ti -1c
+.RI "double precision function \fBddiff\fP (x, y)"
+.br
+.ti -1c
+.RI "subroutine \fBzmake\fP (type, uplo, diag, m, n, a, nmax, aa, lda, kl, ku, reset, transl)"
+.br
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "double precision function ddiff (double precision x, double precision y)"
+
+.PP
+Definition at line \fB2731\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "logical function lze (complex*16, dimension( * ) ri, complex*16, dimension( * ) rj, integer lr)"
+
+.PP
+Definition at line \fB2589\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "logical function lzeres (character*2 type, character*1 uplo, integer m, integer n, complex*16, dimension( lda, * ) aa, complex*16, dimension( lda, * ) as, integer lda)"
+
+.PP
+Definition at line \fB2619\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "complex*16 function zbeg (logical reset)"
+
+.PP
+Definition at line \fB2679\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "program zblat2"
+
+.PP
+Definition at line \fB1\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk1 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, complex*16, dimension( nalf ) alf, integer nbet, complex*16, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) y, complex*16, dimension( nmax*incmax ) yy, complex*16, dimension( nmax*incmax ) ys, complex*16, dimension( nmax ) yt, double precision, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB462\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk2 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer nalf, complex*16, dimension( nalf ) alf, integer nbet, complex*16, dimension( nbet ) bet, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) y, complex*16, dimension( nmax*incmax ) yy, complex*16, dimension( nmax*incmax ) ys, complex*16, dimension( nmax ) yt, double precision, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB818\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk3 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nkb, integer, dimension( nkb ) kb, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) xt, double precision, dimension( nmax ) g, complex*16, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1175\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk4 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex*16, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) y, complex*16, dimension( nmax*incmax ) yy, complex*16, dimension( nmax*incmax ) ys, complex*16, dimension( nmax ) yt, double precision, dimension( nmax ) g, complex*16, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1557\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk5 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex*16, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) y, complex*16, dimension( nmax*incmax ) yy, complex*16, dimension( nmax*incmax ) ys, complex*16, dimension( nmax ) yt, double precision, dimension( nmax ) g, complex*16, dimension( nmax ) z, integer iorder)"
+
+.PP
+Definition at line \fB1835\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zchk6 (character*12 sname, double precision eps, double precision thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, complex*16, dimension( nalf ) alf, integer ninc, integer, dimension( ninc ) inc, integer nmax, integer incmax, complex*16, dimension( nmax, nmax ) a, complex*16, dimension( nmax*nmax ) aa, complex*16, dimension( nmax*nmax ) as, complex*16, dimension( nmax ) x, complex*16, dimension( nmax*incmax ) xx, complex*16, dimension( nmax*incmax ) xs, complex*16, dimension( nmax ) y, complex*16, dimension( nmax*incmax ) yy, complex*16, dimension( nmax*incmax ) ys, complex*16, dimension( nmax ) yt, double precision, dimension( nmax ) g, complex*16, dimension( nmax, 2 ) z, integer iorder)"
+
+.PP
+Definition at line \fB2129\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zmake (character*2 type, character*1 uplo, character*1 diag, integer m, integer n, complex*16, dimension( nmax, * ) a, integer nmax, complex*16, dimension( * ) aa, integer lda, integer kl, integer ku, logical reset, complex*16 transl)"
+
+.PP
+Definition at line \fB2747\fP of file \fBc_zblat2\&.f\fP\&.
+.SS "subroutine zmvch (character*1 trans, integer m, integer n, complex*16 alpha, complex*16, dimension( nmax, * ) a, integer nmax, complex*16, dimension( * ) x, integer incx, complex*16 beta, complex*16, dimension( * ) y, integer incy, complex*16, dimension( * ) yt, double precision, dimension( * ) g, complex*16, dimension( * ) yy, double precision eps, double precision err, logical fatal, integer nout, logical mv)"
+
+.PP
+Definition at line \fB2457\fP of file \fBc_zblat2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

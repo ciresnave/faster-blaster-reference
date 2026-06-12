@@ -1,26 +1,19 @@
-/* Test for dgecon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dgecon_(char *norm, int *n, double *a, int *lda, double *anorm, double *rcond, double *work, int *iwork, int *info);
-
-static void test_dgecon_basic(void) {
-    TEST_SUITE("dgecon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    dgecon_(&_cv0, &_iv0, NULL, &_iv1, NULL, NULL, NULL, &_iv2, &_iv3);
-    ASSERT_TRUE(1, "dgecon_ smoke test (n=0)");
-    }
+static void assert_dgecon_near(double actual, double expected, const char *label) {
+    ASSERT_EQ_DBL(actual, expected, 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_dgecon_basic();
-    print_test_summary("dgecon_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GECON_FN dgecon_
+#define GECON_LABEL "dgecon_"
+#define GECON_MATRIX_TYPE double
+#define GECON_REAL_TYPE double
+#define GECON_WORK_TYPE double
+#define GECON_A_VALUE(real_part, imag_part) ((double)(real_part))
+#define GECON_ASSERT_NEAR(actual, expected, label) assert_dgecon_near((actual), (expected), (label))
+#define GECON_DECLARE_AUX_WORK(name, size) int name[size]
+#define GECON_CALL(norm, n, a, lda, anorm, rcond, work, aux_work, info)                                                \
+    dgecon_((norm), (n), (a), (lda), (anorm), (rcond), (work), (aux_work), (info))
+
+#include "gecon_test_template.h"

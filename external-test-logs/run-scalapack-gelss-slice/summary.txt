@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_psgelss_basic exit=0 durationSeconds=0.126 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgelss_basic.exe log=.\external-test-logs\run-scalapack-gelss-slice\test_psgelss_basic.log
+test_pdgelss_basic exit=0 durationSeconds=0.043 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgelss_basic.exe log=.\external-test-logs\run-scalapack-gelss-slice\test_pdgelss_basic.log

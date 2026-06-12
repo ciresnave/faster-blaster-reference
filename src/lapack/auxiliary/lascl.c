@@ -151,8 +151,8 @@ static void dlascl_apply(char type, int kl, int m, int n, double scale, double *
     }
 }
 
-LAPACK_AUX FBR_EXPORT void slascl_(char *type, int *kl, int *ku, float *cfrom, float *cto, int *m, int *n, float *a,
-                                   int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void slascl_(const char *type, const int *kl, const int *ku, const float *cfrom, const float *cto,
+                                   const int *m, const int *n, float *a, const int *lda, int *info) {
     char matrix_type = lascl_upper(type[0]);
     int kl_value = *kl;
     int ku_value = *ku;
@@ -178,8 +178,9 @@ LAPACK_AUX FBR_EXPORT void slascl_(char *type, int *kl, int *ku, float *cfrom, f
     slascl_apply(matrix_type, kl_value, m_value, n_value, (*cto / *cfrom), a, lda_value);
 }
 
-LAPACK_AUX FBR_EXPORT void dlascl_(char *type, int *kl, int *ku, double *cfrom, double *cto, int *m, int *n, double *a,
-                                   int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void dlascl_(const char *type, const int *kl, const int *ku, const double *cfrom,
+                                   const double *cto, const int *m, const int *n, double *a, const int *lda,
+                                   int *info) {
     char matrix_type = lascl_upper(type[0]);
     int kl_value = *kl;
     int ku_value = *ku;

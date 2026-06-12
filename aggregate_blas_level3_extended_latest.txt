@@ -1,0 +1,49 @@
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ  BLAS LEVEL 3 - COMPLEX OPERATIONS EXTENDED TEST SUITE   Γòæ
+Γòæ  Testing 18 Complex Operations across All Precisions     Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+CGEMM/ZGEMM: General Matrix-Matrix Multiply
+  CGEMM: C = alpha*A*B + beta*C
+  ZGEMM: C = alpha*A*B + beta*C
+
+CHEMM/ZHEMM: Hermitian Matrix-Matrix Multiply
+  CHEMM: C = alpha*A*B + beta*C (Hermitian)
+  ZHEMM: C = alpha*A*B + beta*C (Hermitian)
+
+CHERK/ZHERK: Hermitian Rank-K Update
+  CHERK: C = alpha*A*A^H + beta*C
+  ZHERK: C = alpha*A*A^H + beta*C
+
+CHER2K/ZHER2K: Hermitian Rank-2K Update
+  CHER2K: C = alpha*A*B^H + conj(alpha)*B*A^H + beta*C
+  ZHER2K: C = alpha*A*B^H + conj(alpha)*B*A^H + beta*C
+
+CSYMM/ZSYMM: Symmetric Matrix-Matrix Multiply
+  CSYMM: C = alpha*A*B + beta*C (Symmetric)
+  ZSYMM: C = alpha*A*B + beta*C (Symmetric)
+
+CSYRK/ZSYRK: Symmetric Rank-K Update
+  CSYRK: C = alpha*A*A^T + beta*C
+  ZSYRK: C = alpha*A*A^T + beta*C
+
+CSYR2K/ZSYR2K: Symmetric Rank-2K Update
+  CSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C
+  ZSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C
+
+CTRMM/ZTRMM: Triangular Matrix-Matrix Multiply
+  CTRMM: B = alpha*A*B (Triangular multiply)
+  ZTRMM: B = alpha*A*B (Triangular multiply)
+
+CTRSM/ZTRSM: Triangular Solve with Multiple RHS
+  CTRSM: B = alpha*inv(A)*B (Triangular solve)
+  ZTRSM: B = alpha*inv(A)*B (Triangular solve)
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ  BLAS Level 3 Extended Test Results:                     Γòæ
+Γòæ  Total:         36                                        Γòæ
+Γòæ  Passed:        36                                        Γòæ
+Γòæ  Failed:         0                                        Γòæ
+Γòæ  Success Rate:  100.0%                                       Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥

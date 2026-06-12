@@ -1,64 +1,10 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#define GESV_LABEL "dgesv_"
+#define GESV_TYPE double
+#define GESV_VALUE(real_part, imag_part) ((double)(real_part))
+#define GESV_ASSERT_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0e-12, (label))
+#define GESV_CALL(n, nrhs, a, lda, ipiv, b, ldb, info) dgesv_((n), (nrhs), (a), (lda), (ipiv), (b), (ldb), (info))
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dgesv_(int *n, int *nrhs, double *a, int *lda, int *ipiv,
-            double *b, int *ldb, int *info);
-
-int main() {
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double a[2001] = {0};
-    static int lda[2001] = {0};
-    static int ipiv[2001] = {0};
-    static double b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    dgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-    printf("dgesv passed\n");
-    return 0;
-}
+#include "gesv_test_template.h"

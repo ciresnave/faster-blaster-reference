@@ -6,13 +6,17 @@
 LAPACK_KERNEL FBR_EXPORT void dppequ_(const char *uplo, const int *n, const double *ap,
         double *s, double *scond, double *amax, int *info) {
     /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    if (!n) {
         if (info) *info = 0;
         return;
     }
 
     int nn = *n;
     *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
     if (nn < 0) { *info = -2; return; }
     if (nn == 0) { *scond = (double)1; *amax = (double)0; return; }
 

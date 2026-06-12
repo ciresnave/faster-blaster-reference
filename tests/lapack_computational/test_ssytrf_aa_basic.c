@@ -1,25 +1,24 @@
-/* Test for ssytrf_aa_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void ssytrf_aa_(const char *uplo, const int *n, float *a, const int *lda, int *ipiv, float *work,
-                       const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_ssytrf_aa_basic(void) {
     TEST_SUITE("ssytrf_aa_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("1x1 symmetric Aasen factorization");
     {
         char uplo = 'U';
-        int n = 0;
-        float a[1] = {0.0f};
+        int n = 1;
         int lda = 1;
-        int ipiv = 0;
-        float work[1] = {0.0f};
-        int lwork = 1;
-        int info = 0;
-        ssytrf_aa_(&uplo, &n, a, &lda, &ipiv, work, &lwork, &info);
-        (void)info;
-        ASSERT_TRUE(1, "ssytrf_aa_ smoke test (n=0)");
+        int lwork = 2;
+        int info = -1;
+        int ipiv[1] = {-1};
+        float a[1] = {4.0F};
+        float work[2] = {0.0F, 0.0F};
+
+        ssytrf_aa_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "ssytrf_aa info");
+        ASSERT_EQ_INT(0, ipiv[0], "ssytrf_aa pivot index");
+        ASSERT_EQ_FLT(a[0], 4.0F, 1.0E-7F, "ssytrf_aa diagonal preserved");
     }
 }
 

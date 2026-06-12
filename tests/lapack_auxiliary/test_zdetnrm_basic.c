@@ -1,25 +1,57 @@
-/* Test for zdetnrm_ - smoke test */
+/* Test for zdetnrm_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
-extern void zdetnrm_(int *n, double *a, int *lda, double *det);
+extern void zdetnrm_(const int *n, const double *a, const int *lda, double *det);
 
 static void test_zdetnrm_basic(void) {
     TEST_SUITE("zdetnrm_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the magnitude of the diagonal product");
     {
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_det[4] = {0.0};
-        zdetnrm_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_det
-    );
-        ASSERT_TRUE(1, "zdetnrm_ smoke test");
+        int n = 2;
+        int lda = 2;
+        double a[8] = {1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 3.0, 4.0};
+        double det = 0.0;
+
+        zdetnrm_(&n, a, &lda, &det);
+        ASSERT_EQ_DBL(det, 11.180339887498949, 1.0e-12, "diagonal product magnitude");
+    }
+
+    TEST_CASE("uses only the active diagonal with padded leading dimensions");
+    {
+        int n = 2;
+        int lda = 3;
+        double a[12] = {1.0, 2.0, 70.0, 70.0, 90.0, 90.0, 8.0, 6.0, 3.0, 4.0, 80.0, 80.0};
+        const double expected_a[12] = {1.0, 2.0, 70.0, 70.0, 90.0, 90.0, 8.0, 6.0, 3.0, 4.0, 80.0, 80.0};
+        double det = 0.0;
+
+        zdetnrm_(&n, a, &lda, &det);
+
+        ASSERT_EQ_DBL(det, 11.180339887498949, 1.0e-12, "padded diagonal product magnitude");
+        ASSERT_TRUE(compare_double_array(a, expected_a, 12, 0.0), "padded input unchanged");
+    }
+
+    TEST_CASE("zero diagonal entry returns zero determinant norm");
+    {
+        int n = 2;
+        int lda = 2;
+        double a[8] = {1.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        double det = -1.0;
+
+        zdetnrm_(&n, a, &lda, &det);
+
+        ASSERT_EQ_DBL(det, 0.0, 0.0, "zero diagonal determinant norm");
+    }
+
+    TEST_CASE("empty matrix returns one with null-safe inputs");
+    {
+        int n = 0;
+        int lda = 1;
+        double det = -1.0;
+
+        zdetnrm_(&n, NULL, &lda, &det);
+        ASSERT_EQ_DBL(det, 1.0, 0.0, "empty determinant norm");
     }
 }
 

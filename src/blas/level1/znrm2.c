@@ -78,45 +78,36 @@ FBR_EXPORT double cblas_znrm2(int n, const double _Complex *x, int incx) {
         return 0.0;
     }
 
-    double scale = 0.0; /* Current scale factor */
-    double ssq = 1.0;   /* Sum of squares (scaled) */
+    double scale = 0.0;
+    double ssq = 1.0;
+    int ix = (incx > 0) ? 0 : (n - 1) * (-incx);
 
-    if (incx == 1) {
-        /* Stride 1: optimized path */
-        for (int i = 0; i < n; i++) {
-            double absxi = cabs(x[i]); /* Complex magnitude: sqrt(re^2 + im^2) */
-
-            if (absxi > 0.0) {
-                if (scale < absxi) {
-                    double temp = scale / absxi;
-                    ssq = 1.0 + ssq * temp * temp;
-                    scale = absxi;
-                } else {
-                    double temp = absxi / scale;
-                    ssq += temp * temp;
-                }
+    for (int i = 0; i < n; i++) {
+        double absreal = fabs(__real__(x[ix]));
+        if (absreal > 0.0) {
+            if (scale < absreal) {
+                double temp = scale / absreal;
+                ssq = 1.0 + (ssq * temp * temp);
+                scale = absreal;
+            } else {
+                double temp = absreal / scale;
+                ssq += temp * temp;
             }
         }
-    } else {
-        /* General stride */
-        int ix = (incx > 0) ? 0 : (n - 1) * (-incx);
 
-        for (int i = 0; i < n; i++) {
-            double absxi = cabs(x[ix]); /* Complex magnitude */
-
-            if (absxi > 0.0) {
-                if (scale < absxi) {
-                    double temp = scale / absxi;
-                    ssq = 1.0 + ssq * temp * temp;
-                    scale = absxi;
-                } else {
-                    double temp = absxi / scale;
-                    ssq += temp * temp;
-                }
+        double absimag = fabs(__imag__(x[ix]));
+        if (absimag > 0.0) {
+            if (scale < absimag) {
+                double temp = scale / absimag;
+                ssq = 1.0 + (ssq * temp * temp);
+                scale = absimag;
+            } else {
+                double temp = absimag / scale;
+                ssq += temp * temp;
             }
-
-            ix += incx;
         }
+
+        ix += incx;
     }
 
     return scale * sqrt(ssq);

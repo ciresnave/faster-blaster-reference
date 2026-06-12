@@ -1,0 +1,17 @@
+[0/2] Re-checking globbed directories...
+[1/11] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/11] Linking C executable tests\test_fb_conv2d_depthwise_forward_basic.exe
+[3/11] Linking C executable tests\test_fb_conv3d_forward_basic.exe
+[4/11] Linking C executable tests\test_fb_dnn_adaptivepool_basic.exe
+[5/11] Linking C executable tests\test_fb_dnn_conv2d_forward_basic.exe
+[6/11] Linking C executable tests\test_fb_dnn_conv_grouped_basic.exe
+[7/11] Linking C executable tests\test_fb_dnn_conv_transposed_basic.exe
+[8/11] Linking C executable tests\test_fb_dnn_globalpool_basic.exe
+[9/11] Building C object tests/CMakeFiles/test_fb_conv2d_dilated_forward_basic.dir/dnn/test_fb_conv2d_dilated_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_conv2d_dilated_forward_basic.c:70:2: warning: no newline at end of file [-Wnewline-eof]
+   70 | }
+      |  ^
+1 warning generated.
+[10/11] Linking C executable tests\test_fb_conv2d_dilated_forward_basic.exe

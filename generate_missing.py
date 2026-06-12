@@ -1,44 +1,80 @@
-import os
+from pathlib import Path
+import re
 
-missing_file = 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/missing_ops_appendix.txt'
-ops = [line.strip() for line in open(missing_file) if line.strip()]
 
-code = '''#include <stdio.h>
-#include <stdlib.h>
-#include "simple_test.h"
+ROOT = Path(__file__).resolve().parent
+EXPECTED_FILE = ROOT / "all_operations_expected.txt"
+SOURCE_ROOT = ROOT / "src"
+OUTPUT_FILE = ROOT / "tests" / "test_missing_extensions.c"
 
-void test_missing_operations(void) {
-    TEST_SUITE("Missing Operations");
-'''
+EXPORT_RE = re.compile(r"\bFBR_EXPORT\b[^;{}]*?\b([A-Za-z_][A-Za-z0-9_]*)\s*\(", re.DOTALL)
 
-for op in ops:
-    code += f'    TEST_CASE("{op} (unimplemented)") {{\n        int info = -1;\n        ASSERT_EQ_INT(0, info, "{op} is unimplemented");\n    }}\n'
 
-code += '''}
+def load_expected_operations() -> list[str]:
+    return [line.strip() for line in EXPECTED_FILE.read_text(encoding="utf-8").splitlines() if line.strip()]
 
-int main(int argc, char** argv) {
-    test_missing_operations();
-    PRINT_TEST_SUMMARY();
-    return 0;
-}
-'''
 
-with open('C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c', 'w', encoding='utf-8') as f:
-    f.write(code)
-    
-# Now also add this to CMakeLists.txt
-cmake_path = 'C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeLists.txt'
-with open(cmake_path, 'r', encoding='utf-8') as f:
-    cmake_text = f.read()
+def collect_implemented_symbols() -> set[str]:
+    implemented: set[str] = set()
 
-if 'test_missing_extensions' not in cmake_text:
-    addition = '''
-add_executable(test_missing_extensions tests/test_missing_extensions.c)
-target_link_libraries(test_missing_extensions blas_lapack_reference)
-add_test(NAME test_missing_extensions COMMAND test_missing_extensions)
-'''
-    with open(cmake_path, 'a', encoding='utf-8') as f:
-        f.write(addition)
-    print("Added executable to CMakeLists.txt")
-else:
-    print("test_missing_extensions already in CMakeLists.txt")
+    for source_path in SOURCE_ROOT.rglob("*.c"):
+        implemented.add(source_path.stem.lower())
+        source_text = source_path.read_text(encoding="utf-8", errors="ignore")
+        for symbol in EXPORT_RE.findall(source_text):
+            implemented.add(symbol)
+            if symbol.endswith("_") and not symbol.startswith("fb_"):
+                implemented.add(symbol[:-1])
+
+    return implemented
+
+
+def generate_test_source(missing_ops: list[str]) -> str:
+    lines = [
+        "/* Auto-generated from all_operations_expected.txt against current FBR_EXPORT symbols.",
+        " * Regenerate with: python generate_missing.py",
+        " */",
+        "#include \"test_common.h\"",
+        "",
+        "static void test_missing_extensions(void) {",
+        '    TEST_SUITE("test_missing_extensions");',
+    ]
+
+    if not missing_ops:
+        lines.extend([
+            '    TEST_CASE("all expected operations implemented");',
+            '    ASSERT_EQ_INT(0, 0, "all expected operations are implemented");',
+        ])
+    else:
+        for op in missing_ops:
+            lines.extend([
+                f'    TEST_CASE("{op} (unimplemented)");',
+                "    {",
+                "        int info = -1;",
+                f'        ASSERT_EQ_INT(info, 0, "{op} is unimplemented");',
+                "    }",
+            ])
+
+    lines.extend([
+        "}",
+        "",
+        "int main(void) {",
+        "    test_missing_extensions();",
+        '    print_test_summary("test_missing_extensions");',
+        "    return (global_stats.failed_tests > 0) ? 1 : 0;",
+        "}",
+        "",
+    ])
+
+    return "\n".join(lines)
+
+
+def main() -> None:
+    expected_ops = load_expected_operations()
+    implemented_symbols = collect_implemented_symbols()
+    missing_ops = sorted(op for op in expected_ops if op not in implemented_symbols)
+    OUTPUT_FILE.write_text(generate_test_source(missing_ops), encoding="utf-8")
+    print(f"Wrote {OUTPUT_FILE} with {len(missing_ops)} missing operations.")
+
+
+if __name__ == "__main__":
+    main()

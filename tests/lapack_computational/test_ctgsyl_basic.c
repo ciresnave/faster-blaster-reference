@@ -1,10 +1,6 @@
 /* Deterministic tests for ctgsyl_. */
 #include "../test_common.h"
-
-extern void ctgsyl_(char *trans, int *ijob, int *m, int *n, const float _Complex *a, int *lda, const float _Complex *b,
-                    int *ldb, float _Complex *c, int *ldc, const float _Complex *d, int *ldd, const float _Complex *e,
-                    int *lde, float _Complex *f, int *ldf, float *scale, float *dif, float _Complex *work, int *lwork,
-                    int *iwork, int *info);
+#include <blas_reference.h>
 
 static void test_ctgsyl_basic(void) {
     TEST_SUITE("ctgsyl_ basic");

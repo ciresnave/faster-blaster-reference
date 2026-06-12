@@ -1,0 +1,4 @@
+** On entry to DGELSY, parameter number 12 had an illegal value
+** On entry to DPBSV , parameter number  1 had an illegal value
+** On entry to DPOSV , parameter number  1 had an illegal value
+** On entry to DPPSV , parameter number  1 had an illegal value

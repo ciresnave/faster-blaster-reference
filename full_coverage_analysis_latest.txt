@@ -1,0 +1,17 @@
+Ops from spec (BLAS+LAPACK sections): 1277
+Ops from spec (after numbered list scan): 1279
+Ops with tests: 1279
+Ops with source hits: 1279
+
+Missing tests: 0
+Missing source: 0
+Missing both test AND source: 0
+
+--- Missing tests by section ---
+
+Ops that HAVE source but NEED tests: 0
+
+Ops that need BOTH source AND test: 0
+
+Total function declarations (from src + includes): 1279
+Ops missing BOTH tests AND source declarations: 0

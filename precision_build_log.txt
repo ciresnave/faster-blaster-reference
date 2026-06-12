@@ -1,0 +1,1 @@
+ninja: error: unknown target 'test_fb_precision_size_basic'

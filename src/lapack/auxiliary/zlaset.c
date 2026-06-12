@@ -9,8 +9,8 @@
  */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zlaset_(char *uplo, int *m, int *n, double _Complex *alpha, double _Complex *beta,
-                                   double _Complex *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void zlaset_(const char *uplo, const int *m, const int *n, const double _Complex *alpha,
+                                   const double _Complex *beta, double _Complex *a, const int *lda) {
     int mm = *m;
     int nn = *n;
     int ldav = *lda;

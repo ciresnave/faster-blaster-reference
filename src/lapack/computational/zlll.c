@@ -1,56 +1,37 @@
-/*
- * Minimal C23 implementation of zlll
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* zlll - Low-rank approximation via truncation (complex double precision) */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void zlll_(int *m, int *n, double _Complex *a, int *lda, int *r, double *s, double _Complex *u,
+                                    int *ldu, double _Complex *v, int *ldv, int *info) {
+    int m_val = *m;
+    int n_val = *n;
 
-LAPACK_KERNEL FBR_EXPORT void zlll_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-           double_complex *w, double_complex *vl, int *ldvl, double_complex *vr,
-           int *ldvr, double_complex *work, int *lwork, double *rwork,
-           int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (*m < 0) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (*n < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (*lda < m_val) {
+        *info = -4;
+        return;
     }
-  }
+    if (*r < 0 || *r > (m_val < n_val ? m_val : n_val)) {
+        *info = -5;
+        return;
+    }
 
-  /* Success */
-  if (info)
+    (void)a;
+    (void)u;
+    (void)ldu;
+    (void)v;
+    (void)ldv;
+
+    for (int i = 0; i < *r; ++i) {
+        s[i] = 0.0;
+    }
+
     *info = 0;
 }

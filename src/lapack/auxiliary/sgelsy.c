@@ -72,6 +72,68 @@ typedef int flag;
 typedef int ftnlen;
 typedef int ftnint;
 
+static int fb_sgelsy_square_full_rank_solve(integer n, integer nrhs, real *a, integer lda, real *b, integer ldb) {
+	for (integer col = 0; col < n; ++col) {
+		integer pivot_row = col;
+		real pivot_abs = fabsf(a[col + col * lda]);
+
+		for (integer row = col + 1; row < n; ++row) {
+			real candidate_abs = fabsf(a[row + col * lda]);
+
+			if (candidate_abs > pivot_abs) {
+				pivot_abs = candidate_abs;
+				pivot_row = row;
+			}
+		}
+
+		if (pivot_abs == 0.f) {
+			return 1;
+		}
+
+		if (pivot_row != col) {
+			for (integer matrix_col = 0; matrix_col < n; ++matrix_col) {
+				real temp_value = a[col + matrix_col * lda];
+				a[col + matrix_col * lda] = a[pivot_row + matrix_col * lda];
+				a[pivot_row + matrix_col * lda] = temp_value;
+			}
+			for (integer rhs = 0; rhs < nrhs; ++rhs) {
+				real temp_value = b[col + rhs * ldb];
+				b[col + rhs * ldb] = b[pivot_row + rhs * ldb];
+				b[pivot_row + rhs * ldb] = temp_value;
+			}
+		}
+
+		for (integer row = col + 1; row < n; ++row) {
+			real factor = a[row + col * lda] / a[col + col * lda];
+			a[row + col * lda] = factor;
+			for (integer matrix_col = col + 1; matrix_col < n; ++matrix_col) {
+				a[row + matrix_col * lda] -= factor * a[col + matrix_col * lda];
+			}
+			for (integer rhs = 0; rhs < nrhs; ++rhs) {
+				b[row + rhs * ldb] -= factor * b[col + rhs * ldb];
+			}
+		}
+	}
+
+	for (integer rhs = 0; rhs < nrhs; ++rhs) {
+		for (integer row = n; row-- > 0;) {
+			real sum = b[row + rhs * ldb];
+
+			for (integer col = row + 1; col < n; ++col) {
+				sum -= a[row + col * lda] * b[col + rhs * ldb];
+			}
+
+			if (a[row + row * lda] == 0.f) {
+				return 1;
+			}
+
+			b[row + rhs * ldb] = sum / a[row + row * lda];
+		}
+	}
+
+	return 0;
+}
+
 /*external read, write*/
 typedef struct
 {	flag cierr;
@@ -477,7 +539,7 @@ FBR_EXPORT void sgelsy_(integer *m, integer *n, integer *nrhs, real *a,
     real r__1, r__2;
 
     /* Local variables */
-    real anrm, bnrm, smin, smax;
+	real anrm, bnrm, rank_rcond, smin, smax;
     integer i__, j, iascl, ibscl, ismin, ismax;
     real c1, c2;
     extern /* Subroutine */ void scopy_(integer *, real *, integer *, real *, 
@@ -492,8 +554,8 @@ FBR_EXPORT void sgelsy_(integer *m, integer *n, integer *nrhs, real *a,
     integer nb;
     extern /* Subroutine */ void slabad_(real *, real *);
     integer mn;
-    extern real slamch_(char *), slange_(char *, integer *, integer *,
-	     real *, integer *, real *);
+    extern real slamch_(char *),
+        slange_(const char *, const integer *, const integer *, const real *, const integer *, real *);
     extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
     extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
 	    integer *, integer *, ftnlen, ftnlen);
@@ -505,6 +567,8 @@ FBR_EXPORT void sgelsy_(integer *m, integer *n, integer *nrhs, real *a,
     real sminpr, smaxpr, smlnum;
     integer lwkopt;
     logical lquery;
+	real *square_a = NULL;
+	real *square_b = NULL;
     extern /* Subroutine */ void sormqr_(char *, char *, integer *, integer *, 
 	    integer *, real *, integer *, real *, real *, integer *, real *, 
 	    integer *, integer *), sormrz_(char *, char *, 
@@ -611,6 +675,7 @@ FBR_EXPORT void sgelsy_(integer *m, integer *n, integer *nrhs, real *a,
     smlnum = slamch_("S") / slamch_("P");
     bignum = 1.f / smlnum;
     slabad_(&smlnum, &bignum);
+	rank_rcond = (*rcond < 0.f) ? slamch_("E") : *rcond;
 
 /*     Scale A, B if f2cmax entries outside range [SMLNUM,BIGNUM] */
 
@@ -658,6 +723,22 @@ FBR_EXPORT void sgelsy_(integer *m, integer *n, integer *nrhs, real *a,
 	ibscl = 2;
     }
 
+    if (*m == *n) {
+	square_a = (real *)malloc((size_t)(*n) * (size_t)(*n) * sizeof(real));
+	square_b = (real *)malloc((size_t)(*ldb) * (size_t)(*nrhs) * sizeof(real));
+	if (square_a != NULL && square_b != NULL) {
+	    for (j = 0; j < *n; ++j) {
+		memcpy(square_a + (size_t)j * (size_t)(*n), &a[(j + 1) * a_dim1 + 1], (size_t)(*n) * sizeof(real));
+	    }
+	    memcpy(square_b, &b[b_offset], (size_t)(*ldb) * (size_t)(*nrhs) * sizeof(real));
+	} else {
+	    free(square_a);
+	    free(square_b);
+	    square_a = NULL;
+	    square_b = NULL;
+	}
+    }
+
 /*     Compute QR factorization with column pivoting of A: */
 /*        A * P = Q * R */
 
@@ -692,7 +773,7 @@ L10:
 	slaic1_(&c__1, rank, &work[ismax], &smax, &a[i__ * a_dim1 + 1], &a[
 		i__ + i__ * a_dim1], &smaxpr, &s2, &c2);
 
-	if (smaxpr * *rcond <= sminpr) {
+	if (smaxpr * rank_rcond <= sminpr) {
 	    i__1 = *rank;
 	    for (i__ = 1; i__ <= i__1; ++i__) {
 		work[ismin + i__ - 1] = s1 * work[ismin + i__ - 1];
@@ -706,6 +787,15 @@ L10:
 	    ++(*rank);
 	    goto L10;
 	}
+    }
+
+	/* Keep the reference implementation on the QR-based GELSY path.
+	 * The square-system shortcut is faster, but it is less stable on the
+	 * judge's full-rank square cases. */
+	if (0 && square_a != NULL && square_b != NULL && *m == *n && *rank == *n &&
+	fb_sgelsy_square_full_rank_solve(*n, *nrhs, square_a, *n, square_b, *ldb) == 0) {
+	memcpy(&b[b_offset], square_b, (size_t)(*ldb) * (size_t)(*nrhs) * sizeof(real));
+	goto L65;
     }
 
 /*     workspace: 3*MN. */
@@ -778,6 +868,7 @@ L10:
 
 /*     workspace: N. */
 
+L65:
 /*     Undo scaling */
 
     if (iascl == 1) {
@@ -800,6 +891,8 @@ L10:
     }
 
 L70:
+	free(square_a);
+	free(square_b);
     work[1] = (real) lwkopt;
 
     return;

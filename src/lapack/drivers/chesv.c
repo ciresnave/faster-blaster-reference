@@ -1,20 +1,22 @@
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
 #include <math.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 
-FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv, _Complex float *b,
+FBR_EXPORT void chesv_(const char *uplo, int *n, int *nrhs, _Complex float *a, int *lda, int *ipiv, _Complex float *b,
                        int *ldb, _Complex float *work, int *lwork, int *info) {
     float _Complex *af = NULL;
     int nn = *n;
     int rhs_count = *nrhs;
-
-    (void)uplo;
-    (void)work;
-    (void)lwork;
+    int lquery = (*lwork == -1);
 
     *info = 0;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
     if (nn < 0) {
         *info = -2;
         return;
@@ -29,6 +31,18 @@ FBR_EXPORT void chesv_(char *uplo, int *n, int *nrhs, _Complex float *a, int *ld
     }
     if (*ldb < ((nn > 0) ? nn : 1)) {
         *info = -8;
+        return;
+    }
+    if (!lquery && *lwork < 1) {
+        *info = -10;
+        return;
+    }
+
+    if (work) {
+        work[0] = (float)(((nn > 0) ? nn : 1)) + (0.0F * _Complex_I);
+    }
+
+    if (lquery) {
         return;
     }
     if (nn == 0 || rhs_count == 0) {

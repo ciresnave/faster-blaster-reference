@@ -1,0 +1,8 @@
+[0/2] Re-checking globbed directories...
+[1/6] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/6] Building C object tests/CMakeFiles/test_pzhseqr_basic.dir/scalapack/test_pzhseqr_basic.c.obj
+[3/6] Building C object tests/CMakeFiles/test_pchseqr_basic.dir/scalapack/test_pchseqr_basic.c.obj
+[4/6] Linking C executable tests\test_pzhseqr_basic.exe
+[5/6] Linking C executable tests\test_pchseqr_basic.exe

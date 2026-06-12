@@ -1,0 +1,10 @@
+
+fb_pca_transform basic
+  fb_pca_transform centers and projects one-dimensional data
+  fb_pca_transform rejects invalid arguments
+
+fb_pca_transform basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

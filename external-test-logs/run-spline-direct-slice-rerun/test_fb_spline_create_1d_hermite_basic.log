@@ -1,0 +1,10 @@
+
+fb_spline_create_1d_hermite basic
+  fb_spline_create_1d_hermite reproduces affine data exactly
+  fb_spline_create_1d_hermite rejects invalid arguments
+
+fb_spline_create_1d_hermite basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

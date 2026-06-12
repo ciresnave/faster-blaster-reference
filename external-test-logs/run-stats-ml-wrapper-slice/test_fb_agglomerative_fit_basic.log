@@ -1,0 +1,10 @@
+
+fb_agglomerative_fit basic
+  fb_agglomerative_fit merges the closest one-dimensional pairs
+  fb_agglomerative_fit rejects invalid arguments
+
+fb_agglomerative_fit basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

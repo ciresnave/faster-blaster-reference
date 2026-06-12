@@ -8,15 +8,57 @@
 LAPACK_KERNEL FBR_EXPORT void ctbtrs_(char *uplo, char *trans, char *diag,
     int *n, int *kd, int *nrhs,
     float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info) {
-    int nn = *n, kd_val = *kd, nrhs_val = *nrhs;
-    int ldab_val = *ldab, ldb_val = *ldb;
+    int nn;
+    int kd_val;
+    int nrhs_val;
+    int ldab_val;
+    int ldb_val;
+
+    if (!uplo || !trans || !diag || !n || !kd || !nrhs || !ldab || !ldb || !info) {
+        return;
+    }
+
     *info = 0;
-    if (nn <= 0 || nrhs_val <= 0) return;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+    if (*trans != 'N' && *trans != 'n' && *trans != 'T' && *trans != 't' && *trans != 'C' && *trans != 'c') {
+        *info = -2;
+        return;
+    }
+    if (*diag != 'N' && *diag != 'n' && *diag != 'U' && *diag != 'u') {
+        *info = -3;
+        return;
+    }
+
+    nn = *n;
+    kd_val = *kd;
+    nrhs_val = *nrhs;
+    ldab_val = *ldab;
+    ldb_val = *ldb;
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
     if (kd_val < 0) { *info = -5; return; }
+    if (nrhs_val < 0) {
+        *info = -6;
+        return;
+    }
+    if (ldab_val < kd_val + 1) {
+        *info = -8;
+        return;
+    }
+    if (ldb_val < (nn > 0 ? nn : 1)) {
+        *info = -10;
+        return;
+    }
+    if (nn <= 0 || nrhs_val <= 0)
+        return;
 
     int is_upper  = (*uplo == 'U' || *uplo == 'u');
     int is_notrans = (*trans == 'N' || *trans == 'n');
-    int do_conj   = (*trans == 'C' || *trans == 'c');
     int is_unit   = (*diag == 'U' || *diag == 'u');
 
     for (int j = 0; j < nrhs_val; j++) {
@@ -51,7 +93,7 @@ LAPACK_KERNEL FBR_EXPORT void ctbtrs_(char *uplo, char *trans, char *diag,
                     if (!is_unit) {
                         float _Complex dval = ab[kd_val + (long)i * ldab_val];
                         if (cabsf(dval) == 0) { *info = i + 1; return; }
-                        sum /= dval;
+                        sum /= ((*trans == 'C' || *trans == 'c') ? conjf(dval) : dval);
                     }
                     bj[i] = sum;
                 }
@@ -85,7 +127,7 @@ LAPACK_KERNEL FBR_EXPORT void ctbtrs_(char *uplo, char *trans, char *diag,
                     if (!is_unit) {
                         float _Complex dval = ab[(long)i * ldab_val];
                         if (cabsf(dval) == 0) { *info = i + 1; return; }
-                        sum /= dval;
+                        sum /= ((*trans == 'C' || *trans == 'c') ? conjf(dval) : dval);
                     }
                     bj[i] = sum;
                 }

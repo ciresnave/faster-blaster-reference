@@ -1,27 +1,34 @@
 /* Test for snstb_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void snstb_(int *n, int *kd, float *ab, int *ldab, float *norm);
 
 static void test_snstb_basic(void) {
     TEST_SUITE("snstb_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the current band 1-norm estimate");
     {
-    int _p_n = 0;
-    int _p_kd = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    static float _buf_norm[4] = {0.0f};
-        snstb_(
-        &_p_n,
-        &_p_kd,
-        _buf_ab,
-        &_p_ldab,
-        _buf_norm
-    );
-        ASSERT_TRUE(1, "snstb_ smoke test");
+        int n = 3;
+        int kd = 1;
+        int ldab = 3;
+        float ab[9] = {99.0F, 2.0F, 1.0F, 3.0F, 4.0F, 5.0F, 6.0F, 7.0F, 99.0F};
+        float norm = 0.0F;
+
+        snstb_(&n, &kd, ab, &ldab, &norm);
+        ASSERT_EQ_FLT(norm, 13.0F, 0.0F, "band 1-norm");
+    }
+
+    TEST_CASE("non-positive n returns zero norm");
+    {
+        int n = 0;
+        int kd = 1;
+        int ldab = 1;
+        float ab[1] = {8.0F};
+        float norm = 9.0F;
+
+        snstb_(&n, &kd, ab, &ldab, &norm);
+        ASSERT_EQ_FLT(norm, 0.0F, 0.0F, "zero n norm");
     }
 }
 

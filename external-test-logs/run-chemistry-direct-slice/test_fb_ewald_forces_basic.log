@@ -1,0 +1,11 @@
+
+fb_ewald_forces basic
+  fb_ewald_forces ignores off-diagonal cell terms in the wrapper
+  FAIL: fb_ewald_forces action-reaction in x (expected 0.000000e+00, got 5.960464e-04, diff 5.960464e-04)
+  fb_ewald_forces rejects invalid arguments
+
+fb_ewald_forces basic Results:
+  Total:  10
+  Passed: 9
+  Failed: 1
+  Success Rate: 90.0%

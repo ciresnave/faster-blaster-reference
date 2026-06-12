@@ -1,0 +1,34 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+      Start 2531: test_fb_argsort_d_basic
+ 1/13 Test #2531: test_fb_argsort_d_basic ..........   Passed    0.03 sec
+      Start 2532: test_fb_argsort_s_basic
+ 2/13 Test #2532: test_fb_argsort_s_basic ..........   Passed    0.03 sec
+      Start 2537: test_fb_sort_basic
+ 3/13 Test #2537: test_fb_sort_basic ...............   Passed    0.01 sec
+      Start 2538: test_fb_sort_by_key_d_basic
+ 4/13 Test #2538: test_fb_sort_by_key_d_basic ......   Passed    0.05 sec
+      Start 2539: test_fb_sort_by_key_i32_basic
+ 5/13 Test #2539: test_fb_sort_by_key_i32_basic ....   Passed    0.04 sec
+      Start 2540: test_fb_sort_by_key_s_basic
+ 6/13 Test #2540: test_fb_sort_by_key_s_basic ......   Passed    0.03 sec
+      Start 2541: test_fb_sort_by_key_u32_basic
+ 7/13 Test #2541: test_fb_sort_by_key_u32_basic ....   Passed    0.02 sec
+      Start 2542: test_fb_sort_u32_basic
+ 8/13 Test #2542: test_fb_sort_u32_basic ...........   Passed    0.02 sec
+      Start 2543: test_fb_sort_u64_basic
+ 9/13 Test #2543: test_fb_sort_u64_basic ...........   Passed    0.02 sec
+      Start 2544: test_fb_topk_d_basic
+10/13 Test #2544: test_fb_topk_d_basic .............   Passed    0.03 sec
+      Start 2545: test_fb_topk_s_basic
+11/13 Test #2545: test_fb_topk_s_basic .............   Passed    0.03 sec
+      Start 2546: test_fb_unique_i32_basic
+12/13 Test #2546: test_fb_unique_i32_basic .........   Passed    0.03 sec
+      Start 2547: test_fb_unique_u32_basic
+13/13 Test #2547: test_fb_unique_u32_basic .........   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+parallel    =   0.35 sec*proc (13 tests)
+
+Total Test time (real) =   0.53 sec

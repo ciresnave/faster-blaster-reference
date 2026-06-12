@@ -9,6 +9,7 @@ enum {
     CBLAS_COL_MAJOR = 102,
     CBLAS_NO_TRANS = 111,
     CBLAS_TRANS = 112,
+    CBLAS_CONJ_TRANS = 113,
     CBLAS_UPPER = 121,
     CBLAS_LOWER = 122
 };
@@ -93,18 +94,23 @@ static void test_dsyr2k_k_zero_scales_triangle_by_beta(void) {
     {
         double a[1] = {123.0};
         double b[1] = {-42.0};
-        double c[9] = {1.0, 9.0, 8.0, 0.5, -1.5, 7.0, -6.0, 3.5, 2.0};
+        double c[9] = {NAN, 9.0, 8.0, -0.0, INFINITY, 7.0, -INFINITY, 1.0, -1.0};
+        double c_in[9];
         double expected[9] = {0};
+        double expected_storage[9];
 
-        expected[0] = 1.0 * -0.5;
-        expected[1 + (1 * 3)] = -1.5 * -0.5;
-        expected[2 + (2 * 3)] = 2.0 * -0.5;
-        expected[0 + (1 * 3)] = 0.5 * -0.5;
-        expected[0 + (2 * 3)] = -6.0 * -0.5;
-        expected[1 + (2 * 3)] = 3.5 * -0.5;
+        memcpy(c_in, c, sizeof(c));
+        expected_syr2k_d('U', 'N', 3, 0, 2.0, a, 3, b, 3, -0.5, c_in, 3, expected);
+        memcpy(expected_storage, c_in, sizeof(c_in));
+        expected_storage[0] = expected[0];
+        expected_storage[3] = expected[3];
+        expected_storage[4] = expected[4];
+        expected_storage[6] = expected[6];
+        expected_storage[7] = expected[7];
+        expected_storage[8] = expected[8];
 
         cblas_dsyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 3, 0, 2.0, a, 3, b, 3, -0.5, c, 3);
-        assert_triangle_close_d(c, expected, 3, 3, 'U', 1.0e-12, "k zero beta scale");
+        ASSERT_TRUE(compare_double_array_ieee(c, expected_storage, 9, 0.0), "k zero beta scale");
     }
 }
 
@@ -176,6 +182,86 @@ static void test_dsyr2k_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_dsyr2k_zero_dimension_quick_return_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_dsyr2k: zero dimension quick return leaves C unchanged");
+    {
+        double a[1] = {123.0};
+        double b[1] = {-42.0};
+        double c[4] = {NAN, -0.0, INFINITY, -INFINITY};
+        double expected[4] = {NAN, -0.0, INFINITY, -INFINITY};
+
+        cblas_dsyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 0, 2, 1.25, a, 1, b, 1, -0.5, c, 2);
+        ASSERT_TRUE(compare_double_array_ieee(c, expected, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_dsyr2k_invalid_ldc_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_dsyr2k: invalid ldc leaves C unchanged");
+    {
+        double a[4] = {1.0, -1.5, 0.25, 2.5};
+        double b[4] = {-0.25, 0.75, 2.0, 1.0};
+        double c[4] = {NAN, -0.0, INFINITY, -INFINITY};
+        double expected[4] = {NAN, -0.0, INFINITY, -INFINITY};
+
+        cblas_dsyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 2, 2, 1.25, a, 2, b, 2, -0.5, c, 0);
+        ASSERT_TRUE(compare_double_array_ieee(c, expected, 4, 0.0), "invalid ldc");
+    }
+}
+
+static void test_dsyr2k_conjugate_transpose_alias_matches_formula(void) {
+    TEST_CASE("cblas_dsyr2k: conjugate-transpose alias matches transpose formula for real inputs");
+    {
+        double a[6] = {1.0, 0.25, -2.5, 3.0, -1.0, 0.75};
+        double b[6] = {-1.5, 2.0, 0.5, 1.25, -0.75, 3.0};
+        double c[9] = {0.25, -1.5, 2.0, -0.5, 1.25, 0.0, 3.0, -2.0, 0.5};
+        double c_in[9];
+        double expected[9] = {0};
+
+        memcpy(c_in, c, sizeof(c));
+        expected_syr2k_d('L', 'T', 3, 2, 0.75, a, 2, b, 2, 0.5, c_in, 3, expected);
+        cblas_dsyr2k(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_CONJ_TRANS, 3, 2, 0.75, a, 2, b, 2, 0.5, c, 3);
+        assert_triangle_close_d(c, expected, 3, 3, 'L', 1.0e-12, "conjugate alias");
+    }
+}
+
+static void test_dsyr2k_offset_triangle_matches_expected(void) {
+    TEST_CASE("cblas_dsyr2k: embedded upper triangle with padded leading dimensions matches expected");
+    {
+        int n = 2;
+        int k = 2;
+        int lda = 3;
+        int ldb = 3;
+        int ldc = 4;
+        double alpha = 1.25;
+        double beta = -0.5;
+        double a_storage[8] = {50.0, 1.0, -1.5, 41.0, 0.25, 2.5, 42.0, 51.0};
+        double b_storage[8] = {60.0, -0.25, 0.75, 61.0, 2.0, 1.0, 62.0, 63.0};
+        double c_storage[10] = {70.0, 0.5, 71.0, 72.0, 73.0, -1.0, 2.0, 74.0, 75.0, 76.0};
+        double a_expected[8];
+        double b_expected[8];
+        double c_expected[10];
+        double c_in[10];
+        double expected[4] = {0};
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(c_expected, c_storage, sizeof(c_storage));
+        memcpy(c_in, c_storage, sizeof(c_storage));
+        expected_syr2k_d('U', 'N', n, k, alpha, &a_storage[1], lda, &b_storage[1], ldb, beta, &c_in[1], ldc, expected);
+        c_expected[1] = expected[0];
+        c_expected[5] = expected[2];
+        c_expected[6] = expected[3];
+
+        cblas_dsyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, n, k, alpha, &a_storage[1], lda, &b_storage[1], ldb,
+                     beta, &c_storage[1], ldc);
+
+        ASSERT_TRUE(compare_double_array_ieee(a_storage, a_expected, 8, 0.0), "embedded upper A storage preserved");
+        ASSERT_TRUE(compare_double_array_ieee(b_storage, b_expected, 8, 0.0), "embedded upper B storage preserved");
+        ASSERT_TRUE(compare_double_array_ieee(c_storage, c_expected, 10, 1.0e-12),
+                    "embedded upper C storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dsyr2k_k_zero_scales_triangle_by_beta();
@@ -183,6 +269,10 @@ int main(void) {
     test_dsyr2k_lower_trans_matches_explicit_formula();
     test_dsyr2k_upper_and_lower_storage_agree();
     test_dsyr2k_row_major_flip_matches_col_major();
+    test_dsyr2k_zero_dimension_quick_return_leaves_c_unchanged();
+    test_dsyr2k_invalid_ldc_leaves_c_unchanged();
+    test_dsyr2k_conjugate_transpose_alias_matches_formula();
+    test_dsyr2k_offset_triangle_matches_expected();
     print_test_summary("dsyr2k basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

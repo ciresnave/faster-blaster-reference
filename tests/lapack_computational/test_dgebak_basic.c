@@ -1,10 +1,7 @@
 /* Tests for dgebak_ - double-precision backward balance transform */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dgebak_(char *job, char *side, int *n, int *ilo, int *ihi, double *scale, int *m, double *v, int *ldv,
-                    int *info);
-extern void dgebal_(char *job, int *n, double *a, int *lda, int *ilo, int *ihi, double *scale, int *info);
 
 static void test_dgebak_basic(void) {
     TEST_SUITE("dgebak_ basic");

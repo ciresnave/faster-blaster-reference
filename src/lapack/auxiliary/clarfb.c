@@ -1,9 +1,10 @@
 /* clarfb - Apply block Householder reflector H = I - V*T*V^H to matrix C (complex single) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void clarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k,
-                                   float _Complex *v, int *ldv, float _Complex *t, int *ldt, float _Complex *c,
-                                   int *ldc, float _Complex *work, int *ldwork) {
+LAPACK_AUX FBR_EXPORT void clarfb_(const char *side, const char *trans, const char *direct, const char *storev,
+                                   const int *m, const int *n, const int *k, const float _Complex *v, const int *ldv,
+                                   const float _Complex *t, const int *ldt, float _Complex *c, const int *ldc,
+                                   float _Complex *work, const int *ldwork) {
     int mm = *m, nn = *n, kk = *k;
     int lv = *ldv, lt = *ldt, lc = *ldc, lw = *ldwork;
     if (kk == 0 || mm == 0 || nn == 0)

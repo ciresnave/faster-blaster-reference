@@ -1,0 +1,15 @@
+buildExitCode=0
+passed=12
+failed=0
+test_pssymm_basic exit=0 durationSeconds=0.046 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssymm_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssymm_basic.log
+test_pdsymm_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsymm_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsymm_basic.log
+test_pssymv_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssymv_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssymv_basic.log
+test_pdsymv_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsymv_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsymv_basic.log
+test_pssyr_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyr_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssyr_basic.log
+test_pdsyr_basic exit=0 durationSeconds=0.043 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyr_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsyr_basic.log
+test_pssyr2_basic exit=0 durationSeconds=0.05 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyr2_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssyr2_basic.log
+test_pdsyr2_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyr2_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsyr2_basic.log
+test_pssyrk_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyrk_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssyrk_basic.log
+test_pdsyrk_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyrk_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsyrk_basic.log
+test_pssyr2k_basic exit=0 durationSeconds=0.04 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyr2k_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pssyr2k_basic.log
+test_pdsyr2k_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyr2k_basic.exe log=.\external-test-logs\run-scalapack-real-symmetric-slice\test_pdsyr2k_basic.log

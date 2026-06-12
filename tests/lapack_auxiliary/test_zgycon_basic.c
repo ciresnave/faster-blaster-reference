@@ -1,35 +1,71 @@
 /* Test for zgycon_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void zgycon_(char *norm, const int *n, const float *a, const int *lda, const float *anorm, float *rcond, float *work, float *rwork, int *info);
 
 static void test_zgycon_basic(void) {
     TEST_SUITE("zgycon_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the current reciprocal condition estimate from diagonal magnitudes");
     {
-    char _p_norm = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_anorm[4] = {0.0f};
-    static float _buf_rcond[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        zgycon_(
-        &_p_norm,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_anorm,
-        _buf_rcond,
-        _buf_work,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zgycon_ smoke test");
+        char norm = '1';
+        int n = 2;
+        int lda = 2;
+        float a[8] = {2.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 4.0F, 0.0F};
+        float anorm = 6.0F;
+        float rcond = -1.0F;
+        float work[4] = {0.0F};
+        float rwork[4] = {0.0F};
+        int info = -1;
+
+        zgycon_(&norm, &n, a, &lda, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_FLT(rcond, 0.22222222F, 1.0e-6F, "rcond estimate");
+    }
+
+    TEST_CASE("handles zero size and non-positive anorm");
+    {
+        char norm = '1';
+        int n = 0;
+        int lda = 1;
+        float a[2] = {2.0F, 0.0F};
+        float anorm = 3.0F;
+        float rcond = -1.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = -1;
+
+        zgycon_(&norm, &n, a, &lda, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zero size info");
+        ASSERT_EQ_FLT(rcond, 1.0F, 0.0F, "zero size rcond");
+
+        n = 1;
+        anorm = 0.0F;
+        rcond = -1.0F;
+        zgycon_(&norm, &n, a, &lda, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "zero anorm info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 0.0F, "zero anorm rcond");
+    }
+
+    TEST_CASE("reports null input and negative size");
+    {
+        char norm = '1';
+        int n = 1;
+        int lda = 1;
+        float anorm = 1.0F;
+        float rcond = 7.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 0;
+
+        zgycon_(&norm, &n, NULL, &lda, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "null matrix");
+
+        n = -1;
+        info = 0;
+        zgycon_(&norm, &n, (float[]){1.0F, 0.0F}, &lda, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, -2, "negative n");
     }
 }
 

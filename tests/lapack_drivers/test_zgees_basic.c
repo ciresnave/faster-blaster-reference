@@ -1,72 +1,157 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#define FB_ZGEES zgees_
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+typedef int (*zgees_sel_t)(double _Complex *);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static int select_positive_real_z(double _Complex *w) {
+    return creal(*w) > 0.0;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static int select_negative_real_z(double _Complex *w) {
+    return creal(*w) < 0.0;
+}
 
-typedef float _Complex float_complex;
+static void test_zgees_basic(void) {
+    TEST_SUITE("zgees_ basic");
 
-typedef double _Complex double_complex;
+    TEST_CASE("Workspace query");
+    {
+        char jobvs = 'N';
+        char sort = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = 0;
+        int lwork = -1;
+        int info = -1;
+        int bwork[1] = {0};
+        double _Complex a[1] = {2.0 + (0.5 * _Complex_I)};
+        double _Complex w[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex vs[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex work[2] = {0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        FB_ZGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, w, vs, &ldvs, work, &lwork, rwork, bwork, &info);
 
-extern void zgees_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-            double_complex *w, double_complex *vl, int *ldvl,
-            double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-            double *rwork, int *info);
+        ASSERT_EQ_INT(info, 0, "zgees_ workspace query succeeds");
+        ASSERT_TRUE(creal(work[0]) >= 1.0, "zgees_ reports workspace");
+        ASSERT_EQ_DBL(cimag(work[0]), 0.0, 1.0E-12, "zgees_ workspace query keeps imaginary part zero");
+    }
 
-int main() {
-    static char jobvl[2001] = {0};
-    static char jobvr[2001] = {0};
-    static int n[2001] = {0};
-    static double_complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double_complex w[2001] = {0};
-    static double_complex vl[2001] = {0};
-    static int ldvl[2001] = {0};
-    static double_complex vr[2001] = {0};
-    static int ldvr[2001] = {0};
-    static double_complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static double rwork[2001] = {0};
-    static int info[2001] = {0};
-    zgees_(jobvl, jobvr, n, a, lda, w, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
-    printf("zgees passed\n");
-    return 0;
+    TEST_CASE("Quick return for n=0");
+    {
+        char jobvs = 'N';
+        char sort = 'N';
+        int n = 0;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 1;
+        int info = -1;
+        int bwork[1] = {0};
+        double _Complex a[1] = {7.0 + (2.0 * _Complex_I)};
+        double _Complex w[1] = {9.0 + (1.0 * _Complex_I)};
+        double _Complex vs[1] = {5.0 + (3.0 * _Complex_I)};
+        double _Complex work[1] = {-1.0 + (-1.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        FB_ZGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, w, vs, &ldvs, work, &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zgees_ n=0 quick return succeeds");
+        ASSERT_EQ_INT(sdim, 0, "zgees_ n=0 quick return clears sdim");
+        ASSERT_EQ_DBL(creal(work[0]), 1.0, 1.0E-12, "zgees_ n=0 quick return reports minimal workspace");
+        ASSERT_EQ_DBL(cimag(work[0]), 0.0, 1.0E-12, "zgees_ n=0 quick return clears workspace imaginary part");
+    }
+
+    TEST_CASE("Invalid ldvs uses zgees argument numbering");
+    {
+        char jobvs = 'V';
+        char sort = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 0;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {0};
+        double _Complex a[1] = {1.0 + (0.0 * _Complex_I)};
+        double _Complex w[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex vs[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex work[4] = {0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I),
+                                   0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        FB_ZGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, w, vs, &ldvs, work, &lwork, rwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, -10, "zgees_ reports ldvs using zgees argument numbering");
+    }
+
+    TEST_CASE("1x1 Schur fallback with selected eigenvalue");
+    {
+        char jobvs = 'V';
+        char sort = 'S';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {0};
+        double _Complex a[1] = {3.0 + (4.0 * _Complex_I)};
+        double _Complex w[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex vs[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex work[4] = {0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I),
+                                   0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        FB_ZGEES(&jobvs, &sort, select_positive_real_z, &n, a, &lda, &sdim, w, vs, &ldvs, work, &lwork, rwork, bwork,
+                 &info);
+
+        ASSERT_EQ_INT(info, 0, "zgees_ selected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 1, "zgees_ counts selected eigenvalues");
+        ASSERT_EQ_DBL(creal(w[0]), 3.0, 1.0E-12, "zgees_ returns eigenvalue real part");
+        ASSERT_EQ_DBL(cimag(w[0]), 4.0, 1.0E-12, "zgees_ returns eigenvalue imaginary part");
+        ASSERT_EQ_DBL(creal(a[0]), 3.0, 1.0E-12, "zgees_ stores Schur form real part in A");
+        ASSERT_EQ_DBL(cimag(a[0]), 4.0, 1.0E-12, "zgees_ stores Schur form imaginary part in A");
+        ASSERT_EQ_DBL(creal(vs[0]), 1.0, 1.0E-12, "zgees_ returns identity Schur vector real part");
+        ASSERT_EQ_DBL(cimag(vs[0]), 0.0, 1.0E-12, "zgees_ returns identity Schur vector imaginary part");
+    }
+
+    TEST_CASE("1x1 Schur fallback with rejected eigenvalue");
+    {
+        char jobvs = 'V';
+        char sort = 'S';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {0};
+        double _Complex a[1] = {3.0 + (4.0 * _Complex_I)};
+        double _Complex w[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex vs[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex work[4] = {0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I),
+                                   0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        FB_ZGEES(&jobvs, &sort, select_negative_real_z, &n, a, &lda, &sdim, w, vs, &ldvs, work, &lwork, rwork, bwork,
+                 &info);
+
+        ASSERT_EQ_INT(info, 0, "zgees_ rejected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 0, "zgees_ reports no selected eigenvalues");
+        ASSERT_EQ_DBL(creal(w[0]), 3.0, 1.0E-12, "zgees_ preserves rejected eigenvalue real part");
+        ASSERT_EQ_DBL(cimag(w[0]), 4.0, 1.0E-12, "zgees_ preserves rejected eigenvalue imaginary part");
+        ASSERT_EQ_DBL(creal(vs[0]), 1.0, 1.0E-12, "zgees_ keeps identity Schur vector real part");
+        ASSERT_EQ_DBL(cimag(vs[0]), 0.0, 1.0E-12, "zgees_ keeps identity Schur vector imaginary part");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgees_basic();
+    print_test_summary("zgees_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

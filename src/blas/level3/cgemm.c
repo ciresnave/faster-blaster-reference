@@ -38,7 +38,7 @@ BLAS_L3_KERNEL void cgemm_ref(char trans_a, char trans_b, int m, int n, int k, f
         return;
     }
 
-    if (!gemm_trans_valid(trans_a) || !gemm_trans_valid(trans_b)) {
+    if (!gemm_trans_valid(trans_a) || !gemm_trans_valid(trans_b) || ldc < m) {
         return;
     }
 
@@ -46,13 +46,22 @@ BLAS_L3_KERNEL void cgemm_ref(char trans_a, char trans_b, int m, int n, int k, f
         return;
     }
 
-    gemm_scale_c_f(m, n, beta, c, ldc);
+    if (beta == csetf(0.0F, 0.0F)) {
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < m; ++row) {
+                c[row + (col * ldc)] = csetf(0.0F, 0.0F);
+            }
+        }
+    } else if (beta != csetf(1.0F, 0.0F)) {
+        gemm_scale_c_f(m, n, beta, c, ldc);
+    }
 
     if (k <= 0 || alpha == csetf(0.0F, 0.0F)) {
         return;
     }
 
-    if (!a || !b) {
+    if (!a || !b || lda < ((trans_a == 'N' || trans_a == 'n') ? m : k) ||
+        ldb < ((trans_b == 'N' || trans_b == 'n') ? k : n)) {
         return;
     }
 

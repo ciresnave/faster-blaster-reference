@@ -1,26 +1,11 @@
-/* Test for sgetri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void sgetri_(int *n, float *a, int *lda, const int *ipiv, float *work, int *lwork, int *info);
+#define GETRI_LABEL "sgetri"
+#define GETRI_TYPE float
+#define GETRI_VALUE(real_part, imag_part) ((float)(real_part))
+#define GETRI_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0e-5F, (label))
+#define GETRI_GETRF_CALL(m, n, a, lda, ipiv, info) sgetrf_((m), (n), (a), (lda), (ipiv), (info))
+#define GETRI_GETRI_CALL(n, a, lda, ipiv, work, lwork, info) sgetri_((n), (a), (lda), (ipiv), (work), (lwork), (info))
 
-static void test_sgetri_basic(void) {
-    TEST_SUITE("sgetri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    sgetri_(&_iv0, NULL, &_iv1, &_iv2, NULL, &_iv3, &_iv4);
-    ASSERT_TRUE(1, "sgetri_ smoke test");
-    }
-}
-
-int main(void) {
-    srand(42);
-    test_sgetri_basic();
-    print_test_summary("sgetri_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#include "getri_test_template.h"

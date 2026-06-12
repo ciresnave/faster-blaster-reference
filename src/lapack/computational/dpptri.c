@@ -4,11 +4,25 @@
 /* Upper packed: AP[j*(j+1)/2 + i] = U[i,j] for i<=j */
 /* Lower packed: AP[j*(2n-j-1)/2 + (i-j)] = L[i,j] for i>=j */
 LAPACK_KERNEL FBR_EXPORT void dpptri_(const char *uplo, const int *n, double *ap, int *info) {
-    int n_val = *n;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    if (!n || !info) {
+        if (info) {
+            *info = 0;
+        }
+        return;
+    }
+
     *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    int n_val = *n;
     if (n_val < 0) { *info = -2; return; }
-    if (n_val == 0) return;
+    if (n_val == 0 || !ap)
+        return;
+
+    int is_lower = (*uplo == 'L' || *uplo == 'l');
 
     if (!is_lower) {
         /* ---- Upper form: A = U^T * U ---- */

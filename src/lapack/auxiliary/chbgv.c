@@ -1,11 +1,10 @@
 #include <blas_reference.h>
 #include <stdlib.h>
 
-extern void cpotrf_(char *uplo, int *n, float _Complex *a, int *lda, int *info);
 extern void ctrsm_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, float _Complex *alpha,
                    const float _Complex *a, int *lda, float _Complex *b, int *ldb);
-extern void cheevd_(char *jobz, char *uplo, int *n, float _Complex *a, int *lda, float *w, float _Complex *work,
-                    int *lwork, float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+extern void cheevd_(const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda, float *w,
+                    float _Complex *work, int *lwork, float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
 
 static int fb_chbgv_wants_vectors(char jobz) {
     return jobz == 'V' || jobz == 'v';

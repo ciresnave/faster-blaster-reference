@@ -1,0 +1,10 @@
+
+fb_dftd4_dispersion_forces basic
+  fb_dftd4_dispersion_forces delegates to the D3 reference forces
+  fb_dftd4_dispersion_forces rejects invalid arguments
+
+fb_dftd4_dispersion_forces basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

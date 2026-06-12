@@ -1,56 +1,11 @@
-/*
- * Minimal C23 implementation of cpoevd
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* CPOEVD - compatibility alias to CHEEVD. */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+extern void cheevd_(const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda, float *w,
+                    float _Complex *work, int *lwork, float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
 
-LAPACK_KERNEL FBR_EXPORT void cpoevd_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
-    }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void cpoevd_(const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda, float *w,
+                                      float _Complex *work, int *lwork, float *rwork, int *lrwork, int *iwork,
+                                      int *liwork, int *info) {
+    cheevd_(jobz, uplo, n, a, lda, w, work, lwork, rwork, lrwork, iwork, liwork, info);
 }

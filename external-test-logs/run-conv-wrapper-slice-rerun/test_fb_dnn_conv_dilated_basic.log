@@ -1,0 +1,10 @@
+
+fb_dnn_conv_dilated basic
+  fb_dnn_conv_dilated uses the dilation spacing in the kernel
+  fb_dnn_conv_dilated rejects invalid arguments
+
+fb_dnn_conv_dilated basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

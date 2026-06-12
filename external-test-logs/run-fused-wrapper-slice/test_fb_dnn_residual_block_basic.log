@@ -1,0 +1,10 @@
+
+fb_dnn_residual_block basic
+  fb_dnn_residual_block falls back to the residual path when convolution weights are zero
+  fb_dnn_residual_block rejects invalid arguments
+
+fb_dnn_residual_block basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

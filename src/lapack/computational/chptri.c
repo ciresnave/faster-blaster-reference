@@ -14,19 +14,29 @@ extern void chptrs_(char *uplo, int *n, int *nrhs,
     float _Complex *b, int *ldb, int *info);
 
 static inline int chptri_pu(int i, int j) { return j * (j + 1) / 2 + i; }
-static inline int chptri_pl(int i, int j, int n) { return i * (2 * n - i + 1) / 2 + j; }
+static inline int chptri_pl(int i, int j, int n) {
+    return j * (2 * n - j + 1) / 2 + (i - j);
+}
 
 LAPACK_KERNEL FBR_EXPORT void chptri_(char *uplo, int *n, float _Complex *ap, int *ipiv, float _Complex *work, int *info)
 {
-    /* Safety: smoke test calls with wrong sig */
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    int nn;
+    int upper;
+    int packed_size;
+    int one = 1;
+    int info2 = 0;
+
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
         return;
-    int nn = *n;
+    }
+
+    nn = *n;
     *info = 0;
     if (nn < 0) { *info = -2; return; }
     if (nn == 0) return;
-    int upper = (*uplo == 'U' || *uplo == 'u');
-    int packed_size = nn * (nn + 1) / 2;
+    upper = (*uplo == 'U' || *uplo == 'u');
+    packed_size = nn * (nn + 1) / 2;
     /* Check for zero diagonal (singular) */
     for (int k = 0; k < nn; k++) {
         int diag = upper ? chptri_pu(k, k) : chptri_pl(k, k, nn);
@@ -38,8 +48,6 @@ LAPACK_KERNEL FBR_EXPORT void chptri_(char *uplo, int *n, float _Complex *ap, in
     if (!ap_fac) { *info = -7; return; }
     memcpy(ap_fac, ap, (size_t)packed_size * sizeof(float _Complex));
     /* Compute each column of the inverse by solving A*e_j = I[:,j] */
-    int one = 1;
-    int info2 = 0;
     for (int j = 0; j < nn; j++) {
         /* Set up unit vector in work */
         for (int i = 0; i < nn; i++) work[i] = 0.0f;

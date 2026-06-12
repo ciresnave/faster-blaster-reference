@@ -1,0 +1,119 @@
+.TH "BLAS/SRC/drot.f" 3 "Sun Jan 12 2025 15:13:27" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+BLAS/SRC/drot.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdrot\fP (n, dx, incx, dy, incy, c, s)"
+.br
+.RI "\fBDROT\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine drot (integer n, double precision, dimension(*) dx, integer incx, double precision, dimension(*) dy, integer incy, double precision c, double precision s)"
+
+.PP
+\fBDROT\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+    DROT applies a plane rotation\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+         number of elements in input vector(s)
+.fi
+.PP
+.br
+\fIDX\fP 
+.PP
+.nf
+          DX is DOUBLE PRECISION array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+.fi
+.PP
+.br
+\fIINCX\fP 
+.PP
+.nf
+          INCX is INTEGER
+         storage spacing between elements of DX
+.fi
+.PP
+.br
+\fIDY\fP 
+.PP
+.nf
+          DY is DOUBLE PRECISION array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+.fi
+.PP
+.br
+\fIINCY\fP 
+.PP
+.nf
+          INCY is INTEGER
+         storage spacing between elements of DY
+.fi
+.PP
+.br
+\fIC\fP 
+.PP
+.nf
+          C is DOUBLE PRECISION
+.fi
+.PP
+.br
+\fIS\fP 
+.PP
+.nf
+          S is DOUBLE PRECISION
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+     jack dongarra, linpack, 3/11/78\&.
+     modified 12/3/93, array(1) declarations changed to array(*)
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB91\fP of file \fBdrot\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

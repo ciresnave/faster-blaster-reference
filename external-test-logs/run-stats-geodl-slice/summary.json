@@ -1,0 +1,29 @@
+{
+  "buildExitCode": 0,
+  "passed": 3,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:13:04",
+  "results": [
+    {
+      "target": "test_fb_covariance_matrix_equivariant_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_covariance_matrix_equivariant_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.046,
+      "logFile": ".\\external-test-logs\\run-stats-geodl-slice\\test_fb_covariance_matrix_equivariant_basic.log"
+    },
+    {
+      "target": "test_fb_permutation_equivariant_attention_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_permutation_equivariant_attention_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-stats-geodl-slice\\test_fb_permutation_equivariant_attention_basic.log"
+    },
+    {
+      "target": "test_fb_permutation_invariant_aggregation_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_permutation_invariant_aggregation_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-stats-geodl-slice\\test_fb_permutation_invariant_aggregation_basic.log"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+.TH "TESTING/EIG/clctsx.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/clctsx.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "logical function \fBclctsx\fP (alpha, beta)"
+.br
+.RI "\fBCLCTSX\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "logical function clctsx (complex alpha, complex beta)"
+
+.PP
+\fBCLCTSX\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ This function is used to determine what eigenvalues will be
+ selected\&.  If this is part of the test driver CDRGSX, do not
+ change the code UNLESS you are testing input examples and not
+ using the built-in examples\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIALPHA\fP 
+.PP
+.nf
+          ALPHA is COMPLEX
+.fi
+.PP
+.br
+\fIBETA\fP 
+.PP
+.nf
+          BETA is COMPLEX
+
+          parameters to decide whether the pair (ALPHA, BETA) is
+          selected\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB56\fP of file \fBclctsx\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

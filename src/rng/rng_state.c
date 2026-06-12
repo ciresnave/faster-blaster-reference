@@ -35,6 +35,14 @@ typedef struct {
 /* Convert opaque handle */
 #define IMPL(s) ((fb_rng_impl_t *)(s))
 
+double *fb_rng_internal_gauss_spare_ptr(fb_rng_state_t *state) {
+    return &IMPL(state)->gauss_spare;
+}
+
+int *fb_rng_internal_gauss_spare_valid_ptr(fb_rng_state_t *state) {
+    return &IMPL(state)->gauss_spare_valid;
+}
+
 /* =========================================================================
  * Philox4x32-10 helpers
  * ========================================================================= */

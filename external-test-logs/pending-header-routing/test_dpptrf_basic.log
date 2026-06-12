@@ -1,0 +1,13 @@
+
+dpptrf_ basic
+  n=0 quick-return preserves guards
+  invalid uplo reports argument error
+  negative order reports argument error
+  non positive definite packed matrix reports pivot
+  1x1 lower packed factorization returns square root
+
+dpptrf_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,16 @@
+ninja: Entering directory `build-extended'
+[1/5] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/5] Building C object tests/CMakeFiles/test_fb_precision_is_gmp_mpfr_enabled_basic.dir/precision/test_fb_precision_is_gmp_mpfr_enabled_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_precision_is_gmp_mpfr_enabled_basic.c:25:2: warning: no newline at end of file [-Wnewline-eof]
+   25 | }
+      |  ^
+1 warning generated.
+[3/5] Building C object tests/CMakeFiles/test_fb_precision_list_presets_basic.dir/precision/test_fb_precision_list_presets_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_precision_list_presets_basic.c:32:2: warning: no newline at end of file [-Wnewline-eof]
+   32 | }
+      |  ^
+1 warning generated.
+[4/5] Linking C executable tests\test_fb_precision_is_gmp_mpfr_enabled_basic.exe
+[5/5] Linking C executable tests\test_fb_precision_list_presets_basic.exe

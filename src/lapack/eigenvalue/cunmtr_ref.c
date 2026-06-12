@@ -4,7 +4,7 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                float _Complex *c, int ldc, float _Complex *work, int lwork, int *info)
 {
     int i, j, k;
-    float _Complex alpha, temp;
+    float _Complex alpha, temp, tau_k;
     int nq, nc;
 
     *info = 0;
@@ -48,6 +48,7 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                 a[k + (k+1)*lda] = 1.0f;
 
                 if (tau[k] != 0.0f) {
+                    tau_k = (trans == 'C' || trans == 'c') ? conjf(tau[k]) : tau[k];
                     for (j = 0; j < nc; j++) {
                         temp = 0.0f;
                         for (i = k + 1; i < m; i++) {
@@ -58,8 +59,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_c = *((float *)&c[i + j*ldc] + 1);
                             
                             float prod_re = re_a * re_c + im_a * im_c;
-                            float prod_im = -re_a * im_c + im_a * re_c; /* conjugate */
-                            
+                            float prod_im = re_a * im_c - im_a * re_c;
+
                             *(float *)&temp = *(float *)&temp + prod_re;
                             *((float *)&temp + 1) = *((float *)&temp + 1) + prod_im;
                         }
@@ -68,8 +69,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                         {
                             float re_t = *(float *)&temp;
                             float im_t = *((float *)&temp + 1);
-                            float re_tau = *(float *)&tau[k];
-                            float im_tau = *((float *)&tau[k] + 1);
+                            float re_tau = *(float *)&tau_k;
+                            float im_tau = *((float *)&tau_k + 1);
                             float new_re = re_t * re_tau - im_t * im_tau;
                             float new_im = re_t * im_tau + im_t * re_tau;
                             *(float *)&temp = new_re;
@@ -100,6 +101,7 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                 a[k + (k+1)*lda] = 1.0f;
 
                 if (tau[k] != 0.0f) {
+                    tau_k = (trans == 'C' || trans == 'c') ? conjf(tau[k]) : tau[k];
                     for (j = 0; j < nc; j++) {
                         temp = 0.0f;
                         for (i = k; i < m; i++) {
@@ -109,8 +111,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_c = *((float *)&c[i + j*ldc] + 1);
                             
                             float prod_re = re_a * re_c + im_a * im_c;
-                            float prod_im = -re_a * im_c + im_a * re_c;
-                            
+                            float prod_im = re_a * im_c - im_a * re_c;
+
                             *(float *)&temp = *(float *)&temp + prod_re;
                             *((float *)&temp + 1) = *((float *)&temp + 1) + prod_im;
                         }
@@ -118,8 +120,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                         {
                             float re_t = *(float *)&temp;
                             float im_t = *((float *)&temp + 1);
-                            float re_tau = *(float *)&tau[k];
-                            float im_tau = *((float *)&tau[k] + 1);
+                            float re_tau = *(float *)&tau_k;
+                            float im_tau = *((float *)&tau_k + 1);
                             float new_re = re_t * re_tau - im_t * im_tau;
                             float new_im = re_t * im_tau + im_t * re_tau;
                             *(float *)&temp = new_re;
@@ -152,6 +154,7 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                 a[k + (k+1)*lda] = 1.0f;
 
                 if (tau[k] != 0.0f) {
+                    tau_k = (trans == 'C' || trans == 'c') ? conjf(tau[k]) : tau[k];
                     for (i = 0; i < m; i++) {
                         temp = 0.0f;
                         for (j = k + 1; j < nq; j++) {
@@ -159,10 +162,10 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_a = *((float *)&a[j + k*lda] + 1);
                             float re_c = *(float *)&c[i + j*ldc];
                             float im_c = *((float *)&c[i + j*ldc] + 1);
-                            
-                            float prod_re = re_c * re_a + im_c * im_a;
-                            float prod_im = re_c * im_a - im_c * re_a;
-                            
+
+                            float prod_re = re_c * re_a - im_c * im_a;
+                            float prod_im = re_c * im_a + im_c * re_a;
+
                             *(float *)&temp = *(float *)&temp + prod_re;
                             *((float *)&temp + 1) = *((float *)&temp + 1) + prod_im;
                         }
@@ -170,8 +173,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                         {
                             float re_t = *(float *)&temp;
                             float im_t = *((float *)&temp + 1);
-                            float re_tau = *(float *)&tau[k];
-                            float im_tau = *((float *)&tau[k] + 1);
+                            float re_tau = *(float *)&tau_k;
+                            float im_tau = *((float *)&tau_k + 1);
                             float new_re = re_t * re_tau - im_t * im_tau;
                             float new_im = re_t * im_tau + im_t * re_tau;
                             *(float *)&temp = new_re;
@@ -185,10 +188,10 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_t = *((float *)&temp + 1);
                             float re_c = *(float *)&c[i + j*ldc];
                             float im_c = *((float *)&c[i + j*ldc] + 1);
-                            
-                            float prod_re = re_t * re_a - im_t * im_a;
-                            float prod_im = re_t * im_a + im_t * re_a;
-                            
+
+                            float prod_re = re_t * re_a + im_t * im_a;
+                            float prod_im = -re_t * im_a + im_t * re_a;
+
                             *(float *)&c[i + j*ldc] = re_c - prod_re;
                             *((float *)&c[i + j*ldc] + 1) = im_c - prod_im;
                         }
@@ -202,6 +205,7 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                 a[k + (k+1)*lda] = 1.0f;
 
                 if (tau[k] != 0.0f) {
+                    tau_k = (trans == 'C' || trans == 'c') ? conjf(tau[k]) : tau[k];
                     for (i = 0; i < m; i++) {
                         temp = 0.0f;
                         for (j = k; j < nq; j++) {
@@ -209,10 +213,10 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_a = *((float *)&a[j + k*lda] + 1);
                             float re_c = *(float *)&c[i + j*ldc];
                             float im_c = *((float *)&c[i + j*ldc] + 1);
-                            
-                            float prod_re = re_c * re_a + im_c * im_a;
-                            float prod_im = re_c * im_a - im_c * re_a;
-                            
+
+                            float prod_re = re_c * re_a - im_c * im_a;
+                            float prod_im = re_c * im_a + im_c * re_a;
+
                             *(float *)&temp = *(float *)&temp + prod_re;
                             *((float *)&temp + 1) = *((float *)&temp + 1) + prod_im;
                         }
@@ -220,8 +224,8 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                         {
                             float re_t = *(float *)&temp;
                             float im_t = *((float *)&temp + 1);
-                            float re_tau = *(float *)&tau[k];
-                            float im_tau = *((float *)&tau[k] + 1);
+                            float re_tau = *(float *)&tau_k;
+                            float im_tau = *((float *)&tau_k + 1);
                             float new_re = re_t * re_tau - im_t * im_tau;
                             float new_im = re_t * im_tau + im_t * re_tau;
                             *(float *)&temp = new_re;
@@ -235,10 +239,10 @@ int cunmtr_ref(char side, char uplo, char trans, int m, int n, float _Complex *a
                             float im_t = *((float *)&temp + 1);
                             float re_c = *(float *)&c[i + j*ldc];
                             float im_c = *((float *)&c[i + j*ldc] + 1);
-                            
-                            float prod_re = re_t * re_a - im_t * im_a;
-                            float prod_im = re_t * im_a + im_t * re_a;
-                            
+
+                            float prod_re = re_t * re_a + im_t * im_a;
+                            float prod_im = -re_t * im_a + im_t * re_a;
+
                             *(float *)&c[i + j*ldc] = re_c - prod_re;
                             *((float *)&c[i + j*ldc] + 1) = im_c - prod_im;
                         }

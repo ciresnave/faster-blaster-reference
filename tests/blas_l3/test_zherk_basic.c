@@ -103,22 +103,24 @@ static void test_zherk_alpha_zero_scales_triangle_and_real_diagonal(void) {
     {
         double_complex a[6] = {zc(1.0, 0.5),   zc(-2.0, 1.0), zc(0.75, -1.5),
                                zc(3.0, -0.25), zc(-1.0, 2.0), zc(2.5, 1.5)};
-        double_complex c[9] = {zc(1.0, -2.0), zc(9.0, 9.0),  zc(8.0, -1.0), zc(0.5, 3.0), zc(-1.5, 0.25),
-                               zc(7.0, 2.0),  zc(-6.0, 4.0), zc(3.5, -0.5), zc(2.0, -0.5)};
+        double_complex c[9] = {zc(NAN, -2.0), zc(9.0, 9.0), zc(8.0, -1.0),       zc(-0.0, 3.0),      zc(INFINITY, 0.25),
+                               zc(7.0, 2.0),  zc(1.0, NAN), zc(-INFINITY, -0.0), zc(-INFINITY, -0.5)};
+        double_complex c_in[9];
         double_complex expected[9] = {0};
+        double_complex expected_storage[9];
 
-        expected[0] = zc(-0.5 * 1.0, 0.0);
-        expected[1 + (1 * 3)] = zc(-0.5 * -1.5, 0.0);
-        expected[2 + (2 * 3)] = zc(-0.5 * 2.0, 0.0);
-        expected[0 + (1 * 3)] = zc(-0.25, -1.5);
-        expected[0 + (2 * 3)] = zc(3.0, -2.0);
-        expected[1 + (2 * 3)] = zc(-1.75, 0.25);
+        memcpy(c_in, c, sizeof(c));
+        expected_herk_d('U', 'N', 3, 2, 0.0, a, 3, -0.5, c_in, 3, expected);
+        memcpy(expected_storage, c_in, sizeof(c_in));
+        expected_storage[0] = expected[0];
+        expected_storage[3] = expected[3];
+        expected_storage[4] = expected[4];
+        expected_storage[6] = expected[6];
+        expected_storage[7] = expected[7];
+        expected_storage[8] = expected[8];
 
         cblas_zherk(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 3, 2, 0.0, a, 3, -0.5, c, 3);
-        assert_triangle_close_d(c, expected, 3, 3, 'U', 1.0e-12, "alpha zero");
-        ASSERT_EQ_DBL(cimag(c[0]), 0.0, 1.0e-14, "diag 0 imag cleared");
-        ASSERT_EQ_DBL(cimag(c[4]), 0.0, 1.0e-14, "diag 1 imag cleared");
-        ASSERT_EQ_DBL(cimag(c[8]), 0.0, 1.0e-14, "diag 2 imag cleared");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, expected_storage, 9, 0.0), "alpha zero beta scale");
     }
 }
 
@@ -202,6 +204,70 @@ static void test_zherk_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_zherk_zero_dimension_quick_return_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_zherk: zero dimension quick return leaves C unchanged");
+    {
+        double_complex a[1] = {zc(11.0, -7.0)};
+        double_complex c[4] = {zc(NAN, -0.0), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), zc(INFINITY, -INFINITY),
+                               zc(-INFINITY, NAN)};
+        double_complex expected[4] = {zc(NAN, -0.0), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), zc(INFINITY, -INFINITY),
+                                      zc(-INFINITY, NAN)};
+
+        cblas_zherk(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 0, 2, 1.25, a, 1, -0.5, c, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, expected, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_zherk_invalid_ldc_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_zherk: invalid ldc leaves C unchanged");
+    {
+        double_complex a[4] = {zc(1.0, 2.0), zc(-1.5, 0.5), zc(0.25, -0.75), zc(2.5, -1.0)};
+        double_complex c[4] = {zc(NAN, -0.0), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), zc(INFINITY, -INFINITY),
+                               zc(-INFINITY, NAN)};
+        double_complex expected[4] = {zc(NAN, -0.0), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), zc(INFINITY, -INFINITY),
+                                      zc(-INFINITY, NAN)};
+
+        cblas_zherk(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 2, 2, 1.25, a, 2, -0.5, c, 0);
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, expected, 4, 0.0), "invalid ldc");
+    }
+}
+
+static void test_zherk_offset_triangle_matches_expected(void) {
+    TEST_CASE("cblas_zherk: embedded upper triangle with padded leading dimensions matches expected");
+    {
+        int n = 2;
+        int k = 2;
+        int lda = 3;
+        int ldc = 4;
+        double alpha = 1.25;
+        double beta = -0.5;
+        double_complex a_storage[8] = {zc(50.0, 0.0),   zc(1.0, 2.0),  zc(-1.5, 0.5), zc(41.0, 0.0),
+                                       zc(0.25, -0.75), zc(2.5, -1.0), zc(42.0, 0.0), zc(51.0, 0.0)};
+        double_complex c_storage[10] = {zc(70.0, 0.0), zc(0.5, -0.5), zc(71.0, 2.0), zc(72.0, 0.0), zc(73.0, 0.0),
+                                        zc(-1.0, 2.0), zc(2.0, 1.5),  zc(74.0, 0.0), zc(75.0, 0.0), zc(76.0, 0.0)};
+        double_complex a_expected[8];
+        double_complex c_expected[10];
+        double_complex c_in[10];
+        double_complex expected[4] = {0};
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(c_expected, c_storage, sizeof(c_storage));
+        memcpy(c_in, c_storage, sizeof(c_storage));
+        expected_herk_d('U', 'N', n, k, alpha, &a_storage[1], lda, beta, &c_in[1], ldc, expected);
+        c_expected[1] = expected[0];
+        c_expected[5] = expected[2];
+        c_expected[6] = expected[3];
+
+        cblas_zherk(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, n, k, alpha, &a_storage[1], lda, beta, &c_storage[1],
+                    ldc);
+
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_storage, a_expected, 8, 0.0),
+                    "embedded upper A storage preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c_storage, c_expected, 10, 1.0e-12),
+                    "embedded upper C storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zherk_alpha_zero_scales_triangle_and_real_diagonal();
@@ -209,6 +275,9 @@ int main(void) {
     test_zherk_lower_conj_trans_matches_explicit_formula();
     test_zherk_upper_and_lower_storage_agree();
     test_zherk_row_major_flip_matches_col_major();
+    test_zherk_zero_dimension_quick_return_leaves_c_unchanged();
+    test_zherk_invalid_ldc_leaves_c_unchanged();
+    test_zherk_offset_triangle_matches_expected();
     print_test_summary("zherk basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

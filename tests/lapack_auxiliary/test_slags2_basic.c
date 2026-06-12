@@ -14,6 +14,14 @@ static void check_orthogonal(float cs, float sn, const char *name) {
     ASSERT_EQ_FLT(norm, 1.0f, TOL, name);
 }
 
+static void assert_parallel_rows(float left0, float left1, float right0, float right1, const char *label) {
+    float determinant = left0 * right1 - left1 * right0;
+    char msg[128];
+
+    snprintf(msg, sizeof(msg), "%s: rows stay parallel", label);
+    ASSERT_EQ_FLT(determinant, 0.0f, TOL, msg);
+}
+
 /* For upper triangular A=(a1 a2; 0 a3), verify (U^T*A*Q)(1,2)=0 and (V^T*B*Q)(1,2)=0 */
 static void verify_upper(float a1, float a2, float a3, float b1, float b2, float b3, float csu, float snu, float csv,
                          float snv, float csq, float snq, const char *label) {
@@ -28,30 +36,71 @@ static void verify_upper(float a1, float a2, float a3, float b1, float b2, float
     float s01 = vb00 * snq + vb01 * csq;
 
     char msg[128];
+    float ua10 = snu * a1;
+    float ua11 = snu * a2 + csu * a3;
+    float r10 = ua10 * csq - ua11 * snq;
+    float r11 = ua10 * snq + ua11 * csq;
+    float vb10 = snv * b1;
+    float vb11 = snv * b2 + csv * b3;
+    float s10 = vb10 * csq - vb11 * snq;
+    float s11 = vb10 * snq + vb11 * csq;
+
     snprintf(msg, sizeof(msg), "%s: (U^T*A*Q)(0,1) ~ 0", label);
     ASSERT_EQ_FLT(r01, 0.0f, TOL, msg);
     snprintf(msg, sizeof(msg), "%s: (V^T*B*Q)(0,1) ~ 0", label);
     ASSERT_EQ_FLT(s01, 0.0f, TOL, msg);
+    assert_parallel_rows(r10, r11, s10, s11, label);
 }
 
 /* For lower triangular A=(a1 0; a2 a3), verify (U^T*A*Q)(1,0)=0 and (V^T*B*Q)(1,0)=0 */
 static void verify_lower(float a1, float a2, float a3, float b1, float b2, float b3, float csu, float snu, float csv,
                          float snv, float csq, float snq, const char *label) {
+    float ua00 = csu * a1 - snu * a2;
+    float ua01 = -snu * a3;
     /* U^T * A (lower: A=(a1 0; a2 a3)): row1 = (snu*a1+csu*a2, csu*a3) */
     float ua10 = snu * a1 + csu * a2;
     float ua11 = csu * a3;
     /* (U^T*A)*Q: element (1,0) = ua10*csq - ua11*snq */
     float r10 = ua10 * csq - ua11 * snq;
+    float r00 = ua00 * csq - ua01 * snq;
+    float r01 = ua00 * snq + ua01 * csq;
 
+    float vb00 = csv * b1 - snv * b2;
+    float vb01 = -snv * b3;
     float vb10 = snv * b1 + csv * b2;
     float vb11 = csv * b3;
     float s10 = vb10 * csq - vb11 * snq;
+    float s00 = vb00 * csq - vb01 * snq;
+    float s01 = vb00 * snq + vb01 * csq;
 
     char msg[128];
     snprintf(msg, sizeof(msg), "%s: (U^T*A*Q)(1,0) ~ 0", label);
     ASSERT_EQ_FLT(r10, 0.0f, TOL, msg);
     snprintf(msg, sizeof(msg), "%s: (V^T*B*Q)(1,0) ~ 0", label);
     ASSERT_EQ_FLT(s10, 0.0f, TOL, msg);
+    assert_parallel_rows(r00, r01, s00, s01, label);
+}
+
+static void test_transposed_layout_pair(void) {
+    TEST_CASE("Transposed layout: upper and lower forms of the same pencil");
+    int upper = 1;
+    int lower = 0;
+    float a1 = -1.5f, a2 = 0.75f, a3 = 2.5f;
+    float b1 = 0.5f, b2 = -1.25f, b3 = 3.0f;
+    float csu, snu, csv, snv, csq, snq;
+    float t_csu, t_snu, t_csv, t_snv, t_csq, t_snq;
+
+    slags2_(&upper, &a1, &a2, &a3, &b1, &b2, &b3, &csu, &snu, &csv, &snv, &csq, &snq);
+    check_orthogonal(csu, snu, "U orthogonal (upper transposed layout)");
+    check_orthogonal(csv, snv, "V orthogonal (upper transposed layout)");
+    check_orthogonal(csq, snq, "Q orthogonal (upper transposed layout)");
+    verify_upper(a1, a2, a3, b1, b2, b3, csu, snu, csv, snv, csq, snq, "upper transposed layout");
+
+    slags2_(&lower, &a1, &a2, &a3, &b1, &b2, &b3, &t_csu, &t_snu, &t_csv, &t_snv, &t_csq, &t_snq);
+    check_orthogonal(t_csu, t_snu, "U orthogonal (lower transposed layout)");
+    check_orthogonal(t_csv, t_snv, "V orthogonal (lower transposed layout)");
+    check_orthogonal(t_csq, t_snq, "Q orthogonal (lower transposed layout)");
+    verify_lower(a1, a2, a3, b1, b2, b3, t_csu, t_snu, t_csv, t_snv, t_csq, t_snq, "lower transposed layout");
 }
 
 static void test_upper_identity(void) {
@@ -196,6 +245,7 @@ int main(void) {
     test_upper_negative();
     test_upper_small();
     test_lower_asymmetric();
+    test_transposed_layout_pair();
     print_test_summary("slags2_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

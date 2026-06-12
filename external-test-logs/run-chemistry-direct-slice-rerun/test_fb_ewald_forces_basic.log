@@ -1,0 +1,10 @@
+
+fb_ewald_forces basic
+  fb_ewald_forces ignores off-diagonal cell terms in the wrapper
+  fb_ewald_forces rejects invalid arguments
+
+fb_ewald_forces basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

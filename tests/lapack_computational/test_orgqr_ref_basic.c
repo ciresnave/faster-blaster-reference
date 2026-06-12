@@ -1,9 +1,7 @@
 /* Test for sorgqr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void sorgqr_(int *m, int *n, int *k, float *a, int *lda, const float *tau, float *work, int *lwork, int *info);
 
 static void test_sorgqr_basic(void) {
     TEST_SUITE("sorgqr_ basic");

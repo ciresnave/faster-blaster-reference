@@ -1,0 +1,10 @@
+
+fb_nccl_sendrecv basic
+  fb_nccl_sendrecv leaves the receive buffer unchanged in the single-rank reference
+  fb_nccl_sendrecv accepts in-place buffers
+
+fb_nccl_sendrecv basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

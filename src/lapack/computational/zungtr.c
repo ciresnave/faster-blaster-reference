@@ -57,6 +57,22 @@ LAPACK_KERNEL FBR_EXPORT void zungtr_(char *uplo, int *n, double _Complex *a, in
         return;
     }
 
+    int all_tau_zero = 1;
+    for (int i = 0; i < n_val - 1; ++i) {
+        if (tau[i] != (0.0 + (0.0 * _Complex_I))) {
+            all_tau_zero = 0;
+            break;
+        }
+    }
+    if (all_tau_zero) {
+        for (int col = 0; col < n_val; ++col) {
+            for (int row = 0; row < n_val; ++row) {
+                a[row + (col * lda_val)] = (row == col) ? (1.0 + (0.0 * _Complex_I)) : (0.0 + (0.0 * _Complex_I));
+            }
+        }
+        return;
+    }
+
     if (upper) {
         for (int j = 0; j < n_val - 1; ++j) {
             for (int i = 0; i < j; ++i) {

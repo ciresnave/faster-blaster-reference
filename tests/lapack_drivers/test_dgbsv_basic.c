@@ -1,65 +1,70 @@
+/* Deterministic tests for dgbsv_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dgbsv_(int *n, int *kl, int *ku, int *nrhs, double *ab, int *ldab, int *ipiv, double *b, int *ldb,
+                   int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void fill_reference_band(double *ab) {
+    memset(ab, 0, 12 * sizeof(double));
+    ab[2] = 4.0;
+    ab[3] = 2.0;
+    ab[5] = 1.0;
+    ab[6] = 5.0;
+    ab[7] = 3.0;
+    ab[9] = 1.0;
+    ab[10] = 6.0;
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void test_dgbsv_basic(void) {
+    TEST_SUITE("dgbsv_ basic");
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    TEST_CASE("Solves a 3x3 real banded system");
+    {
+        int n = 3;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 3;
+        int info = -1;
+        int ipiv[3] = {0, 0, 0};
+        double ab[12];
+        double b[3] = {6.0, 15.0, 24.0};
 
-typedef float _Complex float_complex;
+        fill_reference_band(ab);
+        dgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
 
-typedef double _Complex double_complex;
+        ASSERT_EQ_INT(info, 0, "dgbsv_ returns success");
+        ASSERT_EQ_DBL(b[0], 1.0, 1.0e-12, "dgbsv_ solves x[0]");
+        ASSERT_EQ_DBL(b[1], 2.0, 1.0e-12, "dgbsv_ solves x[1]");
+        ASSERT_EQ_DBL(b[2], 3.0, 1.0e-12, "dgbsv_ solves x[2]");
+        ASSERT_TRUE(ipiv[0] >= 1, "dgbsv_ writes pivot data");
+    }
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Quick-returns when there are no equations");
+    {
+        int n = 0;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {77};
+        double ab[4] = {9.0, 8.0, 7.0, 6.0};
+        double b[1] = {123.0};
 
-extern void dgbsv_(int *n, int *kl, int *ku, int *nrhs, double *ab, int *ldab, int *ipiv, double *b, int *ldb, int *info);
+        dgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
 
-int main() {
-    static int n[2001] = {0};
-    static int kl[2001] = {0};
-    static int ku[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double ab[2001] = {0};
-    static int ldab[2001] = {0};
-    static int ipiv[2001] = {0};
-    static double b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    dgbsv_(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
-    printf("dgbsv passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "dgbsv_ quick-return succeeds");
+        ASSERT_EQ_DBL(b[0], 123.0, 0.0, "dgbsv_ leaves B unchanged on quick return");
+        ASSERT_EQ_INT(ipiv[0], 77, "dgbsv_ leaves pivot data unchanged on quick return");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_dgbsv_basic();
+    print_test_summary("dgbsv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

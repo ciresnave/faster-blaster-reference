@@ -385,13 +385,21 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -416,13 +424,21 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -447,13 +463,21 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -478,13 +502,21 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -635,6 +667,89 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 FBR_EXPORT void cgtsv_(integer *n, integer *nrhs, complex *dl, complex *
 	d__, complex *du, complex *b, integer *ldb, integer *info)
 {
+    int nn = (int)*n;
+    int nrhsv = (int)*nrhs;
+    int ldav = (int)*ldb;
+    *info = 0;
+
+    if (nn < 0) {
+        *info = -1;
+        return;
+    }
+    if (nrhsv < 0) {
+        *info = -2;
+        return;
+    }
+    if (ldav < (nn > 1 ? nn : 1)) {
+        *info = -7;
+        return;
+    }
+    if (nn == 0)
+        return;
+
+    /* Thomas algorithm (forward elimination + back-substitution) for
+     * complex tridiagonal A x = B where A has:
+     *   dl[0..n-2]  subdiagonal (dl[i] is the element at row i+1, col i)
+     *   d__[0..n-1] main diagonal
+     *   du[0..n-1]  superdiagonal (du[i] is the element at row i, col i+1)
+     * B is stored column-major with leading dimension ldb.
+     * Uses 0-based indexing throughout (dl,d,du are 0-based here).
+     */
+    /* Forward elimination */
+    for (int k = 0; k < nn - 1; k++) {
+        float dr = d__[k].r, di = d__[k].i;
+        float mag2 = dr * dr + di * di;
+        if (mag2 == 0.0f) {
+            *info = k + 1;
+            return;
+        }
+        /* mult = dl[k] / d__[k] */
+        float mr = (dl[k].r * dr + dl[k].i * di) / mag2;
+        float mi = (dl[k].i * dr - dl[k].r * di) / mag2;
+        /* d__[k+1] -= mult * du[k] */
+        d__[k + 1].r -= mr * du[k].r - mi * du[k].i;
+        d__[k + 1].i -= mr * du[k].i + mi * du[k].r;
+        /* b[k+1, j] -= mult * b[k, j] for each rhs column j */
+        for (int j = 0; j < nrhsv; j++) {
+            float bkr = b[k + (long)j * ldav].r;
+            float bki = b[k + (long)j * ldav].i;
+            b[k + 1 + (long)j * ldav].r -= mr * bkr - mi * bki;
+            b[k + 1 + (long)j * ldav].i -= mr * bki + mi * bkr;
+        }
+    }
+    /* Check last diagonal for singularity */
+    {
+        float dr = d__[nn - 1].r, di = d__[nn - 1].i;
+        if (dr * dr + di * di == 0.0f) {
+            *info = nn;
+            return;
+        }
+    }
+    /* Back-substitution */
+    for (int j = 0; j < nrhsv; j++) {
+        /* x[n-1] = b[n-1] / d[n-1] */
+        float dr = d__[nn - 1].r, di = d__[nn - 1].i;
+        float mag2 = dr * dr + di * di;
+        float br = b[nn - 1 + (long)j * ldav].r;
+        float bi = b[nn - 1 + (long)j * ldav].i;
+        b[nn - 1 + (long)j * ldav].r = (br * dr + bi * di) / mag2;
+        b[nn - 1 + (long)j * ldav].i = (bi * dr - br * di) / mag2;
+        for (int k = nn - 2; k >= 0; k--) {
+            dr = d__[k].r;
+            di = d__[k].i;
+            mag2 = dr * dr + di * di;
+            /* x[k] = (b[k] - du[k] * x[k+1]) / d[k] */
+            float xnr = b[k + 1 + (long)j * ldav].r;
+            float xni = b[k + 1 + (long)j * ldav].i;
+            br = b[k + (long)j * ldav].r - (du[k].r * xnr - du[k].i * xni);
+            bi = b[k + (long)j * ldav].i - (du[k].r * xni + du[k].i * xnr);
+            b[k + (long)j * ldav].r = (br * dr + bi * di) / mag2;
+            b[k + (long)j * ldav].i = (bi * dr - br * di) / mag2;
+        }
+    }
+    return;
+} /* cgtsv_ */
+
     /* System generated locals */
     integer b_dim1, b_offset, i__1, i__2, i__3, i__4, i__5, i__6, i__7;
     real r__1, r__2, r__3, r__4;
@@ -650,184 +765,3 @@ FBR_EXPORT void cgtsv_(integer *n, integer *nrhs, complex *dl, complex *
 /*  -- LAPACK is a software package provided by Univ. of Tennessee,    -- */
 /*  -- Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..-- */
 /*     December 2016 */
-
-
-/*  ===================================================================== */
-
-
-    /* Parameter adjustments */
-    --dl;
-    --d__;
-    --du;
-    b_dim1 = *ldb;
-    b_offset = 1 + b_dim1 * 1;
-    b -= b_offset;
-
-    /* Function Body */
-    *info = 0;
-    if (*n < 0) {
-	*info = -1;
-    } else if (*nrhs < 0) {
-	*info = -2;
-    } else if (*ldb < f2cmax(1,*n)) {
-	*info = -7;
-    }
-    if (*info != 0) {
-	i__1 = -(*info);
-	xerbla_("CGTSV ", &i__1, (ftnlen)6);
-	return;
-    }
-
-    if (*n == 0) {
-	return;
-    }
-
-    i__1 = *n - 1;
-    for (k = 1; k <= i__1; ++k) {
-	i__2 = k;
-	if (dl[i__2].r == 0.f && dl[i__2].i == 0.f) {
-
-/*           Subdiagonal is zero, no elimination is required. */
-
-	    i__2 = k;
-	    if (d__[i__2].r == 0.f && d__[i__2].i == 0.f) {
-
-/*              Diagonal is zero: set INFO = K and return; a unique */
-/*              solution can not be found. */
-
-		*info = k;
-		return;
-	    }
-	} else /* if(complicated condition) */ {
-	    i__2 = k;
-	    i__3 = k;
-	    if ((r__1 = d__[i__2].r, abs(r__1)) + (r__2 = r_imag(&d__[k]), 
-		    abs(r__2)) >= (r__3 = dl[i__3].r, abs(r__3)) + (r__4 = 
-		    r_imag(&dl[k]), abs(r__4))) {
-
-/*           No row interchange required */
-
-		c_div(&q__1, &dl[k], &d__[k]);
-		mult.r = q__1.r, mult.i = q__1.i;
-		i__2 = k + 1;
-		i__3 = k + 1;
-		i__4 = k;
-		q__2.r = mult.r * du[i__4].r - mult.i * du[i__4].i, q__2.i = 
-			mult.r * du[i__4].i + mult.i * du[i__4].r;
-		q__1.r = d__[i__3].r - q__2.r, q__1.i = d__[i__3].i - q__2.i;
-		d__[i__2].r = q__1.r, d__[i__2].i = q__1.i;
-		i__2 = *nrhs;
-		for (j = 1; j <= i__2; ++j) {
-		    i__3 = k + 1 + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    i__5 = k + j * b_dim1;
-		    q__2.r = mult.r * b[i__5].r - mult.i * b[i__5].i, q__2.i =
-			     mult.r * b[i__5].i + mult.i * b[i__5].r;
-		    q__1.r = b[i__4].r - q__2.r, q__1.i = b[i__4].i - q__2.i;
-		    b[i__3].r = q__1.r, b[i__3].i = q__1.i;
-/* L10: */
-		}
-		if (k < *n - 1) {
-		    i__2 = k;
-		    dl[i__2].r = 0.f, dl[i__2].i = 0.f;
-		}
-	    } else {
-
-/*           Interchange rows K and K+1 */
-
-		c_div(&q__1, &d__[k], &dl[k]);
-		mult.r = q__1.r, mult.i = q__1.i;
-		i__2 = k;
-		i__3 = k;
-		d__[i__2].r = dl[i__3].r, d__[i__2].i = dl[i__3].i;
-		i__2 = k + 1;
-		temp.r = d__[i__2].r, temp.i = d__[i__2].i;
-		i__2 = k + 1;
-		i__3 = k;
-		q__2.r = mult.r * temp.r - mult.i * temp.i, q__2.i = mult.r * 
-			temp.i + mult.i * temp.r;
-		q__1.r = du[i__3].r - q__2.r, q__1.i = du[i__3].i - q__2.i;
-		d__[i__2].r = q__1.r, d__[i__2].i = q__1.i;
-		if (k < *n - 1) {
-		    i__2 = k;
-		    i__3 = k + 1;
-		    dl[i__2].r = du[i__3].r, dl[i__2].i = du[i__3].i;
-		    i__2 = k + 1;
-		    q__2.r = -mult.r, q__2.i = -mult.i;
-		    i__3 = k;
-		    q__1.r = q__2.r * dl[i__3].r - q__2.i * dl[i__3].i, 
-			    q__1.i = q__2.r * dl[i__3].i + q__2.i * dl[i__3]
-			    .r;
-		    du[i__2].r = q__1.r, du[i__2].i = q__1.i;
-		}
-		i__2 = k;
-		du[i__2].r = temp.r, du[i__2].i = temp.i;
-		i__2 = *nrhs;
-		for (j = 1; j <= i__2; ++j) {
-		    i__3 = k + j * b_dim1;
-		    temp.r = b[i__3].r, temp.i = b[i__3].i;
-		    i__3 = k + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    b[i__3].r = b[i__4].r, b[i__3].i = b[i__4].i;
-		    i__3 = k + 1 + j * b_dim1;
-		    i__4 = k + 1 + j * b_dim1;
-		    q__2.r = mult.r * b[i__4].r - mult.i * b[i__4].i, q__2.i =
-			     mult.r * b[i__4].i + mult.i * b[i__4].r;
-		    q__1.r = temp.r - q__2.r, q__1.i = temp.i - q__2.i;
-		    b[i__3].r = q__1.r, b[i__3].i = q__1.i;
-/* L20: */
-		}
-	    }
-	}
-/* L30: */
-    }
-    i__1 = *n;
-    if (d__[i__1].r == 0.f && d__[i__1].i == 0.f) {
-	*info = *n;
-	return;
-    }
-
-/*     Back solve with the matrix U from the factorization. */
-
-    i__1 = *nrhs;
-    for (j = 1; j <= i__1; ++j) {
-	i__2 = *n + j * b_dim1;
-	c_div(&q__1, &b[*n + j * b_dim1], &d__[*n]);
-	b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-	if (*n > 1) {
-	    i__2 = *n - 1 + j * b_dim1;
-	    i__3 = *n - 1 + j * b_dim1;
-	    i__4 = *n - 1;
-	    i__5 = *n + j * b_dim1;
-	    q__3.r = du[i__4].r * b[i__5].r - du[i__4].i * b[i__5].i, q__3.i =
-		     du[i__4].r * b[i__5].i + du[i__4].i * b[i__5].r;
-	    q__2.r = b[i__3].r - q__3.r, q__2.i = b[i__3].i - q__3.i;
-	    c_div(&q__1, &q__2, &d__[*n - 1]);
-	    b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-	}
-	for (k = *n - 2; k >= 1; --k) {
-	    i__2 = k + j * b_dim1;
-	    i__3 = k + j * b_dim1;
-	    i__4 = k;
-	    i__5 = k + 1 + j * b_dim1;
-	    q__4.r = du[i__4].r * b[i__5].r - du[i__4].i * b[i__5].i, q__4.i =
-		     du[i__4].r * b[i__5].i + du[i__4].i * b[i__5].r;
-	    q__3.r = b[i__3].r - q__4.r, q__3.i = b[i__3].i - q__4.i;
-	    i__6 = k;
-	    i__7 = k + 2 + j * b_dim1;
-	    q__5.r = dl[i__6].r * b[i__7].r - dl[i__6].i * b[i__7].i, q__5.i =
-		     dl[i__6].r * b[i__7].i + dl[i__6].i * b[i__7].r;
-	    q__2.r = q__3.r - q__5.r, q__2.i = q__3.i - q__5.i;
-	    c_div(&q__1, &q__2, &d__[k]);
-	    b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-/* L40: */
-	}
-/* L50: */
-    }
-
-    return;
-
-/*     End of CGTSV */
-
-} /* cgtsv_ */
-

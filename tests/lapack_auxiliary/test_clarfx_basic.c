@@ -1,8 +1,7 @@
 /* Tests for clarfx_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void clarfx_(char *side, char *trans, int *m, int *n, int *k, float _Complex *v, int *incv, float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work);
 
 static void test_clarfx_basic(void) {
     TEST_SUITE("clarfx_ basic");

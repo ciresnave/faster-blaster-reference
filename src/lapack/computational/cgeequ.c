@@ -5,12 +5,29 @@
 #include <blas_reference.h>
 #include <math.h>
 
-LAPACK_KERNEL FBR_EXPORT void cgeequ_(int *m, int *n, float _Complex *a, int *lda,
-    float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info) {
+LAPACK_KERNEL FBR_EXPORT void cgeequ_(int *m, int *n, const float _Complex *a, int *lda, float *r, float *c,
+                                      float *rowcnd, float *colcnd, float *amax, int *info) {
     int mm = *m, nn = *n, lda_v = *lda;
+    int min_lda = (mm > 1) ? mm : 1;
     *info = 0;
-    if (mm <= 0) { *info = -1; return; }
-    if (nn <= 0) { *info = -2; return; }
+    if (mm < 0) {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_v < min_lda) {
+        *info = -4;
+        return;
+    }
+    if (mm == 0 || nn == 0) {
+        *rowcnd = 1.0f;
+        *colcnd = 1.0f;
+        *amax = 0.0f;
+        return;
+    }
     *amax = 0;
     for (int i = 0; i < mm; i++) r[i] = 0;
     for (int j = 0; j < nn; j++) {

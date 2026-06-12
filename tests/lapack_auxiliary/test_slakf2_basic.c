@@ -1,33 +1,58 @@
-/* Test for slakf2_ - smoke test */
+/* Tests for slakf2_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
-extern void slakf2_(int *m, int *n, float *a, int *lda, float *b, int *ldb, float *z, int *ldz);
+extern void slakf2_(int *m, int *n, float *a, int *lda, float *b, float *d, float *e, float *z, int *ldz);
 
 static void test_slakf2_basic(void) {
     TEST_SUITE("slakf2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("m=1 n=2 forms diagonal kron blocks and transposed negative couplings");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_z[4] = {0.0f};
-    int _p_ldz = 0;
-        slakf2_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_z,
-        &_p_ldz
-    );
-        ASSERT_TRUE(1, "slakf2_ smoke test");
+        int m = 1;
+        int n = 2;
+        int lda = 2;
+        int ldz = 4;
+        float a[2] = {2.0F, 0.0F};
+        float b[4] = {1.0F, 2.0F, 3.0F, 4.0F};
+        float d[2] = {5.0F, 0.0F};
+        float e[4] = {6.0F, 7.0F, 8.0F, 9.0F};
+        float z[16] = {0.0F};
+        const float expected[16] = {
+            2.0F, 0.0F, 5.0F, 0.0F, 0.0F, 2.0F, 0.0F, 5.0F, -1.0F, -3.0F, -6.0F, -8.0F, -2.0F, -4.0F, -7.0F, -9.0F,
+        };
+
+        slakf2_(&m, &n, a, &lda, b, d, e, z, &ldz);
+
+        for (int col = 0; col < 4; col++) {
+            for (int row = 0; row < 4; row++) {
+                ASSERT_EQ_FLT(z[row + col * ldz], expected[row + col * 4], 0.0F, "slakf2 m1n2 entry");
+            }
+        }
+    }
+
+    TEST_CASE("m=2 n=1 copies A and D blocks and scales identity by B and E");
+    {
+        int m = 2;
+        int n = 1;
+        int lda = 2;
+        int ldz = 4;
+        float a[4] = {1.0F, 2.0F, 3.0F, 4.0F};
+        float b[2] = {9.0F, 0.0F};
+        float d[4] = {5.0F, 6.0F, 7.0F, 8.0F};
+        float e[2] = {10.0F, 0.0F};
+        float z[16] = {0.0F};
+        const float expected[16] = {
+            1.0F, 2.0F, 5.0F, 6.0F, 3.0F, 4.0F, 7.0F, 8.0F, -9.0F, 0.0F, -10.0F, 0.0F, 0.0F, -9.0F, 0.0F, -10.0F,
+        };
+
+        slakf2_(&m, &n, a, &lda, b, d, e, z, &ldz);
+
+        for (int col = 0; col < 4; col++) {
+            for (int row = 0; row < 4; row++) {
+                ASSERT_EQ_FLT(z[row + col * ldz], expected[row + col * 4], 0.0F, "slakf2 m2n1 entry");
+            }
+        }
     }
 }
 

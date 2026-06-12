@@ -188,8 +188,8 @@ static void fb_dsygst_store_symmetric_lower(double *dst, int lddst, const double
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void dsygst_(int *itype, char *uplo, int *n, double *a, int *lda, const double *b, int *ldb,
-                                      int *info) {
+LAPACK_KERNEL FBR_EXPORT void dsygst_(int *itype, const char *uplo, int *n, double *a, int *lda, const double *b,
+                                      int *ldb, int *info) {
     const int nn = (n != NULL) ? *n : 0;
     const int upper = (uplo != NULL) && (uplo[0] == 'U' || uplo[0] == 'u');
     const int full_lda = (nn > 1) ? nn : 1;

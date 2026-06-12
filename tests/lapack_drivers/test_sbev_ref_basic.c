@@ -9,9 +9,9 @@ static void test_ssbev_basic(void) {
     TEST_CASE("Smoke test n=0 quick-return");
     {
     char jobz = 'N';
-    char uplo = 'N';
+    char uplo = 'L';
     int n = 0;
-    int kd = 1;
+    int kd = 0;
     float ab[1] = {0};
     int ldab = 1;
     float w[1] = {0};

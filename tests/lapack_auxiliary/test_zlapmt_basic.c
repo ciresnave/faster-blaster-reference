@@ -98,12 +98,76 @@ static void test_zlapmt_quick_return(void) {
     }
 }
 
+static void test_zlapmt_round_trip_with_padding(void) {
+    TEST_CASE("Forward and backward permutations round-trip a padded complex double four-column matrix");
+    {
+        int forward = 1;
+        int backward = 0;
+        int m = 3;
+        int n = 4;
+        int ldx = 5;
+        double _Complex x[20] = {
+            __builtin_complex(1.0, 10.0),   __builtin_complex(2.0, 20.0),   __builtin_complex(3.0, 30.0),
+            __builtin_complex(-11.0, 0.5),  __builtin_complex(-12.0, 0.75), __builtin_complex(4.0, 40.0),
+            __builtin_complex(5.0, 50.0),   __builtin_complex(6.0, 60.0),   __builtin_complex(-21.0, 1.5),
+            __builtin_complex(-22.0, 1.75), __builtin_complex(7.0, 70.0),   __builtin_complex(8.0, 80.0),
+            __builtin_complex(9.0, 90.0),   __builtin_complex(-31.0, 2.5),  __builtin_complex(-32.0, 2.75),
+            __builtin_complex(10.0, 100.0), __builtin_complex(11.0, 110.0), __builtin_complex(12.0, 120.0),
+            __builtin_complex(-41.0, 3.5),  __builtin_complex(-42.0, 3.75)};
+        const double _Complex expected[20] = {
+            __builtin_complex(1.0, 10.0),   __builtin_complex(2.0, 20.0),   __builtin_complex(3.0, 30.0),
+            __builtin_complex(-11.0, 0.5),  __builtin_complex(-12.0, 0.75), __builtin_complex(4.0, 40.0),
+            __builtin_complex(5.0, 50.0),   __builtin_complex(6.0, 60.0),   __builtin_complex(-21.0, 1.5),
+            __builtin_complex(-22.0, 1.75), __builtin_complex(7.0, 70.0),   __builtin_complex(8.0, 80.0),
+            __builtin_complex(9.0, 90.0),   __builtin_complex(-31.0, 2.5),  __builtin_complex(-32.0, 2.75),
+            __builtin_complex(10.0, 100.0), __builtin_complex(11.0, 110.0), __builtin_complex(12.0, 120.0),
+            __builtin_complex(-41.0, 3.5),  __builtin_complex(-42.0, 3.75)};
+        int k_forward[4] = {2, 4, 1, 3};
+        int k_backward[4] = {2, 4, 1, 3};
+        const int expected_k[4] = {2, 4, 1, 3};
+
+        zlapmt_(&forward, &m, &n, x, &ldx, k_forward);
+        zlapmt_(&backward, &m, &n, x, &ldx, k_backward);
+
+        assert_zlapmt_matrix(x, expected, 20, "zlapmt_ round trip");
+        assert_zlapmt_perm(k_forward, expected_k, 4, "zlapmt_ round trip forward k");
+        assert_zlapmt_perm(k_backward, expected_k, 4, "zlapmt_ round trip backward k");
+    }
+}
+
+static void test_zlapmt_zero_rows_preserve_storage(void) {
+    TEST_CASE("Zero-row input leaves padded complex double storage and permutation unchanged");
+    {
+        int forwrd = 1;
+        int m = 0;
+        int n = 4;
+        int ldx = 2;
+        double _Complex x[8] = {__builtin_complex(101.0, 1.0), __builtin_complex(102.0, 2.0),
+                                __builtin_complex(201.0, 3.0), __builtin_complex(202.0, 4.0),
+                                __builtin_complex(301.0, 5.0), __builtin_complex(302.0, 6.0),
+                                __builtin_complex(401.0, 7.0), __builtin_complex(402.0, 8.0)};
+        int k[4] = {2, 4, 1, 3};
+        const double _Complex expected[8] = {__builtin_complex(101.0, 1.0), __builtin_complex(102.0, 2.0),
+                                             __builtin_complex(201.0, 3.0), __builtin_complex(202.0, 4.0),
+                                             __builtin_complex(301.0, 5.0), __builtin_complex(302.0, 6.0),
+                                             __builtin_complex(401.0, 7.0), __builtin_complex(402.0, 8.0)};
+        const int expected_k[4] = {2, 4, 1, 3};
+
+        zlapmt_(&forwrd, &m, &n, x, &ldx, k);
+
+        assert_zlapmt_matrix(x, expected, 8, "zlapmt_ zero rows");
+        assert_zlapmt_perm(k, expected_k, 4, "zlapmt_ zero rows k");
+    }
+}
+
 int main(void) {
     srand(42);
     TEST_SUITE("zlapmt_ basic");
     test_zlapmt_forward_cycle();
     test_zlapmt_backward_cycle();
     test_zlapmt_quick_return();
+    test_zlapmt_round_trip_with_padding();
+    test_zlapmt_zero_rows_preserve_storage();
     print_test_summary("zlapmt_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

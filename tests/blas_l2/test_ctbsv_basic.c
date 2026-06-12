@@ -175,12 +175,59 @@ static void test_ctbsv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_ctbsv_k_equals_zero_solves_diagonal_only_system(void) {
+    TEST_CASE("cblas_ctbsv: k = 0 diagonal-only solve reconstructs rhs");
+    {
+        float_complex a[3] = {fc(2.0F, -1.0F), fc(-3.0F, 0.5F), fc(4.0F, 2.0F)};
+        float_complex rhs[3] = {fc(3.0F, 1.0F), fc(6.0F, -2.0F), fc(-2.0F, 0.25F)};
+        float_complex reconstructed[3];
+
+        cblas_ctbsv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, 0, a, 1, rhs, 1);
+        apply_tbmv_operator_f('L', 'N', 'N', 3, 0, a, 1, rhs, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float_complex[]){fc(3.0F, 1.0F), fc(6.0F, -2.0F), fc(-2.0F, 0.25F)},
+                                    3, 1.0e-5F, "k=0 diagonal reconstruct");
+    }
+}
+
+static void test_ctbsv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_ctbsv: zero-dimension quick return leaves x unchanged");
+    {
+        float_complex a[1] = {fc(NAN, -INFINITY)};
+        float_complex x[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_ctbsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(x, original, 3, 0.0F), "zero-dimension x");
+    }
+}
+
+static void test_ctbsv_offset_storage_window_reconstructs_rhs(void) {
+    TEST_CASE("cblas_ctbsv: offset storage window with stride two reconstructs rhs");
+    {
+        float_complex a[6] = {fc(0.0F, 0.0F),  fc(2.0F, 1.0F),   fc(1.0F, 3.0F),
+                              fc(4.0F, -2.0F), fc(-0.75F, 2.5F), fc(5.0F, 0.25F)};
+        float_complex rhs_storage[7] = {fc(-9.0F, 1.0F), fc(1.0F, 2.0F),  fc(8.0F, -3.0F), fc(-1.0F, 0.5F),
+                                        fc(7.0F, 4.0F),  fc(0.5F, -3.0F), fc(6.0F, 6.0F)};
+        float_complex reconstructed[3];
+
+        cblas_ctbsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_CONJ_TRANS, CBLAS_NON_UNIT, 3, 1, a, 2, &rhs_storage[1], 2);
+        apply_tbmv_operator_f('U', 'C', 'N', 3, 1, a, 2, &rhs_storage[1], 2, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float_complex[]){fc(1.0F, 2.0F), fc(-1.0F, 0.5F), fc(0.5F, -3.0F)},
+                                    3, 1.0e-5F, "offset reconstruct");
+        assert_complex_close_f(rhs_storage[0], fc(-9.0F, 1.0F), 1.0e-5F, "offset guard before");
+        assert_complex_close_f(rhs_storage[6], fc(6.0F, 6.0F), 1.0e-5F, "offset guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ctbsv_upper_unit_diagonal_ignores_stored_diagonal();
     test_ctbsv_conj_trans_differs_from_transpose();
     test_ctbsv_lower_negative_stride();
     test_ctbsv_row_major_flips_uplo_and_transpose();
+    test_ctbsv_k_equals_zero_solves_diagonal_only_system();
+    test_ctbsv_zero_dimension_quick_return_leaves_x_unchanged();
+    test_ctbsv_offset_storage_window_reconstructs_rhs();
     print_test_summary("ctbsv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

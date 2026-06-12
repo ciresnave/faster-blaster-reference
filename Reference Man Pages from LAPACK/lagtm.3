@@ -1,0 +1,612 @@
+.TH "lagtm" 3 "Sun Jan 12 2025 15:13:37" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lagtm \- lagtm: tridiagonal matrix-matrix multiply
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBclagtm\fP (trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)"
+.br
+.RI "\fBCLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&. "
+.ti -1c
+.RI "subroutine \fBdlagtm\fP (trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)"
+.br
+.RI "\fBDLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&. "
+.ti -1c
+.RI "subroutine \fBslagtm\fP (trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)"
+.br
+.RI "\fBSLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&. "
+.ti -1c
+.RI "subroutine \fBzlagtm\fP (trans, n, nrhs, alpha, dl, d, du, x, ldx, beta, b, ldb)"
+.br
+.RI "\fBZLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "subroutine clagtm (character trans, integer n, integer nrhs, real alpha, complex, dimension( * ) dl, complex, dimension( * ) d, complex, dimension( * ) du, complex, dimension( ldx, * ) x, integer ldx, real beta, complex, dimension( ldb, * ) b, integer ldb)"
+
+.PP
+\fBCLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CLAGTM performs a matrix-matrix product of the form
+
+    B := alpha * A * X + beta * B
+
+ where A is a tridiagonal matrix of order N, B and X are N by NRHS
+ matrices, and alpha and beta are real scalars, each of which may be
+ 0\&., 1\&., or -1\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fITRANS\fP 
+.PP
+.nf
+          TRANS is CHARACTER*1
+          Specifies the operation applied to A\&.
+          = 'N':  No transpose, B := alpha * A * X + beta * B
+          = 'T':  Transpose,    B := alpha * A**T * X + beta * B
+          = 'C':  Conjugate transpose, B := alpha * A**H * X + beta * B
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrices X and B\&.
+.fi
+.PP
+.br
+\fIALPHA\fP 
+.PP
+.nf
+          ALPHA is REAL
+          The scalar alpha\&.  ALPHA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 0\&.
+.fi
+.PP
+.br
+\fIDL\fP 
+.PP
+.nf
+          DL is COMPLEX array, dimension (N-1)
+          The (n-1) sub-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is COMPLEX array, dimension (N)
+          The diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIDU\fP 
+.PP
+.nf
+          DU is COMPLEX array, dimension (N-1)
+          The (n-1) super-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is COMPLEX array, dimension (LDX,NRHS)
+          The N by NRHS matrix X\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+          The leading dimension of the array X\&.  LDX >= max(N,1)\&.
+.fi
+.PP
+.br
+\fIBETA\fP 
+.PP
+.nf
+          BETA is REAL
+          The scalar beta\&.  BETA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 1\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX array, dimension (LDB,NRHS)
+          On entry, the N by NRHS matrix B\&.
+          On exit, B is overwritten by the matrix expression
+          B := alpha * A * X + beta * B\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(N,1)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB143\fP of file \fBclagtm\&.f\fP\&.
+.SS "subroutine dlagtm (character trans, integer n, integer nrhs, double precision alpha, double precision, dimension( * ) dl, double precision, dimension( * ) d, double precision, dimension( * ) du, double precision, dimension( ldx, * ) x, integer ldx, double precision beta, double precision, dimension( ldb, * ) b, integer ldb)"
+
+.PP
+\fBDLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DLAGTM performs a matrix-matrix product of the form
+
+    B := alpha * A * X + beta * B
+
+ where A is a tridiagonal matrix of order N, B and X are N by NRHS
+ matrices, and alpha and beta are real scalars, each of which may be
+ 0\&., 1\&., or -1\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fITRANS\fP 
+.PP
+.nf
+          TRANS is CHARACTER*1
+          Specifies the operation applied to A\&.
+          = 'N':  No transpose, B := alpha * A * X + beta * B
+          = 'T':  Transpose,    B := alpha * A'* X + beta * B
+          = 'C':  Conjugate transpose = Transpose
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrices X and B\&.
+.fi
+.PP
+.br
+\fIALPHA\fP 
+.PP
+.nf
+          ALPHA is DOUBLE PRECISION
+          The scalar alpha\&.  ALPHA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 0\&.
+.fi
+.PP
+.br
+\fIDL\fP 
+.PP
+.nf
+          DL is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) sub-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, dimension (N)
+          The diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIDU\fP 
+.PP
+.nf
+          DU is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) super-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is DOUBLE PRECISION array, dimension (LDX,NRHS)
+          The N by NRHS matrix X\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+          The leading dimension of the array X\&.  LDX >= max(N,1)\&.
+.fi
+.PP
+.br
+\fIBETA\fP 
+.PP
+.nf
+          BETA is DOUBLE PRECISION
+          The scalar beta\&.  BETA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 1\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is DOUBLE PRECISION array, dimension (LDB,NRHS)
+          On entry, the N by NRHS matrix B\&.
+          On exit, B is overwritten by the matrix expression
+          B := alpha * A * X + beta * B\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(N,1)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB143\fP of file \fBdlagtm\&.f\fP\&.
+.SS "subroutine slagtm (character trans, integer n, integer nrhs, real alpha, real, dimension( * ) dl, real, dimension( * ) d, real, dimension( * ) du, real, dimension( ldx, * ) x, integer ldx, real beta, real, dimension( ldb, * ) b, integer ldb)"
+
+.PP
+\fBSLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLAGTM performs a matrix-matrix product of the form
+
+    B := alpha * A * X + beta * B
+
+ where A is a tridiagonal matrix of order N, B and X are N by NRHS
+ matrices, and alpha and beta are real scalars, each of which may be
+ 0\&., 1\&., or -1\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fITRANS\fP 
+.PP
+.nf
+          TRANS is CHARACTER*1
+          Specifies the operation applied to A\&.
+          = 'N':  No transpose, B := alpha * A * X + beta * B
+          = 'T':  Transpose,    B := alpha * A'* X + beta * B
+          = 'C':  Conjugate transpose = Transpose
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrices X and B\&.
+.fi
+.PP
+.br
+\fIALPHA\fP 
+.PP
+.nf
+          ALPHA is REAL
+          The scalar alpha\&.  ALPHA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 0\&.
+.fi
+.PP
+.br
+\fIDL\fP 
+.PP
+.nf
+          DL is REAL array, dimension (N-1)
+          The (n-1) sub-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is REAL array, dimension (N)
+          The diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIDU\fP 
+.PP
+.nf
+          DU is REAL array, dimension (N-1)
+          The (n-1) super-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is REAL array, dimension (LDX,NRHS)
+          The N by NRHS matrix X\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+          The leading dimension of the array X\&.  LDX >= max(N,1)\&.
+.fi
+.PP
+.br
+\fIBETA\fP 
+.PP
+.nf
+          BETA is REAL
+          The scalar beta\&.  BETA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 1\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is REAL array, dimension (LDB,NRHS)
+          On entry, the N by NRHS matrix B\&.
+          On exit, B is overwritten by the matrix expression
+          B := alpha * A * X + beta * B\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(N,1)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB143\fP of file \fBslagtm\&.f\fP\&.
+.SS "subroutine zlagtm (character trans, integer n, integer nrhs, double precision alpha, complex*16, dimension( * ) dl, complex*16, dimension( * ) d, complex*16, dimension( * ) du, complex*16, dimension( ldx, * ) x, integer ldx, double precision beta, complex*16, dimension( ldb, * ) b, integer ldb)"
+
+.PP
+\fBZLAGTM\fP performs a matrix-matrix product of the form C = αAB+βC, where A is a tridiagonal matrix, B and C are rectangular matrices, and α and β are scalars, which may be 0, 1, or -1\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZLAGTM performs a matrix-matrix product of the form
+
+    B := alpha * A * X + beta * B
+
+ where A is a tridiagonal matrix of order N, B and X are N by NRHS
+ matrices, and alpha and beta are real scalars, each of which may be
+ 0\&., 1\&., or -1\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fITRANS\fP 
+.PP
+.nf
+          TRANS is CHARACTER*1
+          Specifies the operation applied to A\&.
+          = 'N':  No transpose, B := alpha * A * X + beta * B
+          = 'T':  Transpose,    B := alpha * A**T * X + beta * B
+          = 'C':  Conjugate transpose, B := alpha * A**H * X + beta * B
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand sides, i\&.e\&., the number of columns
+          of the matrices X and B\&.
+.fi
+.PP
+.br
+\fIALPHA\fP 
+.PP
+.nf
+          ALPHA is DOUBLE PRECISION
+          The scalar alpha\&.  ALPHA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 0\&.
+.fi
+.PP
+.br
+\fIDL\fP 
+.PP
+.nf
+          DL is COMPLEX*16 array, dimension (N-1)
+          The (n-1) sub-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is COMPLEX*16 array, dimension (N)
+          The diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIDU\fP 
+.PP
+.nf
+          DU is COMPLEX*16 array, dimension (N-1)
+          The (n-1) super-diagonal elements of T\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is COMPLEX*16 array, dimension (LDX,NRHS)
+          The N by NRHS matrix X\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+          The leading dimension of the array X\&.  LDX >= max(N,1)\&.
+.fi
+.PP
+.br
+\fIBETA\fP 
+.PP
+.nf
+          BETA is DOUBLE PRECISION
+          The scalar beta\&.  BETA must be 0\&., 1\&., or -1\&.; otherwise,
+          it is assumed to be 1\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX*16 array, dimension (LDB,NRHS)
+          On entry, the N by NRHS matrix B\&.
+          On exit, B is overwritten by the matrix expression
+          B := alpha * A * X + beta * B\&.
+.fi
+.PP
+.br
+\fILDB\fP 
+.PP
+.nf
+          LDB is INTEGER
+          The leading dimension of the array B\&.  LDB >= max(N,1)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB143\fP of file \fBzlagtm\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

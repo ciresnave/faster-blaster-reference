@@ -1,0 +1,9 @@
+
+fb_mpfr_config_custom basic
+  fb_mpfr_config_custom preserves requested precision and rounding mode
+
+fb_mpfr_config_custom Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

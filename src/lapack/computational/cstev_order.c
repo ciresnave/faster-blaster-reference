@@ -1,56 +1,80 @@
-/*
- * Minimal C23 implementation of cstev_order
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include <stddef.h>
 
-LAPACK_KERNEL FBR_EXPORT void cstev_order_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-                  float_complex *w, float_complex *vl, int *ldvl,
-                  float_complex *vr, int *ldvr, float_complex *work, int *lwork,
-                  float *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+static char fb_cstev_order_upper(char value) {
+    if (value >= 'a' && value <= 'z') {
+        return (char)(value - 'a' + 'A');
+    }
+    return value;
+}
+
+static void fb_cstev_order_sort(int n, float *d, float _Complex *z, int ldz, int want_vectors) {
+    for (int i = 0; i < n - 1; ++i) {
+        for (int j = 0; j < n - i - 1; ++j) {
+            if (d[j] > d[j + 1]) {
+                const float tmp = d[j];
+                d[j] = d[j + 1];
+                d[j + 1] = tmp;
+
+                if (want_vectors) {
+                    for (int row = 0; row < n; ++row) {
+                        const ptrdiff_t left = row + ((ptrdiff_t)j * ldz);
+                        const ptrdiff_t right = row + ((ptrdiff_t)(j + 1) * ldz);
+                        const float _Complex tmp_vec = z[left];
+                        z[left] = z[right];
+                        z[right] = tmp_vec;
+                    }
+                }
+            }
+        }
+    }
+}
+
+LAPACK_KERNEL FBR_EXPORT void cstev_order_(char *jobz, int *n, float *d, float *e, float _Complex *z, int *ldz,
+                                           float *work, int *info) {
+    const int n_val = (n != NULL) ? *n : -1;
+    const char jobz_val = fb_cstev_order_upper((jobz != NULL) ? jobz[0] : (char)0);
+    const int want_vectors = (jobz_val == 'V');
+    int ldz_val = 1;
+    char compz = 'N';
+
+    if (info == NULL) {
+        return;
+    }
     *info = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (jobz_val != 'N' && jobz_val != 'V') {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (n_val < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (ldz == NULL) {
+        *info = -6;
+        return;
     }
-  }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    ldz_val = *ldz;
+    if (ldz_val < 1 || (want_vectors && ldz_val < ((n_val > 0) ? n_val : 1))) {
+        *info = -6;
+        return;
+    }
+    if (n_val == 0) {
+        return;
+    }
+    if (d == NULL || (n_val > 1 && e == NULL) || (want_vectors && z == NULL)) {
+        *info = 1;
+        return;
+    }
+
+    compz = want_vectors ? 'I' : 'N';
+    csteqr_(&compz, n, d, e, z, &ldz_val, work, info);
+    if (*info != 0) {
+        return;
+    }
+
+    fb_cstev_order_sort(n_val, d, z, ldz_val, want_vectors);
 }

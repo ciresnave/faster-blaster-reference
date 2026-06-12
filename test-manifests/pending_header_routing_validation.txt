@@ -1,0 +1,16 @@
+# Public-header routing slice pending validation
+test_dppcon_basic
+test_dppequ_basic
+test_dpprfs_basic
+test_dpptrf_basic
+test_dpptri_basic
+test_dpptrs_basic
+test_sppcon_basic
+test_sppequ_basic
+test_spprfs_basic
+test_spptrf_basic
+test_spptri_basic
+test_spptrs_basic
+test_pdpbsv_basic
+test_pdpbtrf_basic
+test_pdpbtrs_basic

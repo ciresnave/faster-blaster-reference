@@ -155,12 +155,40 @@ static void test_stbsv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_stbsv_k_equals_zero_solves_diagonal_only_system(void) {
+    TEST_CASE("cblas_stbsv: k = 0 diagonal-only solve reconstructs rhs");
+    {
+        float a[3] = {2.0F, -3.0F, 4.0F};
+        float rhs[3] = {3.0F, 6.0F, -2.0F};
+        float reconstructed[3];
+
+        cblas_stbsv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, 0, a, 1, rhs, 1);
+        apply_tbmv_operator_f('L', 'N', 'N', 3, 0, a, 1, rhs, 1, reconstructed);
+        assert_dense_vector_close_f(reconstructed, (float[]){3.0F, 6.0F, -2.0F}, 3, 1.0e-5F,
+                                    "k=0 diagonal reconstruct");
+    }
+}
+
+static void test_stbsv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_stbsv: zero-dimension quick return leaves x unchanged");
+    {
+        float a[1] = {INFINITY};
+        float x[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+        float original[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+
+        cblas_stbsv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_float_array_ieee(x, original, 3, 0.0F), "zero-dimension x");
+    }
+}
+
 int main(void) {
     srand(42);
     test_stbsv_upper_unit_diagonal_ignores_stored_diagonal();
     test_stbsv_upper_transpose_matches_expected();
     test_stbsv_lower_negative_stride();
     test_stbsv_row_major_flips_uplo_and_transpose();
+    test_stbsv_k_equals_zero_solves_diagonal_only_system();
+    test_stbsv_zero_dimension_quick_return_leaves_x_unchanged();
     print_test_summary("stbsv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

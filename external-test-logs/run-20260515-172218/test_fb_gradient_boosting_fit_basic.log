@@ -1,0 +1,10 @@
+
+fb_gradient_boosting_fit basic
+  fb_gradient_boosting_fit rejects invalid arguments
+  fb_gradient_boosting_fit builds a destroyable ensemble model
+
+fb_gradient_boosting_fit basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

@@ -5,24 +5,60 @@
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+static float _Complex fc(float real, float imag) {
+    float _Complex value = 0.0F;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
+
+static double _Complex zc(double real, double imag) {
+    double _Complex value = 0.0;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
+
 void cblas_cgemm3m_batch(int order, char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a, int lda, const float _Complex *b, int ldb, float _Complex beta, float _Complex *c, int ldc, int batch_count);
 void cblas_cgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb, long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec, int batch_count);
 void cblas_cgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb, long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec, int batch_count);
 void cblas_cgemm_pack(int order, int identifier, int trans, int m, int n, int k, float _Complex alpha, const float _Complex *src, int pld, float _Complex *dest);
 void cblas_cgemv_batch(char trans, int m, int n, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **x, int incx, float _Complex beta, float _Complex **y, int incy, int batch_count);
 void cblas_cgemv_batch_strided(char trans, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, const float _Complex *x, int incx, long long stridex, float _Complex beta, float _Complex *y, int incy, long long stridey, int batch_count);
+void csymm_batch(char side, char uplo, int m, int n, float _Complex alpha, const float _Complex **a, int lda,
+                 const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void cblas_csymm_batch(char side, char uplo, int m, int n, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+void csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda,
+                  const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void cblas_csyr2k_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, const float _Complex **b, int ldb, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+void csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda,
+                 float _Complex beta, float _Complex **c, int ldc, int batch_count);
 void cblas_csyrk_batch(char uplo, char trans, int n, int k, float _Complex alpha, const float _Complex **a, int lda, float _Complex beta, float _Complex **c, int ldc, int batch_count);
+void ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha,
+                 const float _Complex **a, int lda, float _Complex **b, int ldb, int batch_count);
+void ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha,
+                         const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb,
+                         long long strideb, int batch_count);
 void cblas_ctrsm_batch(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex **a, int lda, float _Complex **b, int ldb, int batch_count);
 void cblas_ctrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb, long long strideb, int batch_count);
 void cblas_dgemm3m_batch(int order, char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda, const double *b, int ldb, double beta, double *c, int ldc, int batch_count);
 void cblas_dgemm3m_batch_strided(int order, char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda, long long stridea, const double *b, int ldb, long long strideb, double beta, double *c, int ldc, long long stridec, int batch_count);
 void cblas_dgemm_batch_strided(int order, char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda, long long stridea, const double *b, int ldb, long long strideb, double beta, double *c, int ldc, long long stridec, int batch_count);
 void cblas_dgemm_pack(int order, int identifier, int trans, int m, int n, int k, double alpha, const double *src, int pld, double *dest);
+void dsymm_batch(char side, char uplo, int m, int n, double alpha, const double **a, int lda, const double **b, int ldb,
+                 double beta, double **c, int ldc, int batch_count);
 void cblas_dsymm_batch(char side, char uplo, int m, int n, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
+void dsyr2k_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, const double **b,
+                  int ldb, double beta, double **c, int ldc, int batch_count);
 void cblas_dsyr2k_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, const double **b, int ldb, double beta, double **c, int ldc, int batch_count);
+void dsyrk_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, double beta, double **c,
+                 int ldc, int batch_count);
 void cblas_dsyrk_batch(char uplo, char trans, int n, int k, double alpha, const double **a, int lda, double beta, double **c, int ldc, int batch_count);
+void dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double **a, int lda,
+                 double **b, int ldb, int batch_count);
+void dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a,
+                         int lda, long long stridea, double *b, int ldb, long long strideb, int batch_count);
 void cblas_dtrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double **a, int lda, double **b, int ldb, int batch_count);
 void cblas_dtrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda, long long stridea, double *b, int ldb, long long strideb, int batch_count);
 void cblas_sgemm3m_batch(int order, char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda, const float *b, int ldb, float beta, float *c, int ldc, int batch_count);
@@ -35,11 +71,217 @@ void cblas_zgemm_batch_strided(int order, char transa, char transb, int m, int n
 void cblas_zgemm_pack(int order, int identifier, int trans, int m, int n, int k, double _Complex alpha, const double _Complex *src, int pld, double _Complex *dest);
 void cblas_zgemv_batch(char trans, int m, int n, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **x, int incx, double _Complex beta, double _Complex **y, int incy, int batch_count);
 void cblas_zgemv_batch_strided(char trans, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, const double _Complex *x, int incx, long long stridex, double _Complex beta, double _Complex *y, int incy, long long stridey, int batch_count);
+void zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha, const double _Complex **a, int lda,
+                 const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc,
+                 int batch_count);
 void cblas_zsymm_batch(char side, char uplo, int m, int n, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+void zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda,
+                  const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc,
+                  int batch_count);
 void cblas_zsyr2k_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, const double _Complex **b, int ldb, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+void zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda,
+                 double _Complex beta, double _Complex **c, int ldc, int batch_count);
 void cblas_zsyrk_batch(char uplo, char trans, int n, int k, double _Complex alpha, const double _Complex **a, int lda, double _Complex beta, double _Complex **c, int ldc, int batch_count);
+void ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha,
+                 const double _Complex **a, int lda, double _Complex **b, int ldb, int batch_count);
+void ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha,
+                         const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb,
+                         long long strideb, int batch_count);
 void cblas_ztrsm_batch(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex **a, int lda, double _Complex **b, int ldb, int batch_count);
 void cblas_ztrsm_batch_strided(char side, char uplo, char trans, char diag, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb, long long strideb, int batch_count);
+
+static void test_cblas_batch_alias_regressions(void) {
+    TEST_SUITE("cblas batch alias regressions");
+
+    {
+        TEST_CASE("cblas_dsymm_batch alpha zero scales C without input batches");
+        double C0[1] = {NAN};
+        double C1[1] = {-0.0};
+        double expected0[1] = {NAN};
+        double expected1[1] = {-0.0};
+        double *Cp[2] = {C0, C1};
+
+        cblas_dsymm_batch('L', 'U', 1, 1, 0.0, NULL, 1, NULL, 1, 2.0, Cp, 1, 2);
+        ASSERT_TRUE(compare_double_array_ieee(C0, expected0, 1, 0.0), "cblas_dsymm_batch batch0");
+        ASSERT_TRUE(compare_double_array_ieee(C1, expected1, 1, 0.0), "cblas_dsymm_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_csymm_batch alpha zero scales C without input batches");
+        float _Complex C0[1] = {fc(NAN, -0.0F)};
+        float _Complex C1[1] = {fc(INFINITY, -INFINITY)};
+        float _Complex expected0[1];
+        float _Complex expected1[1];
+        float _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = fc(2.0F, 0.0F) * C0[0];
+        expected1[0] = fc(2.0F, 0.0F) * C1[0];
+
+        cblas_csymm_batch('L', 'U', 1, 1, fc(0.0F, 0.0F), NULL, 1, NULL, 1, fc(2.0F, 0.0F), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(C0, expected0, 1, 0.0F), "cblas_csymm_batch batch0");
+        ASSERT_TRUE(compare_complex_float_array_ieee(C1, expected1, 1, 0.0F), "cblas_csymm_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_zsymm_batch alpha zero scales C without input batches");
+        double _Complex C0[1] = {zc(NAN, -0.0)};
+        double _Complex C1[1] = {zc(INFINITY, -INFINITY)};
+        double _Complex expected0[1];
+        double _Complex expected1[1];
+        double _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = zc(2.0, 0.0) * C0[0];
+        expected1[0] = zc(2.0, 0.0) * C1[0];
+
+        cblas_zsymm_batch('L', 'U', 1, 1, zc(0.0, 0.0), NULL, 1, NULL, 1, zc(2.0, 0.0), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(C0, expected0, 1, 0.0), "cblas_zsymm_batch batch0");
+        ASSERT_TRUE(compare_complex_double_array_ieee(C1, expected1, 1, 0.0), "cblas_zsymm_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_dsyrk_batch k zero scales C without input batches");
+        double C0[1] = {NAN};
+        double C1[1] = {-0.0};
+        double expected0[1] = {NAN};
+        double expected1[1] = {-0.0};
+        double *Cp[2] = {C0, C1};
+
+        cblas_dsyrk_batch('U', 'N', 1, 0, 1.0, NULL, 1, 2.0, Cp, 1, 2);
+        ASSERT_TRUE(compare_double_array_ieee(C0, expected0, 1, 0.0), "cblas_dsyrk_batch batch0");
+        ASSERT_TRUE(compare_double_array_ieee(C1, expected1, 1, 0.0), "cblas_dsyrk_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_csyrk_batch k zero scales C without input batches");
+        float _Complex C0[1] = {fc(NAN, -0.0F)};
+        float _Complex C1[1] = {fc(INFINITY, -INFINITY)};
+        float _Complex expected0[1];
+        float _Complex expected1[1];
+        float _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = fc(2.0F, 0.0F) * C0[0];
+        expected1[0] = fc(2.0F, 0.0F) * C1[0];
+
+        cblas_csyrk_batch('U', 'N', 1, 0, fc(1.0F, 0.0F), NULL, 1, fc(2.0F, 0.0F), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(C0, expected0, 1, 0.0F), "cblas_csyrk_batch batch0");
+        ASSERT_TRUE(compare_complex_float_array_ieee(C1, expected1, 1, 0.0F), "cblas_csyrk_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_zsyrk_batch k zero scales C without input batches");
+        double _Complex C0[1] = {zc(NAN, -0.0)};
+        double _Complex C1[1] = {zc(INFINITY, -INFINITY)};
+        double _Complex expected0[1];
+        double _Complex expected1[1];
+        double _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = zc(2.0, 0.0) * C0[0];
+        expected1[0] = zc(2.0, 0.0) * C1[0];
+
+        cblas_zsyrk_batch('U', 'N', 1, 0, zc(1.0, 0.0), NULL, 1, zc(2.0, 0.0), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(C0, expected0, 1, 0.0), "cblas_zsyrk_batch batch0");
+        ASSERT_TRUE(compare_complex_double_array_ieee(C1, expected1, 1, 0.0), "cblas_zsyrk_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_dsyr2k_batch alpha zero scales C without input batches");
+        double C0[1] = {NAN};
+        double C1[1] = {-0.0};
+        double expected0[1] = {NAN};
+        double expected1[1] = {-0.0};
+        double *Cp[2] = {C0, C1};
+
+        cblas_dsyr2k_batch('U', 'N', 1, 1, 0.0, NULL, 1, NULL, 1, 2.0, Cp, 1, 2);
+        ASSERT_TRUE(compare_double_array_ieee(C0, expected0, 1, 0.0), "cblas_dsyr2k_batch batch0");
+        ASSERT_TRUE(compare_double_array_ieee(C1, expected1, 1, 0.0), "cblas_dsyr2k_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_csyr2k_batch alpha zero scales C without input batches");
+        float _Complex C0[1] = {fc(NAN, -0.0F)};
+        float _Complex C1[1] = {fc(INFINITY, -INFINITY)};
+        float _Complex expected0[1];
+        float _Complex expected1[1];
+        float _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = fc(2.0F, 0.0F) * C0[0];
+        expected1[0] = fc(2.0F, 0.0F) * C1[0];
+
+        cblas_csyr2k_batch('U', 'N', 1, 1, fc(0.0F, 0.0F), NULL, 1, NULL, 1, fc(2.0F, 0.0F), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(C0, expected0, 1, 0.0F), "cblas_csyr2k_batch batch0");
+        ASSERT_TRUE(compare_complex_float_array_ieee(C1, expected1, 1, 0.0F), "cblas_csyr2k_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_zsyr2k_batch alpha zero scales C without input batches");
+        double _Complex C0[1] = {zc(NAN, -0.0)};
+        double _Complex C1[1] = {zc(INFINITY, -INFINITY)};
+        double _Complex expected0[1];
+        double _Complex expected1[1];
+        double _Complex *Cp[2] = {C0, C1};
+
+        expected0[0] = zc(2.0, 0.0) * C0[0];
+        expected1[0] = zc(2.0, 0.0) * C1[0];
+
+        cblas_zsyr2k_batch('U', 'N', 1, 1, zc(0.0, 0.0), NULL, 1, NULL, 1, zc(2.0, 0.0), Cp, 1, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(C0, expected0, 1, 0.0), "cblas_zsyr2k_batch batch0");
+        ASSERT_TRUE(compare_complex_double_array_ieee(C1, expected1, 1, 0.0), "cblas_zsyr2k_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_dtrsm_batch alpha zero zeros RHS without requiring A");
+        double B0[1] = {NAN};
+        double B1[1] = {INFINITY};
+        double *Bp[2] = {B0, B1};
+
+        cblas_dtrsm_batch('L', 'U', 'N', 'N', 1, 1, 0.0, NULL, 1, Bp, 1, 2);
+        ASSERT_EQ_DBL(B0[0], 0.0, 1e-12, "cblas_dtrsm_batch batch0");
+        ASSERT_EQ_DBL(B1[0], 0.0, 1e-12, "cblas_dtrsm_batch batch1");
+    }
+    {
+        TEST_CASE("cblas_ctrsm_batch alpha zero zeros RHS without requiring A");
+        float _Complex B0[1] = {fc(NAN, -INFINITY)};
+        float _Complex B1[1] = {fc(INFINITY, -0.0F)};
+        float _Complex *Bp[2] = {B0, B1};
+
+        cblas_ctrsm_batch('L', 'U', 'N', 'N', 1, 1, fc(0.0F, 0.0F), NULL, 1, Bp, 1, 2);
+        ASSERT_EQ_FLT(__real__(B0[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch batch0 real");
+        ASSERT_EQ_FLT(__imag__(B0[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch batch0 imag");
+        ASSERT_EQ_FLT(__real__(B1[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch batch1 real");
+        ASSERT_EQ_FLT(__imag__(B1[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch batch1 imag");
+    }
+    {
+        TEST_CASE("cblas_ztrsm_batch alpha zero zeros RHS without requiring A");
+        double _Complex B0[1] = {zc(NAN, -INFINITY)};
+        double _Complex B1[1] = {zc(INFINITY, -0.0)};
+        double _Complex *Bp[2] = {B0, B1};
+
+        cblas_ztrsm_batch('L', 'U', 'N', 'N', 1, 1, zc(0.0, 0.0), NULL, 1, Bp, 1, 2);
+        ASSERT_EQ_DBL(__real__(B0[0]), 0.0, 1e-12, "cblas_ztrsm_batch batch0 real");
+        ASSERT_EQ_DBL(__imag__(B0[0]), 0.0, 1e-12, "cblas_ztrsm_batch batch0 imag");
+        ASSERT_EQ_DBL(__real__(B1[0]), 0.0, 1e-12, "cblas_ztrsm_batch batch1 real");
+        ASSERT_EQ_DBL(__imag__(B1[0]), 0.0, 1e-12, "cblas_ztrsm_batch batch1 imag");
+    }
+    {
+        TEST_CASE("cblas_dtrsm_batch_strided alpha zero zeros RHS without requiring A");
+        double B[2] = {NAN, INFINITY};
+
+        cblas_dtrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, 0.0, NULL, 1, 0, B, 1, 1, 2);
+        ASSERT_EQ_DBL(B[0], 0.0, 1e-12, "cblas_dtrsm_batch_strided B[0]");
+        ASSERT_EQ_DBL(B[1], 0.0, 1e-12, "cblas_dtrsm_batch_strided B[1]");
+    }
+    {
+        TEST_CASE("cblas_ctrsm_batch_strided alpha zero zeros RHS without requiring A");
+        float _Complex B[2] = {fc(NAN, -INFINITY), fc(INFINITY, -0.0F)};
+
+        cblas_ctrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, fc(0.0F, 0.0F), NULL, 1, 0, B, 1, 1, 2);
+        ASSERT_EQ_FLT(__real__(B[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch_strided B[0] real");
+        ASSERT_EQ_FLT(__imag__(B[0]), 0.0F, 1e-5F, "cblas_ctrsm_batch_strided B[0] imag");
+        ASSERT_EQ_FLT(__real__(B[1]), 0.0F, 1e-5F, "cblas_ctrsm_batch_strided B[1] real");
+        ASSERT_EQ_FLT(__imag__(B[1]), 0.0F, 1e-5F, "cblas_ctrsm_batch_strided B[1] imag");
+    }
+    {
+        TEST_CASE("cblas_ztrsm_batch_strided alpha zero zeros RHS without requiring A");
+        double _Complex B[2] = {zc(NAN, -INFINITY), zc(INFINITY, -0.0)};
+
+        cblas_ztrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, zc(0.0, 0.0), NULL, 1, 0, B, 1, 1, 2);
+        ASSERT_EQ_DBL(__real__(B[0]), 0.0, 1e-12, "cblas_ztrsm_batch_strided B[0] real");
+        ASSERT_EQ_DBL(__imag__(B[0]), 0.0, 1e-12, "cblas_ztrsm_batch_strided B[0] imag");
+        ASSERT_EQ_DBL(__real__(B[1]), 0.0, 1e-12, "cblas_ztrsm_batch_strided B[1] real");
+        ASSERT_EQ_DBL(__imag__(B[1]), 0.0, 1e-12, "cblas_ztrsm_batch_strided B[1] imag");
+    }
+}
 
 static void test_cblas_batch_ops(void) {
     TEST_SUITE("cblas batch batch/extended ops");
@@ -74,29 +316,111 @@ static void test_cblas_batch_ops(void) {
         ASSERT_TRUE(1, "cblas_cgemv_batch_strided smoke call");
     }
     {
-        TEST_CASE("cblas_csymm_batch smoke test");
-        cblas_csymm_batch('N', 'N', 0, 0, 0.0f, NULL, 0, NULL, 0, 0.0f, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_csymm_batch smoke call");
+        TEST_CASE("cblas_csymm_batch matches csymm_batch");
+        float _Complex a_direct[1] = {fc(2.0f, 1.0f)};
+        float _Complex a_cblas[1] = {fc(2.0f, 1.0f)};
+        float _Complex b_direct[1] = {fc(3.0f, -2.0f)};
+        float _Complex b_cblas[1] = {fc(3.0f, -2.0f)};
+        float _Complex c_direct[1] = {fc(0.5f, -1.0f)};
+        float _Complex c_cblas[1] = {fc(0.5f, -1.0f)};
+        const float _Complex expected_a[1] = {fc(2.0f, 1.0f)};
+        const float _Complex expected_b[1] = {fc(3.0f, -2.0f)};
+        const float _Complex *a_ptr_direct[1] = {a_direct};
+        const float _Complex *a_ptr_cblas[1] = {a_cblas};
+        const float _Complex *b_ptr_direct[1] = {b_direct};
+        const float _Complex *b_ptr_cblas[1] = {b_cblas};
+        float _Complex *c_ptr_direct[1] = {c_direct};
+        float _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        csymm_batch('L', 'U', 1, 1, fc(1.25f, -0.5f), a_ptr_direct, 1, b_ptr_direct, 1, fc(-0.25f, 0.75f), c_ptr_direct,
+                    1, 1);
+        cblas_csymm_batch('L', 'U', 1, 1, fc(1.25f, -0.5f), a_ptr_cblas, 1, b_ptr_cblas, 1, fc(-0.25f, 0.75f),
+                          c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_direct, expected_a, 1, 0.0f), "csymm direct A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_cblas, expected_a, 1, 0.0f), "cblas_csymm_batch A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_direct, expected_b, 1, 0.0f), "csymm direct B unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_cblas, expected_b, 1, 0.0f), "cblas_csymm_batch B unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(c_direct, c_cblas, 1, 1.0e-5f), "cblas_csymm_batch matches");
     }
     {
-        TEST_CASE("cblas_csyr2k_batch smoke test");
-        cblas_csyr2k_batch('N', 'N', 0, 0, 0.0f, NULL, 0, NULL, 0, 0.0f, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_csyr2k_batch smoke call");
+        TEST_CASE("cblas_csyr2k_batch matches csyr2k_batch");
+        float _Complex a_direct[1] = {fc(2.0f, 1.0f)};
+        float _Complex a_cblas[1] = {fc(2.0f, 1.0f)};
+        float _Complex b_direct[1] = {fc(-1.5f, 0.5f)};
+        float _Complex b_cblas[1] = {fc(-1.5f, 0.5f)};
+        float _Complex c_direct[1] = {fc(0.75f, -0.25f)};
+        float _Complex c_cblas[1] = {fc(0.75f, -0.25f)};
+        const float _Complex expected_a[1] = {fc(2.0f, 1.0f)};
+        const float _Complex expected_b[1] = {fc(-1.5f, 0.5f)};
+        const float _Complex *a_ptr_direct[1] = {a_direct};
+        const float _Complex *a_ptr_cblas[1] = {a_cblas};
+        const float _Complex *b_ptr_direct[1] = {b_direct};
+        const float _Complex *b_ptr_cblas[1] = {b_cblas};
+        float _Complex *c_ptr_direct[1] = {c_direct};
+        float _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        csyr2k_batch('U', 'N', 1, 1, fc(1.0f, -0.25f), a_ptr_direct, 1, b_ptr_direct, 1, fc(-0.5f, 0.25f), c_ptr_direct,
+                     1, 1);
+        cblas_csyr2k_batch('U', 'N', 1, 1, fc(1.0f, -0.25f), a_ptr_cblas, 1, b_ptr_cblas, 1, fc(-0.5f, 0.25f),
+                           c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_direct, expected_a, 1, 0.0f), "csyr2k direct A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_cblas, expected_a, 1, 0.0f), "cblas_csyr2k_batch A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_direct, expected_b, 1, 0.0f), "csyr2k direct B unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_cblas, expected_b, 1, 0.0f), "cblas_csyr2k_batch B unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(c_direct, c_cblas, 1, 1.0e-5f), "cblas_csyr2k_batch matches");
     }
     {
-        TEST_CASE("cblas_csyrk_batch smoke test");
-        cblas_csyrk_batch('N', 'N', 0, 0, 0.0f, NULL, 0, 0.0f, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_csyrk_batch smoke call");
+        TEST_CASE("cblas_csyrk_batch matches csyrk_batch");
+        float _Complex a_direct[1] = {fc(2.0f, 1.0f)};
+        float _Complex a_cblas[1] = {fc(2.0f, 1.0f)};
+        float _Complex c_direct[1] = {fc(0.25f, -0.75f)};
+        float _Complex c_cblas[1] = {fc(0.25f, -0.75f)};
+        const float _Complex expected_a[1] = {fc(2.0f, 1.0f)};
+        const float _Complex *a_ptr_direct[1] = {a_direct};
+        const float _Complex *a_ptr_cblas[1] = {a_cblas};
+        float _Complex *c_ptr_direct[1] = {c_direct};
+        float _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        csyrk_batch('U', 'N', 1, 1, fc(0.75f, -0.5f), a_ptr_direct, 1, fc(-0.25f, 0.5f), c_ptr_direct, 1, 1);
+        cblas_csyrk_batch('U', 'N', 1, 1, fc(0.75f, -0.5f), a_ptr_cblas, 1, fc(-0.25f, 0.5f), c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_direct, expected_a, 1, 0.0f), "csyrk direct A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_cblas, expected_a, 1, 0.0f), "cblas_csyrk_batch A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(c_direct, c_cblas, 1, 1.0e-5f), "cblas_csyrk_batch matches");
     }
     {
-        TEST_CASE("cblas_ctrsm_batch smoke test");
-        cblas_ctrsm_batch('N', 'N', 'N', 'N', 0, 0, 0.0f, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_ctrsm_batch smoke call");
+        TEST_CASE("cblas_ctrsm_batch matches ctrsm_batch");
+        float _Complex a_direct[1] = {fc(2.0F, 1.0F)};
+        float _Complex a_cblas[1] = {fc(2.0F, 1.0F)};
+        float _Complex b_direct[1] = {fc(3.0F, -2.0F)};
+        float _Complex b_cblas[1] = {fc(3.0F, -2.0F)};
+        const float _Complex expected_a[1] = {fc(2.0F, 1.0F)};
+        const float _Complex *a_ptr_direct[1] = {a_direct};
+        const float _Complex *a_ptr_cblas[1] = {a_cblas};
+        float _Complex *b_ptr_direct[1] = {b_direct};
+        float _Complex *b_ptr_cblas[1] = {b_cblas};
+
+        ctrsm_batch('L', 'U', 'N', 'N', 1, 1, fc(1.0F, -0.5F), a_ptr_direct, 1, b_ptr_direct, 1, 1);
+        cblas_ctrsm_batch('L', 'U', 'N', 'N', 1, 1, fc(1.0F, -0.5F), a_ptr_cblas, 1, b_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_direct, expected_a, 1, 0.0F), "ctrsm direct A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_cblas, expected_a, 1, 0.0F), "cblas_ctrsm_batch A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_direct, b_cblas, 1, 1.0e-5F), "cblas_ctrsm_batch matches");
     }
     {
-        TEST_CASE("cblas_ctrsm_batch_strided smoke test");
-        cblas_ctrsm_batch_strided('N', 'N', 'N', 'N', 0, 0, 0.0f, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "cblas_ctrsm_batch_strided smoke call");
+        TEST_CASE("cblas_ctrsm_batch_strided matches ctrsm_batch_strided");
+        float _Complex a_direct[2] = {fc(2.0F, 1.0F), fc(-1.5F, 0.25F)};
+        float _Complex a_cblas[2] = {fc(2.0F, 1.0F), fc(-1.5F, 0.25F)};
+        float _Complex b_direct[2] = {fc(3.0F, -2.0F), fc(1.5F, 0.5F)};
+        float _Complex b_cblas[2] = {fc(3.0F, -2.0F), fc(1.5F, 0.5F)};
+        const float _Complex expected_a[2] = {fc(2.0F, 1.0F), fc(-1.5F, 0.25F)};
+
+        ctrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, fc(1.0F, -0.5F), a_direct, 1, 1, b_direct, 1, 1, 2);
+        cblas_ctrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, fc(1.0F, -0.5F), a_cblas, 1, 1, b_cblas, 1, 1, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_direct, expected_a, 2, 0.0F),
+                    "ctrsm strided direct A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_cblas, expected_a, 2, 0.0F),
+                    "cblas_ctrsm_batch_strided A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_direct, b_cblas, 2, 1.0e-5F),
+                    "cblas_ctrsm_batch_strided matches");
     }
     {
         TEST_CASE("cblas_dgemm3m_batch smoke test");
@@ -119,29 +443,104 @@ static void test_cblas_batch_ops(void) {
         ASSERT_TRUE(1, "cblas_dgemm_pack smoke call");
     }
     {
-        TEST_CASE("cblas_dsymm_batch smoke test");
-        cblas_dsymm_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_dsymm_batch smoke call");
+        TEST_CASE("cblas_dsymm_batch matches dsymm_batch");
+        double a_direct[1] = {2.5};
+        double a_cblas[1] = {2.5};
+        double b_direct[1] = {-1.5};
+        double b_cblas[1] = {-1.5};
+        double c_direct[1] = {0.75};
+        double c_cblas[1] = {0.75};
+        const double expected_a[1] = {2.5};
+        const double expected_b[1] = {-1.5};
+        const double *a_ptr_direct[1] = {a_direct};
+        const double *a_ptr_cblas[1] = {a_cblas};
+        const double *b_ptr_direct[1] = {b_direct};
+        const double *b_ptr_cblas[1] = {b_cblas};
+        double *c_ptr_direct[1] = {c_direct};
+        double *c_ptr_cblas[1] = {c_cblas};
+
+        dsymm_batch('L', 'U', 1, 1, 1.25, a_ptr_direct, 1, b_ptr_direct, 1, -0.5, c_ptr_direct, 1, 1);
+        cblas_dsymm_batch('L', 'U', 1, 1, 1.25, a_ptr_cblas, 1, b_ptr_cblas, 1, -0.5, c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_double_array_ieee(a_direct, expected_a, 1, 0.0), "dsymm direct A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_dsymm_batch A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_direct, expected_b, 1, 0.0), "dsymm direct B unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_cblas, expected_b, 1, 0.0), "cblas_dsymm_batch B unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_dsymm_batch matches");
     }
     {
-        TEST_CASE("cblas_dsyr2k_batch smoke test");
-        cblas_dsyr2k_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_dsyr2k_batch smoke call");
+        TEST_CASE("cblas_dsyr2k_batch matches dsyr2k_batch");
+        double a_direct[1] = {2.0};
+        double a_cblas[1] = {2.0};
+        double b_direct[1] = {-1.5};
+        double b_cblas[1] = {-1.5};
+        double c_direct[1] = {0.75};
+        double c_cblas[1] = {0.75};
+        const double expected_a[1] = {2.0};
+        const double expected_b[1] = {-1.5};
+        const double *a_ptr_direct[1] = {a_direct};
+        const double *a_ptr_cblas[1] = {a_cblas};
+        const double *b_ptr_direct[1] = {b_direct};
+        const double *b_ptr_cblas[1] = {b_cblas};
+        double *c_ptr_direct[1] = {c_direct};
+        double *c_ptr_cblas[1] = {c_cblas};
+
+        dsyr2k_batch('U', 'N', 1, 1, 1.0, a_ptr_direct, 1, b_ptr_direct, 1, -0.25, c_ptr_direct, 1, 1);
+        cblas_dsyr2k_batch('U', 'N', 1, 1, 1.0, a_ptr_cblas, 1, b_ptr_cblas, 1, -0.25, c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_double_array_ieee(a_direct, expected_a, 1, 0.0), "dsyr2k direct A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_dsyr2k_batch A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_direct, expected_b, 1, 0.0), "dsyr2k direct B unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_cblas, expected_b, 1, 0.0), "cblas_dsyr2k_batch B unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_dsyr2k_batch matches");
     }
     {
-        TEST_CASE("cblas_dsyrk_batch smoke test");
-        cblas_dsyrk_batch('N', 'N', 0, 0, 0.0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_dsyrk_batch smoke call");
+        TEST_CASE("cblas_dsyrk_batch matches dsyrk_batch");
+        double a_direct[1] = {2.5};
+        double a_cblas[1] = {2.5};
+        double c_direct[1] = {-0.25};
+        double c_cblas[1] = {-0.25};
+        const double expected_a[1] = {2.5};
+        const double *a_ptr_direct[1] = {a_direct};
+        const double *a_ptr_cblas[1] = {a_cblas};
+        double *c_ptr_direct[1] = {c_direct};
+        double *c_ptr_cblas[1] = {c_cblas};
+
+        dsyrk_batch('U', 'N', 1, 1, 1.5, a_ptr_direct, 1, -0.5, c_ptr_direct, 1, 1);
+        cblas_dsyrk_batch('U', 'N', 1, 1, 1.5, a_ptr_cblas, 1, -0.5, c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_double_array_ieee(a_direct, expected_a, 1, 0.0), "dsyrk direct A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_dsyrk_batch A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_dsyrk_batch matches");
     }
     {
-        TEST_CASE("cblas_dtrsm_batch smoke test");
-        cblas_dtrsm_batch('N', 'N', 'N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_dtrsm_batch smoke call");
+        TEST_CASE("cblas_dtrsm_batch matches dtrsm_batch");
+        double a_direct[1] = {2.5};
+        double a_cblas[1] = {2.5};
+        double b_direct[1] = {3.0};
+        double b_cblas[1] = {3.0};
+        const double expected_a[1] = {2.5};
+        const double *a_ptr_direct[1] = {a_direct};
+        const double *a_ptr_cblas[1] = {a_cblas};
+        double *b_ptr_direct[1] = {b_direct};
+        double *b_ptr_cblas[1] = {b_cblas};
+
+        dtrsm_batch('L', 'U', 'N', 'N', 1, 1, 1.25, a_ptr_direct, 1, b_ptr_direct, 1, 1);
+        cblas_dtrsm_batch('L', 'U', 'N', 'N', 1, 1, 1.25, a_ptr_cblas, 1, b_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_double_array_ieee(a_direct, expected_a, 1, 0.0), "dtrsm direct A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_dtrsm_batch A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_direct, b_cblas, 1, 1.0e-12), "cblas_dtrsm_batch matches");
     }
     {
-        TEST_CASE("cblas_dtrsm_batch_strided smoke test");
-        cblas_dtrsm_batch_strided('N', 'N', 'N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "cblas_dtrsm_batch_strided smoke call");
+        TEST_CASE("cblas_dtrsm_batch_strided matches dtrsm_batch_strided");
+        double a_direct[2] = {2.5, -1.5};
+        double a_cblas[2] = {2.5, -1.5};
+        double b_direct[2] = {3.0, 1.25};
+        double b_cblas[2] = {3.0, 1.25};
+        const double expected_a[2] = {2.5, -1.5};
+
+        dtrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, 1.25, a_direct, 1, 1, b_direct, 1, 1, 2);
+        cblas_dtrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, 1.25, a_cblas, 1, 1, b_cblas, 1, 1, 2);
+        ASSERT_TRUE(compare_double_array_ieee(a_direct, expected_a, 2, 0.0), "dtrsm strided direct A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(a_cblas, expected_a, 2, 0.0), "cblas_dtrsm_batch_strided A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b_direct, b_cblas, 2, 1.0e-12), "cblas_dtrsm_batch_strided matches");
     }
     {
         TEST_CASE("cblas_sgemm3m_batch smoke test");
@@ -194,35 +593,118 @@ static void test_cblas_batch_ops(void) {
         ASSERT_TRUE(1, "cblas_zgemv_batch_strided smoke call");
     }
     {
-        TEST_CASE("cblas_zsymm_batch smoke test");
-        cblas_zsymm_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_zsymm_batch smoke call");
+        TEST_CASE("cblas_zsymm_batch matches zsymm_batch");
+        double _Complex a_direct[1] = {zc(2.0, 1.0)};
+        double _Complex a_cblas[1] = {zc(2.0, 1.0)};
+        double _Complex b_direct[1] = {zc(3.0, -2.0)};
+        double _Complex b_cblas[1] = {zc(3.0, -2.0)};
+        double _Complex c_direct[1] = {zc(0.5, -1.0)};
+        double _Complex c_cblas[1] = {zc(0.5, -1.0)};
+        const double _Complex expected_a[1] = {zc(2.0, 1.0)};
+        const double _Complex expected_b[1] = {zc(3.0, -2.0)};
+        const double _Complex *a_ptr_direct[1] = {a_direct};
+        const double _Complex *a_ptr_cblas[1] = {a_cblas};
+        const double _Complex *b_ptr_direct[1] = {b_direct};
+        const double _Complex *b_ptr_cblas[1] = {b_cblas};
+        double _Complex *c_ptr_direct[1] = {c_direct};
+        double _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        zsymm_batch('L', 'U', 1, 1, zc(1.25, -0.5), a_ptr_direct, 1, b_ptr_direct, 1, zc(-0.25, 0.75), c_ptr_direct, 1,
+                    1);
+        cblas_zsymm_batch('L', 'U', 1, 1, zc(1.25, -0.5), a_ptr_cblas, 1, b_ptr_cblas, 1, zc(-0.25, 0.75), c_ptr_cblas,
+                          1, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_direct, expected_a, 1, 0.0), "zsymm direct A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_zsymm_batch A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_direct, expected_b, 1, 0.0), "zsymm direct B unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_cblas, expected_b, 1, 0.0), "cblas_zsymm_batch B unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_zsymm_batch matches");
     }
     {
-        TEST_CASE("cblas_zsyr2k_batch smoke test");
-        cblas_zsyr2k_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_zsyr2k_batch smoke call");
+        TEST_CASE("cblas_zsyr2k_batch matches zsyr2k_batch");
+        double _Complex a_direct[1] = {zc(2.0, 1.0)};
+        double _Complex a_cblas[1] = {zc(2.0, 1.0)};
+        double _Complex b_direct[1] = {zc(-1.5, 0.5)};
+        double _Complex b_cblas[1] = {zc(-1.5, 0.5)};
+        double _Complex c_direct[1] = {zc(0.75, -0.25)};
+        double _Complex c_cblas[1] = {zc(0.75, -0.25)};
+        const double _Complex expected_a[1] = {zc(2.0, 1.0)};
+        const double _Complex expected_b[1] = {zc(-1.5, 0.5)};
+        const double _Complex *a_ptr_direct[1] = {a_direct};
+        const double _Complex *a_ptr_cblas[1] = {a_cblas};
+        const double _Complex *b_ptr_direct[1] = {b_direct};
+        const double _Complex *b_ptr_cblas[1] = {b_cblas};
+        double _Complex *c_ptr_direct[1] = {c_direct};
+        double _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        zsyr2k_batch('U', 'N', 1, 1, zc(1.0, -0.25), a_ptr_direct, 1, b_ptr_direct, 1, zc(-0.5, 0.25), c_ptr_direct, 1,
+                     1);
+        cblas_zsyr2k_batch('U', 'N', 1, 1, zc(1.0, -0.25), a_ptr_cblas, 1, b_ptr_cblas, 1, zc(-0.5, 0.25), c_ptr_cblas,
+                           1, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_direct, expected_a, 1, 0.0), "zsyr2k direct A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_zsyr2k_batch A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_direct, expected_b, 1, 0.0), "zsyr2k direct B unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_cblas, expected_b, 1, 0.0), "cblas_zsyr2k_batch B unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_zsyr2k_batch matches");
     }
     {
-        TEST_CASE("cblas_zsyrk_batch smoke test");
-        cblas_zsyrk_batch('N', 'N', 0, 0, 0.0, NULL, 0, 0.0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_zsyrk_batch smoke call");
+        TEST_CASE("cblas_zsyrk_batch matches zsyrk_batch");
+        double _Complex a_direct[1] = {zc(2.0, 1.0)};
+        double _Complex a_cblas[1] = {zc(2.0, 1.0)};
+        double _Complex c_direct[1] = {zc(0.25, -0.75)};
+        double _Complex c_cblas[1] = {zc(0.25, -0.75)};
+        const double _Complex expected_a[1] = {zc(2.0, 1.0)};
+        const double _Complex *a_ptr_direct[1] = {a_direct};
+        const double _Complex *a_ptr_cblas[1] = {a_cblas};
+        double _Complex *c_ptr_direct[1] = {c_direct};
+        double _Complex *c_ptr_cblas[1] = {c_cblas};
+
+        zsyrk_batch('U', 'N', 1, 1, zc(0.75, -0.5), a_ptr_direct, 1, zc(-0.25, 0.5), c_ptr_direct, 1, 1);
+        cblas_zsyrk_batch('U', 'N', 1, 1, zc(0.75, -0.5), a_ptr_cblas, 1, zc(-0.25, 0.5), c_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_direct, expected_a, 1, 0.0), "zsyrk direct A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_zsyrk_batch A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c_direct, c_cblas, 1, 1.0e-12), "cblas_zsyrk_batch matches");
     }
     {
-        TEST_CASE("cblas_ztrsm_batch smoke test");
-        cblas_ztrsm_batch('N', 'N', 'N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "cblas_ztrsm_batch smoke call");
+        TEST_CASE("cblas_ztrsm_batch matches ztrsm_batch");
+        double _Complex a_direct[1] = {zc(2.0, 1.0)};
+        double _Complex a_cblas[1] = {zc(2.0, 1.0)};
+        double _Complex b_direct[1] = {zc(3.0, -2.0)};
+        double _Complex b_cblas[1] = {zc(3.0, -2.0)};
+        const double _Complex expected_a[1] = {zc(2.0, 1.0)};
+        const double _Complex *a_ptr_direct[1] = {a_direct};
+        const double _Complex *a_ptr_cblas[1] = {a_cblas};
+        double _Complex *b_ptr_direct[1] = {b_direct};
+        double _Complex *b_ptr_cblas[1] = {b_cblas};
+
+        ztrsm_batch('L', 'U', 'N', 'N', 1, 1, zc(1.0, -0.5), a_ptr_direct, 1, b_ptr_direct, 1, 1);
+        cblas_ztrsm_batch('L', 'U', 'N', 'N', 1, 1, zc(1.0, -0.5), a_ptr_cblas, 1, b_ptr_cblas, 1, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_direct, expected_a, 1, 0.0), "ztrsm direct A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_cblas, expected_a, 1, 0.0), "cblas_ztrsm_batch A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_direct, b_cblas, 1, 1.0e-12), "cblas_ztrsm_batch matches");
     }
     {
-        TEST_CASE("cblas_ztrsm_batch_strided smoke test");
-        cblas_ztrsm_batch_strided('N', 'N', 'N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "cblas_ztrsm_batch_strided smoke call");
+        TEST_CASE("cblas_ztrsm_batch_strided matches ztrsm_batch_strided");
+        double _Complex a_direct[2] = {zc(2.0, 1.0), zc(-1.5, 0.25)};
+        double _Complex a_cblas[2] = {zc(2.0, 1.0), zc(-1.5, 0.25)};
+        double _Complex b_direct[2] = {zc(3.0, -2.0), zc(1.5, 0.5)};
+        double _Complex b_cblas[2] = {zc(3.0, -2.0), zc(1.5, 0.5)};
+        const double _Complex expected_a[2] = {zc(2.0, 1.0), zc(-1.5, 0.25)};
+
+        ztrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, zc(1.0, -0.5), a_direct, 1, 1, b_direct, 1, 1, 2);
+        cblas_ztrsm_batch_strided('L', 'U', 'N', 'N', 1, 1, zc(1.0, -0.5), a_cblas, 1, 1, b_cblas, 1, 1, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_direct, expected_a, 2, 0.0),
+                    "ztrsm strided direct A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_cblas, expected_a, 2, 0.0),
+                    "cblas_ztrsm_batch_strided A unchanged");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_direct, b_cblas, 2, 1.0e-12),
+                    "cblas_ztrsm_batch_strided matches");
     }
 }
 
 int main(void) {
     srand(42);
     test_cblas_batch_ops();
+    test_cblas_batch_alias_regressions();
     print_test_summary("cblas batch");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

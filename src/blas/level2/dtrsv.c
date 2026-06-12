@@ -41,12 +41,13 @@ void dtrsv_ref(char uplo, char trans, char diag, int n, const double *a, int lda
     int transpose;
     int op_is_lower;
     int x_start;
-    double rhs[n];
-    double solution[n];
 
     if (n <= 0 || incx == 0) {
         return;
     }
+
+    double rhs[n];
+    double solution[n];
 
     is_unit = (diag == 'U' || diag == 'u');
     is_lower = (uplo == 'L' || uplo == 'l');

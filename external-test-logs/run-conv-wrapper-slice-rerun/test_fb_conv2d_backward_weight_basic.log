@@ -1,0 +1,10 @@
+
+fb_conv2d_backward_weight basic
+  fb_conv2d_backward_weight computes the 1x1 filter gradient
+  fb_conv2d_backward_weight rejects invalid arguments
+
+fb_conv2d_backward_weight basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,12 @@
+
+pdorgqr basic
+  pdorgqr: identity case matches direct routine
+  pdorgqr: workspace query matches direct routine
+  pdorgqr: quick return when m = 0 matches direct routine
+  pdorgqr: offset and descriptor changes do not alter results
+
+pdorgqr Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

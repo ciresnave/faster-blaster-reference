@@ -3,7 +3,7 @@
 
 #include "../../../include/blas_attributes.h"
 
-extern void dlartg_(double *f, double *g, double *cs, double *sn, double *r);
+extern void dlartg_(const double *f, const double *g, double *cs, double *sn, double *r);
 
 LAPACK_KERNEL FBR_EXPORT void dlargv_(const int *n, double *x, const int *incx, double *y, const int *incy, double *c,
                                       const int *incc, double *s, const int *incs) {

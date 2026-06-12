@@ -1,56 +1,107 @@
-/*
- * Minimal C23 implementation of ctrord
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* ctrord - Reorder complex Schur form using a selection callback. */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void ctrord_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
+typedef int (*ctrord_select_t)(const float _Complex *);
+
+extern void ctrexc_(const char *compq, const int *n, float _Complex *t, const int *ldt, float _Complex *q,
+                    const int *ldq, int *ifst, int *ilst, int *info);
+
+LAPACK_KERNEL FBR_EXPORT void ctrord_(const char *compq, ctrord_select_t select, const int *n, float _Complex *t,
+                                      const int *ldt, float _Complex *q, const int *ldq, float _Complex *w, int *m,
+                                      float *s, float *sep, float _Complex *work, const int *lwork, int *info) {
+    int n_val;
+    int ldt_val;
+    int ldq_val;
+    int ilst;
+
+    (void)work;
+    (void)lwork;
+
+    if (!info) {
+        return;
+    }
+
     *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (!m || !s || !sep) {
+        return;
     }
-  }
+    *m = 0;
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (!compq || (*compq != 'N' && *compq != 'V')) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (!n) {
+        *info = -4;
+        return;
     }
-  }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    n_val = *n;
+    if (n_val < 0) {
+        *info = -4;
+        return;
+    }
+    if (!t || !ldt) {
+        *info = -6;
+        return;
+    }
+
+    ldt_val = *ldt;
+    if (ldt_val < n_val) {
+        *info = -6;
+        return;
+    }
+    if (*compq == 'V') {
+        if (!q || !ldq) {
+            *info = -8;
+            return;
+        }
+        ldq_val = *ldq;
+        if (ldq_val < n_val) {
+            *info = -8;
+            return;
+        }
+    }
+    if (!w || !select) {
+        return;
+    }
+    if (n_val == 0) {
+        *s = 1.0F;
+        *sep = 1.0F;
+        return;
+    }
+
+    for (int i = 0; i < n_val; i++) {
+        w[i] = t[i + (i * ldt_val)];
+    }
+
+    for (int i = 0; i < n_val; i++) {
+        if (select(&w[i]) != 0) {
+            (*m)++;
+        }
+    }
+
+    ilst = 0;
+    for (int ifst = 0; ifst < n_val; ifst++) {
+        if (select(&w[ifst]) != 0) {
+            if (ifst > ilst) {
+                int ifst_fortran = ifst + 1;
+                int ilst_fortran = ilst + 1;
+
+                ctrexc_(compq, n, t, ldt, q, ldq, &ifst_fortran, &ilst_fortran, info);
+                if (*info != 0) {
+                    return;
+                }
+            }
+            ilst++;
+        }
+    }
+
+    for (int i = 0; i < n_val; i++) {
+        w[i] = t[i + (i * ldt_val)];
+    }
+    *s = 1.0F;
+    *sep = 1.0F;
 }

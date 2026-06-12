@@ -13,7 +13,8 @@
 
 extern void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax, double *snr, double *csr,
                     double *snl, double *csl);
-extern void zlartg_(double _Complex *f, double _Complex *g, double *cs, double _Complex *sn, double _Complex *r);
+extern void zlartg_(const double _Complex *f, const double _Complex *g, double *cs, double _Complex *sn,
+                    double _Complex *r);
 
 static double abs1z(double _Complex z) {
     return fabs(__real__ z) + fabs(__imag__ z);

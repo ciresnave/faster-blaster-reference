@@ -1,0 +1,10 @@
+
+fb_linear_regression_fit basic
+  fb_linear_regression_fit recovers a simple affine line
+  fb_linear_regression_fit rejects invalid arguments
+
+fb_linear_regression_fit basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

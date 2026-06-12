@@ -146,12 +146,60 @@ static void test_dger_row_major_update(void) {
     }
 }
 
+static void test_dger_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_dger: zero dimension quick return leaves matrix unchanged");
+    {
+        double a[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+        double expected[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+        double x[2] = {NAN, INFINITY};
+        double y[2] = {-INFINITY, NAN};
+
+        cblas_dger(CBLAS_COL_MAJOR, 0, 2, 1.25, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_double_array_ieee(a, expected, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_dger_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_dger: offset x/y and embedded submatrix match expected result");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        double alpha = -1.25;
+        double a_storage[10] = {50.0, 1.0, 41.0, 42.0, 43.0, -3.0, 4.0, 44.0, 45.0, 51.0};
+        double x_storage[5] = {-9.0, 2.0, 8.0, -1.5, 7.0};
+        double y_storage[5] = {-8.0, 0.5, 6.0, -2.0, 5.0};
+        double expected_storage[10];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_ger_expected_d(m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_dger(CBLAS_COL_MAJOR, m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1], lda);
+
+        assert_matrix_close_d(&a_storage[1], &expected_storage[1], m, n, lda, 1.0e-12, "offset window");
+        ASSERT_EQ_DBL(a_storage[0], 50.0, 1.0e-12, "a guard before");
+        ASSERT_EQ_DBL(a_storage[3], 42.0, 1.0e-12, "a pad 1");
+        ASSERT_EQ_DBL(a_storage[4], 43.0, 1.0e-12, "a pad 2");
+        ASSERT_EQ_DBL(a_storage[7], 44.0, 1.0e-12, "a pad 3");
+        ASSERT_EQ_DBL(a_storage[8], 45.0, 1.0e-12, "a pad 4");
+        ASSERT_EQ_DBL(a_storage[9], 51.0, 1.0e-12, "a guard after");
+        ASSERT_EQ_DBL(x_storage[0], -9.0, 1.0e-12, "x guard before");
+        ASSERT_EQ_DBL(x_storage[4], 7.0, 1.0e-12, "x guard after");
+        ASSERT_EQ_DBL(y_storage[0], -8.0, 1.0e-12, "y guard before");
+        ASSERT_EQ_DBL(y_storage[4], 5.0, 1.0e-12, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dger_basic_update();
     test_dger_negative_strides();
     test_dger_zero_alpha_noop();
     test_dger_row_major_update();
+    test_dger_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_dger_offset_windows_match_expected();
     print_test_summary("dger basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

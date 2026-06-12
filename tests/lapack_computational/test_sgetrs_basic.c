@@ -1,30 +1,14 @@
-/* Test for sgetrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *A, const int *lda, const int *ipiv, float *B, const int *ldb, int *info);
+#define GETRS_LABEL "sgetrs_"
+#define GETRS_TYPE float
+#define GETRS_MAKE(real_part, imag_part) ((float)(real_part))
+#define GETRS_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0e-5F, (label))
+#define GETRS_ADJOINT(value) (value)
+#define GETRS_ADJOINT_TRANS 'T'
+#define GETRF_CALL(m, n, a, lda, ipiv, info) sgetrf_((m), (n), (a), (lda), (ipiv), (info))
+#define GETRS_CALL(trans, n, nrhs, a, lda, ipiv, b, ldb, info)                                                         \
+    sgetrs_((trans), (n), (nrhs), (a), (lda), (ipiv), (b), (ldb), (info))
 
-static void test_sgetrs_basic(void) {
-    TEST_SUITE("sgetrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char trans = 'N';
-    int n = 0;
-    int nrhs = 0;
-    float A[1] = {0.0f};
-    int lda = 1;
-    int ipiv = 0;
-    float B[1] = {0.0f};
-    int ldb = 1;
-    int info = 0;
-        sgetrs_(&trans, &n, &nrhs, A, &lda, &ipiv, B, &ldb, &info);
-    ASSERT_TRUE(info == 0, "sgetrs_ smoke test (n=0)");
-    }
-}
-
-int main(void) {
-    srand(42);
-    test_sgetrs_basic();
-    print_test_summary("sgetrs_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#include "getrs_test_template.h"

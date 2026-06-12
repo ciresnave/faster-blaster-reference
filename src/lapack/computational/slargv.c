@@ -1,7 +1,7 @@
 /* Generate Givens */
 #include <blas_reference.h>
 
-extern void slartg_(float *f, float *g, float *cs, float *sn, float *r);
+extern void slartg_(const float *f, const float *g, float *cs, float *sn, float *r);
 
 LAPACK_KERNEL FBR_EXPORT void slargv_(const int *n, float *x, const int *incx, float *y, const int *incy, float *c,
                                       const int *incc, float *s, const int *incs) {

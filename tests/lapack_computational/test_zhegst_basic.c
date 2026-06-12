@@ -1,7 +1,5 @@
 #include "../test_common.h"
-
-extern void zhegst_(int *itype, char *uplo, int *n, double _Complex *a, int *lda, const double _Complex *b, int *ldb,
-                    int *info);
+#include <blas_reference.h>
 
 static double _Complex make_hcd(double real_part, double imag_part) {
     return real_part + (imag_part * _Complex_I);

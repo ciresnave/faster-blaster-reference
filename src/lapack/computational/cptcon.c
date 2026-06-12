@@ -1,34 +1,84 @@
 /* CPTCON: Condition of positive definite tridiagonal matrix from PTTRF factors */
 #include <blas_reference.h>
-#include <math.h>
 #include <float.h>
+#include <math.h>
+#include <stdlib.h>
+
+static float fb_cptcon_inverse_one_norm(int n, const float *d, const float _Complex *e, float _Complex *scratch) {
+    float max_column_sum = 0.0F;
+
+    for (int column = 0; column < n; ++column) {
+        float column_sum = 0.0F;
+
+        for (int row = 0; row < n; ++row) {
+            scratch[row] = 0.0F;
+        }
+        scratch[column] = 1.0F;
+
+        for (int row = 1; row < n; ++row) {
+            scratch[row] -= e[row - 1] * scratch[row - 1];
+        }
+        for (int row = 0; row < n; ++row) {
+            scratch[row] /= d[row];
+        }
+        for (int row = n - 2; row >= 0; --row) {
+            scratch[row] -= conjf(e[row]) * scratch[row + 1];
+        }
+
+        for (int row = 0; row < n; ++row) {
+            column_sum += cabsf(scratch[row]);
+        }
+        if (column_sum > max_column_sum) {
+            max_column_sum = column_sum;
+        }
+    }
+
+    return max_column_sum;
+}
 
 LAPACK_KERNEL FBR_EXPORT void cptcon_(const int *n, const float *d, const float _Complex *e,
         const float *anorm, float *rcond, float *work, int *info) {
-    /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    float ainv_norm;
+    float _Complex *scratch;
+
+    if (!n) {
         if (info) *info = 0;
         return;
     }
 
     int nn = *n;
+
+    if (!info || !rcond || !anorm) {
+        return;
+    }
+
     *info = 0;
     *rcond = (float)0;
     if (nn < 0) { *info = -1; return; }
     if (nn == 0) { *rcond = (float)1; return; }
     if (*anorm == (float)0) return;
+    if (!d || (nn > 1 && !e))
+        return;
 
-    /* Compute 1-norm of inv(A) using the factored form.
-     * Since A = L*D*L^H (pivoted Cholesky-like), we estimate via back-substitution.
-     * Simple approach: norm of D^-1 * (I + ...) - use work array for accumulation. */
-    (void)e; (void)work;
-    float dmin = (float)FLT_MAX;
     for (int i = 0; i < nn; i++) {
-        if (d[i] <= (float)0) return;
-        if (d[i] < dmin) dmin = d[i];
+        if (d[i] <= (float)0)
+            return;
     }
-    if (dmin > (float)0) {
-        *rcond = (dmin / *anorm > (float)1) ? (float)1 : dmin / *anorm;
+
+    scratch = (float _Complex *)malloc((size_t)nn * sizeof(*scratch));
+    if (!scratch) {
+        return;
     }
+
+    ainv_norm = fb_cptcon_inverse_one_norm(nn, d, e, scratch);
+    free(scratch);
+
+    if (ainv_norm > 0.0F) {
+        float estimate = 1.0F / ((*anorm) * ainv_norm);
+
+        *rcond = (estimate > 1.0F) ? 1.0F : estimate;
+    }
+
+    (void)work;
 }
 

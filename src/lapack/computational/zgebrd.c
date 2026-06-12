@@ -33,8 +33,19 @@ LAPACK_KERNEL FBR_EXPORT void zgebrd_(int *m, int *n, double _Complex *a, int *l
             }
             a[i + i*la] = (double _Complex)d[i];
         } else {
-            d[i] = creal(a[i + i*la]);
-            tauq[i] = 0.0;
+            d[i] = cabs(a[i + i * la]); /* use modulus, not real part, for complex pivot */
+            if (d[i] > 0.0) {
+                double mag = d[i];
+                double _Complex phase = conj(a[i + i * la]) / mag;
+                if (cabs(phase - 1.0) > 0.0) {
+                    tauq[i] = 1.0 - phase;
+                    a[i + i * la] = (double _Complex)mag;
+                } else {
+                    tauq[i] = 0.0;
+                }
+            } else {
+                tauq[i] = 0.0;
+            }
         }
 
         if (i < nn - 1) {

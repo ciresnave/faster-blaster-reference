@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_fb_dnn_batchnorm_forward_training_basic exit=0 durationSeconds=0.04 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_batchnorm_forward_training_basic.exe log=.\external-test-logs\run-normalization-slice\test_fb_dnn_batchnorm_forward_training_basic.log
+test_fb_dnn_batchnorm_forward_inference_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_batchnorm_forward_inference_basic.exe log=.\external-test-logs\run-normalization-slice\test_fb_dnn_batchnorm_forward_inference_basic.log
+test_fb_dnn_batchnorm_backward_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_batchnorm_backward_basic.exe log=.\external-test-logs\run-normalization-slice\test_fb_dnn_batchnorm_backward_basic.log
+test_fb_dnn_layernorm_backward_basic exit=0 durationSeconds=0.029 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_layernorm_backward_basic.exe log=.\external-test-logs\run-normalization-slice\test_fb_dnn_layernorm_backward_basic.log

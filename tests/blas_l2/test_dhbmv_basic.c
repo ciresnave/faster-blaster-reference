@@ -123,11 +123,53 @@ static void test_cblas_dhbmv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_dhbmv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_dhbmv: zero dimension quick return leaves y unchanged");
+    {
+        double a[2] = {NAN, INFINITY};
+        double x[2] = {NAN, INFINITY};
+        double y[3] = {NAN, -0.0, INFINITY};
+        double expected[3] = {NAN, -0.0, INFINITY};
+
+        cblas_dhbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 1, 1.5, a, 2, x, 1, -0.25, y, 1);
+        ASSERT_TRUE(compare_double_array_ieee(y, expected, 3, 0.0), "zero-dimension y unchanged");
+    }
+}
+
+static void test_dhbmv_offset_subset_windows(void) {
+    TEST_CASE("cblas_dhbmv: offset subset uses only embedded x and y windows");
+    {
+        int n = 3;
+        int k = 1;
+        int lda = 2;
+        int incx = 2;
+        int incy = 2;
+        double alpha = 1.5;
+        double beta = -0.25;
+        double a[6] = {0.0, 1.0, 0.5, 3.0, 4.0, 5.0};
+        double x_storage[7] = {90.0, 1.0, 80.0, -2.0, 70.0, 0.75, 60.0};
+        double y_storage[7] = {50.0, 1.0, 40.0, 0.5, 30.0, -1.5, 20.0};
+        double expected_storage[7];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_hbmv_expected_d('U', n, k, alpha, a, lda, &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_dhbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, n, k, alpha, a, lda, &x_storage[1], incx, beta, &y_storage[1], incy);
+        assert_vector_close_d(&y_storage[1], &expected_storage[1], n, incy, 1.0e-12, "offset-subset");
+        ASSERT_EQ_DBL(y_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard y[0]");
+        ASSERT_EQ_DBL(y_storage[2], expected_storage[2], 1.0e-12, "offset-subset guard y[2]");
+        ASSERT_EQ_DBL(y_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard y[4]");
+        ASSERT_EQ_DBL(y_storage[6], expected_storage[6], 1.0e-12, "offset-subset guard y[6]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dhbmv_upper_matches_expected();
     test_dhbmv_lower_negative_strides();
     test_cblas_dhbmv_row_major_flips_uplo();
+    test_dhbmv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_dhbmv_offset_subset_windows();
     print_test_summary("dhbmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

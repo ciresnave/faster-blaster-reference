@@ -1,0 +1,11 @@
+
+fb_dnn_dropout_forward basic
+  fb_dnn_dropout_forward produces a deterministic mask for a fixed seed
+  fb_dnn_dropout_forward keeps all values when the dropout rate is zero
+  fb_dnn_dropout_forward rejects invalid arguments
+
+fb_dnn_dropout_forward basic Results:
+  Total:  26
+  Passed: 26
+  Failed: 0
+  Success Rate: 100.0%

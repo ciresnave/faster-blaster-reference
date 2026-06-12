@@ -16,8 +16,8 @@
  * ldab: leading dimension of ab (>= k+1)
  * work: workspace of size n (used for 1/I norm)
  */
-LAPACK_AUX FBR_EXPORT float clanhb_(char *norm, char *uplo, int *n, int *k,
-                          float _Complex *ab, int *ldab, float *work) {
+LAPACK_AUX FBR_EXPORT float clanhb_(const char *norm, const char *uplo, const int *n, const int *k,
+                                    const float _Complex *ab, const int *ldab, float *work) {
     int nn = *n, kk = *k, ld = *ldab;
     float value = 0.0F;
     char norm_type = (char)toupper((unsigned char)norm[0]);

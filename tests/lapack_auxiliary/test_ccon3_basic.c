@@ -1,29 +1,121 @@
-/* Test for ccon3_ - smoke test */
+/* Tests for ccon3_ */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void ccon3_(int *n, float *a, int *lda, float *anorm, float *rcond, int *info);
+extern void ccon3_(int *n, float _Complex *a, int *lda, float *anorm, float *rcond, int *info);
+
+static float _Complex fb_test_ccon3_make(float real_part, float imag_part) {
+    return __builtin_complex(real_part, imag_part);
+}
 
 static void test_ccon3_basic(void) {
     TEST_SUITE("ccon3_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Quick return for n=0");
     {
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_anorm[4] = {0.0f};
-    static float _buf_rcond[4] = {0.0f};
-    int _p_info = 0;
-        ccon3_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_anorm,
-        _buf_rcond,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ccon3_ smoke test");
+        int n = 0;
+        int lda = 1;
+        float anorm = 0.0F;
+        float rcond = -1.0F;
+        int info = -1;
+
+        ccon3_(&n, NULL, &lda, &anorm, &rcond, &info);
+
+        ASSERT_EQ_INT(info, 0, "ccon3_ quick return info");
+        ASSERT_EQ_FLT(rcond, 1.0F, 1.0e-6F, "ccon3_ quick return rcond");
+    }
+
+    TEST_CASE("Zero supplied norm returns zero reciprocal condition");
+    {
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4] = {fb_test_ccon3_make(1.0F, 0.0F), fb_test_ccon3_make(0.0F, 0.0F),
+                               fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(2.0F, 0.0F)};
+        float anorm = 0.0F;
+        float rcond = -1.0F;
+        int info = -1;
+
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+
+        ASSERT_EQ_INT(info, 0, "ccon3_ zero-norm info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 1.0e-6F, "ccon3_ zero-norm rcond");
+    }
+
+    TEST_CASE("Complex diagonal matrix reciprocal condition is exact");
+    {
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4] = {fb_test_ccon3_make(3.0F, 4.0F), fb_test_ccon3_make(0.0F, 0.0F),
+                               fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(2.0F, 0.0F)};
+        float anorm = 7.0F;
+        float rcond = 0.0F;
+        int info = -1;
+
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+
+        ASSERT_EQ_INT(info, 0, "ccon3_ diagonal info");
+        ASSERT_EQ_FLT(rcond, 2.0F / 7.0F, 1.0e-6F, "ccon3_ diagonal rcond");
+    }
+
+    TEST_CASE("Singular complex matrix returns zero reciprocal condition");
+    {
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4] = {fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(0.0F, 0.0F),
+                               fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(1.0F, -1.0F)};
+        float anorm = 2.0F;
+        float rcond = -1.0F;
+        int info = -1;
+
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+
+        ASSERT_EQ_INT(info, 0, "ccon3_ singular info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 1.0e-6F, "ccon3_ singular rcond");
+    }
+
+    TEST_CASE("invalid size null matrix and short lda report the documented errors");
+    {
+        int n = -1;
+        int lda = 1;
+        float anorm = 1.0F;
+        float rcond = -1.0F;
+        int info = 7;
+        float _Complex a[4] = {fb_test_ccon3_make(1.0F, 0.0F), fb_test_ccon3_make(0.0F, 0.0F),
+                               fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(1.0F, 0.0F)};
+
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, -1, "ccon3_ negative n info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 0.0F, "ccon3_ negative n rcond reset");
+
+        n = 2;
+        lda = 2;
+        rcond = -1.0F;
+        info = 7;
+        ccon3_(&n, NULL, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, -2, "ccon3_ null matrix info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 0.0F, "ccon3_ null matrix rcond reset");
+
+        lda = 1;
+        rcond = -1.0F;
+        info = 7;
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, -3, "ccon3_ short lda info");
+        ASSERT_EQ_FLT(rcond, 0.0F, 0.0F, "ccon3_ short lda rcond reset");
+    }
+
+    TEST_CASE("underreported norm is clamped to a reciprocal condition of one");
+    {
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4] = {fb_test_ccon3_make(3.0F, 4.0F), fb_test_ccon3_make(0.0F, 0.0F),
+                               fb_test_ccon3_make(0.0F, 0.0F), fb_test_ccon3_make(2.0F, 0.0F)};
+        float anorm = 0.25F;
+        float rcond = 0.0F;
+        int info = -1;
+
+        ccon3_(&n, a, &lda, &anorm, &rcond, &info);
+
+        ASSERT_EQ_INT(info, 0, "ccon3_ clamped info");
+        ASSERT_EQ_FLT(rcond, 1.0F, 1.0e-6F, "ccon3_ clamped rcond");
     }
 }
 

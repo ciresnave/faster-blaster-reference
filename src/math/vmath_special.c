@@ -305,6 +305,11 @@ static double fb_y0_f(double x) {
     return sqrt(0.636619772367581343 / x) * (sin(xx) * p1 + z * cos(xx) * q1);
 }
 static double fb_y1_f(double x) {
+    if (x == 0.0)
+        return -INFINITY;
+    if (x < 0.0)
+        return NAN;
+
     if (x < 8.0) {
         double y2 = x * x;
         double p1 =

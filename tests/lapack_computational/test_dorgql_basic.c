@@ -1,9 +1,7 @@
 /* Tests for dorgql_ - double-precision generate Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dorgql_(const int *m, const int *n, const int *k, double *A, const int *lda, const double *tau,
-                    double *work, const int *lwork, int *info);
 
 static void test_dorgql_basic(void) {
     TEST_SUITE("dorgql_ basic");

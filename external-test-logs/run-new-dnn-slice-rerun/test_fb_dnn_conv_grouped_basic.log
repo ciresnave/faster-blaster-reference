@@ -1,0 +1,10 @@
+
+fb_dnn_conv_grouped basic
+  fb_dnn_conv_grouped with groups=1 matches plain conv
+  fb_dnn_conv_grouped rejects invalid group count
+
+fb_dnn_conv_grouped basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

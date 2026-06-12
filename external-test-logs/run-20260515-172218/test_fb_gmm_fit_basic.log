@@ -1,0 +1,10 @@
+
+fb_gmm_fit basic
+  fb_gmm_fit rejects invalid arguments
+  fb_gmm_fit learns a normalized two-cluster mixture
+
+fb_gmm_fit basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,244 @@
+.TH "TESTING/LIN/schkql.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/schkql.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBschkql\fP (dotype, nm, mval, nn, nval, nnb, nbval, nxval, nrhs, thresh, tsterr, nmax, a, af, aq, al, ac, b, x, xact, tau, work, rwork, nout)"
+.br
+.RI "\fBSCHKQL\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine schkql (logical, dimension( * ) dotype, integer nm, integer, dimension( * ) mval, integer nn, integer, dimension( * ) nval, integer nnb, integer, dimension( * ) nbval, integer, dimension( * ) nxval, integer nrhs, real thresh, logical tsterr, integer nmax, real, dimension( * ) a, real, dimension( * ) af, real, dimension( * ) aq, real, dimension( * ) al, real, dimension( * ) ac, real, dimension( * ) b, real, dimension( * ) x, real, dimension( * ) xact, real, dimension( * ) tau, real, dimension( * ) work, real, dimension( * ) rwork, integer nout)"
+
+.PP
+\fBSCHKQL\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SCHKQL tests SGEQLF, SORGQL and SORMQL\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIDOTYPE\fP 
+.PP
+.nf
+          DOTYPE is LOGICAL array, dimension (NTYPES)
+          The matrix types to be used for testing\&.  Matrices of type j
+          (for 1 <= j <= NTYPES) are used for testing if DOTYPE(j) =
+          \&.TRUE\&.; if DOTYPE(j) = \&.FALSE\&., then type j is not used\&.
+.fi
+.PP
+.br
+\fINM\fP 
+.PP
+.nf
+          NM is INTEGER
+          The number of values of M contained in the vector MVAL\&.
+.fi
+.PP
+.br
+\fIMVAL\fP 
+.PP
+.nf
+          MVAL is INTEGER array, dimension (NM)
+          The values of the matrix row dimension M\&.
+.fi
+.PP
+.br
+\fINN\fP 
+.PP
+.nf
+          NN is INTEGER
+          The number of values of N contained in the vector NVAL\&.
+.fi
+.PP
+.br
+\fINVAL\fP 
+.PP
+.nf
+          NVAL is INTEGER array, dimension (NN)
+          The values of the matrix column dimension N\&.
+.fi
+.PP
+.br
+\fINNB\fP 
+.PP
+.nf
+          NNB is INTEGER
+          The number of values of NB and NX contained in the
+          vectors NBVAL and NXVAL\&.  The blocking parameters are used
+          in pairs (NB,NX)\&.
+.fi
+.PP
+.br
+\fINBVAL\fP 
+.PP
+.nf
+          NBVAL is INTEGER array, dimension (NNB)
+          The values of the blocksize NB\&.
+.fi
+.PP
+.br
+\fINXVAL\fP 
+.PP
+.nf
+          NXVAL is INTEGER array, dimension (NNB)
+          The values of the crossover point NX\&.
+.fi
+.PP
+.br
+\fINRHS\fP 
+.PP
+.nf
+          NRHS is INTEGER
+          The number of right hand side vectors to be generated for
+          each linear system\&.
+.fi
+.PP
+.br
+\fITHRESH\fP 
+.PP
+.nf
+          THRESH is REAL
+          The threshold value for the test ratios\&.  A result is
+          included in the output file if RESULT >= THRESH\&.  To have
+          every test ratio printed, use THRESH = 0\&.
+.fi
+.PP
+.br
+\fITSTERR\fP 
+.PP
+.nf
+          TSTERR is LOGICAL
+          Flag that indicates whether error exits are to be tested\&.
+.fi
+.PP
+.br
+\fINMAX\fP 
+.PP
+.nf
+          NMAX is INTEGER
+          The maximum value permitted for M or N, used in dimensioning
+          the work arrays\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAF\fP 
+.PP
+.nf
+          AF is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAQ\fP 
+.PP
+.nf
+          AQ is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAL\fP 
+.PP
+.nf
+          AL is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAC\fP 
+.PP
+.nf
+          AC is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is REAL array, dimension (NMAX*NRHS)
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is REAL array, dimension (NMAX*NRHS)
+.fi
+.PP
+.br
+\fIXACT\fP 
+.PP
+.nf
+          XACT is REAL array, dimension (NMAX*NRHS)
+.fi
+.PP
+.br
+\fITAU\fP 
+.PP
+.nf
+          TAU is REAL array, dimension (NMAX)
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is REAL array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is REAL array, dimension (NMAX)
+.fi
+.PP
+.br
+\fINOUT\fP 
+.PP
+.nf
+          NOUT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB193\fP of file \fBschkql\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

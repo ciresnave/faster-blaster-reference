@@ -1,0 +1,87 @@
+.TH "TESTING/LIN/cgennd.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/cgennd.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "logical function \fBcgennd\fP (m, n, a, lda)"
+.br
+.RI "\fBCGENND\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "logical function cgennd (integer m, integer n, complex, dimension( lda, * ) a, integer lda)"
+
+.PP
+\fBCGENND\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+    CGENND tests that its argument has a real, non-negative diagonal\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows in A\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns in A\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA, N)
+          The matrix\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          Leading dimension of A\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB67\fP of file \fBcgennd\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

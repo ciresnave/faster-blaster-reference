@@ -1,57 +1,138 @@
-/* Test for ssytrf_ - Bunch-Kaufman factorization of real symmetric matrix (single) */
+/* Deterministic tests for ssytrf_. */
 #include "../test_common.h"
-#include <stdlib.h>
+#include <blas_reference.h>
 
-extern void ssytrf_(const char *uplo, const int *n, float *a, const int *lda, int *ipiv, float *work, const int *lwork,
-                    int *info);
+static void test_ssytrf_basic(void) {
+    TEST_SUITE("ssytrf_ basic");
 
-static void test_ssytrf_input_validation(void) {
-    TEST_SUITE("ssytrf_ input validation");
-    TEST_CASE("n < 0 gives info < 0");
+    TEST_CASE("Invalid uplo is rejected");
     {
-        const char uplo = 'U';
-        const int n = -1;
+        const char uplo = 'X';
+        const int n = 1;
         const int lda = 1;
-        const int lwork = 4;
+        const int lwork = 1;
         int info = 0;
-        float a[1] = {1.0f};
+        float a[1] = {4.0F};
         int ipiv[1] = {0};
-        float work[4];
-        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
-        ASSERT_TRUE(info < 0, "ssytrf_: n=-1 gives info < 0");
-    }
-}
+        float work[1] = {0.0F};
 
-static void test_ssytrf_factorization(void) {
-    TEST_SUITE("ssytrf_ Bunch-Kaufman factorization");
-    TEST_CASE("Factor symmetric [4,2;2,3] succeeds (info=0)");
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(-1, info, "ssytrf rejects invalid uplo");
+    }
+
+    TEST_CASE("Invalid dimensions are rejected");
     {
-        /* Column-major upper storage: A[0]=4, A[2]=2, A[3]=3 (A[1] unused) */
+        const char uplo = 'L';
+        int n = -1;
+        int lda = 1;
+        const int lwork = 1;
+        int info = 0;
+        float a[1] = {4.0F};
+        int ipiv[1] = {0};
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(-2, info, "ssytrf rejects negative n");
+
+        n = 2;
+        lda = 1;
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(-4, info, "ssytrf rejects too-small lda");
+    }
+
+    TEST_CASE("Workspace query and insufficient work handling");
+    {
         const char uplo = 'U';
         const int n = 2;
         const int lda = 2;
-        const int lwork_query = -1;
+        int lwork = -1;
         int info = 0;
-        float a[4] = {4.0f, 0.0f, 2.0f, 3.0f};
+        float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
         int ipiv[2] = {0, 0};
-        float work_q[1];
-        ssytrf_(&uplo, &n, a, &lda, ipiv, work_q, &lwork_query, &info);
-        ASSERT_EQ_INT(info, 0, "ssytrf_: workspace query returns info=0");
-        int lwork = (int)work_q[0];
-        if (lwork < 1)
-            lwork = 1;
-        float *work = (float *)malloc((size_t)lwork * sizeof(float));
-        float a2[4] = {4.0f, 0.0f, 2.0f, 3.0f};
-        ssytrf_(&uplo, &n, a2, &lda, ipiv, work, &lwork, &info);
-        free(work);
-        ASSERT_EQ_INT(info, 0, "ssytrf_: factorization of [4,2;2,3] succeeds");
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrf workspace query info");
+        ASSERT_EQ_FLT(work[0], 2.0F, 1.0E-6F, "ssytrf workspace query size");
+
+        lwork = 0;
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(-7, info, "ssytrf rejects insufficient work");
+    }
+
+    TEST_CASE("n=0 quick return succeeds");
+    {
+        const char uplo = 'L';
+        const int n = 0;
+        const int lda = 1;
+        const int lwork = 1;
+        int info = -1;
+        float a[1] = {0.0F};
+        int ipiv[1] = {0};
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrf quick return info");
+    }
+
+    TEST_CASE("Singular diagonal reports pivot failure");
+    {
+        const char uplo = 'L';
+        const int n = 1;
+        const int lda = 1;
+        const int lwork = 1;
+        int info = -1;
+        float a[1] = {0.0F};
+        int ipiv[1] = {0};
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(1, info, "ssytrf singular diagonal info");
+    }
+
+    TEST_CASE("2x2 lower symmetric matrix factors into LDLT form");
+    {
+        const char uplo = 'L';
+        const int n = 2;
+        const int lda = 2;
+        const int lwork = 1;
+        int info = -1;
+        float a[4] = {4.0F, 2.0F, 0.0F, 5.0F};
+        int ipiv[2] = {0, 0};
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrf lower factor info");
+        ASSERT_EQ_INT(1, ipiv[0], "ssytrf lower pivot 0");
+        ASSERT_EQ_INT(2, ipiv[1], "ssytrf lower pivot 1");
+        ASSERT_EQ_FLT(a[1], 0.5F, 1.0E-6F, "ssytrf lower multiplier");
+        ASSERT_EQ_FLT(a[3], 4.0F, 1.0E-6F, "ssytrf lower trailing diagonal");
+    }
+
+    TEST_CASE("2x2 upper symmetric matrix factors into UDTU form");
+    {
+        const char uplo = 'U';
+        const int n = 2;
+        const int lda = 2;
+        const int lwork = 1;
+        int info = -1;
+        float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
+        int ipiv[2] = {0, 0};
+        float work[1] = {0.0F};
+
+        ssytrf_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+        ASSERT_EQ_INT(0, info, "ssytrf upper factor info");
+        ASSERT_EQ_INT(1, ipiv[0], "ssytrf upper pivot 0");
+        ASSERT_EQ_INT(2, ipiv[1], "ssytrf upper pivot 1");
+        ASSERT_EQ_FLT(a[0], 3.2F, 1.0E-6F, "ssytrf upper leading diagonal");
+        ASSERT_EQ_FLT(a[2], 0.4F, 1.0E-6F, "ssytrf upper multiplier");
+        ASSERT_EQ_FLT(a[3], 5.0F, 1.0E-6F, "ssytrf upper pivot diagonal");
     }
 }
 
 int main(void) {
     srand(42);
-    test_ssytrf_input_validation();
-    test_ssytrf_factorization();
+    test_ssytrf_basic();
     print_test_summary("ssytrf_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

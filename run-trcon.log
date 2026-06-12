@@ -1,0 +1,64 @@
+
+pstrcon basic
+  pstrcon: n=0 quick-return sets unit rcond
+  pstrcon: invalid norm is rejected
+  pstrcon: invalid uplo is rejected
+  pstrcon: invalid diag is rejected
+  pstrcon: negative order is rejected
+  pstrcon: descriptor offsets do not affect exact rcond
+  pstrcon: singular matrix returns zero rcond
+
+pstrcon Results:
+  Total:  27
+  Passed: 27
+  Failed: 0
+  Success Rate: 100.0%
+EXIT test_pstrcon_basic=0
+
+pdtrcon basic
+  pdtrcon: n=0 quick-return sets unit rcond
+  pdtrcon: invalid norm is rejected
+  pdtrcon: invalid uplo is rejected
+  pdtrcon: invalid diag is rejected
+  pdtrcon: negative order is rejected
+  pdtrcon: descriptor offsets do not affect exact rcond
+  pdtrcon: singular matrix returns zero rcond
+
+pdtrcon Results:
+  Total:  27
+  Passed: 27
+  Failed: 0
+  Success Rate: 100.0%
+EXIT test_pdtrcon_basic=0
+
+pctrcon basic
+  pctrcon: n=0 quick-return sets unit rcond
+  pctrcon: invalid norm is rejected
+  pctrcon: invalid uplo is rejected
+  pctrcon: invalid diag is rejected
+  pctrcon: negative order is rejected
+  pctrcon: descriptor offsets do not affect exact rcond
+  pctrcon: singular matrix returns zero rcond
+
+pctrcon Results:
+  Total:  40
+  Passed: 40
+  Failed: 0
+  Success Rate: 100.0%
+EXIT test_pctrcon_basic=0
+
+pztrcon basic
+  pztrcon: n=0 quick-return sets unit rcond
+  pztrcon: invalid norm is rejected
+  pztrcon: invalid uplo is rejected
+  pztrcon: invalid diag is rejected
+  pztrcon: negative order is rejected
+  pztrcon: descriptor offsets do not affect exact rcond
+  pztrcon: singular matrix returns zero rcond
+
+pztrcon Results:
+  Total:  40
+  Passed: 40
+  Failed: 0
+  Success Rate: 100.0%
+EXIT test_pztrcon_basic=0

@@ -3,9 +3,6 @@
 #include <blas_reference.h>
 #include <string.h>
 
-extern void slarf_(char *, int *, int *, float *, int *, float *, float *,
-                   int *, float *);
-
 LAPACK_KERNEL FBR_EXPORT void sgeqf2_(int *m, int *n, float *a, int *lda, float *tau, float *work,
              int *info) {
   *info = 0;

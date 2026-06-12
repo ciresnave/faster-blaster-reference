@@ -1,0 +1,50 @@
+{
+  "buildExitCode": 0,
+  "passed": 6,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:10:17",
+  "results": [
+    {
+      "target": "test_fb_normalize_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_normalize_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_normalize_basic.log"
+    },
+    {
+      "target": "test_fb_pca_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_pca_fit_basic.log"
+    },
+    {
+      "target": "test_fb_pca_transform_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_transform_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_pca_transform_basic.log"
+    },
+    {
+      "target": "test_fb_pca_fit_transform_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_fit_transform_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_pca_fit_transform_basic.log"
+    },
+    {
+      "target": "test_fb_pca_inverse_transform_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_inverse_transform_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.06,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_pca_inverse_transform_basic.log"
+    },
+    {
+      "target": "test_fb_pca_explained_variance_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_explained_variance_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-pca-direct-slice-rerun2\\test_fb_pca_explained_variance_basic.log"
+    }
+  ]
+}

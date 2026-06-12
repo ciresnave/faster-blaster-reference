@@ -1,4 +1,4 @@
-/* Test for snrm2_batch_ - smoke test */
+/* Test for snrm2_batch_ */
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,21 +7,44 @@ extern void snrm2_batch_(int *n, float *x, int *incx, int *batch_size, float *no
 
 static void test_snrm2_batch_basic(void) {
     TEST_SUITE("snrm2_batch_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes two contiguous batch norms");
     {
-    int _p_n = 0;
-    static float _buf_x[4] = {0.0f};
-    int _p_incx = 0;
-    int _p_batch_size = 0;
-    static float _buf_norms[4] = {0.0f};
-        snrm2_batch_(
-        &_p_n,
-        _buf_x,
-        &_p_incx,
-        &_p_batch_size,
-        _buf_norms
-    );
-        ASSERT_TRUE(1, "snrm2_batch_ smoke test");
+        int n = 2;
+        int incx = 1;
+        int batch_size = 2;
+        float x[4] = {3.0f, 4.0f, 5.0f, 12.0f};
+        float norms[2] = {0.0f, 0.0f};
+
+        snrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_FLT(norms[0], 5.0f, 1e-6f, "batch0 norm");
+        ASSERT_EQ_FLT(norms[1], 13.0f, 1e-6f, "batch1 norm");
+    }
+
+    TEST_CASE("supports non-unit increments per batch vector");
+    {
+        int n = 2;
+        int incx = 2;
+        int batch_size = 2;
+        float x[8] = {3.0f, 99.0f, 4.0f, 98.0f, 5.0f, 97.0f, 12.0f, 96.0f};
+        float norms[2] = {0.0f, 0.0f};
+
+        snrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_FLT(norms[0], 5.0f, 1e-6f, "strided batch0 norm");
+        ASSERT_EQ_FLT(norms[1], 13.0f, 1e-6f, "strided batch1 norm");
+    }
+
+    TEST_CASE("zero batch leaves outputs unchanged");
+    {
+        int n = 2;
+        int incx = 1;
+        int batch_size = 0;
+        float x[2] = {3.0f, 4.0f};
+        float norms[2] = {11.0f, -7.0f};
+
+        snrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_FLT(norms[0], 11.0f, 1e-6f, "zero batch norm[0]");
+        ASSERT_EQ_FLT(norms[1], -7.0f, 1e-6f, "zero batch norm[1]");
     }
 }
 

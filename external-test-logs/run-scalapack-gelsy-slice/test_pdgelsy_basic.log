@@ -1,0 +1,17 @@
+
+pdgelsy basic
+  pdgelsy: negative m is rejected
+  pdgelsy: negative n is rejected
+  pdgelsy: short lwork is rejected
+** On entry to DGELSY, parameter number  1 had an illegal value
+  pdgelsy: workspace query matches direct call
+  pdgelsy: zero-size quick return matches direct call
+** On entry to DGELSY, parameter number  2 had an illegal value
+** On entry to DGELSY, parameter number 12 had an illegal value
+  pdgelsy: exact 2x2 solve matches direct call
+
+pdgelsy Results:
+  Total:  30
+  Passed: 30
+  Failed: 0
+  Success Rate: 100.0%

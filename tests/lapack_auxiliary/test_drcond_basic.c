@@ -1,29 +1,49 @@
 /* Test for drcond_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void drcond_(int *n, double *a, int *lda, double *anorm, double *rcond, int *info);
 
 static void test_drcond_basic(void) {
     TEST_SUITE("drcond_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the current diagonal reciprocal condition estimate");
     {
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_anorm[4] = {0.0};
-    static double _buf_rcond[4] = {0.0};
-    int _p_info = 0;
-        drcond_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_anorm,
-        _buf_rcond,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "drcond_ smoke test");
+        int n = 2;
+        double a[4] = {2.0, 0.0, 0.0, 4.0};
+        int lda = 2;
+        double anorm = 6.0;
+        double rcond = 0.0;
+        int info = -1;
+
+        drcond_(&n, a, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_DBL(rcond, 2.0 / 9.0, 1.0e-12, "rcond");
+    }
+
+    TEST_CASE("rejects invalid size and null input and returns zero for non-positive norm");
+    {
+        int n = -1;
+        double a[1] = {2.0};
+        int lda = 1;
+        double anorm = 2.0;
+        double rcond = 7.0;
+        int info = 0;
+
+        drcond_(&n, a, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, -1, "negative n info");
+
+        n = 1;
+        info = 0;
+        drcond_(&n, NULL, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, -1, "null matrix info");
+
+        anorm = 0.0;
+        rcond = -1.0;
+        info = -1;
+        drcond_(&n, a, &lda, &anorm, &rcond, &info);
+        ASSERT_EQ_INT(info, 0, "zero anorm info");
+        ASSERT_EQ_DBL(rcond, 0.0, 0.0, "zero anorm rcond");
     }
 }
 

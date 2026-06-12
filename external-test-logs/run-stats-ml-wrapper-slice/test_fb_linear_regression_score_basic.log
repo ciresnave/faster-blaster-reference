@@ -1,0 +1,10 @@
+
+fb_linear_regression_score basic
+  fb_linear_regression_score returns unit R squared for a perfect fit
+  fb_linear_regression_score rejects invalid arguments
+
+fb_linear_regression_score basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

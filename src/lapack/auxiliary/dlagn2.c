@@ -4,6 +4,13 @@
 LAPACK_AUX FBR_EXPORT void dlagn2_(double *a, int *lda, double *b, int *ldb,
                            double *alphar, double *alphai, double *beta,
                            int *info) {
+    if (!a || !b || !lda || !ldb || !alphar || !alphai || !beta || !info) {
+        if (info) {
+            *info = -1;
+        }
+        return;
+    }
+
   int lda_val = *lda, ldb_val = *ldb;
   *info = 0;
 

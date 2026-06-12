@@ -7,15 +7,16 @@ extern void dlahr2_(int *n, int *info);
 
 static void test_dlahr2_basic(void) {
     TEST_SUITE("dlahr2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("current implementation is a no-op for caller-owned state");
     {
-    int _p_n = 0;
-    int _p_info = 0;
-        dlahr2_(
-        &_p_n,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dlahr2_ smoke test");
+        int n = -7;
+        int info = 42;
+
+        dlahr2_(&n, &info);
+
+        ASSERT_EQ_INT(-7, n, "dlahr2_ leaves n unchanged");
+        ASSERT_EQ_INT(42, info, "dlahr2_ leaves info unchanged");
     }
 }
 

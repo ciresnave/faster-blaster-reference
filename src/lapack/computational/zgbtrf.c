@@ -3,8 +3,8 @@
 #include <stddef.h>
 #include "../../../include/complex_math_builtins.h"
 
-LAPACK_KERNEL FBR_EXPORT void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab,
-                           int *ldab, int *ipiv, int *info) {
+LAPACK_KERNEL FBR_EXPORT void zgbtrf_(const int *m, const int *n, const int *kl, const int *ku, double _Complex *ab,
+                                      const int *ldab, int *ipiv, int *info) {
     int kl_val = *kl, ku_val = *ku;
     int m_val = *m, n_val = *n, ldab_val = *ldab;
     int minmn, i, j, k, kv;
@@ -90,4 +90,3 @@ LAPACK_KERNEL FBR_EXPORT void zgbtrf_(int *m, int *n, int *kl, int *ku, double _
         }
     }
 }
-

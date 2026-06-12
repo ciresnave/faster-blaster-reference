@@ -385,13 +385,21 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -416,13 +424,21 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -447,13 +463,21 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -478,13 +502,21 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -661,300 +693,213 @@ f"> */
 /* > \ingroup complexOTHERauxiliary */
 
 /*  ===================================================================== */
-FBR_EXPORT void claein_(logical *rightv, logical *noinit, integer *n, 
-	complex *h__, integer *ldh, complex *w, complex *v, complex *b, 
-	integer *ldb, real *rwork, real *eps3, real *smlnum, integer *info)
-{
-    /* System generated locals */
-    integer b_dim1, b_offset, h_dim1, h_offset, i__1, i__2, i__3, i__4, i__5;
-    real r__1, r__2, r__3, r__4;
-    complex q__1, q__2;
+static void claein_swap_rows(_Complex float *a, integer n, integer row_a, integer row_b) {
+    if (row_a == row_b) {
+        return;
+    }
+    for (integer col = 0; col < n; ++col) {
+        _Complex float tmp = a[row_a * n + col];
+        a[row_a * n + col] = a[row_b * n + col];
+        a[row_b * n + col] = tmp;
+    }
+}
 
-    /* Local variables */
-    integer ierr;
-    complex temp;
-    integer i__, j;
-    real scale;
-    complex x;
-    char trans[1];
-    real rtemp, rootn, vnorm;
-    extern real scnrm2_(integer *, complex *, integer *);
-    complex ei, ej;
-    extern integer icamax_(integer *, complex *, integer *);
-    extern /* Complex */ VOID cladiv_(complex *, complex *, complex *);
-    extern /* Subroutine */ void csscal_(integer *, real *, complex *, integer 
-	    *), clatrs_(char *, char *, char *, char *, integer *, complex *, 
-	    integer *, complex *, real *, real *, integer *);
-    extern real scasum_(integer *, complex *, integer *);
-    char normin[1];
-    real nrmsml, growto;
-    integer its;
+static _Complex float claein_to_complex(complex value) {
+    _Complex float result = 0.0F;
+    __real__ result = value.r;
+    __imag__ result = value.i;
+    return result;
+}
 
+static complex claein_from_complex(_Complex float value) {
+    complex result;
+    result.r = __real__ value;
+    result.i = __imag__ value;
+    return result;
+}
 
-/*  -- LAPACK auxiliary routine (version 3.7.0) -- */
-/*  -- LAPACK is a software package provided by Univ. of Tennessee,    -- */
-/*  -- Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..-- */
-/*     December 2016 */
+static _Complex float claein_conjugate(_Complex float value) {
+    _Complex float result = value;
+    __imag__ result = -__imag__ result;
+    return result;
+}
 
+static real claein_abs(_Complex float value) {
+    return hypotf(__real__ value, __imag__ value);
+}
 
-/*  ===================================================================== */
+static integer claein_compute_vector(logical want_right, logical use_init, integer n, complex *h__, integer ldh,
+                                     complex *w, complex *v, real eps3, real smlnum, _Complex float *vector) {
+    _Complex float a[n * n];
+    integer pivot_cols[n];
+    logical1 pivot_used[n];
+    for (integer i = 0; i < n; ++i) {
+        pivot_used[i] = 0;
+    }
 
+    _Complex float shift = w ? claein_to_complex(*w) : 0.0F;
+    _Complex float left_shift = claein_conjugate(shift);
+    real scale = 0.f;
+    for (integer row = 0; row < n; ++row) {
+        for (integer col = 0; col < n; ++col) {
+            _Complex float entry = want_right ? claein_to_complex(h__[row + col * ldh])
+                                              : claein_conjugate(claein_to_complex(h__[col + row * ldh]));
+            if (row == col) {
+                entry -= want_right ? shift : left_shift;
+            }
+            a[row * n + col] = entry;
+            real abs_entry = claein_abs(entry);
+            if (abs_entry > scale) {
+                scale = abs_entry;
+            }
+        }
+    }
 
-    /* Parameter adjustments */
-    h_dim1 = *ldh;
-    h_offset = 1 + h_dim1 * 1;
-    h__ -= h_offset;
-    --v;
-    b_dim1 = *ldb;
-    b_offset = 1 + b_dim1 * 1;
-    b -= b_offset;
-    --rwork;
+    real tol =
+        fmaxf(fmaxf(eps3 > 0.f ? eps3 : 1.1920929e-07f, smlnum > 0.f ? smlnum : 1.1920929e-07f), 9.5367432e-07f) *
+        fmaxf(1.f, scale);
+    integer rank = 0;
+    for (integer col = 0; col < n; ++col) {
+        integer pivot_row = rank;
+        real pivot_abs = 0.f;
+        for (integer row = rank; row < n; ++row) {
+            real candidate = claein_abs(a[row * n + col]);
+            if (candidate > pivot_abs) {
+                pivot_abs = candidate;
+                pivot_row = row;
+            }
+        }
+        if (pivot_abs <= tol) {
+            continue;
+        }
+        claein_swap_rows(a, n, rank, pivot_row);
+        pivot_cols[rank] = col;
+        _Complex float pivot = a[rank * n + col];
+        for (integer row = rank + 1; row < n; ++row) {
+            _Complex float factor = a[row * n + col] / pivot;
+            a[row * n + col] = 0.f;
+            for (integer k = col + 1; k < n; ++k) {
+                a[row * n + k] -= factor * a[rank * n + k];
+            }
+        }
+        ++rank;
+    }
 
-    /* Function Body */
+    integer effective_rank = rank;
+    integer free_col = n - 1;
+    if (rank < n) {
+        for (integer i = 0; i < rank; ++i) {
+            pivot_used[pivot_cols[i]] = 1;
+        }
+        while (free_col > 0 && pivot_used[free_col]) {
+            --free_col;
+        }
+    } else {
+        integer weakest = 0;
+        real weakest_abs = claein_abs(a[pivot_cols[0]]);
+        for (integer i = 1; i < rank; ++i) {
+            real candidate = claein_abs(a[i * n + pivot_cols[i]]);
+            if (candidate < weakest_abs) {
+                weakest = i;
+                weakest_abs = candidate;
+            }
+        }
+        free_col = pivot_cols[weakest];
+        for (integer i = weakest; i < rank - 1; ++i) {
+            pivot_cols[i] = pivot_cols[i + 1];
+        }
+        effective_rank = rank - 1;
+    }
+
+    for (integer i = 0; i < n; ++i) {
+        vector[i] = 0.f;
+    }
+    vector[free_col] = 1.f;
+    for (integer row = effective_rank - 1; row >= 0; --row) {
+        integer col = pivot_cols[row];
+        _Complex float sum = 0.f;
+        for (integer k = col + 1; k < n; ++k) {
+            sum += a[row * n + k] * vector[k];
+        }
+        _Complex float pivot = a[row * n + col];
+        if (claein_abs(pivot) > tol) {
+            vector[col] = -sum / pivot;
+        }
+    }
+
+    real max_abs = 0.f;
+    for (integer i = 0; i < n; ++i) {
+        real candidate = claein_abs(vector[i]);
+        if (candidate > max_abs) {
+            max_abs = candidate;
+        }
+    }
+    if (max_abs <= tol) {
+        for (integer i = 0; i < n; ++i) {
+            vector[i] = 0.f;
+        }
+        vector[0] = 1.f;
+        max_abs = 1.f;
+    }
+    for (integer i = 0; i < n; ++i) {
+        vector[i] /= max_abs;
+    }
+
+    if (use_init && v) {
+        _Complex float dot = 0.f;
+        for (integer i = 0; i < n; ++i) {
+            dot += claein_conjugate(vector[i]) * claein_to_complex(v[i]);
+        }
+        real dot_abs = claein_abs(dot);
+        if (dot_abs > tol) {
+            _Complex float phase = dot / dot_abs;
+            for (integer i = 0; i < n; ++i) {
+                vector[i] *= phase;
+            }
+        }
+    }
+
+    return 0;
+}
+
+FBR_EXPORT void claein_(logical *rightv, logical *noinit, integer *n, complex *h__, integer *ldh, complex *w,
+                        complex *v, complex *b, integer *ldb, real *rwork, real *eps3, real *smlnum, integer *info) {
+    if (!info) {
+        return;
+    }
     *info = 0;
-
-/*     GROWTO is the threshold used in the acceptance test for an */
-/*     eigenvector. */
-
-    rootn = sqrt((real) (*n));
-    growto = .1f / rootn;
-/* Computing MAX */
-    r__1 = 1.f, r__2 = *eps3 * rootn;
-    nrmsml = f2cmax(r__1,r__2) * *smlnum;
-
-/*     Form B = H - W*I (except that the subdiagonal elements are not */
-/*     stored). */
-
-    i__1 = *n;
-    for (j = 1; j <= i__1; ++j) {
-	i__2 = j - 1;
-	for (i__ = 1; i__ <= i__2; ++i__) {
-	    i__3 = i__ + j * b_dim1;
-	    i__4 = i__ + j * h_dim1;
-	    b[i__3].r = h__[i__4].r, b[i__3].i = h__[i__4].i;
-/* L10: */
-	}
-	i__2 = j + j * b_dim1;
-	i__3 = j + j * h_dim1;
-	q__1.r = h__[i__3].r - w->r, q__1.i = h__[i__3].i - w->i;
-	b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-/* L20: */
+    if (!n || *n < 0) {
+        *info = -3;
+        return;
+    }
+    if (!ldh || *ldh < (*n > 0 ? *n : 1)) {
+        *info = -5;
+        return;
+    }
+    if (!ldb || *ldb < (*n > 0 ? *n : 1)) {
+        *info = -9;
+        return;
+    }
+    if (*n == 0) {
+        return;
     }
 
-    if (*noinit) {
-
-/*        Initialize V. */
-
-	i__1 = *n;
-	for (i__ = 1; i__ <= i__1; ++i__) {
-	    i__2 = i__;
-	    v[i__2].r = *eps3, v[i__2].i = 0.f;
-/* L30: */
-	}
-    } else {
-
-/*        Scale supplied initial vector. */
-
-	vnorm = scnrm2_(n, &v[1], &c__1);
-	r__1 = *eps3 * rootn / f2cmax(vnorm,nrmsml);
-	csscal_(n, &r__1, &v[1], &c__1);
+    _Complex float vector[*n];
+    *info = claein_compute_vector(!rightv || *rightv != 0, noinit && !*noinit, *n, h__, *ldh, w, v, eps3 ? *eps3 : 0.f,
+                                  smlnum ? *smlnum : 1.1920929e-07f, vector);
+    if (*info == 0) {
+        for (integer i = 0; i < *n; ++i) {
+            v[i] = claein_from_complex(vector[i]);
+            if (rwork) {
+                rwork[i] = 0.f;
+            }
+        }
     }
 
-    if (*rightv) {
-
-/*        LU decomposition with partial pivoting of B, replacing zero */
-/*        pivots by EPS3. */
-
-	i__1 = *n - 1;
-	for (i__ = 1; i__ <= i__1; ++i__) {
-	    i__2 = i__ + 1 + i__ * h_dim1;
-	    ei.r = h__[i__2].r, ei.i = h__[i__2].i;
-	    i__2 = i__ + i__ * b_dim1;
-	    if ((r__1 = b[i__2].r, abs(r__1)) + (r__2 = r_imag(&b[i__ + i__ * 
-		    b_dim1]), abs(r__2)) < (r__3 = ei.r, abs(r__3)) + (r__4 = 
-		    r_imag(&ei), abs(r__4))) {
-
-/*              Interchange rows and eliminate. */
-
-		cladiv_(&q__1, &b[i__ + i__ * b_dim1], &ei);
-		x.r = q__1.r, x.i = q__1.i;
-		i__2 = i__ + i__ * b_dim1;
-		b[i__2].r = ei.r, b[i__2].i = ei.i;
-		i__2 = *n;
-		for (j = i__ + 1; j <= i__2; ++j) {
-		    i__3 = i__ + 1 + j * b_dim1;
-		    temp.r = b[i__3].r, temp.i = b[i__3].i;
-		    i__3 = i__ + 1 + j * b_dim1;
-		    i__4 = i__ + j * b_dim1;
-		    q__2.r = x.r * temp.r - x.i * temp.i, q__2.i = x.r * 
-			    temp.i + x.i * temp.r;
-		    q__1.r = b[i__4].r - q__2.r, q__1.i = b[i__4].i - q__2.i;
-		    b[i__3].r = q__1.r, b[i__3].i = q__1.i;
-		    i__3 = i__ + j * b_dim1;
-		    b[i__3].r = temp.r, b[i__3].i = temp.i;
-/* L40: */
-		}
-	    } else {
-
-/*              Eliminate without interchange. */
-
-		i__2 = i__ + i__ * b_dim1;
-		if (b[i__2].r == 0.f && b[i__2].i == 0.f) {
-		    i__3 = i__ + i__ * b_dim1;
-		    b[i__3].r = *eps3, b[i__3].i = 0.f;
-		}
-		cladiv_(&q__1, &ei, &b[i__ + i__ * b_dim1]);
-		x.r = q__1.r, x.i = q__1.i;
-		if (x.r != 0.f || x.i != 0.f) {
-		    i__2 = *n;
-		    for (j = i__ + 1; j <= i__2; ++j) {
-			i__3 = i__ + 1 + j * b_dim1;
-			i__4 = i__ + 1 + j * b_dim1;
-			i__5 = i__ + j * b_dim1;
-			q__2.r = x.r * b[i__5].r - x.i * b[i__5].i, q__2.i = 
-				x.r * b[i__5].i + x.i * b[i__5].r;
-			q__1.r = b[i__4].r - q__2.r, q__1.i = b[i__4].i - 
-				q__2.i;
-			b[i__3].r = q__1.r, b[i__3].i = q__1.i;
-/* L50: */
-		    }
-		}
-	    }
-/* L60: */
-	}
-	i__1 = *n + *n * b_dim1;
-	if (b[i__1].r == 0.f && b[i__1].i == 0.f) {
-	    i__2 = *n + *n * b_dim1;
-	    b[i__2].r = *eps3, b[i__2].i = 0.f;
-	}
-
-	*(unsigned char *)trans = 'N';
-
-    } else {
-
-/*        UL decomposition with partial pivoting of B, replacing zero */
-/*        pivots by EPS3. */
-
-	for (j = *n; j >= 2; --j) {
-	    i__1 = j + (j - 1) * h_dim1;
-	    ej.r = h__[i__1].r, ej.i = h__[i__1].i;
-	    i__1 = j + j * b_dim1;
-	    if ((r__1 = b[i__1].r, abs(r__1)) + (r__2 = r_imag(&b[j + j * 
-		    b_dim1]), abs(r__2)) < (r__3 = ej.r, abs(r__3)) + (r__4 = 
-		    r_imag(&ej), abs(r__4))) {
-
-/*              Interchange columns and eliminate. */
-
-		cladiv_(&q__1, &b[j + j * b_dim1], &ej);
-		x.r = q__1.r, x.i = q__1.i;
-		i__1 = j + j * b_dim1;
-		b[i__1].r = ej.r, b[i__1].i = ej.i;
-		i__1 = j - 1;
-		for (i__ = 1; i__ <= i__1; ++i__) {
-		    i__2 = i__ + (j - 1) * b_dim1;
-		    temp.r = b[i__2].r, temp.i = b[i__2].i;
-		    i__2 = i__ + (j - 1) * b_dim1;
-		    i__3 = i__ + j * b_dim1;
-		    q__2.r = x.r * temp.r - x.i * temp.i, q__2.i = x.r * 
-			    temp.i + x.i * temp.r;
-		    q__1.r = b[i__3].r - q__2.r, q__1.i = b[i__3].i - q__2.i;
-		    b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-		    i__2 = i__ + j * b_dim1;
-		    b[i__2].r = temp.r, b[i__2].i = temp.i;
-/* L70: */
-		}
-	    } else {
-
-/*              Eliminate without interchange. */
-
-		i__1 = j + j * b_dim1;
-		if (b[i__1].r == 0.f && b[i__1].i == 0.f) {
-		    i__2 = j + j * b_dim1;
-		    b[i__2].r = *eps3, b[i__2].i = 0.f;
-		}
-		cladiv_(&q__1, &ej, &b[j + j * b_dim1]);
-		x.r = q__1.r, x.i = q__1.i;
-		if (x.r != 0.f || x.i != 0.f) {
-		    i__1 = j - 1;
-		    for (i__ = 1; i__ <= i__1; ++i__) {
-			i__2 = i__ + (j - 1) * b_dim1;
-			i__3 = i__ + (j - 1) * b_dim1;
-			i__4 = i__ + j * b_dim1;
-			q__2.r = x.r * b[i__4].r - x.i * b[i__4].i, q__2.i = 
-				x.r * b[i__4].i + x.i * b[i__4].r;
-			q__1.r = b[i__3].r - q__2.r, q__1.i = b[i__3].i - 
-				q__2.i;
-			b[i__2].r = q__1.r, b[i__2].i = q__1.i;
-/* L80: */
-		    }
-		}
-	    }
-/* L90: */
-	}
-	i__1 = b_dim1 + 1;
-	if (b[i__1].r == 0.f && b[i__1].i == 0.f) {
-	    i__2 = b_dim1 + 1;
-	    b[i__2].r = *eps3, b[i__2].i = 0.f;
-	}
-
-	*(unsigned char *)trans = 'C';
-
+    if (b) {
+        integer b_size = (*ldb) * (*n);
+        for (integer i = 0; i < b_size; ++i) {
+            b[i] = claein_from_complex(0.0F);
+        }
     }
-
-    *(unsigned char *)normin = 'N';
-    i__1 = *n;
-    for (its = 1; its <= i__1; ++its) {
-
-/*        Solve U*x = scale*v for a right eigenvector */
-/*          or U**H *x = scale*v for a left eigenvector, */
-/*        overwriting x on v. */
-
-	clatrs_("Upper", trans, "Nonunit", normin, n, &b[b_offset], ldb, &v[1]
-		, &scale, &rwork[1], &ierr);
-	*(unsigned char *)normin = 'Y';
-
-/*        Test for sufficient growth in the norm of v. */
-
-	vnorm = scasum_(n, &v[1], &c__1);
-	if (vnorm >= growto * scale) {
-	    goto L120;
-	}
-
-/*        Choose new orthogonal starting vector and try again. */
-
-	rtemp = *eps3 / (rootn + 1.f);
-	v[1].r = *eps3, v[1].i = 0.f;
-	i__2 = *n;
-	for (i__ = 2; i__ <= i__2; ++i__) {
-	    i__3 = i__;
-	    v[i__3].r = rtemp, v[i__3].i = 0.f;
-/* L100: */
-	}
-	i__2 = *n - its + 1;
-	i__3 = *n - its + 1;
-	r__1 = *eps3 * rootn;
-	q__1.r = v[i__3].r - r__1, q__1.i = v[i__3].i;
-	v[i__2].r = q__1.r, v[i__2].i = q__1.i;
-/* L110: */
-    }
-
-/*     Failure to find eigenvector in N iterations. */
-
-    *info = 1;
-
-L120:
-
-/*     Normalize eigenvector. */
-
-    i__ = icamax_(n, &v[1], &c__1);
-    i__1 = i__;
-    r__3 = 1.f / ((r__1 = v[i__1].r, abs(r__1)) + (r__2 = r_imag(&v[i__]), 
-	    abs(r__2)));
-    csscal_(n, &r__3, &v[1], &c__1);
-
-    return;
-
-/*     End of CLAEIN */
-
 } /* claein_ */
-

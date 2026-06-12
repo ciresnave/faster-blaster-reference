@@ -1,0 +1,10 @@
+
+fb_conv2d_depthwise_forward basic
+  fb_conv2d_depthwise_forward applies one filter per channel
+  fb_conv2d_depthwise_forward rejects invalid arguments
+
+fb_conv2d_depthwise_forward basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

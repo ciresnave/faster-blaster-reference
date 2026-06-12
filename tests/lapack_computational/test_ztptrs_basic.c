@@ -1,23 +1,20 @@
-/* Test for ztptrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ztptrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
+#define TPTRS_LABEL "ztptrs"
+#define TPTRS_MATRIX_TYPE double _Complex
+#define TPTRS_CALL ztptrs_
+#define TPTRS_COMPLEX_ZERO 0.0
+#define TPTRS_COMPLEX_ONE 1.0
+#define TPTRS_COMPLEX_TWO 2.0
+#define TPTRS_COMPLEX_FOUR 4.0
+#define TPTRS_ASSERT_COMPLEX_EQ(actual, expected, label)                                                               \
+    ASSERT_TRUE(ieee_equal_complex_double((actual), (expected), 1.0E-12), (label))
 
-static void test_ztptrs_basic(void) {
-    TEST_SUITE("ztptrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, nrhs = 0, ldb = 1, info = 0;
-    ztptrs_(&uplo, &trans, &diag, &n, &nrhs, NULL, NULL, &ldb, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "ztptrs_ smoke test (n=0)");
-    }
-}
+#include "tptrs_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ztptrs_basic();
+    TPTRS_RUN_COMPLEX_TESTS();
     print_test_summary("ztptrs_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

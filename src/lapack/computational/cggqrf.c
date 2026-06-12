@@ -1,13 +1,5 @@
 #include <blas_reference.h>
 
-extern void cgeqrf_(int *m, int *n, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-extern void cunmqr_(char *side, char *trans, int *m, int *n, int *k,
-                    float _Complex *a, int *lda, float _Complex *tau,
-                    float _Complex *c, int *ldc, float _Complex *work, int *lwork, int *info);
-extern void cgerqf_(int *m, int *n, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-
 LAPACK_KERNEL FBR_EXPORT void cggqrf_(int *n, int *m, int *p, float _Complex *a, int *lda, float _Complex *taua,
                                       float _Complex *b, int *ldb, float _Complex *taub, float _Complex *work,
                                       int *lwork, int *info) {

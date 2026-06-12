@@ -7,25 +7,55 @@ extern void slans_(const char *norm, const char *uplo, int *n, float *a, int *ld
 
 static void test_slans_basic(void) {
     TEST_SUITE("slans_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n=0 returns a zero norm and leaves work untouched");
     {
-    char _p_norm = 'N';
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_work[4] = {0.0f};
-    static float _buf_result[4] = {0.0f};
-        slans_(
-        &_p_norm,
-        &_p_uplo,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_work,
-        _buf_result
-    );
-        ASSERT_TRUE(1, "slans_ smoke test");
+        char norm = 'M';
+        char uplo = 'L';
+        int n = 0;
+        int lda = 3;
+        float a[3] = {1.0F, -2.0F, 7.0F};
+        float work[2] = {12.0F, 13.0F};
+        float result = -1.0F;
+
+        slans_(&norm, &uplo, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_FLT(result, 0.0F, 0.0F, "slans_ zero-size norm");
+        ASSERT_EQ_FLT(work[0], 12.0F, 0.0F, "slans_ preserves work[0]");
+        ASSERT_EQ_FLT(work[1], 13.0F, 0.0F, "slans_ preserves work[1]");
+    }
+
+    TEST_CASE("uppercase F computes a Frobenius norm over the full stored square block");
+    {
+        char norm = 'F';
+        char uplo = 'U';
+        int n = 2;
+        int lda = 3;
+        float a[6] = {1.0F, -2.0F, 91.0F, 3.0F, 4.0F, 92.0F};
+        float work[2] = {21.0F, 22.0F};
+        float result = -1.0F;
+
+        slans_(&norm, &uplo, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_FLT(result, 5.47722558F, 1.0E-5F, "slans_ Frobenius norm over active square entries");
+        ASSERT_EQ_FLT(work[0], 21.0F, 0.0F, "slans_ Frobenius path preserves work[0]");
+        ASSERT_EQ_FLT(work[1], 22.0F, 0.0F, "slans_ Frobenius path preserves work[1]");
+    }
+
+    TEST_CASE("non-F norms use the maximum absolute active entry");
+    {
+        char norm = 'M';
+        char uplo = 'L';
+        int n = 2;
+        int lda = 3;
+        float a[6] = {-1.0F, 2.0F, 51.0F, 3.0F, -4.0F, 52.0F};
+        float work[1] = {31.0F};
+        float result = -1.0F;
+
+        slans_(&norm, &uplo, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_FLT(result, 4.0F, 0.0F, "slans_ maximum absolute active entry");
+        ASSERT_EQ_FLT(work[0], 31.0F, 0.0F, "slans_ max path preserves work");
     }
 }
 

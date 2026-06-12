@@ -1,49 +1,67 @@
-/* Test for strsen_ - smoke test */
+/* Deterministic tests for strsen_. */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void strsen_(const char *compq, const char *select, const int *n, float *t, const int *ldt, float *q, const int *ldq, float *w, int *m, float *s, float *sep, float *work, const int *lwork, int *iwork, const int *liwork, int *info);
 
 static void test_strsen_basic(void) {
     TEST_SUITE("strsen_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid compq and negative n");
     {
-    char _p_compq = 'N';
-    char _p_select = 'N';
-    int _p_n = 0;
-    static float _buf_t[4] = {0.0f};
-    int _p_ldt = 0;
-    static float _buf_q[4] = {0.0f};
-    int _p_ldq = 0;
-    static float _buf_w[4] = {0.0f};
-    int _p_m = 0;
-    static float _buf_s[4] = {0.0f};
-    static float _buf_sep[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_iwork = 0;
-    int _p_liwork = 0;
-    int _p_info = 0;
-        strsen_(
-        &_p_compq,
-        &_p_select,
-        &_p_n,
-        _buf_t,
-        &_p_ldt,
-        _buf_q,
-        &_p_ldq,
-        _buf_w,
-        &_p_m,
-        _buf_s,
-        _buf_sep,
-        _buf_work,
-        &_p_lwork,
-        &_p_iwork,
-        &_p_liwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "strsen_ smoke test");
+        char compq = 'X';
+        char select = 'N';
+        int n = 0;
+        int ldt = 1;
+        int ldq = 1;
+        int m = -1;
+        int lwork = 1;
+        int iwork = 0;
+        int liwork = 1;
+        int info = 0;
+        float t[1] = {0.0F};
+        float q[1] = {0.0F};
+        float w[1] = {0.0F};
+        float s = 0.0F;
+        float sep = 0.0F;
+        float work[1] = {0.0F};
+
+        strsen_(&compq, &select, &n, t, &ldt, q, &ldq, w, &m, &s, &sep, work, &lwork, &iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -1, "strsen_ rejects invalid compq");
+
+        compq = 'N';
+        n = -1;
+        info = 0;
+        strsen_(&compq, &select, &n, t, &ldt, q, &ldq, w, &m, &s, &sep, work, &lwork, &iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, -3, "strsen_ rejects negative n");
+    }
+
+    TEST_CASE("1x1 case returns diagonal eigenvalue and identity Q");
+    {
+        char compq = 'V';
+        char select = 'N';
+        int n = 1;
+        int ldt = 1;
+        int ldq = 1;
+        int m = -1;
+        int lwork = 1;
+        int iwork = 0;
+        int liwork = 1;
+        int info = -1;
+        float t[1] = {3.0F};
+        float q[1] = {0.0F};
+        float w[1] = {0.0F};
+        float s = 0.0F;
+        float sep = 0.0F;
+        float work[1] = {0.0F};
+
+        strsen_(&compq, &select, &n, t, &ldt, q, &ldq, w, &m, &s, &sep, work, &lwork, &iwork, &liwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "strsen_ accepts 1x1 input");
+        ASSERT_EQ_INT(m, 1, "strsen_ reports one selected block in the stub path");
+        ASSERT_EQ_FLT(w[0], 3.0F, 1.0e-6F, "strsen_ copies the Schur diagonal into w");
+        ASSERT_EQ_FLT(s, 1.0F, 1.0e-6F, "strsen_ returns unit reciprocal condition number placeholder");
+        ASSERT_EQ_FLT(sep, 1.0F, 1.0e-6F, "strsen_ returns unit separation placeholder");
+        ASSERT_EQ_FLT(q[0], 1.0F, 1.0e-6F, "strsen_ initializes Q to identity when compq='V'");
     }
 }
 

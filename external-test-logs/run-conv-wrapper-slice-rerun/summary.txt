@@ -1,0 +1,12 @@
+buildExitCode=0
+passed=9
+failed=0
+test_fb_dnn_conv3d_forward_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv3d_forward_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv3d_forward_basic.log
+test_fb_dnn_conv_depthwise_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_depthwise_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv_depthwise_basic.log
+test_fb_dnn_conv_dilated_basic exit=0 durationSeconds=0.032 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_dilated_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv_dilated_basic.log
+test_fb_dnn_conv_backward_data_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_backward_data_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv_backward_data_basic.log
+test_fb_dnn_conv_backward_filter_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_backward_filter_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv_backward_filter_basic.log
+test_fb_dnn_conv_backward_bias_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_conv_backward_bias_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_dnn_conv_backward_bias_basic.log
+test_fb_conv2d_backward_data_basic exit=0 durationSeconds=0.033 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_conv2d_backward_data_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_conv2d_backward_data_basic.log
+test_fb_conv2d_backward_weight_basic exit=0 durationSeconds=0.039 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_conv2d_backward_weight_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_conv2d_backward_weight_basic.log
+test_fb_conv2d_backward_bias_basic exit=0 durationSeconds=0.033 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_conv2d_backward_bias_basic.exe log=.\external-test-logs\run-conv-wrapper-slice-rerun\test_fb_conv2d_backward_bias_basic.log

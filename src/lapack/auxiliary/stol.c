@@ -1,14 +1,15 @@
 /* stol - Compute relative tolerance */
+#include <math.h>
+
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT void stol_(float *a, float *eps, float *tol) {
-  if (!a || !eps || !tol)
-    return;
+    if (a == NULL || eps == NULL || tol == NULL) {
+        return;
+    }
 
-  // Tolerance = |a| * eps (relative error)
-  *tol = fabsf(*a) * (*eps);
+    const float epsilon = fabsf(*eps);
+    const float scaled = fabsf(*a) * epsilon;
 
-  // Ensure minimum tolerance
-  if (*tol < *eps)
-    *tol = *eps;
+    *tol = (scaled > epsilon) ? scaled : epsilon;
 }

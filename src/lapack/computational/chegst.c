@@ -192,7 +192,7 @@ static void fb_chegst_store_hermitian_lower(float _Complex *dst, int lddst, cons
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void chegst_(int *itype, char *uplo, int *n, float _Complex *a, int *lda,
+LAPACK_KERNEL FBR_EXPORT void chegst_(int *itype, const char *uplo, int *n, float _Complex *a, int *lda,
                                       const float _Complex *b, int *ldb, int *info) {
     const int nn = (n != NULL) ? *n : 0;
     const int upper = (uplo != NULL) && (uplo[0] == 'U' || uplo[0] == 'u');

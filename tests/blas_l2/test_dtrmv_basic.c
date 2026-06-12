@@ -135,12 +135,46 @@ static void test_dtrmv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_dtrmv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_dtrmv: zero-dimension quick return leaves x unchanged");
+    {
+        double a[1] = {INFINITY};
+        double x[3] = {NAN, -0.0, DBL_TRUE_MIN};
+        double original[3] = {NAN, -0.0, DBL_TRUE_MIN};
+
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_double_array_ieee(x, original, 3, 0.0), "zero-dimension x");
+    }
+}
+
+static void test_dtrmv_offset_storage_window_matches_expected(void) {
+    TEST_CASE("cblas_dtrmv: offset storage window with stride two matches expected result");
+    {
+        double a[9] = {2.0, 0.0, 0.0, 1.0, 4.0, 0.0, -0.75, 5.0, 3.0};
+        double x_storage[7] = {-9.0, 1.0, 8.0, -1.0, 7.0, 0.5, 6.0};
+        double x_dense[3];
+        double actual_dense[3];
+        double expected[3];
+
+        gather_vector_d(&x_storage[1], 3, 2, x_dense);
+        apply_trmv_operator_d('U', 'T', 'N', 3, a, 3, x_dense, 1, expected);
+
+        cblas_dtrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_TRANS, CBLAS_NON_UNIT, 3, a, 3, &x_storage[1], 2);
+        gather_vector_d(&x_storage[1], 3, 2, actual_dense);
+        assert_dense_vector_close_d(actual_dense, expected, 3, 1.0e-12, "offset window");
+        ASSERT_EQ_DBL(x_storage[0], -9.0, 1.0e-12, "offset guard before");
+        ASSERT_EQ_DBL(x_storage[6], 6.0, 1.0e-12, "offset guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dtrmv_upper_unit_diagonal_ignores_stored_diagonal();
     test_dtrmv_transpose_matches_expected();
     test_dtrmv_lower_negative_stride();
     test_dtrmv_row_major_flips_uplo_and_transpose();
+    test_dtrmv_zero_dimension_quick_return_leaves_x_unchanged();
+    test_dtrmv_offset_storage_window_matches_expected();
     print_test_summary("dtrmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

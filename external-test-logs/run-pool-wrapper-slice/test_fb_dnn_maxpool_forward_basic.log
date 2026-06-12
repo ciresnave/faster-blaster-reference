@@ -1,0 +1,11 @@
+
+fb_dnn_maxpool_forward basic
+  fb_dnn_maxpool_forward selects the largest value in a window
+  fb_dnn_maxpool_forward ignores padded-out positions
+  fb_dnn_maxpool_forward rejects invalid arguments
+
+fb_dnn_maxpool_forward basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

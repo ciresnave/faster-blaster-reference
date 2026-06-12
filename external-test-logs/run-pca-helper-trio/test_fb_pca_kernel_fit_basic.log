@@ -1,0 +1,10 @@
+
+fb_pca_kernel_fit basic
+  fb_pca_kernel_fit rejects invalid arguments
+  fb_pca_kernel_fit builds a usable model with normalized variance ratios
+
+fb_pca_kernel_fit basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,10 @@
+
+fb_coulomb_direct_energy basic
+  fb_coulomb_direct_energy matches the two-charge Coulomb formula
+  fb_coulomb_direct_energy rejects invalid arguments
+
+fb_coulomb_direct_energy basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

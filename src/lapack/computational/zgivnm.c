@@ -1,56 +1,16 @@
-/*
- * Minimal C23 implementation of zgivnm
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* zgivnm - complex Givens rotation with stable norm computation. */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void zgivnm_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+extern void zlartg_(const double _Complex *f, const double _Complex *g, double *cs, double _Complex *sn,
+                    double _Complex *r);
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+LAPACK_KERNEL FBR_EXPORT void zgivnm_(double _Complex *a, double _Complex *b, double *c, double _Complex *s,
+                                      double _Complex *r) {
+    if (!a || !b || !c || !s || !r) {
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+    zlartg_(a, b, c, s, r);
 }

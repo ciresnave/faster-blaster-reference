@@ -1,0 +1,37 @@
+[0/2] Re-checking globbed directories...
+[1/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/precision/precision_config.c.obj
+[2/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/precision/precision_dispatch.c.obj
+[3/15] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[4/15] Building C object tests/CMakeFiles/test_fb_mpfr_config_default_basic.dir/precision/test_fb_mpfr_config_default_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_mpfr_config_default_basic.c:20:2: warning: no newline at end of file [-Wnewline-eof]
+   20 | }
+      |  ^
+1 warning generated.
+[5/15] Building C object tests/CMakeFiles/test_fb_mpfr_config_custom_basic.dir/precision/test_fb_mpfr_config_custom_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_mpfr_config_custom_basic.c:21:2: warning: no newline at end of file [-Wnewline-eof]
+   21 | }
+      |  ^
+1 warning generated.
+[6/15] Building C object tests/CMakeFiles/test_fb_mpfr_version_basic.dir/precision/test_fb_mpfr_version_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_mpfr_version_basic.c:32:2: warning: no newline at end of file [-Wnewline-eof]
+   32 | }
+      |  ^
+1 warning generated.
+[7/15] Building C object tests/CMakeFiles/test_fb_mpfr_config_high_basic.dir/precision/test_fb_mpfr_config_high_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_mpfr_config_high_basic.c:21:2: warning: no newline at end of file [-Wnewline-eof]
+   21 | }
+      |  ^
+1 warning generated.
+[8/15] Building C object tests/CMakeFiles/test_fb_mpfr_config_validate_basic.dir/precision/test_fb_mpfr_config_validate_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_mpfr_config_validate_basic.c:25:2: warning: no newline at end of file [-Wnewline-eof]
+   25 | }
+      |  ^
+1 warning generated.
+[9/15] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[10/15] Linking C executable tests\test_fb_mpfr_config_custom_basic.exe
+[11/15] Linking C executable tests\test_fb_mpfr_config_default_basic.exe
+[12/15] Linking C executable tests\test_fb_mpfr_config_high_basic.exe
+[13/15] Linking C executable tests\test_fb_mpfr_config_validate_basic.exe
+[14/15] Linking C executable tests\test_fb_mpfr_version_basic.exe

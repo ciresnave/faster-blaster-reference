@@ -1,0 +1,4 @@
+buildExitCode=0
+passed=1
+failed=0
+test_fb_lstm_backward_basic exit=0 durationSeconds=0.049 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_lstm_backward_basic.exe log=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\external-test-logs\run-20260515-173312\test_fb_lstm_backward_basic.log

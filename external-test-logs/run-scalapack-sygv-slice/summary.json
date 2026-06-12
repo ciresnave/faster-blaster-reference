@@ -1,0 +1,29 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 1,
+  "generatedAt": "2026-05-15T11:10:35",
+  "results": [
+    {
+      "target": "test_pssygv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssygv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygv-slice\\test_pssygv_basic.log"
+    },
+    {
+      "target": "test_pdsygv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsygv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygv-slice\\test_pdsygv_basic.log"
+    },
+    {
+      "target": "test_pcsygv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pcsygv_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.059,
+      "logFile": ".\\external-test-logs\\run-scalapack-sygv-slice\\test_pcsygv_basic.log"
+    }
+  ]
+}

@@ -11,7 +11,30 @@ LAPACK_KERNEL FBR_EXPORT void cgeqp3_(int *m, int *n, float _Complex *A, int *ld
     if (!m || !n || !lda || !info) return;
     int m_val = *m, n_val = *n, lda_val = *lda;
     *info = 0;
-    if (m_val <= 0 || n_val <= 0) return;
+    if (m_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < (m_val > 1 ? m_val : 1)) {
+        *info = -4;
+        return;
+    }
+    if (*lwork == -1) {
+        if (work) {
+            work[0] = 1.0f + 0.0f * _Complex_I;
+        }
+        return;
+    }
+    if (*lwork < 1) {
+        *info = -8;
+        return;
+    }
+    if (m_val == 0 || n_val == 0)
+        return;
     int minmn = (m_val < n_val) ? m_val : n_val;
 
     /* Initialize jpvt: columns with jpvt[j]!=0 are fixed, rest get pivoted */
@@ -94,7 +117,8 @@ LAPACK_KERNEL FBR_EXPORT void cgeqp3_(int *m, int *n, float _Complex *A, int *ld
     }
 
     free(col_norms);
-    (void)work; (void)lwork; (void)rwork;
+    (void)work;
+    (void)rwork;
 }
 
 /* cgeqp3: alias removed - faster-blaster generates cgeqp3 at load time */

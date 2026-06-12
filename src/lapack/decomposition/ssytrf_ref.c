@@ -18,24 +18,24 @@
 /* ─────────────────────────── lower storage ('L') ─────────────────────────── */
 static int ssytrf_lower(int n, float *a, int lda, int *ipiv) {
     for (int j = 0; j < n; j++) {
-        float d = a[j * lda + j];
+        float d = a[j + j * lda];
         for (int k = 0; k < j; k++) {
-            float ljk = a[j * lda + k];
-            float dk = a[k * lda + k];
+            float ljk = a[j + k * lda];
+            float dk = a[k + k * lda];
             d -= ljk * ljk * dk;
         }
         if (d == 0.0f) {
             return j + 1;
         }
-        a[j * lda + j] = d;
+        a[j + j * lda] = d;
         ipiv[j] = j + 1;
 
         for (int i = j + 1; i < n; i++) {
-            float lij = a[i * lda + j];
+            float lij = a[i + j * lda];
             for (int k = 0; k < j; k++) {
-                lij -= a[i * lda + k] * a[k * lda + k] * a[j * lda + k];
+                lij -= a[i + k * lda] * a[k + k * lda] * a[j + k * lda];
             }
-            a[i * lda + j] = lij / d;
+            a[i + j * lda] = lij / d;
         }
     }
     return 0;
@@ -43,24 +43,24 @@ static int ssytrf_lower(int n, float *a, int lda, int *ipiv) {
 
 static int ssytrf_upper(int n, float *a, int lda, int *ipiv) {
     for (int j = n - 1; j >= 0; j--) {
-        float d = a[j * lda + j];
+        float d = a[j + j * lda];
         for (int k = j + 1; k < n; k++) {
-            float ujk = a[j * lda + k];
-            float dk = a[k * lda + k];
+            float ujk = a[j + k * lda];
+            float dk = a[k + k * lda];
             d -= ujk * ujk * dk;
         }
         if (d == 0.0f) {
             return j + 1;
         }
-        a[j * lda + j] = d;
+        a[j + j * lda] = d;
         ipiv[j] = j + 1;
 
         for (int i = 0; i < j; i++) {
-            float uij = a[i * lda + j];
+            float uij = a[i + j * lda];
             for (int k = j + 1; k < n; k++) {
-                uij -= a[i * lda + k] * a[k * lda + k] * a[j * lda + k];
+                uij -= a[i + k * lda] * a[k + k * lda] * a[j + k * lda];
             }
-            a[i * lda + j] = uij / d;
+            a[i + j * lda] = uij / d;
         }
     }
     return 0;

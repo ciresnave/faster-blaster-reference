@@ -81,6 +81,12 @@ FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_default(void);
 FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_custom(unsigned long precision, int rounding_mode);
 
 /**
+ * @brief Create a high-precision MPFR configuration
+ * @return fb_mpfr_config_t with extended precision defaults
+ */
+FBR_EXPORT fb_mpfr_config_t fb_mpfr_config_high(void);
+
+/**
  * @brief Create default operation configuration
  * @param[in] precision Target precision type
  * @return fb_operation_config_t with default MPFR settings

@@ -66,6 +66,10 @@ LAPACK_AUX FBR_EXPORT void ssbgv_(char *jobz, char *uplo, int *n, int *ka, int *
 
     *info = 0;
 
+    if (nn == 0) {
+        return;
+    }
+
     if (!fb_ssbgv_valid_jobz(*jobz)) {
         *info = -1;
         return;

@@ -1,23 +1,19 @@
-/* Test for ctbtrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ctbtrs_(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb, int *info);
+#define TBTRS_LABEL "ctbtrs"
+#define TBTRS_COMPLEX_TYPE float _Complex
+#define TBTRS_CALL ctbtrs_
+#define TBTRS_COMPLEX_ZERO (0.0F + 0.0F * _Complex_I)
+#define TBTRS_COMPLEX_TWO (2.0F + 0.0F * _Complex_I)
+#define TBTRS_COMPLEX_FOUR (4.0F + 0.0F * _Complex_I)
+#define TBTRS_ASSERT_EQ(actual, expected, label)                                                                       \
+    ASSERT_TRUE(ieee_equal_complex_float((actual), (expected), 1.0E-5F), (label))
 
-static void test_ctbtrs_basic(void) {
-    TEST_SUITE("ctbtrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, kd = 0, nrhs = 0, ldab = 1, ldb = 1, info = 0;
-    ctbtrs_(&uplo, &trans, &diag, &n, &kd, &nrhs, NULL, &ldab, NULL, &ldb, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "ctbtrs_ smoke test (n=0)");
-    }
-}
+#include "tbtrs_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ctbtrs_basic();
+    TBTRS_RUN_COMPLEX_TESTS();
     print_test_summary("ctbtrs_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

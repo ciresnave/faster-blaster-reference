@@ -1,0 +1,13 @@
+
+pdgerfs basic
+  pdgerfs: invalid trans is rejected
+  pdgerfs: negative n is rejected
+  pdgerfs: zero-size quick return preserves outputs
+  pdgerfs: exact residual gives zero error estimates
+  pdgerfs: inexact solution gives positive error estimates
+
+pdgerfs Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

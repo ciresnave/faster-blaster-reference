@@ -211,12 +211,66 @@ static void test_zgerc_row_major_conjugation(void) {
     }
 }
 
+static void test_zgerc_zero_dimension_quick_return_leaves_a_unchanged(void) {
+    TEST_CASE("cblas_zgerc: zero dimension quick return leaves matrix unchanged");
+    {
+        double_complex alpha = zc(1.0, 0.75);
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[2] = {zc(-INFINITY, NAN), zc(NAN, INFINITY)};
+        double_complex a[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), zc(-0.0, NAN)};
+        double_complex expected[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN),
+                                      zc(-0.0, NAN)};
+
+        cblas_zgerc(CBLAS_COL_MAJOR, 0, 2, alpha, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a, expected, 4, 0.0), "zero-dimension");
+    }
+}
+
+static void test_zgerc_offset_windows_update_only_target_region(void) {
+    TEST_CASE("cblas_zgerc: offset x/y and embedded matrix window update only target region");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        double_complex alpha = zc(-0.5, 1.5);
+        double_complex x_storage[6] = {zc(-9.0, 1.0),  zc(2.0, -1.0), zc(8.0, -3.0),
+                                       zc(-0.5, 0.25), zc(7.0, 4.0),  zc(6.0, 6.0)};
+        double_complex y_storage[6] = {zc(-7.0, 2.0),  zc(3.0, 0.5), zc(5.0, -4.0),
+                                       zc(-1.0, -2.0), zc(4.0, 3.0), zc(3.5, -2.5)};
+        double_complex a_storage[12] = {zc(50.0, 0.0), zc(0.0, 0.0), zc(1.0, 1.0), zc(51.0, 0.0),
+                                        zc(52.0, 0.0), zc(2.0, 2.0), zc(3.0, 3.0), zc(53.0, 0.0),
+                                        zc(54.0, 0.0), zc(4.0, 4.0), zc(5.0, 5.0), zc(55.0, 0.0)};
+        double_complex expected_storage[12];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_gerc_expected_d(m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_zgerc(CBLAS_COL_MAJOR, m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1], lda);
+
+        assert_matrix_close_d(&a_storage[1], &expected_storage[1], m, n, lda, 1.0e-12, "offset window");
+        assert_complex_close_d(a_storage[0], zc(50.0, 0.0), 1.0e-12, "a guard 0");
+        assert_complex_close_d(a_storage[3], zc(51.0, 0.0), 1.0e-12, "a guard 3");
+        assert_complex_close_d(a_storage[4], zc(52.0, 0.0), 1.0e-12, "a guard 4");
+        assert_complex_close_d(a_storage[7], zc(53.0, 0.0), 1.0e-12, "a guard 7");
+        assert_complex_close_d(a_storage[8], zc(54.0, 0.0), 1.0e-12, "a guard 8");
+        assert_complex_close_d(a_storage[11], zc(55.0, 0.0), 1.0e-12, "a guard 11");
+        assert_complex_close_d(x_storage[0], zc(-9.0, 1.0), 1.0e-12, "x guard before");
+        assert_complex_close_d(x_storage[5], zc(6.0, 6.0), 1.0e-12, "x guard after");
+        assert_complex_close_d(y_storage[0], zc(-7.0, 2.0), 1.0e-12, "y guard before");
+        assert_complex_close_d(y_storage[5], zc(3.5, -2.5), 1.0e-12, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zgerc_conjugated_update();
     test_zgerc_negative_strides();
     test_zgerc_zero_alpha_noop();
     test_zgerc_row_major_conjugation();
+    test_zgerc_zero_dimension_quick_return_leaves_a_unchanged();
+    test_zgerc_offset_windows_update_only_target_region();
     print_test_summary("zgerc basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,0 +1,10 @@
+
+fb_dnn_flash_attention_backward basic
+  fb_dnn_flash_attention_backward sends all gradient to V in a single-token case
+  fb_dnn_flash_attention_backward rejects invalid arguments
+
+fb_dnn_flash_attention_backward basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

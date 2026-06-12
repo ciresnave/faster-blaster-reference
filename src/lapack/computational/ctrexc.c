@@ -1,56 +1,126 @@
-/*
- * Minimal C23 implementation of ctrexc
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* ctrexc - Reorder complex Schur form by swapping diagonal elements */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void ctrexc_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void ctrexc_(const char *compq, const int *n, float _Complex *t, const int *ldt,
+                                      float _Complex *q, const int *ldq, int *ifst, int *ilst, int *info) {
     *info = 0;
+    int n_val = *n;
+    int ldt_val = *ldt;
+    int ldq_val = *ldq;
+    int ifst_val = *ifst - 1;
+    int ilst_val = *ilst - 1;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (compq[0] != 'N' && compq[0] != 'V') {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (n_val < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (ldt_val < n_val) {
+        *info = -4;
+        return;
     }
-  }
+    if (ldq_val < n_val && compq[0] == 'V') {
+        *info = -6;
+        return;
+    }
+    if (ifst_val < 0 || ifst_val >= n_val || ilst_val < 0 || ilst_val >= n_val) {
+        *info = -7;
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    if (ifst_val == ilst_val) {
+        return;
+    }
+
+    if (ifst_val < ilst_val) {
+        for (int i = ifst_val; i < ilst_val; ++i) {
+            int j = i + 1;
+            float _Complex lower = t[j + (i * ldt_val)];
+            float _Complex upper = t[i + (j * ldt_val)];
+            float lower_mag = (__real__(lower) * __real__(lower)) + (__imag__(lower) * __imag__(lower));
+            float upper_mag = (__real__(upper) * __real__(upper)) + (__imag__(upper) * __imag__(upper));
+
+            if (lower_mag <= 1.0e-30F && upper_mag <= 1.0e-30F) {
+                float _Complex tmp = t[i + (i * ldt_val)];
+                t[i + (i * ldt_val)] = t[j + (j * ldt_val)];
+                t[j + (j * ldt_val)] = tmp;
+
+                if (compq[0] == 'V') {
+                    for (int row = 0; row < n_val; ++row) {
+                        tmp = q[row + (i * ldq_val)];
+                        q[row + (i * ldq_val)] = q[row + (j * ldq_val)];
+                        q[row + (j * ldq_val)] = tmp;
+                    }
+                }
+                continue;
+            }
+
+            for (int col = i; col < n_val; ++col) {
+                float _Complex tmp = t[i + (col * ldt_val)];
+                t[i + (col * ldt_val)] = t[j + (col * ldt_val)];
+                t[j + (col * ldt_val)] = tmp;
+            }
+            for (int row = 0; row <= j; ++row) {
+                float _Complex tmp = t[row + (i * ldt_val)];
+                t[row + (i * ldt_val)] = t[row + (j * ldt_val)];
+                t[row + (j * ldt_val)] = tmp;
+            }
+            if (compq[0] == 'V') {
+                for (int row = 0; row < n_val; ++row) {
+                    float _Complex tmp = q[row + (i * ldq_val)];
+                    q[row + (i * ldq_val)] = q[row + (j * ldq_val)];
+                    q[row + (j * ldq_val)] = tmp;
+                }
+            }
+        }
+    } else {
+        for (int i = ifst_val - 1; i >= ilst_val; --i) {
+            int j = i + 1;
+            float _Complex lower = t[j + (i * ldt_val)];
+            float _Complex upper = t[i + (j * ldt_val)];
+            float lower_mag = (__real__(lower) * __real__(lower)) + (__imag__(lower) * __imag__(lower));
+            float upper_mag = (__real__(upper) * __real__(upper)) + (__imag__(upper) * __imag__(upper));
+
+            if (lower_mag <= 1.0e-30F && upper_mag <= 1.0e-30F) {
+                float _Complex tmp = t[i + (i * ldt_val)];
+                t[i + (i * ldt_val)] = t[j + (j * ldt_val)];
+                t[j + (j * ldt_val)] = tmp;
+
+                if (compq[0] == 'V') {
+                    for (int row = 0; row < n_val; ++row) {
+                        tmp = q[row + (i * ldq_val)];
+                        q[row + (i * ldq_val)] = q[row + (j * ldq_val)];
+                        q[row + (j * ldq_val)] = tmp;
+                    }
+                }
+                continue;
+            }
+
+            for (int col = i; col < n_val; ++col) {
+                float _Complex tmp = t[i + (col * ldt_val)];
+                t[i + (col * ldt_val)] = t[j + (col * ldt_val)];
+                t[j + (col * ldt_val)] = tmp;
+            }
+            for (int row = 0; row <= j; ++row) {
+                float _Complex tmp = t[row + (i * ldt_val)];
+                t[row + (i * ldt_val)] = t[row + (j * ldt_val)];
+                t[row + (j * ldt_val)] = tmp;
+            }
+            if (compq[0] == 'V') {
+                for (int row = 0; row < n_val; ++row) {
+                    float _Complex tmp = q[row + (i * ldq_val)];
+                    q[row + (i * ldq_val)] = q[row + (j * ldq_val)];
+                    q[row + (j * ldq_val)] = tmp;
+                }
+            }
+        }
+    }
+
+    *ifst = ifst_val + 1;
+    *ilst = ilst_val + 1;
 }

@@ -1,0 +1,9 @@
+
+fb_nextafter basic
+  fb_nextafter steps toward the requested direction
+
+fb_nextafter basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

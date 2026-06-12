@@ -1,0 +1,147 @@
+.TH "TESTING/LIN/zdrvrf3.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/zdrvrf3.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBzdrvrf3\fP (nout, nn, nval, thresh, a, lda, arf, b1, b2, d_work_zlange, z_work_zgeqrf, tau)"
+.br
+.RI "\fBZDRVRF3\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine zdrvrf3 (integer nout, integer nn, integer, dimension( nn ) nval, double precision thresh, complex*16, dimension( lda, * ) a, integer lda, complex*16, dimension( * ) arf, complex*16, dimension( lda, * ) b1, complex*16, dimension( lda, * ) b2, double precision, dimension( * ) d_work_zlange, complex*16, dimension( * ) z_work_zgeqrf, complex*16, dimension( * ) tau)"
+
+.PP
+\fBZDRVRF3\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZDRVRF3 tests the LAPACK RFP routines:
+     ZTFSM
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fINOUT\fP 
+.PP
+.nf
+          NOUT is INTEGER
+                The unit number for output\&.
+.fi
+.PP
+.br
+\fINN\fP 
+.PP
+.nf
+          NN is INTEGER
+                The number of values of N contained in the vector NVAL\&.
+.fi
+.PP
+.br
+\fINVAL\fP 
+.PP
+.nf
+          NVAL is INTEGER array, dimension (NN)
+                The values of the matrix dimension N\&.
+.fi
+.PP
+.br
+\fITHRESH\fP 
+.PP
+.nf
+          THRESH is DOUBLE PRECISION
+                The threshold value for the test ratios\&.  A result is
+                included in the output file if RESULT >= THRESH\&.  To have
+                every test ratio printed, use THRESH = 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,NMAX)
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+                The leading dimension of the array A\&.  LDA >= max(1,NMAX)\&.
+.fi
+.PP
+.br
+\fIARF\fP 
+.PP
+.nf
+          ARF is COMPLEX*16 array, dimension ((NMAX*(NMAX+1))/2)\&.
+.fi
+.PP
+.br
+\fIB1\fP 
+.PP
+.nf
+          B1 is COMPLEX*16 array, dimension (LDA,NMAX)
+.fi
+.PP
+.br
+\fIB2\fP 
+.PP
+.nf
+          B2 is COMPLEX*16 array, dimension (LDA,NMAX)
+.fi
+.PP
+.br
+\fID_WORK_ZLANGE\fP 
+.PP
+.nf
+          D_WORK_ZLANGE is DOUBLE PRECISION array, dimension (NMAX)
+.fi
+.PP
+.br
+\fIZ_WORK_ZGEQRF\fP 
+.PP
+.nf
+          Z_WORK_ZGEQRF is COMPLEX*16 array, dimension (NMAX)
+.fi
+.PP
+.br
+\fITAU\fP 
+.PP
+.nf
+          TAU is COMPLEX*16 array, dimension (NMAX)
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB117\fP of file \fBzdrvrf3\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

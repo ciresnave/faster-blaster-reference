@@ -1,0 +1,10 @@
+
+fb_logistic_regression basic
+  fb_logistic_regression rejects invalid arguments
+  fb_logistic_regression learns a positive separating weight
+
+fb_logistic_regression Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

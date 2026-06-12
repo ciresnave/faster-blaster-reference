@@ -1,0 +1,12 @@
+
+psgehrd basic
+  psgehrd: full reduction matches direct call while offsets and descriptors are ignored
+  psgehrd: ilo and ihi subrange reduction matches direct call
+  psgehrd: workspace query matches direct call
+  psgehrd: singleton matrix matches direct call
+
+psgehrd Results:
+  Total:  57
+  Passed: 57
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,7 +1,6 @@
 /* Deterministic tests for dgerq2_. */
 #include "../test_common.h"
-
-extern void dgerq2_(int *m, int *n, double *A, int *lda, double *tau, double *work, int *info);
+#include <blas_reference.h>
 
 static void test_dgerq2_basic(void) {
     TEST_SUITE("dgerq2_ basic");

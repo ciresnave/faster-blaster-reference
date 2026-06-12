@@ -1,7 +1,6 @@
 /* Deterministic tests for cgerqf_. */
 #include "../test_common.h"
-
-extern void cgerqf_(int * m, int * n, float _Complex * a, int * lda, float _Complex * tau, float _Complex * work, int * lwork, int * info);
+#include <blas_reference.h>
 
 static void test_cgerqf_basic(void) {
     TEST_SUITE("cgerqf_ basic");

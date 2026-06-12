@@ -1,9 +1,8 @@
 /* Test for dormtr_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-extern void dormtr_(char *side, char *uplo, char *trans, int *m, int *n, double *a, int *lda, double *tau, double *c, int *ldc, double *work, int *lwork, int *info);
 
 static void test_dormtr_basic(void) {
     TEST_SUITE("dormtr_ basic");

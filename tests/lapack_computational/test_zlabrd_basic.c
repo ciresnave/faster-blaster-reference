@@ -1,8 +1,6 @@
 /* Test for zlabrd_ */
 #include "../test_common.h"
-
-extern void zlabrd_(int *m, int *n, int *nb, double _Complex *a, int *lda, double *d, double *e, double _Complex *tauq,
-                    double _Complex *taup, double _Complex *x, int *ldx, double _Complex *y, int *ldy);
+#include <blas_reference.h>
 
 #define REALPARTD(c) (((double *)&(c))[0])
 #define IMAGPARTD(c) (((double *)&(c))[1])

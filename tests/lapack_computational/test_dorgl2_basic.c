@@ -1,7 +1,6 @@
 /* Deterministic tests for dorgl2_. */
 #include "../test_common.h"
-
-extern void dorgl2_(int * m, int * n, int * k, double * a, int * lda, const double * tau, double * work, int * info);
+#include <blas_reference.h>
 
 static void test_dorgl2_basic(void) {
     TEST_SUITE("dorgl2_ basic");

@@ -1,0 +1,71 @@
+{
+  "buildExitCode": 0,
+  "passed": 9,
+  "failed": 0,
+  "generatedAt": "2026-05-15T08:37:16",
+  "results": [
+    {
+      "target": "test_fb_dnn_rnn_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_rnn_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.049,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_rnn_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_lstm_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_lstm_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.044,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_lstm_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_gru_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_gru_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.047,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_gru_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_rnn_backward_data_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_rnn_backward_data_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.044,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_rnn_backward_data_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_rnn_backward_weights_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_rnn_backward_weights_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_rnn_backward_weights_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_scaled_dot_product_attention_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_scaled_dot_product_attention_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.044,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_scaled_dot_product_attention_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_multi_head_attention_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_multi_head_attention_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.05,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_multi_head_attention_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_flash_attention_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_flash_attention_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.047,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_flash_attention_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_flash_attention_backward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_flash_attention_backward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.043,
+      "logFile": ".\\external-test-logs\\run-final-dnn-slice\\test_fb_dnn_flash_attention_backward_basic.log"
+    }
+  ]
+}

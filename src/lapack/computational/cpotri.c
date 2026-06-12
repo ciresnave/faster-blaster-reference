@@ -13,9 +13,32 @@ extern void ctrtri_(const char *uplo, const char *diag, int *n, float _Complex *
 extern void clauum_(char *uplo, int *n, float _Complex *a, int *lda, int *info);
 
 LAPACK_KERNEL FBR_EXPORT void cpotri_(const char *uplo, int *n, float _Complex *a, int *lda, int *info) {
-    *info = 0;
-    if (*n <= 0)
+    if (!n || !lda || !info) {
+        if (info) {
+            *info = 0;
+        }
         return;
+    }
+
+    int n_val = *n;
+    int lda_val = *lda;
+
+    *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < ((n_val > 1) ? n_val : 1)) {
+        *info = -4;
+        return;
+    }
+    if (n_val == 0 || !a) {
+        return;
+    }
 
     /* Step 1: Invert the triangular factor in-place */
     char diag = 'N';

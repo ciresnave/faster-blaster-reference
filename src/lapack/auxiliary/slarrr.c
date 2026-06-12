@@ -1,65 +1,40 @@
-/* slarrr - Test relative representation accuracy (single precision)
- * Counts eigenvalues in [wl,wu] using Gershgorin circles */
+/* slarrr - Test whether relative-accuracy preserving eigenvalue work is warranted */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarrr_(int *n, float *d, float *e, int *m, int *wa, int *wb,
-                           float *wl, float *wu, int *nab, float *abstol,
-                           float *reltol, float *work, int *iwork, int *info) {
-  int nn = *n;
-  float lower = *wl;
-  float upper = *wu;
-  int count = 0;
-  int first = 0;
-  int last = 0;
+#include <float.h>
+#include <math.h>
 
-  (void)abstol;
-  (void)reltol;
+LAPACK_AUX FBR_EXPORT void slarrr_(int *n, float *d, float *e, int *info) {
+    const int n_value = *n;
+    const float relcond = 0.999F;
+    float offdig = 0.0F;
+    float tmp;
 
-  *info = 0;
-  if (nn < 0) {
-      *info = -1;
-      return;
-  }
-  if (lower > upper) {
-      *info = -8;
-      return;
-  }
-  if (nn == 0) {
-      *m = 0;
-      *wa = 0;
-      *wb = 0;
-      *nab = 0;
-      return;
-  }
-
-  for (int i = 0; i < nn; i++) {
-    float center = d[i];
-    float radius = 0.0F;
-
-    if (i > 0) {
-        radius += fabsf(e[i - 1]);
-    }
-    if (i < nn - 1) {
-        radius += fabsf(e[i]);
+    if (n_value <= 0) {
+        *info = 0;
+        return;
     }
 
-    if (center + radius >= lower && center - radius <= upper) {
-        if (count == 0) {
-            first = i + 1;
+    *info = 1;
+    e[n_value - 1] = 0.0F;
+
+    tmp = sqrtf(fabsf(d[0]));
+    if (tmp < sqrtf(FLT_MIN / FLT_EPSILON)) {
+        return;
+    }
+
+    for (int index = 1; index < n_value; ++index) {
+        const float tmp2 = sqrtf(fabsf(d[index]));
+        const float offdig2 = fabsf(e[index - 1]) / (tmp * tmp2);
+
+        if (tmp2 < sqrtf(FLT_MIN / FLT_EPSILON)) {
+            return;
         }
-        last = i + 1;
-        count++;
+        if (offdig + offdig2 >= relcond) {
+            return;
+        }
+        tmp = tmp2;
+        offdig = offdig2;
     }
-  }
 
-  *m = count;
-  *wa = first;
-  *wb = last;
-  *nab = count;
-  if (work) {
-      work[0] = lower;
-      work[1] = upper;
-  }
-  if (iwork) {
-      iwork[0] = count;
-  }
+    *info = 0;
 }

@@ -6,7 +6,7 @@
 LAPACK_KERNEL FBR_EXPORT void cpoequ_(const int *n, const float _Complex *a, const int *lda,
         float *s, float *scond, float *amax, int *info) {
     /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    if (!n) {
         if (info) *info = 0;
         return;
     }

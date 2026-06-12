@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T07:34:36",
+  "results": [
+    {
+      "target": "test_fb_dnn_maxpool_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_maxpool_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.045,
+      "logFile": ".\\external-test-logs\\run-pool-wrapper-slice\\test_fb_dnn_maxpool_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_avgpool_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_avgpool_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-pool-wrapper-slice\\test_fb_dnn_avgpool_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_maxpool_backward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_maxpool_backward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.037,
+      "logFile": ".\\external-test-logs\\run-pool-wrapper-slice\\test_fb_dnn_maxpool_backward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_avgpool_backward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_avgpool_backward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.04,
+      "logFile": ".\\external-test-logs\\run-pool-wrapper-slice\\test_fb_dnn_avgpool_backward_basic.log"
+    }
+  ]
+}

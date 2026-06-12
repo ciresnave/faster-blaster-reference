@@ -1,23 +1,41 @@
 /* Test for cpivstr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
-extern void cpivstr_(int *n, int *ipiv, int *info);
+extern void cpivstr_(const int *n, const int *ipiv, int *perm, int *num_swaps);
 
 static void test_cpivstr_basic(void) {
     TEST_SUITE("cpivstr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("builds the permutation and counts swaps");
     {
-    int _p_n = 0;
-    int _p_ipiv = 0;
-    int _p_info = 0;
-        cpivstr_(
-        &_p_n,
-        &_p_ipiv,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "cpivstr_ smoke test");
+        int n = 3;
+        int ipiv[3] = {2, 5, 3};
+        int perm[3] = {0, 0, 0};
+        int num_swaps = -1;
+
+        cpivstr_(&n, ipiv, perm, &num_swaps);
+        ASSERT_EQ_INT(perm[0], 2, "perm[0]");
+        ASSERT_EQ_INT(perm[1], 1, "perm[1]");
+        ASSERT_EQ_INT(perm[2], 3, "perm[2]");
+        ASSERT_EQ_INT(num_swaps, 1, "swap count");
+    }
+
+    TEST_CASE("null pointers report the sentinel error and zero size clears swaps");
+    {
+        int n = 3;
+        int ipiv[3] = {1, 2, 3};
+        int perm[3] = {9, 9, 9};
+        int num_swaps = 4;
+
+        cpivstr_(&n, NULL, perm, &num_swaps);
+        ASSERT_EQ_INT(num_swaps, -1, "null ipiv sentinel");
+
+        n = 0;
+        num_swaps = 4;
+        cpivstr_(&n, ipiv, perm, &num_swaps);
+        ASSERT_EQ_INT(num_swaps, 0, "zero size clears swap count");
+        ASSERT_EQ_INT(perm[0], 9, "perm unchanged for zero size");
     }
 }
 

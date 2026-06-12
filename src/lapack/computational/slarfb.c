@@ -4,9 +4,10 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL FBR_EXPORT void slarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k,
-                                      float *v, int *ldv, float *t, int *ldt, float *c, int *ldc, float *work,
-                                      int *ldwork) {
+LAPACK_KERNEL FBR_EXPORT void slarfb_(const char *side, const char *trans, const char *direct, const char *storev,
+                                      const int *m, const int *n, const int *k, const float *v, const int *ldv,
+                                      const float *t, const int *ldt, float *c, const int *ldc, float *work,
+                                      const int *ldwork) {
     int mm = *m, nn = *n, kk = *k;
     int lv = *ldv, lt = *ldt, lc = *ldc, lw = *ldwork;
     if (kk == 0 || mm == 0 || nn == 0)

@@ -126,12 +126,61 @@ static void test_ssbmv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_ssbmv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_ssbmv: zero dimension quick return leaves y unchanged");
+    {
+        float alpha = 1.25F;
+        float beta = -0.5F;
+        float a[2] = {NAN, INFINITY};
+        float x[2] = {NAN, INFINITY};
+        float y[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+        float original[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+
+        cblas_ssbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 1, alpha, a, 2, x, 1, beta, y, 1);
+        ASSERT_TRUE(compare_float_array_ieee(y, original, 3, 0.0F), "zero-dimension y");
+    }
+}
+
+static void test_ssbmv_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_ssbmv: offset x/y and embedded band window match expected result");
+    {
+        int n = 2;
+        int k = 1;
+        int lda = 3;
+        int incx = 2;
+        int incy = 2;
+        float alpha = -1.25F;
+        float beta = 0.25F;
+        float a_storage[8] = {50.0F, 0.0F, 0.0F, 4.0F, 51.0F, 1.0F, 3.0F, 52.0F};
+        float x_storage[5] = {-9.0F, 2.0F, 8.0F, -1.5F, 7.0F};
+        float y_storage[5] = {-7.0F, 1.0F, 5.0F, -2.0F, 4.0F};
+        float expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_sbmv_expected_f('U', n, k, alpha, &a_storage[1], lda, &x_storage[1], incx, beta, &expected_storage[1],
+                              incy);
+
+        cblas_ssbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, n, k, alpha, &a_storage[1], lda, &x_storage[1], incx, beta,
+                    &y_storage[1], incy);
+
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], n, incy, 1.0e-6F, "offset window");
+        ASSERT_EQ_FLT(a_storage[0], 50.0F, 1.0e-6F, "a guard before");
+        ASSERT_EQ_FLT(a_storage[7], 52.0F, 1.0e-6F, "a guard after");
+        ASSERT_EQ_FLT(x_storage[0], -9.0F, 1.0e-6F, "x guard before");
+        ASSERT_EQ_FLT(x_storage[4], 7.0F, 1.0e-6F, "x guard after");
+        ASSERT_EQ_FLT(y_storage[0], -7.0F, 1.0e-6F, "y guard before");
+        ASSERT_EQ_FLT(y_storage[4], 4.0F, 1.0e-6F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ssbmv_upper_respects_banded_storage();
     test_ssbmv_lower_supports_negative_strides();
     test_ssbmv_zero_alpha_scales_y_only();
     test_ssbmv_row_major_flips_uplo();
+    test_ssbmv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_ssbmv_offset_windows_match_expected();
     print_test_summary("ssbmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

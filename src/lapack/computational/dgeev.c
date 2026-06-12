@@ -4,22 +4,63 @@
 #include <math.h>
 #include <blas_reference.h>
 
-/* Forward declarations for dependency chain */
-extern void dgehrd_(const int *n, const int *ilo, const int *ihi, double *A,
-                    const int *lda, double *tau, double *work, const int *lwork, int *info);
-extern void dhseqr_(const char *job, const char *compz, const int *n, const int *ilo,
-                    const int *ihi, double *H, const int *ldh, double *wr, double *wi,
-                    double *z, const int *ldz, double *work, const int *lwork, int *info);
+static int fb_dgeev_wants_vectors(const char *job) {
+    return job != NULL && (*job == 'V' || *job == 'v');
+}
+
+static int fb_dgeev_valid_job(const char *job) {
+    return job != NULL && (*job == 'N' || *job == 'n' || *job == 'V' || *job == 'v');
+}
+
+static int fb_dgeev_min_lwork(int n, int want_vl, int want_vr) {
+    if (n <= 1) {
+        return 1;
+    }
+    return (want_vl || want_vr) ? (4 * n) : (3 * n);
+}
+
+static void fb_dgeev_zero_vectors(double *vectors, int n, int ldv) {
+    if (vectors == NULL) {
+        return;
+    }
+    memset(vectors, 0, (size_t)n * (size_t)ldv * sizeof(double));
+}
 
 LAPACK_KERNEL FBR_EXPORT void dgeev_(const char *jobvl, const char *jobvr, const int *n, double *A,
                           const int *lda, double *wr, double *wi, double *VL, const int *ldvl,
                           double *VR, const int *ldvr, double *work, const int *lwork, int *info)
 {
     int hinfo = 0;
-    int want_vl = (*jobvl == 'V' || *jobvl == 'v');
-    int want_vr = (*jobvr == 'V' || *jobvr == 'v');
+    int want_vl = fb_dgeev_wants_vectors(jobvl);
+    int want_vr = fb_dgeev_wants_vectors(jobvr);
+    int min_lwork = fb_dgeev_min_lwork(*n, want_vl, want_vr);
+    int lquery = (*lwork == -1);
 
     *info = 0;
+
+    if (!fb_dgeev_valid_job(jobvl)) {
+        *info = -1;
+    } else if (!fb_dgeev_valid_job(jobvr)) {
+        *info = -2;
+    } else if (*n < 0) {
+        *info = -3;
+    } else if (*lda < ((*n > 0) ? *n : 1)) {
+        *info = -5;
+    } else if (*ldvl < 1 || (want_vl && *ldvl < *n)) {
+        *info = -9;
+    } else if (*ldvr < 1 || (want_vr && *ldvr < *n)) {
+        *info = -11;
+    } else if (!lquery && *lwork < min_lwork) {
+        *info = -13;
+    }
+
+    if (work != NULL) {
+        work[0] = (double)min_lwork;
+    }
+
+    if (*info != 0 || lquery) {
+        return;
+    }
 
     if (*n <= 0) return;
 
@@ -61,16 +102,11 @@ LAPACK_KERNEL FBR_EXPORT void dgeev_(const char *jobvl, const char *jobvr, const
         }
 
         /* Eigenvectors not implemented for 2x2; zero them out */
-        if (want_vl && VL) memset(VL, 0, (size_t)(4) * sizeof(double));
-        if (want_vr && VR) memset(VR, 0, (size_t)(4) * sizeof(double));
+        if (want_vl)
+            fb_dgeev_zero_vectors(VL, *n, *ldvl);
+        if (want_vr)
+            fb_dgeev_zero_vectors(VR, *n, *ldvr);
         *info = 0;
-        return;
-    }
-
-    /* --- General n>2 path: Hessenberg + QR --- */
-    /* Need at least 2*n workspace: n for tau, n for hseqr work */
-    if (*lwork < 2 * *n) {
-        *info = -12;
         return;
     }
 
@@ -83,23 +119,23 @@ LAPACK_KERNEL FBR_EXPORT void dgeev_(const char *jobvl, const char *jobvr, const
      * ilo=1, ihi=n (1-based, full matrix). */
     int ilo = 1;
     int ihi = *n;
-    dgehrd_(n, &ilo, &ihi, A, lda, tau, work2, &lwork2, &hinfo);
+    int h_n = *n;
+    int h_lda = *lda;
+    int h_ldvr = *ldvr;
+    dgehrd_(&h_n, &ilo, &ihi, A, &h_lda, tau, work2, &lwork2, &hinfo);
     if (hinfo != 0) { *info = hinfo; return; }
 
     /* Step 2: Compute eigenvalues of Hessenberg matrix via QR. */
-    const char job_e   = 'E';
-    const char compz_n = 'N';
-    dhseqr_(&job_e, &compz_n, n, &ilo, &ihi, A, lda,
-            wr, wi, VR, ldvr, work2, &lwork2, &hinfo);
+    char job_e = 'E';
+    char compz_n = 'N';
+    dhseqr_(&job_e, &compz_n, &h_n, &ilo, &ihi, A, &h_lda, wr, wi, VR, &h_ldvr, work2, &lwork2, &hinfo);
     if (hinfo != 0) { *info = hinfo; return; }
 
     /* Eigenvectors not computed (dtrevc_ stub); zero them out */
-    if (want_vl && VL != NULL) {
-        memset(VL, 0, (size_t)(*n) * (size_t)(*ldvl) * sizeof(double));
-    }
-    if (want_vr && VR != NULL) {
-        memset(VR, 0, (size_t)(*n) * (size_t)(*ldvr) * sizeof(double));
-    }
+    if (want_vl)
+        fb_dgeev_zero_vectors(VL, *n, *ldvl);
+    if (want_vr)
+        fb_dgeev_zero_vectors(VR, *n, *ldvr);
 
     *info = 0;
 }

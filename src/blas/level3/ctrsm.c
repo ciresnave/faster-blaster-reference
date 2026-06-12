@@ -3,6 +3,22 @@
 
 #include <stdlib.h>
 
+static int trsm_side_valid(char side) {
+    return side == 'L' || side == 'l' || side == 'R' || side == 'r';
+}
+
+static int trsm_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int trsm_complex_trans_valid(char transa) {
+    return transa == 'N' || transa == 'n' || transa == 'T' || transa == 't' || transa == 'C' || transa == 'c';
+}
+
+static int trsm_diag_valid(char diag) {
+    return diag == 'U' || diag == 'u' || diag == 'N' || diag == 'n';
+}
+
 /*
  * @file ctrsm.c
  * @brief CTRSM - Complex triangular solve with multiple right-hand sides
@@ -48,7 +64,21 @@ BLAS_L3_KERNEL void ctrsm_ref(char side, char uplo, char transa, char diag, int 
     int op_upper;
     float_complex *rhs;
 
-    if (!a || !b || m <= 0 || n <= 0) {
+    if (!b || m <= 0 || n <= 0) {
+        return;
+    }
+
+    if (!trsm_side_valid(side) || !trsm_uplo_valid(uplo) || !trsm_complex_trans_valid(transa) ||
+        !trsm_diag_valid(diag) || ldb < m) {
+        return;
+    }
+
+    if (alpha == csetf(0.0F, 0.0F)) {
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < m; ++row) {
+                b[row + (col * ldb)] = (float_complex)0.0F;
+            }
+        }
         return;
     }
 
@@ -56,6 +86,11 @@ BLAS_L3_KERNEL void ctrsm_ref(char side, char uplo, char transa, char diag, int 
     upper = (uplo == 'U' || uplo == 'u');
     unit_diag = (diag == 'U' || diag == 'u');
     op_upper = (transa == 'N' || transa == 'n') ? upper : !upper;
+
+    if (!a || lda < (left ? m : n)) {
+        return;
+    }
+
     rhs = (float_complex *)malloc((size_t)m * (size_t)n * sizeof(*rhs));
 
     if (!rhs) {

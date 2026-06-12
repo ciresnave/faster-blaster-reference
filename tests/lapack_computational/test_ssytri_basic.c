@@ -1,8 +1,7 @@
 /* Test for ssytri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void ssytri_(const char *uplo, const int *n, float *A, const int *lda, const int *ipiv, float *work, int *info);
 
 static void test_ssytri_basic(void) {
     TEST_SUITE("ssytri_ basic");

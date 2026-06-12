@@ -5,11 +5,20 @@
 LAPACK_KERNEL FBR_EXPORT void ctptri_(const char *uplo, const char *diag,
     const int *n, float _Complex *ap, int *info) {
     int n_val = *n;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
-    int is_unit  = (diag[0] == 'U' || diag[0] == 'u');
     *info = 0;
+    if (!(uplo[0] == 'U' || uplo[0] == 'u' || uplo[0] == 'L' || uplo[0] == 'l')) {
+        *info = -1;
+        return;
+    }
+    if (!(diag[0] == 'N' || diag[0] == 'n' || diag[0] == 'U' || diag[0] == 'u')) {
+        *info = -2;
+        return;
+    }
     if (n_val < 0) { *info = -3; return; }
     if (n_val == 0) return;
+
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    int is_unit = (diag[0] == 'U' || diag[0] == 'u');
 
     if (!is_lower) {
         /* Upper: right to left, top-down */
@@ -42,9 +51,10 @@ LAPACK_KERNEL FBR_EXPORT void ctptri_(const char *uplo, const char *diag,
                 }
                 if (!is_unit) {
                     float aiir = __real__(ap[ii]), aiii = __imag__(ap[ii]);
-                    /* Multiply by T^-1[i,i] */
-                    float nr = sr*aiir - si*aiii;
-                    float ni = sr*aiii + si*aiir;
+                    float d = aiir*aiir + aiii*aiii;
+                    if (d == (float)0) { *info = i+1; return; }
+                    float nr = (sr*aiir + si*aiii) / d;
+                    float ni = (si*aiir - sr*aiii) / d;
                     __real__(ap[j*(j+1)/2+i]) = -nr;
                     __imag__(ap[j*(j+1)/2+i]) = -ni;
                 } else {
@@ -86,6 +96,7 @@ LAPACK_KERNEL FBR_EXPORT void ctptri_(const char *uplo, const char *diag,
                     /* T[i,i] = original diagonal (not yet inverted) */
                     float re = __real__(ap[istart]), im = __imag__(ap[istart]);
                     float d = re*re + im*im;
+                    if (d == (float)0) { *info = i+1; return; }
                     __real__(ap[jstart+(i-j)]) = -(sr*re + si*im) / d;
                     __imag__(ap[jstart+(i-j)]) = -(si*re - sr*im) / d;
                 } else {

@@ -1,0 +1,57 @@
+.TH "SRC/ilauplo.f" 3 "Sun Jan 12 2025 15:13:31" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+SRC/ilauplo.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "integer function \fBilauplo\fP (uplo)"
+.br
+.RI "\fBILAUPLO\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "integer function ilauplo (character uplo)"
+
+.PP
+\fBILAUPLO\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ This subroutine translated from a character string specifying a
+ upper- or lower-triangular matrix to the relevant BLAST-specified
+ integer constant\&.
+
+ ILAUPLO returns an INTEGER\&.  If ILAUPLO < 0, then the input is not
+ a character indicating an upper- or lower-triangular matrix\&.
+ Otherwise ILAUPLO returns the constant value corresponding to UPLO\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB57\fP of file \fBilauplo\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

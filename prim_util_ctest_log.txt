@@ -1,0 +1,22 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 2534: test_fb_prim_extended_ops
+1/7 Test #2534: test_fb_prim_extended_ops ...........   Passed    0.02 sec
+    Start 2543: test_fb_prim_select_flagged_basic
+2/7 Test #2543: test_fb_prim_select_flagged_basic ...   Passed    0.02 sec
+    Start 2544: test_fb_prim_select_if_basic
+3/7 Test #2544: test_fb_prim_select_if_basic ........   Passed    0.02 sec
+    Start 2545: test_fb_prim_transform_basic
+4/7 Test #2545: test_fb_prim_transform_basic ........   Passed    0.02 sec
+    Start 2546: test_fb_prim_transform_if_basic
+5/7 Test #2546: test_fb_prim_transform_if_basic .....   Passed    0.02 sec
+    Start 2547: test_fb_prim_unique_basic
+6/7 Test #2547: test_fb_prim_unique_basic ...........   Passed    0.02 sec
+    Start 2548: test_fb_prim_unique_by_key_basic
+7/7 Test #2548: test_fb_prim_unique_by_key_basic ....   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+parallel    =   0.13 sec*proc (7 tests)
+
+Total Test time (real) =   0.23 sec

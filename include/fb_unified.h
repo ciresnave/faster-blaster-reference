@@ -157,7 +157,13 @@ FBR_EXPORT fb_status_t fb_gemm_unified(fb_precision_t precision, fb_batch_mode_t
  * @param gamma       Optional scale parameter (length cols), may be NULL
  * @param beta_p      Optional bias parameter (length cols), may be NULL
  * @param mean_out    Optional output for computed mean (may be NULL)
- * @param var_out     Optional output for computed variance (may be NULL)
+ *                    Uses accumulation precision: float for FP32/BF16/FP16,
+ *                    double for FP64. Populated for BATCH (cols entries),
+ *                    LAYER (rows), INSTANCE (rows * cols), GROUP
+ *                    (rows * num_groups), and ZSCORE (1).
+ * @param var_out     Optional output for computed variance (same layout as
+ *                    mean_out). RMS/L1/L2/MAX/MINMAX do not populate either
+ *                    stats buffer in this reference implementation.
  */
 FBR_EXPORT fb_status_t fb_norm_unified(fb_norm_type_t norm_type, fb_precision_t precision, const void *input, void *output,
                             size_t rows, size_t cols, size_t num_groups, float eps, const void *gamma,

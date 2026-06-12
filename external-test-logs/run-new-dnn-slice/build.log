@@ -1,0 +1,24 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_fb_conv2d_dilated_forward_basic.dir/dnn/test_fb_conv2d_dilated_forward_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_conv2d_dilated_forward_basic.dir/dnn/test_fb_conv2d_dilated_forward_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_conv2d_dilated_forward_basic.dir/dnn/test_fb_conv2d_dilated_forward_basic.c.obj -MF tests\CMakeFiles\test_fb_conv2d_dilated_forward_basic.dir\dnn\test_fb_conv2d_dilated_forward_basic.c.obj.d -o tests/CMakeFiles/test_fb_conv2d_dilated_forward_basic.dir/dnn/test_fb_conv2d_dilated_forward_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_conv2d_dilated_forward_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_conv2d_dilated_forward_basic.c:52:78: error: cannot take the address of an rvalue of type 'fb_dnn_conv_desc_t'
+   52 |     ASSERT_EQ_INT((int)fb_conv2d_dilated_forward(NULL, weight, NULL, output, &make_dilated_desc()),
+      |                                                                              ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\test_common.h:47:14: note: expanded from macro 'ASSERT_EQ_INT'
+   47 |         if ((actual) != (expected)) { \
+      |              ^~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_conv2d_dilated_forward_basic.c:52:78: error: cannot take the address of an rvalue of type 'fb_dnn_conv_desc_t'
+   52 |     ASSERT_EQ_INT((int)fb_conv2d_dilated_forward(NULL, weight, NULL, output, &make_dilated_desc()),
+      |                                                                              ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests\test_common.h:48:82: note: expanded from macro 'ASSERT_EQ_INT'
+   48 |             fprintf(stderr, "  FAIL: %s (expected %d, got %d)\n", msg, expected, actual); \
+      |                                                                                  ^~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_conv2d_dilated_forward_basic.c:69:2: warning: no newline at end of file [-Wnewline-eof]
+   69 | }
+      |  ^
+1 warning and 2 errors generated.
+ninja: build stopped: subcommand failed.

@@ -1,0 +1,60 @@
+.TH "iladiag" 3 "Sun Jan 12 2025 15:13:38" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+iladiag \- iladiag: diag string to BLAST const
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "integer function \fBiladiag\fP (diag)"
+.br
+.RI "\fBILADIAG\fP "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "integer function iladiag (character diag)"
+
+.PP
+\fBILADIAG\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ This subroutine translated from a character string specifying if a
+ matrix has unit diagonal or not to the relevant BLAST-specified
+ integer constant\&.
+
+ ILADIAG returns an INTEGER\&.  If ILADIAG < 0, then the input is not a
+ character indicating a unit or non-unit diagonal\&.  Otherwise ILADIAG
+ returns the constant value corresponding to DIAG\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB57\fP of file \fBiladiag\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

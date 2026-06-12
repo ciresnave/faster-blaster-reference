@@ -1,71 +1,16 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#define GESDD_LABEL "dgesdd"
+#define GESDD_REAL_TYPE double
+#define GESDD_CALL dgesdd_
+#define GESDD_ASSERT_REAL_EQ(actual, expected, tol)                                                                    \
+    ASSERT_EQ_DBL((actual), (expected), (tol), GESDD_LABEL " value mismatch")
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+#include "gesdd_real_test_template.h"
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dgesdd_(const char *jobz, int *m, int *n, double *a, int *lda,
-             double *s, double *u, int *ldu, double *vt, int *ldvt,
-             double *work, int *lwork, int *iwork, int *info);
-
-int main() {
-    static const char jobz[2001] = {0};
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static double a[2001] = {0};
-    static int lda[2001] = {0};
-    static double s[2001] = {0};
-    static double u[2001] = {0};
-    static int ldu[2001] = {0};
-    static double vt[2001] = {0};
-    static int ldvt[2001] = {0};
-    static double work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    dgesdd_(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, iwork, info);
-    printf("dgesdd passed\n");
-    return 0;
+int main(void) {
+    GESDD_RUN_REAL_TESTS();
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -5,10 +5,39 @@
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
+
+static float _Complex fc(float real, float imag) {
+    float _Complex value = 0.0F;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
+
+static double _Complex zc(double real, double imag) {
+    double _Complex value = 0.0;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
+
 void cgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float _Complex alpha, const float _Complex *a, int lda, long long stridea, const float _Complex *b, int ldb, long long strideb, float _Complex beta, float _Complex *c, int ldc, long long stridec, int batch_count);
 void cgemv_batch_strided(char trans, int m, int n, float _Complex alpha, const float _Complex *a, int lda, long long stridea, const float _Complex *x, int incx, long long stridex, float _Complex beta, float _Complex *y, int incy, long long stridey, int batch_count);
 void cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda, int ldb, int batch_size);
 void cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_cimatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, float _Complex *ab,
+                         int lda, int ldb, int batch_size);
+void mkl_cimatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                 float _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha,
+                  const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb,
+                  float _Complex *c, int ldc);
+void mkl_comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+                         int lda, float _Complex *b, int ldb, int batch_size);
+void mkl_comatcopy_batch_strided(char ordering, char trans, int rows, int cols, float _Complex alpha,
+                                 const float _Complex *a, int lda, long long stridea, float _Complex *b, int ldb,
+                                 long long strideb, int batch_size);
+void mkl_comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a,
+                    int lda, int stridea, float _Complex *b, int ldb, int strideb);
 void comatadd(char ordering, char transa, char transb, int rows, int cols, float _Complex alpha, const float _Complex *a, int lda, float _Complex beta, const float _Complex *b, int ldb, float _Complex *c, int ldc);
 void comatcopy2(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a, int lda, int stridea, float _Complex *b, int ldb, int strideb);
 void comatcopy_batch(char ordering, char trans, int rows, int cols, float _Complex alpha, const float _Complex *a, int lda, float _Complex *b, int ldb, int batch_size);
@@ -16,6 +45,18 @@ void comatcopy_batch_strided(char ordering, char trans, int rows, int cols, floa
 void dgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double alpha, const double *a, int lda, long long stridea, const double *b, int ldb, long long strideb, double beta, double *c, int ldc, long long stridec, int batch_count);
 void dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb, int batch_size);
 void dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_dimatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda, int ldb,
+                         int batch_size);
+void mkl_dimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, double *ab, int lda,
+                                 int ldb, long long stride_ab, int batch_size);
+void mkl_domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a, int lda,
+                  double beta, const double *b, int ldb, double *c, int ldc);
+void mkl_domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                         double *b, int ldb, int batch_size);
+void mkl_domatcopy_batch_strided(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda,
+                                 long long stridea, double *b, int ldb, long long strideb, int batch_size);
+void mkl_domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, int stridea,
+                    double *b, int ldb, int strideb);
 void domatadd(char ordering, char transa, char transb, int rows, int cols, double alpha, const double *a, int lda, double beta, const double *b, int ldb, double *c, int ldc);
 void domatcopy2(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, int stridea, double *b, int ldb, int strideb);
 void domatcopy_batch(char ordering, char trans, int rows, int cols, double alpha, const double *a, int lda, double *b, int ldb, int batch_size);
@@ -23,6 +64,18 @@ void domatcopy_batch_strided(char ordering, char trans, int rows, int cols, doub
 void sgemm3m_batch_strided(char transa, char transb, int m, int n, int k, float alpha, const float *a, int lda, long long stridea, const float *b, int ldb, long long strideb, float beta, float *c, int ldc, long long stridec, int batch_count);
 void simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb, int batch_size);
 void simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_simatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda, int ldb,
+                         int batch_size);
+void mkl_simatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, float *ab, int lda,
+                                 int ldb, long long stride_ab, int batch_size);
+void mkl_somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda,
+                  float beta, const float *b, int ldb, float *c, int ldc);
+void mkl_somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b,
+                         int ldb, int batch_size);
+void mkl_somatcopy_batch_strided(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda,
+                                 long long stridea, float *b, int ldb, long long strideb, int batch_size);
+void mkl_somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, int stridea,
+                    float *b, int ldb, int strideb);
 void somatadd(char ordering, char transa, char transb, int rows, int cols, float alpha, const float *a, int lda, float beta, const float *b, int ldb, float *c, int ldc);
 void somatcopy2(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, int stridea, float *b, int ldb, int strideb);
 void somatcopy_batch(char ordering, char trans, int rows, int cols, float alpha, const float *a, int lda, float *b, int ldb, int batch_size);
@@ -31,6 +84,20 @@ void zgemm3m_batch_strided(char transa, char transb, int m, int n, int k, double
 void zgemv_batch_strided(char trans, int m, int n, double _Complex alpha, const double _Complex *a, int lda, long long stridea, const double _Complex *x, int incx, long long stridex, double _Complex beta, double _Complex *y, int incy, long long stridey, int batch_count);
 void zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda, int ldb, int batch_size);
 void zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_zimatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, double _Complex *ab,
+                         int lda, int ldb, int batch_size);
+void mkl_zimatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                 double _Complex *ab, int lda, int ldb, long long stride_ab, int batch_size);
+void mkl_zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha,
+                  const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb,
+                  double _Complex *c, int ldc);
+void mkl_zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+                         int lda, double _Complex *b, int ldb, int batch_size);
+void mkl_zomatcopy_batch_strided(char ordering, char trans, int rows, int cols, double _Complex alpha,
+                                 const double _Complex *a, int lda, long long stridea, double _Complex *b, int ldb,
+                                 long long strideb, int batch_size);
+void mkl_zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a,
+                    int lda, int stridea, double _Complex *b, int ldb, int strideb);
 void zomatadd(char ordering, char transa, char transb, int rows, int cols, double _Complex alpha, const double _Complex *a, int lda, double _Complex beta, const double _Complex *b, int ldb, double _Complex *c, int ldc);
 void zomatcopy2(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a, int lda, int stridea, double _Complex *b, int ldb, int strideb);
 void zomatcopy_batch(char ordering, char trans, int rows, int cols, double _Complex alpha, const double _Complex *a, int lda, double _Complex *b, int ldb, int batch_size);
@@ -49,34 +116,106 @@ static void test_blas_ext_batch_ops(void) {
         ASSERT_TRUE(1, "cgemv_batch_strided smoke call");
     }
     {
-        TEST_CASE("cimatcopy_batch smoke test");
-        cimatcopy_batch('N', 'N', 0, 0, 0.0f, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "cimatcopy_batch smoke call");
+        TEST_CASE("cimatcopy_batch matches mkl_cimatcopy_batch");
+        float _Complex wrapper_ab[8] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F),   fc(-3.0F, 2.0F), fc(4.0F, -0.25F),
+                                        fc(5.0F, 1.0F),  fc(-6.0F, -1.5F), fc(7.5F, 0.0F),  fc(-8.0F, 3.0F)};
+        float _Complex mkl_ab[8] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F),   fc(-3.0F, 2.0F), fc(4.0F, -0.25F),
+                                    fc(5.0F, 1.0F),  fc(-6.0F, -1.5F), fc(7.5F, 0.0F),  fc(-8.0F, 3.0F)};
+
+        cimatcopy_batch('R', 'N', 2, 2, fc(1.5F, -0.5F), wrapper_ab, 2, 2, 2);
+        mkl_cimatcopy_batch('R', 'N', 2, 2, fc(1.5F, -0.5F), mkl_ab, 2, 2, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_ab, mkl_ab, 8, 1.0e-5F), "cimatcopy_batch matches");
     }
     {
-        TEST_CASE("cimatcopy_batch_strided smoke test");
-        cimatcopy_batch_strided('N', 'N', 0, 0, 0.0f, NULL, 0, 0, 0, 0);
-        ASSERT_TRUE(1, "cimatcopy_batch_strided smoke call");
+        TEST_CASE("cimatcopy_batch_strided matches mkl_cimatcopy_batch_strided");
+        float _Complex wrapper_ab[10] = {fc(1.0F, -1.0F),   fc(2.0F, 0.5F),   fc(-3.0F, 2.0F),  fc(4.0F, -0.25F),
+                                         fc(99.0F, -99.0F), fc(5.0F, 1.0F),   fc(-6.0F, -1.5F), fc(7.5F, 0.0F),
+                                         fc(-8.0F, 3.0F),   fc(-77.0F, 77.0F)};
+        float _Complex mkl_ab[10] = {fc(1.0F, -1.0F),   fc(2.0F, 0.5F),   fc(-3.0F, 2.0F),  fc(4.0F, -0.25F),
+                                     fc(99.0F, -99.0F), fc(5.0F, 1.0F),   fc(-6.0F, -1.5F), fc(7.5F, 0.0F),
+                                     fc(-8.0F, 3.0F),   fc(-77.0F, 77.0F)};
+        const float _Complex expected_guards[2] = {fc(99.0F, -99.0F), fc(-77.0F, 77.0F)};
+
+        cimatcopy_batch_strided('R', 'N', 2, 2, fc(-1.0F, 0.25F), wrapper_ab, 2, 2, 5, 2);
+        mkl_cimatcopy_batch_strided('R', 'N', 2, 2, fc(-1.0F, 0.25F), mkl_ab, 2, 2, 5, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_ab, mkl_ab, 10, 1.0e-5F),
+                    "cimatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_complex_float_array_ieee(&wrapper_ab[4], &expected_guards[0], 1, 0.0F),
+                    "cimatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(&wrapper_ab[9], &expected_guards[1], 1, 0.0F),
+                    "cimatcopy_batch_strided guard1 preserved");
     }
     {
-        TEST_CASE("comatadd smoke test");
-        comatadd('N', 'N', 'N', 0, 0, 0.0f, NULL, 0, 0.0f, NULL, 0, NULL, 0);
-        ASSERT_TRUE(1, "comatadd smoke call");
+        TEST_CASE("comatadd matches mkl_comatadd");
+        const float _Complex a[4] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F), fc(-3.0F, 2.0F), fc(4.0F, -0.25F)};
+        const float _Complex b[4] = {fc(0.5F, 1.5F), fc(-2.0F, 0.25F), fc(3.5F, -1.0F), fc(-4.0F, 2.0F)};
+        float _Complex wrapper_c[4] = {fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F)};
+        float _Complex mkl_c[4] = {fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F)};
+
+        comatadd('R', 'N', 'C', 2, 2, fc(1.25F, -0.5F), a, 2, fc(-0.75F, 0.25F), b, 2, wrapper_c, 2);
+        mkl_comatadd('R', 'N', 'C', 2, 2, fc(1.25F, -0.5F), a, 2, fc(-0.75F, 0.25F), b, 2, mkl_c, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_c, mkl_c, 4, 1.0e-5F), "comatadd matches");
+        ASSERT_TRUE(compare_complex_float_array_ieee(
+                        a,
+                        (const float _Complex[4]){fc(1.0F, -1.0F), fc(2.0F, 0.5F), fc(-3.0F, 2.0F), fc(4.0F, -0.25F)},
+                        4, 0.0F),
+                    "comatadd A unchanged");
+        ASSERT_TRUE(compare_complex_float_array_ieee(
+                        b,
+                        (const float _Complex[4]){fc(0.5F, 1.5F), fc(-2.0F, 0.25F), fc(3.5F, -1.0F), fc(-4.0F, 2.0F)},
+                        4, 0.0F),
+                    "comatadd B unchanged");
     }
     {
-        TEST_CASE("comatcopy2 smoke test");
-        comatcopy2('N', 'N', 0, 0, 0.0f, NULL, 0, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "comatcopy2 smoke call");
+        TEST_CASE("comatcopy2 matches mkl_comatcopy2");
+        const float _Complex a[4] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F), fc(-3.0F, 2.0F), fc(4.0F, -0.25F)};
+        float _Complex wrapper_b[4] = {fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F)};
+        float _Complex mkl_b[4] = {fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F)};
+
+        comatcopy2('R', 'C', 2, 2, fc(1.0F, -0.5F), a, 2, 1, wrapper_b, 2, 1);
+        mkl_comatcopy2('R', 'C', 2, 2, fc(1.0F, -0.5F), a, 2, 1, mkl_b, 2, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_b, mkl_b, 4, 1.0e-5F), "comatcopy2 matches");
+        ASSERT_TRUE(compare_complex_float_array_ieee(
+                        a,
+                        (const float _Complex[4]){fc(1.0F, -1.0F), fc(2.0F, 0.5F), fc(-3.0F, 2.0F), fc(4.0F, -0.25F)},
+                        4, 0.0F),
+                    "comatcopy2 input preserved");
     }
     {
-        TEST_CASE("comatcopy_batch smoke test");
-        comatcopy_batch('N', 'N', 0, 0, 0.0f, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "comatcopy_batch smoke call");
+        TEST_CASE("comatcopy_batch matches mkl_comatcopy_batch");
+        const float _Complex wrapper_a[8] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F),   fc(-3.0F, 2.0F), fc(4.0F, -0.25F),
+                                             fc(5.0F, 1.0F),  fc(-6.0F, -1.5F), fc(7.5F, 0.0F),  fc(-8.0F, 3.0F)};
+        const float _Complex mkl_a[8] = {fc(1.0F, -1.0F), fc(2.0F, 0.5F),   fc(-3.0F, 2.0F), fc(4.0F, -0.25F),
+                                         fc(5.0F, 1.0F),  fc(-6.0F, -1.5F), fc(7.5F, 0.0F),  fc(-8.0F, 3.0F)};
+        float _Complex wrapper_b[8] = {0.0F};
+        float _Complex mkl_b[8] = {0.0F};
+
+        comatcopy_batch('R', 'C', 2, 2, fc(0.75F, 0.25F), wrapper_a, 2, wrapper_b, 2, 2);
+        mkl_comatcopy_batch('R', 'C', 2, 2, fc(0.75F, 0.25F), mkl_a, 2, mkl_b, 2, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_b, mkl_b, 8, 1.0e-5F), "comatcopy_batch matches");
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_a, mkl_a, 8, 0.0F), "comatcopy_batch input preserved");
     }
     {
-        TEST_CASE("comatcopy_batch_strided smoke test");
-        comatcopy_batch_strided('N', 'N', 0, 0, 0.0f, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "comatcopy_batch_strided smoke call");
+        TEST_CASE("comatcopy_batch_strided matches mkl_comatcopy_batch_strided");
+        const float _Complex wrapper_a[10] = {fc(1.0F, -1.0F),   fc(2.0F, 0.5F),   fc(-3.0F, 2.0F),  fc(4.0F, -0.25F),
+                                              fc(99.0F, -99.0F), fc(5.0F, 1.0F),   fc(-6.0F, -1.5F), fc(7.5F, 0.0F),
+                                              fc(-8.0F, 3.0F),   fc(-77.0F, 77.0F)};
+        const float _Complex mkl_a[10] = {fc(1.0F, -1.0F),   fc(2.0F, 0.5F),   fc(-3.0F, 2.0F),  fc(4.0F, -0.25F),
+                                          fc(99.0F, -99.0F), fc(5.0F, 1.0F),   fc(-6.0F, -1.5F), fc(7.5F, 0.0F),
+                                          fc(-8.0F, 3.0F),   fc(-77.0F, 77.0F)};
+        float _Complex wrapper_b[10] = {0.0F};
+        float _Complex mkl_b[10] = {0.0F};
+        const float _Complex expected_guards[2] = {fc(99.0F, -99.0F), fc(-77.0F, 77.0F)};
+
+        comatcopy_batch_strided('R', 'C', 2, 2, fc(1.0F, -1.0F), wrapper_a, 2, 5, wrapper_b, 2, 5, 2);
+        mkl_comatcopy_batch_strided('R', 'C', 2, 2, fc(1.0F, -1.0F), mkl_a, 2, 5, mkl_b, 2, 5, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_b, mkl_b, 10, 1.0e-5F), "comatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_complex_float_array_ieee(&wrapper_a[4], &expected_guards[0], 1, 0.0F),
+                    "comatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(&wrapper_a[9], &expected_guards[1], 1, 0.0F),
+                    "comatcopy_batch_strided guard1 preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(wrapper_a, mkl_a, 10, 0.0F),
+                    "comatcopy_batch_strided input preserved");
     }
     {
         TEST_CASE("dgemm3m_batch_strided smoke test");
@@ -84,34 +223,83 @@ static void test_blas_ext_batch_ops(void) {
         ASSERT_TRUE(1, "dgemm3m_batch_strided smoke call");
     }
     {
-        TEST_CASE("dimatcopy_batch smoke test");
-        dimatcopy_batch('N', 'N', 0, 0, 0.0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "dimatcopy_batch smoke call");
+        TEST_CASE("dimatcopy_batch matches mkl_dimatcopy_batch");
+        double wrapper_ab[8] = {1.0, 2.0, -3.0, 4.0, 5.0, -6.0, 7.5, -8.0};
+        double mkl_ab[8] = {1.0, 2.0, -3.0, 4.0, 5.0, -6.0, 7.5, -8.0};
+
+        dimatcopy_batch('R', 'N', 2, 2, -1.25, wrapper_ab, 2, 2, 2);
+        mkl_dimatcopy_batch('R', 'N', 2, 2, -1.25, mkl_ab, 2, 2, 2);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_ab, mkl_ab, 8, 1.0e-12), "dimatcopy_batch matches");
     }
     {
-        TEST_CASE("dimatcopy_batch_strided smoke test");
-        dimatcopy_batch_strided('N', 'N', 0, 0, 0.0, NULL, 0, 0, 0, 0);
-        ASSERT_TRUE(1, "dimatcopy_batch_strided smoke call");
+        TEST_CASE("dimatcopy_batch_strided matches mkl_dimatcopy_batch_strided");
+        double wrapper_ab[10] = {1.0, 2.0, -3.0, 4.0, 99.0, 5.0, -6.0, 7.5, -8.0, -77.0};
+        double mkl_ab[10] = {1.0, 2.0, -3.0, 4.0, 99.0, 5.0, -6.0, 7.5, -8.0, -77.0};
+        const double expected_guards[2] = {99.0, -77.0};
+
+        dimatcopy_batch_strided('R', 'N', 2, 2, 0.5, wrapper_ab, 2, 2, 5, 2);
+        mkl_dimatcopy_batch_strided('R', 'N', 2, 2, 0.5, mkl_ab, 2, 2, 5, 2);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_ab, mkl_ab, 10, 1.0e-12), "dimatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_double_array_ieee(&wrapper_ab[4], &expected_guards[0], 1, 0.0),
+                    "dimatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_double_array_ieee(&wrapper_ab[9], &expected_guards[1], 1, 0.0),
+                    "dimatcopy_batch_strided guard1 preserved");
     }
     {
-        TEST_CASE("domatadd smoke test");
-        domatadd('N', 'N', 'N', 0, 0, 0.0, NULL, 0, 0.0, NULL, 0, NULL, 0);
-        ASSERT_TRUE(1, "domatadd smoke call");
+        TEST_CASE("domatadd matches mkl_domatadd");
+        const double a[4] = {1.0, 2.0, -3.0, 4.0};
+        const double b[4] = {0.5, -2.0, 3.5, -4.0};
+        double wrapper_c[4] = {0.0, 0.0, 0.0, 0.0};
+        double mkl_c[4] = {0.0, 0.0, 0.0, 0.0};
+
+        domatadd('R', 'N', 'N', 2, 2, 1.25, a, 2, -0.75, b, 2, wrapper_c, 2);
+        mkl_domatadd('R', 'N', 'N', 2, 2, 1.25, a, 2, -0.75, b, 2, mkl_c, 2);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_c, mkl_c, 4, 1.0e-12), "domatadd matches");
+        ASSERT_TRUE(compare_double_array_ieee(a, (const double[4]){1.0, 2.0, -3.0, 4.0}, 4, 0.0),
+                    "domatadd A unchanged");
+        ASSERT_TRUE(compare_double_array_ieee(b, (const double[4]){0.5, -2.0, 3.5, -4.0}, 4, 0.0),
+                    "domatadd B unchanged");
     }
     {
-        TEST_CASE("domatcopy2 smoke test");
-        domatcopy2('N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "domatcopy2 smoke call");
+        TEST_CASE("domatcopy2 matches mkl_domatcopy2");
+        const double a[4] = {1.0, 2.0, -3.0, 4.0};
+        double wrapper_b[4] = {0.0, 0.0, 0.0, 0.0};
+        double mkl_b[4] = {0.0, 0.0, 0.0, 0.0};
+
+        domatcopy2('R', 'N', 2, 2, -0.5, a, 2, 1, wrapper_b, 2, 1);
+        mkl_domatcopy2('R', 'N', 2, 2, -0.5, a, 2, 1, mkl_b, 2, 1);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_b, mkl_b, 4, 1.0e-12), "domatcopy2 matches");
+        ASSERT_TRUE(compare_double_array_ieee(a, (const double[4]){1.0, 2.0, -3.0, 4.0}, 4, 0.0),
+                    "domatcopy2 input preserved");
     }
     {
-        TEST_CASE("domatcopy_batch smoke test");
-        domatcopy_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "domatcopy_batch smoke call");
+        TEST_CASE("domatcopy_batch matches mkl_domatcopy_batch");
+        const double wrapper_a[8] = {1.0, 2.0, -3.0, 4.0, 5.0, -6.0, 7.5, -8.0};
+        const double mkl_a[8] = {1.0, 2.0, -3.0, 4.0, 5.0, -6.0, 7.5, -8.0};
+        double wrapper_b[8] = {0.0};
+        double mkl_b[8] = {0.0};
+
+        domatcopy_batch('R', 'N', 2, 2, -0.5, wrapper_a, 2, wrapper_b, 2, 2);
+        mkl_domatcopy_batch('R', 'N', 2, 2, -0.5, mkl_a, 2, mkl_b, 2, 2);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_b, mkl_b, 8, 1.0e-12), "domatcopy_batch matches");
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_a, mkl_a, 8, 0.0), "domatcopy_batch input preserved");
     }
     {
-        TEST_CASE("domatcopy_batch_strided smoke test");
-        domatcopy_batch_strided('N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "domatcopy_batch_strided smoke call");
+        TEST_CASE("domatcopy_batch_strided matches mkl_domatcopy_batch_strided");
+        const double wrapper_a[10] = {1.0, 2.0, -3.0, 4.0, 99.0, 5.0, -6.0, 7.5, -8.0, -77.0};
+        const double mkl_a[10] = {1.0, 2.0, -3.0, 4.0, 99.0, 5.0, -6.0, 7.5, -8.0, -77.0};
+        double wrapper_b[10] = {0.0};
+        double mkl_b[10] = {0.0};
+        const double expected_guards[2] = {99.0, -77.0};
+
+        domatcopy_batch_strided('R', 'N', 2, 2, -0.5, wrapper_a, 2, 5, wrapper_b, 2, 5, 2);
+        mkl_domatcopy_batch_strided('R', 'N', 2, 2, -0.5, mkl_a, 2, 5, mkl_b, 2, 5, 2);
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_b, mkl_b, 10, 1.0e-12), "domatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_double_array_ieee(&wrapper_a[4], &expected_guards[0], 1, 0.0),
+                    "domatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_double_array_ieee(&wrapper_a[9], &expected_guards[1], 1, 0.0),
+                    "domatcopy_batch_strided guard1 preserved");
+        ASSERT_TRUE(compare_double_array_ieee(wrapper_a, mkl_a, 10, 0.0), "domatcopy_batch_strided input preserved");
     }
     {
         TEST_CASE("sgemm3m_batch_strided smoke test");
@@ -119,34 +307,83 @@ static void test_blas_ext_batch_ops(void) {
         ASSERT_TRUE(1, "sgemm3m_batch_strided smoke call");
     }
     {
-        TEST_CASE("simatcopy_batch smoke test");
-        simatcopy_batch('N', 'N', 0, 0, 0.0f, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "simatcopy_batch smoke call");
+        TEST_CASE("simatcopy_batch matches mkl_simatcopy_batch");
+        float wrapper_ab[8] = {1.0F, 2.0F, -3.0F, 4.0F, 5.0F, -6.0F, 7.5F, -8.0F};
+        float mkl_ab[8] = {1.0F, 2.0F, -3.0F, 4.0F, 5.0F, -6.0F, 7.5F, -8.0F};
+
+        simatcopy_batch('R', 'N', 2, 2, -1.25F, wrapper_ab, 2, 2, 2);
+        mkl_simatcopy_batch('R', 'N', 2, 2, -1.25F, mkl_ab, 2, 2, 2);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_ab, mkl_ab, 8, 1.0e-5F), "simatcopy_batch matches");
     }
     {
-        TEST_CASE("simatcopy_batch_strided smoke test");
-        simatcopy_batch_strided('N', 'N', 0, 0, 0.0f, NULL, 0, 0, 0, 0);
-        ASSERT_TRUE(1, "simatcopy_batch_strided smoke call");
+        TEST_CASE("simatcopy_batch_strided matches mkl_simatcopy_batch_strided");
+        float wrapper_ab[10] = {1.0F, 2.0F, -3.0F, 4.0F, 99.0F, 5.0F, -6.0F, 7.5F, -8.0F, -77.0F};
+        float mkl_ab[10] = {1.0F, 2.0F, -3.0F, 4.0F, 99.0F, 5.0F, -6.0F, 7.5F, -8.0F, -77.0F};
+        const float expected_guards[2] = {99.0F, -77.0F};
+
+        simatcopy_batch_strided('R', 'N', 2, 2, 0.5F, wrapper_ab, 2, 2, 5, 2);
+        mkl_simatcopy_batch_strided('R', 'N', 2, 2, 0.5F, mkl_ab, 2, 2, 5, 2);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_ab, mkl_ab, 10, 1.0e-5F), "simatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_float_array_ieee(&wrapper_ab[4], &expected_guards[0], 1, 0.0F),
+                    "simatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_float_array_ieee(&wrapper_ab[9], &expected_guards[1], 1, 0.0F),
+                    "simatcopy_batch_strided guard1 preserved");
     }
     {
-        TEST_CASE("somatadd smoke test");
-        somatadd('N', 'N', 'N', 0, 0, 0.0f, NULL, 0, 0.0f, NULL, 0, NULL, 0);
-        ASSERT_TRUE(1, "somatadd smoke call");
+        TEST_CASE("somatadd matches mkl_somatadd");
+        const float a[4] = {1.0F, 2.0F, -3.0F, 4.0F};
+        const float b[4] = {0.5F, -2.0F, 3.5F, -4.0F};
+        float wrapper_c[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+        float mkl_c[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        somatadd('R', 'N', 'N', 2, 2, 1.25F, a, 2, -0.75F, b, 2, wrapper_c, 2);
+        mkl_somatadd('R', 'N', 'N', 2, 2, 1.25F, a, 2, -0.75F, b, 2, mkl_c, 2);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_c, mkl_c, 4, 1.0e-5F), "somatadd matches");
+        ASSERT_TRUE(compare_float_array_ieee(a, (const float[4]){1.0F, 2.0F, -3.0F, 4.0F}, 4, 0.0F),
+                    "somatadd A unchanged");
+        ASSERT_TRUE(compare_float_array_ieee(b, (const float[4]){0.5F, -2.0F, 3.5F, -4.0F}, 4, 0.0F),
+                    "somatadd B unchanged");
     }
     {
-        TEST_CASE("somatcopy2 smoke test");
-        somatcopy2('N', 'N', 0, 0, 0.0f, NULL, 0, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "somatcopy2 smoke call");
+        TEST_CASE("somatcopy2 matches mkl_somatcopy2");
+        const float a[4] = {1.0F, 2.0F, -3.0F, 4.0F};
+        float wrapper_b[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+        float mkl_b[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        somatcopy2('R', 'N', 2, 2, -0.5F, a, 2, 1, wrapper_b, 2, 1);
+        mkl_somatcopy2('R', 'N', 2, 2, -0.5F, a, 2, 1, mkl_b, 2, 1);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_b, mkl_b, 4, 1.0e-5F), "somatcopy2 matches");
+        ASSERT_TRUE(compare_float_array_ieee(a, (const float[4]){1.0F, 2.0F, -3.0F, 4.0F}, 4, 0.0F),
+                    "somatcopy2 input preserved");
     }
     {
-        TEST_CASE("somatcopy_batch smoke test");
-        somatcopy_batch('N', 'N', 0, 0, 0.0f, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "somatcopy_batch smoke call");
+        TEST_CASE("somatcopy_batch matches mkl_somatcopy_batch");
+        const float wrapper_a[8] = {1.0F, 2.0F, -3.0F, 4.0F, 5.0F, -6.0F, 7.5F, -8.0F};
+        const float mkl_a[8] = {1.0F, 2.0F, -3.0F, 4.0F, 5.0F, -6.0F, 7.5F, -8.0F};
+        float wrapper_b[8] = {0.0F};
+        float mkl_b[8] = {0.0F};
+
+        somatcopy_batch('R', 'N', 2, 2, -0.5F, wrapper_a, 2, wrapper_b, 2, 2);
+        mkl_somatcopy_batch('R', 'N', 2, 2, -0.5F, mkl_a, 2, mkl_b, 2, 2);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_b, mkl_b, 8, 1.0e-5F), "somatcopy_batch matches");
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_a, mkl_a, 8, 0.0F), "somatcopy_batch input preserved");
     }
     {
-        TEST_CASE("somatcopy_batch_strided smoke test");
-        somatcopy_batch_strided('N', 'N', 0, 0, 0.0f, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "somatcopy_batch_strided smoke call");
+        TEST_CASE("somatcopy_batch_strided matches mkl_somatcopy_batch_strided");
+        const float wrapper_a[10] = {1.0F, 2.0F, -3.0F, 4.0F, 99.0F, 5.0F, -6.0F, 7.5F, -8.0F, -77.0F};
+        const float mkl_a[10] = {1.0F, 2.0F, -3.0F, 4.0F, 99.0F, 5.0F, -6.0F, 7.5F, -8.0F, -77.0F};
+        float wrapper_b[10] = {0.0F};
+        float mkl_b[10] = {0.0F};
+        const float expected_guards[2] = {99.0F, -77.0F};
+
+        somatcopy_batch_strided('R', 'N', 2, 2, -0.5F, wrapper_a, 2, 5, wrapper_b, 2, 5, 2);
+        mkl_somatcopy_batch_strided('R', 'N', 2, 2, -0.5F, mkl_a, 2, 5, mkl_b, 2, 5, 2);
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_b, mkl_b, 10, 1.0e-5F), "somatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_float_array_ieee(&wrapper_a[4], &expected_guards[0], 1, 0.0F),
+                    "somatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_float_array_ieee(&wrapper_a[9], &expected_guards[1], 1, 0.0F),
+                    "somatcopy_batch_strided guard1 preserved");
+        ASSERT_TRUE(compare_float_array_ieee(wrapper_a, mkl_a, 10, 0.0F), "somatcopy_batch_strided input preserved");
     }
     {
         TEST_CASE("zgemm3m_batch_strided smoke test");
@@ -159,34 +396,103 @@ static void test_blas_ext_batch_ops(void) {
         ASSERT_TRUE(1, "zgemv_batch_strided smoke call");
     }
     {
-        TEST_CASE("zimatcopy_batch smoke test");
-        zimatcopy_batch('N', 'N', 0, 0, 0.0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "zimatcopy_batch smoke call");
+        TEST_CASE("zimatcopy_batch matches mkl_zimatcopy_batch");
+        double _Complex wrapper_ab[8] = {zc(1.0, -1.0), zc(2.0, 0.5),   zc(-3.0, 2.0), zc(4.0, -0.25),
+                                         zc(5.0, 1.0),  zc(-6.0, -1.5), zc(7.5, 0.0),  zc(-8.0, 3.0)};
+        double _Complex mkl_ab[8] = {zc(1.0, -1.0), zc(2.0, 0.5),   zc(-3.0, 2.0), zc(4.0, -0.25),
+                                     zc(5.0, 1.0),  zc(-6.0, -1.5), zc(7.5, 0.0),  zc(-8.0, 3.0)};
+
+        zimatcopy_batch('R', 'N', 2, 2, zc(1.5, -0.5), wrapper_ab, 2, 2, 2);
+        mkl_zimatcopy_batch('R', 'N', 2, 2, zc(1.5, -0.5), mkl_ab, 2, 2, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_ab, mkl_ab, 8, 1.0e-12), "zimatcopy_batch matches");
     }
     {
-        TEST_CASE("zimatcopy_batch_strided smoke test");
-        zimatcopy_batch_strided('N', 'N', 0, 0, 0.0, NULL, 0, 0, 0, 0);
-        ASSERT_TRUE(1, "zimatcopy_batch_strided smoke call");
+        TEST_CASE("zimatcopy_batch_strided matches mkl_zimatcopy_batch_strided");
+        double _Complex wrapper_ab[10] = {zc(1.0, -1.0),   zc(2.0, 0.5),   zc(-3.0, 2.0),  zc(4.0, -0.25),
+                                          zc(99.0, -99.0), zc(5.0, 1.0),   zc(-6.0, -1.5), zc(7.5, 0.0),
+                                          zc(-8.0, 3.0),   zc(-77.0, 77.0)};
+        double _Complex mkl_ab[10] = {zc(1.0, -1.0), zc(2.0, 0.5),   zc(-3.0, 2.0), zc(4.0, -0.25), zc(99.0, -99.0),
+                                      zc(5.0, 1.0),  zc(-6.0, -1.5), zc(7.5, 0.0),  zc(-8.0, 3.0),  zc(-77.0, 77.0)};
+        const double _Complex expected_guards[2] = {zc(99.0, -99.0), zc(-77.0, 77.0)};
+
+        zimatcopy_batch_strided('R', 'N', 2, 2, zc(-1.0, 0.25), wrapper_ab, 2, 2, 5, 2);
+        mkl_zimatcopy_batch_strided('R', 'N', 2, 2, zc(-1.0, 0.25), mkl_ab, 2, 2, 5, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_ab, mkl_ab, 10, 1.0e-12),
+                    "zimatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_complex_double_array_ieee(&wrapper_ab[4], &expected_guards[0], 1, 0.0),
+                    "zimatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(&wrapper_ab[9], &expected_guards[1], 1, 0.0),
+                    "zimatcopy_batch_strided guard1 preserved");
     }
     {
-        TEST_CASE("zomatadd smoke test");
-        zomatadd('N', 'N', 'N', 0, 0, 0.0, NULL, 0, 0.0, NULL, 0, NULL, 0);
-        ASSERT_TRUE(1, "zomatadd smoke call");
+        TEST_CASE("zomatadd matches mkl_zomatadd");
+        const double _Complex a[4] = {zc(1.0, -1.0), zc(2.0, 0.5), zc(-3.0, 2.0), zc(4.0, -0.25)};
+        const double _Complex b[4] = {zc(0.5, 1.5), zc(-2.0, 0.25), zc(3.5, -1.0), zc(-4.0, 2.0)};
+        double _Complex wrapper_c[4] = {zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0)};
+        double _Complex mkl_c[4] = {zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0)};
+
+        zomatadd('R', 'N', 'C', 2, 2, zc(1.25, -0.5), a, 2, zc(-0.75, 0.25), b, 2, wrapper_c, 2);
+        mkl_zomatadd('R', 'N', 'C', 2, 2, zc(1.25, -0.5), a, 2, zc(-0.75, 0.25), b, 2, mkl_c, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_c, mkl_c, 4, 1.0e-12), "zomatadd matches");
+        ASSERT_TRUE(
+            compare_complex_double_array_ieee(
+                a, (const double _Complex[4]){zc(1.0, -1.0), zc(2.0, 0.5), zc(-3.0, 2.0), zc(4.0, -0.25)}, 4, 0.0),
+            "zomatadd A unchanged");
+        ASSERT_TRUE(
+            compare_complex_double_array_ieee(
+                b, (const double _Complex[4]){zc(0.5, 1.5), zc(-2.0, 0.25), zc(3.5, -1.0), zc(-4.0, 2.0)}, 4, 0.0),
+            "zomatadd B unchanged");
     }
     {
-        TEST_CASE("zomatcopy2 smoke test");
-        zomatcopy2('N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "zomatcopy2 smoke call");
+        TEST_CASE("zomatcopy2 matches mkl_zomatcopy2");
+        const double _Complex a[4] = {zc(1.0, -1.0), zc(2.0, 0.5), zc(-3.0, 2.0), zc(4.0, -0.25)};
+        double _Complex wrapper_b[4] = {zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0)};
+        double _Complex mkl_b[4] = {zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0), zc(0.0, 0.0)};
+
+        zomatcopy2('R', 'C', 2, 2, zc(1.0, -0.5), a, 2, 1, wrapper_b, 2, 1);
+        mkl_zomatcopy2('R', 'C', 2, 2, zc(1.0, -0.5), a, 2, 1, mkl_b, 2, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_b, mkl_b, 4, 1.0e-12), "zomatcopy2 matches");
+        ASSERT_TRUE(
+            compare_complex_double_array_ieee(
+                a, (const double _Complex[4]){zc(1.0, -1.0), zc(2.0, 0.5), zc(-3.0, 2.0), zc(4.0, -0.25)}, 4, 0.0),
+            "zomatcopy2 input preserved");
     }
     {
-        TEST_CASE("zomatcopy_batch smoke test");
-        zomatcopy_batch('N', 'N', 0, 0, 0.0, NULL, 0, NULL, 0, 0);
-        ASSERT_TRUE(1, "zomatcopy_batch smoke call");
+        TEST_CASE("zomatcopy_batch matches mkl_zomatcopy_batch");
+        const double _Complex wrapper_a[8] = {zc(1.0, -1.0), zc(2.0, 0.5),   zc(-3.0, 2.0), zc(4.0, -0.25),
+                                              zc(5.0, 1.0),  zc(-6.0, -1.5), zc(7.5, 0.0),  zc(-8.0, 3.0)};
+        const double _Complex mkl_a[8] = {zc(1.0, -1.0), zc(2.0, 0.5),   zc(-3.0, 2.0), zc(4.0, -0.25),
+                                          zc(5.0, 1.0),  zc(-6.0, -1.5), zc(7.5, 0.0),  zc(-8.0, 3.0)};
+        double _Complex wrapper_b[8] = {0.0};
+        double _Complex mkl_b[8] = {0.0};
+
+        zomatcopy_batch('R', 'C', 2, 2, zc(0.75, 0.25), wrapper_a, 2, wrapper_b, 2, 2);
+        mkl_zomatcopy_batch('R', 'C', 2, 2, zc(0.75, 0.25), mkl_a, 2, mkl_b, 2, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_b, mkl_b, 8, 1.0e-12), "zomatcopy_batch matches");
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_a, mkl_a, 8, 0.0), "zomatcopy_batch input preserved");
     }
     {
-        TEST_CASE("zomatcopy_batch_strided smoke test");
-        zomatcopy_batch_strided('N', 'N', 0, 0, 0.0, NULL, 0, 0, NULL, 0, 0, 0);
-        ASSERT_TRUE(1, "zomatcopy_batch_strided smoke call");
+        TEST_CASE("zomatcopy_batch_strided matches mkl_zomatcopy_batch_strided");
+        const double _Complex wrapper_a[10] = {zc(1.0, -1.0),   zc(2.0, 0.5),   zc(-3.0, 2.0),  zc(4.0, -0.25),
+                                               zc(99.0, -99.0), zc(5.0, 1.0),   zc(-6.0, -1.5), zc(7.5, 0.0),
+                                               zc(-8.0, 3.0),   zc(-77.0, 77.0)};
+        const double _Complex mkl_a[10] = {zc(1.0, -1.0),   zc(2.0, 0.5),   zc(-3.0, 2.0),  zc(4.0, -0.25),
+                                           zc(99.0, -99.0), zc(5.0, 1.0),   zc(-6.0, -1.5), zc(7.5, 0.0),
+                                           zc(-8.0, 3.0),   zc(-77.0, 77.0)};
+        double _Complex wrapper_b[10] = {0.0};
+        double _Complex mkl_b[10] = {0.0};
+        const double _Complex expected_guards[2] = {zc(99.0, -99.0), zc(-77.0, 77.0)};
+
+        zomatcopy_batch_strided('R', 'C', 2, 2, zc(1.0, -1.0), wrapper_a, 2, 5, wrapper_b, 2, 5, 2);
+        mkl_zomatcopy_batch_strided('R', 'C', 2, 2, zc(1.0, -1.0), mkl_a, 2, 5, mkl_b, 2, 5, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_b, mkl_b, 10, 1.0e-12),
+                    "zomatcopy_batch_strided matches");
+        ASSERT_TRUE(compare_complex_double_array_ieee(&wrapper_a[4], &expected_guards[0], 1, 0.0),
+                    "zomatcopy_batch_strided guard0 preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(&wrapper_a[9], &expected_guards[1], 1, 0.0),
+                    "zomatcopy_batch_strided guard1 preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(wrapper_a, mkl_a, 10, 0.0),
+                    "zomatcopy_batch_strided input preserved");
     }
 }
 

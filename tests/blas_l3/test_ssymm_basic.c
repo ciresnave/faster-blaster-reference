@@ -65,7 +65,7 @@ static void test_ssymm_alpha_zero_scales_c_by_beta(void) {
     {
         float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
         float b[4] = {1.0F, -2.0F, 0.5F, 3.0F};
-        float c[4] = {1.0F, 0.5F, -1.5F, 2.0F};
+        float c[4] = {NAN, -0.0F, INFINITY, -INFINITY};
         float expected[4];
 
         (void)a;
@@ -75,7 +75,7 @@ static void test_ssymm_alpha_zero_scales_c_by_beta(void) {
         }
 
         cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, 0.0F, a, 2, b, 2, -0.5F, c, 2);
-        assert_matrix_close_f(c, expected, 2, 2, 2, 1.0e-6F, "alpha zero beta scale");
+        ASSERT_TRUE(compare_float_array_ieee(c, expected, 4, 0.0F), "alpha zero beta scale");
     }
 }
 
@@ -144,6 +144,68 @@ static void test_ssymm_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_ssymm_zero_dimension_quick_return_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_ssymm: zero dimension quick return leaves C unchanged");
+    {
+        float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
+        float b[4] = {1.0F, -2.0F, 0.5F, 3.0F};
+        float c[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+        float original[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 0, 2, 1.25F, a, 2, b, 2, -0.5F, c, 2);
+        ASSERT_TRUE(compare_float_array_ieee(c, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_ssymm_invalid_ldc_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_ssymm: invalid ldc leaves C unchanged");
+    {
+        float a[4] = {4.0F, 0.0F, 2.0F, 5.0F};
+        float b[4] = {1.0F, -2.0F, 0.5F, 3.0F};
+        float c[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+        float original[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, 1.25F, a, 2, b, 2, -0.5F, c, 0);
+        ASSERT_TRUE(compare_float_array_ieee(c, original, 4, 0.0F), "invalid ldc");
+    }
+}
+
+static void test_ssymm_offset_submatrices_match_expected(void) {
+    TEST_CASE("cblas_ssymm: offset submatrices with non-unit leading dimensions match expected");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int ldb = 4;
+        int ldc = 4;
+        float a_storage[10] = {50.0F, 6.0F, 51.0F, 52.0F, 53.0F, 1.0F, 5.0F, 54.0F, 55.0F, 56.0F};
+        float b_storage[10] = {60.0F, 1.0F, -2.0F, 61.0F, 62.0F, 0.75F, 3.0F, 63.0F, 64.0F, 65.0F};
+        float c_storage[10] = {70.0F, 0.5F, -1.0F, 71.0F, 72.0F, 3.0F, 2.0F, 73.0F, 74.0F, 75.0F};
+        float a_expected[10];
+        float b_expected[10];
+        float c_expected[10];
+        float expected[4];
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(c_expected, c_storage, sizeof(c_storage));
+        expected_symm_f('L', 'U', m, n, 1.25F, &a_storage[1], lda, &b_storage[1], ldb, -0.75F, &c_storage[1], ldc,
+                        expected);
+        c_expected[1] = expected[0];
+        c_expected[2] = expected[1];
+        c_expected[5] = expected[2];
+        c_expected[6] = expected[3];
+
+        cblas_ssymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, m, n, 1.25F, &a_storage[1], lda, &b_storage[1], ldb,
+                    -0.75F, &c_storage[1], ldc);
+
+        ASSERT_TRUE(compare_float_array_ieee(a_storage, a_expected, 10, 0.0F), "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_float_array_ieee(b_storage, b_expected, 10, 0.0F), "offset submatrix B storage preserved");
+        ASSERT_TRUE(compare_float_array_ieee(c_storage, c_expected, 10, 1.0e-5F),
+                    "offset submatrix C storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ssymm_alpha_zero_scales_c_by_beta();
@@ -151,6 +213,9 @@ int main(void) {
     test_ssymm_right_lower_matches_explicit_product();
     test_ssymm_upper_and_lower_storage_agree();
     test_ssymm_row_major_flip_matches_col_major();
+    test_ssymm_zero_dimension_quick_return_leaves_c_unchanged();
+    test_ssymm_invalid_ldc_leaves_c_unchanged();
+    test_ssymm_offset_submatrices_match_expected();
     print_test_summary("ssymm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

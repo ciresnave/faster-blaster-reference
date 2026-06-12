@@ -162,12 +162,48 @@ static void test_ztrmv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_ztrmv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_ztrmv: zero-dimension quick return leaves x unchanged");
+    {
+        double_complex a[1] = {zc(NAN, -INFINITY)};
+        double_complex x[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex original[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_ztrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(x, original, 3, 0.0), "zero-dimension x");
+    }
+}
+
+static void test_ztrmv_offset_storage_window_matches_expected(void) {
+    TEST_CASE("cblas_ztrmv: offset storage window with stride two matches expected result");
+    {
+        double_complex a[9] = {zc(2.0, 1.0), zc(0.0, 0.0),   zc(0.0, 0.0),  zc(1.0, 3.0), zc(4.0, -2.0),
+                               zc(0.0, 0.0), zc(-0.75, 2.5), zc(5.0, 0.25), zc(3.0, -1.5)};
+        double_complex x_storage[7] = {zc(-9.0, 1.0), zc(1.0, 2.0),  zc(8.0, -3.0), zc(-1.0, 0.5),
+                                       zc(7.0, 4.0),  zc(0.5, -3.0), zc(6.0, 6.0)};
+        double_complex x_dense[3];
+        double_complex actual_dense[3];
+        double_complex expected[3];
+
+        gather_vector_d(&x_storage[1], 3, 2, x_dense);
+        apply_trmv_operator_d('U', 'C', 'N', 3, a, 3, x_dense, 1, expected);
+
+        cblas_ztrmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_CONJ_TRANS, CBLAS_NON_UNIT, 3, a, 3, &x_storage[1], 2);
+        gather_vector_d(&x_storage[1], 3, 2, actual_dense);
+        assert_dense_vector_close_d(actual_dense, expected, 3, 1.0e-12, "offset window");
+        assert_complex_close_d(x_storage[0], zc(-9.0, 1.0), 1.0e-12, "offset guard before");
+        assert_complex_close_d(x_storage[6], zc(6.0, 6.0), 1.0e-12, "offset guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ztrmv_upper_unit_diagonal_ignores_stored_diagonal();
     test_ztrmv_conj_trans_differs_from_transpose();
     test_ztrmv_lower_negative_stride();
     test_ztrmv_row_major_flips_uplo_and_transpose();
+    test_ztrmv_zero_dimension_quick_return_leaves_x_unchanged();
+    test_ztrmv_offset_storage_window_matches_expected();
     print_test_summary("ztrmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

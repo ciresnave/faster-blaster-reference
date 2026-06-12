@@ -1,4 +1,4 @@
-/* Test for dnrm2_batch_ - smoke test */
+/* Test for dnrm2_batch_ */
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,21 +7,44 @@ extern void dnrm2_batch_(int *n, double *x, int *incx, int *batch_size, double *
 
 static void test_dnrm2_batch_basic(void) {
     TEST_SUITE("dnrm2_batch_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes two contiguous batch norms");
     {
-    int _p_n = 0;
-    static double _buf_x[4] = {0.0};
-    int _p_incx = 0;
-    int _p_batch_size = 0;
-    static double _buf_norms[4] = {0.0};
-        dnrm2_batch_(
-        &_p_n,
-        _buf_x,
-        &_p_incx,
-        &_p_batch_size,
-        _buf_norms
-    );
-        ASSERT_TRUE(1, "dnrm2_batch_ smoke test");
+        int n = 2;
+        int incx = 1;
+        int batch_size = 2;
+        double x[4] = {3.0, 4.0, 5.0, 12.0};
+        double norms[2] = {0.0, 0.0};
+
+        dnrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_DBL(norms[0], 5.0, 1e-12, "batch0 norm");
+        ASSERT_EQ_DBL(norms[1], 13.0, 1e-12, "batch1 norm");
+    }
+
+    TEST_CASE("supports non-unit increments per batch vector");
+    {
+        int n = 2;
+        int incx = 2;
+        int batch_size = 2;
+        double x[8] = {3.0, 99.0, 4.0, 98.0, 5.0, 97.0, 12.0, 96.0};
+        double norms[2] = {0.0, 0.0};
+
+        dnrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_DBL(norms[0], 5.0, 1e-12, "strided batch0 norm");
+        ASSERT_EQ_DBL(norms[1], 13.0, 1e-12, "strided batch1 norm");
+    }
+
+    TEST_CASE("zero batch leaves outputs unchanged");
+    {
+        int n = 2;
+        int incx = 1;
+        int batch_size = 0;
+        double x[2] = {3.0, 4.0};
+        double norms[2] = {11.0, -7.0};
+
+        dnrm2_batch_(&n, x, &incx, &batch_size, norms);
+        ASSERT_EQ_DBL(norms[0], 11.0, 1e-12, "zero batch norm[0]");
+        ASSERT_EQ_DBL(norms[1], -7.0, 1e-12, "zero batch norm[1]");
     }
 }
 

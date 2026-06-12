@@ -17,15 +17,33 @@ extern void dsptrs_(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double
 
 LAPACK_KERNEL FBR_EXPORT void dsptri_(const char *uplo, const int *n, double *ap, const int *ipiv,
              double *work, int *info) {
-    char uplo_c = *uplo;
-    if (uplo_c != 'U' && uplo_c != 'u' && uplo_c != 'L' && uplo_c != 'l')
+    char uplo_c;
+    int nn;
+    int is_upper;
+    int packed_size;
+
+    if (!uplo || !n || !info) {
         return;
-    int nn = *n;
+    }
+
     *info = 0;
-    if (nn <= 0)
+    uplo_c = *uplo;
+    if (uplo_c != 'U' && uplo_c != 'u' && uplo_c != 'L' && uplo_c != 'l') {
+        *info = -1;
         return;
-    int is_upper = (uplo_c == 'U' || uplo_c == 'u');
-    int packed_size = nn * (nn + 1) / 2;
+    }
+
+    nn = *n;
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+
+    is_upper = (uplo_c == 'U' || uplo_c == 'u');
+    packed_size = nn * (nn + 1) / 2;
     /* Check for zero diagonal (singular) */
     for (int i = 0; i < nn; i++) {
         int diag = is_upper ? dsptri_pu(i, i) : dsptri_pl(i, i, nn);

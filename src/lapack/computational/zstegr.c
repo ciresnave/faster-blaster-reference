@@ -6,8 +6,6 @@
 extern void dstebz_(const char *range, const char *order, const int *n, const double *vl, const double *vu,
                     const int *il, const int *iu, const double *abstol, const double *d, const double *e, int *m,
                     int *nsplit, double *w, int *iblock, int *isplit, double *work, int *iwork, int *info);
-extern void zstein_(int *n, const double *d, const double *e, int *m, const double *w, const int *iblock,
-                    const int *isplit, double _Complex *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
 
 static char fb_zstegr_upper(char value) {
     if (value >= 'a' && value <= 'z') {

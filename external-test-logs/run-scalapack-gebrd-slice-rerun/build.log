@@ -1,0 +1,24 @@
+[0/2] Re-checking globbed directories...
+[1/6] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/6] Building C object tests/CMakeFiles/test_pdgebrd_basic.dir/scalapack/test_pdgebrd_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdgebrd_basic.c:15:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgebrd_real_test_template.h:265:2: warning: no newline at end of file [-Wnewline-eof]
+  265 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdgebrd_basic.c:15:49: warning: no newline at end of file [-Wnewline-eof]
+   15 | #include "scalapack_pgebrd_real_test_template.h"
+      |                                                 ^
+2 warnings generated.
+[3/6] Building C object tests/CMakeFiles/test_psgebrd_basic.dir/scalapack/test_psgebrd_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_psgebrd_basic.c:15:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgebrd_real_test_template.h:265:2: warning: no newline at end of file [-Wnewline-eof]
+  265 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_psgebrd_basic.c:15:49: warning: no newline at end of file [-Wnewline-eof]
+   15 | #include "scalapack_pgebrd_real_test_template.h"
+      |                                                 ^
+2 warnings generated.
+[4/6] Linking C executable tests\test_pdgebrd_basic.exe
+[5/6] Linking C executable tests\test_psgebrd_basic.exe

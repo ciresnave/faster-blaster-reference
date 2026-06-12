@@ -1,0 +1,11 @@
+buildExitCode=0
+passed=8
+failed=0
+test_fb_coulomb_direct_energy_basic exit=0 durationSeconds=0.016 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_coulomb_direct_energy_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_coulomb_direct_energy_basic.log
+test_fb_coulomb_direct_forces_basic exit=0 durationSeconds=0.015 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_coulomb_direct_forces_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_coulomb_direct_forces_basic.log
+test_fb_dftd3_dispersion_energy_basic exit=0 durationSeconds=0.014 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dftd3_dispersion_energy_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_dftd3_dispersion_energy_basic.log
+test_fb_dftd3_dispersion_forces_basic exit=0 durationSeconds=0.015 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dftd3_dispersion_forces_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_dftd3_dispersion_forces_basic.log
+test_fb_dftd4_dispersion_energy_basic exit=0 durationSeconds=0.016 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dftd4_dispersion_energy_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_dftd4_dispersion_energy_basic.log
+test_fb_dftd4_dispersion_forces_basic exit=0 durationSeconds=0.016 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dftd4_dispersion_forces_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_dftd4_dispersion_forces_basic.log
+test_fb_ewald_energy_basic exit=0 durationSeconds=0.029 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_ewald_energy_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_ewald_energy_basic.log
+test_fb_ewald_forces_basic exit=0 durationSeconds=0.033 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_ewald_forces_basic.exe log=.\external-test-logs\run-chemistry-direct-slice-rerun\test_fb_ewald_forces_basic.log

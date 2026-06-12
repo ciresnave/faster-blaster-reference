@@ -1,22 +1,37 @@
 /* cdetnrm - Compute determinant norm (single complex) */
-#include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void cdetnrm_(int *n, float *a, int *lda, float *det) {
-  if (!n || !a || !lda || !det)
-    return;
+#include <math.h>
+LAPACK_AUX FBR_EXPORT void cdetnrm_(const int *n, const float *a, const int *lda, float *det) {
+    int nn;
+    int ld;
+    float det_re = 1.0F;
+    float det_im = 0.0F;
 
-  int nn = *n, ld = *lda;
-  float det_re = 1.0f, det_im = 0.0f;
+    if (!n || !lda || !det) {
+        return;
+    }
 
-  for (int i = 0; i < nn; i++) {
-    int idx = 2 * (i + i * ld);
-    float d_re = a[idx], d_im = a[idx + 1];
+    nn = *n;
+    if (nn <= 0) {
+        *det = 1.0F;
+        return;
+    }
+    if (!a) {
+        return;
+    }
 
-    float new_re = det_re * d_re - det_im * d_im;
-    float new_im = det_re * d_im + det_im * d_re;
-    det_re = new_re;
-    det_im = new_im;
-  }
+    ld = *lda;
 
-  *det = sqrtf(det_re * det_re + det_im * det_im);
+    for (int i = 0; i < nn; i++) {
+        int idx = 2 * (i + (i * ld));
+        float d_re = a[idx];
+        float d_im = a[idx + 1];
+
+        float new_re = (det_re * d_re) - (det_im * d_im);
+        float new_im = (det_re * d_im) + (det_im * d_re);
+        det_re = new_re;
+        det_im = new_im;
+    }
+
+    *det = hypotf(det_re, det_im);
 }

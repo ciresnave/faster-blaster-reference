@@ -1,0 +1,10 @@
+
+fb_gru_backward basic
+  fb_gru_backward accumulates the expected new-gate gradient in the zero-weight case
+  fb_gru_backward rejects invalid arguments
+
+fb_gru_backward basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

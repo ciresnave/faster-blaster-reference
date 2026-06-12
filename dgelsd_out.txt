@@ -1,0 +1,17 @@
+
+dgelsd basic
+  dgelsd: negative m is rejected
+  dgelsd: negative n is rejected
+  dgelsd: short lda is rejected
+  dgelsd: short ldb is rejected
+  dgelsd: short lwork is rejected
+  dgelsd: workspace query reports positive sizes
+  dgelsd: zero-size quick return preserves B
+  dgelsd: exact 2x2 solve reports rank and singular values
+  dgelsd: structured 16x16 multi-rhs exact solve preserves the known solution
+
+dgelsd Results:
+  Total:  295
+  Passed: 38
+  Failed: 257
+  Success Rate: 12.9%

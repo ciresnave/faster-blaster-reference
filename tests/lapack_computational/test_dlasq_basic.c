@@ -7,15 +7,16 @@ extern void dlasq_(int *n, int *info);
 
 static void test_dlasq_basic(void) {
     TEST_SUITE("dlasq_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("current implementation is a no-op for caller-owned state");
     {
-    int _p_n = 0;
-    int _p_info = 0;
-        dlasq_(
-        &_p_n,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dlasq_ smoke test");
+        int n = -7;
+        int info = 42;
+
+        dlasq_(&n, &info);
+
+        ASSERT_EQ_INT(-7, n, "dlasq_ leaves n unchanged");
+        ASSERT_EQ_INT(42, info, "dlasq_ leaves info unchanged");
     }
 }
 

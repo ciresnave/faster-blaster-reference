@@ -1,0 +1,10 @@
+
+fb_spline_eval basic
+  fb_spline_eval matches affine interpolation on a linear spline
+  fb_spline_eval rejects invalid arguments
+
+fb_spline_eval basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

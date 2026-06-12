@@ -1,0 +1,102 @@
+.TH "TESTING/EIG/sstect.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/sstect.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBsstect\fP (n, a, b, shift, num)"
+.br
+.RI "\fBSSTECT\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine sstect (integer n, real, dimension( * ) a, real, dimension( * ) b, real shift, integer num)"
+
+.PP
+\fBSSTECT\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+    SSTECT counts the number NUM of eigenvalues of a tridiagonal
+    matrix T which are less than or equal to SHIFT\&. T has
+    diagonal entries A(1), \&.\&.\&. , A(N), and offdiagonal entries
+    B(1), \&.\&.\&., B(N-1)\&.
+    See W\&. Kahan 'Accurate Eigenvalues of a Symmetric Tridiagonal
+    Matrix', Report CS41, Computer Science Dept\&., Stanford
+    University, July 21, 1966
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The dimension of the tridiagonal matrix T\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (N)
+          The diagonal entries of the tridiagonal matrix T\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is REAL array, dimension (N-1)
+          The offdiagonal entries of the tridiagonal matrix T\&.
+.fi
+.PP
+.br
+\fISHIFT\fP 
+.PP
+.nf
+          SHIFT is REAL
+          The shift, used as described under Purpose\&.
+.fi
+.PP
+.br
+\fINUM\fP 
+.PP
+.nf
+          NUM is INTEGER
+          The number of eigenvalues of T less than or equal
+          to SHIFT\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB81\fP of file \fBsstect\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

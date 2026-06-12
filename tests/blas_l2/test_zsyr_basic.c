@@ -123,12 +123,51 @@ static void test_zsyr_zero_alpha_noop(void) {
     }
 }
 
+static void test_zsyr_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_zsyr: zero dimension quick return leaves matrix unchanged");
+    {
+        double_complex a[4] = {zc(NAN, -0.0), zc(80.0, 80.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex original[4] = {zc(NAN, -0.0), zc(80.0, 80.0), zc(INFINITY, -INFINITY),
+                                      zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+
+        cblas_zsyr(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, zc(0.75, -0.5), x, 1, a, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a, original, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_zsyr_offset_subset_windows(void) {
+    TEST_CASE("cblas_zsyr: offset subset uses only embedded x window and submatrix");
+    {
+        double_complex a_storage[25] = {zc(10.0, 0.0), zc(11.0, 0.0), zc(12.0, 0.0), zc(13.0, 0.0), zc(14.0, 0.0),
+                                        zc(20.0, 0.0), zc(21.0, 1.0), zc(22.0, 1.0), zc(23.0, 1.0), zc(24.0, 1.0),
+                                        zc(30.0, 0.0), zc(31.0, 2.0), zc(32.0, 2.0), zc(33.0, 2.0), zc(34.0, 2.0),
+                                        zc(40.0, 0.0), zc(41.0, 3.0), zc(42.0, 3.0), zc(43.0, 3.0), zc(44.0, 3.0),
+                                        zc(50.0, 0.0), zc(51.0, 4.0), zc(52.0, 4.0), zc(53.0, 4.0), zc(54.0, 4.0)};
+        double_complex expected_storage[25];
+        double_complex x_storage[7] = {zc(90.0, 0.0), zc(1.0, 2.0),  zc(80.0, 0.0), zc(-0.5, 3.0),
+                                       zc(70.0, 0.0), zc(2.5, -1.0), zc(60.0, 0.0)};
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_syr_expected_d('U', 3, zc(0.75, -0.5), &x_storage[1], 2, &expected_storage[6], 5);
+
+        cblas_zsyr(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, zc(0.75, -0.5), &x_storage[1], 2, &a_storage[6], 5);
+        assert_stored_triangle_close_d(&a_storage[6], &expected_storage[6], 3, 5, 0, 1.0e-12, "offset-subset");
+        assert_complex_close_d(a_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard A[0,0]");
+        assert_complex_close_d(a_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard A[4,0]");
+        assert_complex_close_d(a_storage[20], expected_storage[20], 1.0e-12, "offset-subset guard A[0,4]");
+        assert_complex_close_d(a_storage[24], expected_storage[24], 1.0e-12, "offset-subset guard A[4,4]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zsyr_upper_uses_symmetric_products();
     test_zsyr_lower_negative_stride();
     test_zsyr_row_major_flips_uplo();
     test_zsyr_zero_alpha_noop();
+    test_zsyr_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_zsyr_offset_subset_windows();
     print_test_summary("zsyr basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

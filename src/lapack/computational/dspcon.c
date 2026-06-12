@@ -9,21 +9,32 @@ extern void dsptrs_(char *uplo, int *n, int *nrhs, double *ap, int *ipiv, double
 
 LAPACK_KERNEL FBR_EXPORT void dspcon_(char *uplo, int *n, const double *ap, const int *ipiv,
     double *anorm, double *rcond, double *work, int *iwork, int *info) {
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    if (!uplo || !n || !anorm || !rcond || !work || !info) {
         return;
-    int nn = *n;
+    }
+
     *info = 0;
     *rcond = 0.0;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+
+    int nn = *n;
     (void)iwork;
     if (nn < 0) {
         *info = -2;
+        return;
+    }
+    if (*anorm < 0.0) {
+        *info = -5;
         return;
     }
     if (nn == 0) {
         *rcond = 1.0;
         return;
     }
-    if (*anorm <= 0.0)
+    if (*anorm == 0.0)
         return;
 
     /* Estimate ||A^{-1}||_1 by solving A*x = e_1 */

@@ -1,50 +1,56 @@
-/* Test for cwilk_ - smoke test */
+/* Deterministic tests for cwilk_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-extern void cwilk_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+#include <blas_reference.h>
 
 static void test_cwilk_basic(void) {
     TEST_SUITE("cwilk_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid side and dimensions");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        cwilk_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "cwilk_ smoke test");
+        char side = 'N';
+        char uvs = 'N';
+        int m = 2;
+        int n = 1;
+        int info = 0;
+        float _Complex c[4] = {4.0F, 2.0F, 1.0F, 3.0F};
+        float _Complex v[4] = {0.0F};
+        float _Complex pivot[1] = {0.0F};
+
+        cwilk_(&side, &uvs, &m, &n, c, v, pivot, &info);
+        ASSERT_EQ_INT(info, -1, "cwilk_ rejects invalid side");
+
+        side = 'L';
+        m = 1;
+        info = 0;
+        cwilk_(&side, &uvs, &m, &n, c, v, pivot, &info);
+        ASSERT_EQ_INT(info, -3, "cwilk_ rejects m < 2");
+
+        m = 2;
+        n = 0;
+        info = 0;
+        cwilk_(&side, &uvs, &m, &n, c, v, pivot, &info);
+        ASSERT_EQ_INT(info, -4, "cwilk_ rejects n < 1");
+    }
+
+    TEST_CASE("Computes complex Wilkinson shift from trailing 2x2 block");
+    {
+        char side = 'L';
+        char uvs = 'N';
+        int m = 2;
+        int n = 1;
+        int info = -1;
+        float _Complex c[4] = {4.0F, 2.0F, 1.0F, 3.0F};
+        float _Complex v[4] = {0.0F};
+        float _Complex pivot[1] = {0.0F};
+
+        cwilk_(&side, &uvs, &m, &n, c, v, pivot, &info);
+        ASSERT_EQ_INT(info, 0, "cwilk_ accepts a valid 2x2 block");
+        ASSERT_EQ_FLT(crealf(pivot[0]), 2.0F, 1.0e-6F, "cwilk_ chooses the eigenvalue nearest the trailing diagonal");
+        ASSERT_EQ_FLT(cimagf(pivot[0]), 0.0F, 1.0e-6F, "cwilk_ keeps the shift purely real for a real block");
     }
 }
 
 int main(void) {
-    srand(42);
     test_cwilk_basic();
     print_test_summary("cwilk_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

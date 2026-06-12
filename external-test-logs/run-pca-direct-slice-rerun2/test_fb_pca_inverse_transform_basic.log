@@ -1,0 +1,10 @@
+
+fb_pca_inverse_transform basic
+  fb_pca_inverse_transform reconstructs one-dimensional data from the single component
+  fb_pca_inverse_transform rejects invalid arguments
+
+fb_pca_inverse_transform basic Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

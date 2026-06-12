@@ -1,56 +1,36 @@
-/*
- * Minimal C23 implementation of zggbal
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* zggbal */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void zggbal_(const char *job, const int *n, double _Complex *a, const int *lda,
+                                      double _Complex *b, const int *ldb, int *ilo, int *ihi, double *lscale,
+                                      double *rscale, double *work, int *info) {
+    (void)job;
+    (void)a;
+    (void)b;
+    (void)work;
 
-LAPACK_KERNEL FBR_EXPORT void zggbal_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
     *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (job[0] != 'N' && job[0] != 'P' && job[0] != 'S' && job[0] != 'B') {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (*n < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (*lda < *n) {
+        *info = -4;
+        return;
     }
-  }
+    if (*ldb < *n) {
+        *info = -6;
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    *ilo = 1;
+    *ihi = *n;
+    for (int i = 0; i < *n; ++i) {
+        lscale[i] = 1.0;
+        rscale[i] = 1.0;
+    }
 }

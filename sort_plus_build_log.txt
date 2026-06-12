@@ -1,0 +1,65 @@
+[1/14] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/14] Linking C executable tests\test_fb_sort_basic.exe
+[3/14] Building C object tests/CMakeFiles/test_fb_argsort_s_basic.dir/parallel/test_fb_argsort_s_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_argsort_s_basic.dir/parallel/test_fb_argsort_s_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_argsort_s_basic.dir/parallel/test_fb_argsort_s_basic.c.obj -MF tests\CMakeFiles\test_fb_argsort_s_basic.dir\parallel\test_fb_argsort_s_basic.c.obj.d -o tests/CMakeFiles/test_fb_argsort_s_basic.dir/parallel/test_fb_argsort_s_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_s_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_s_basic.c:43:5: error: redefinition of 'main'
+   43 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_s_basic.c:3:5: note: previous definition is here
+    3 | int main(void) {
+      |     ^
+1 error generated.
+[4/14] Building C object tests/CMakeFiles/test_fb_argsort_d_basic.dir/parallel/test_fb_argsort_d_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_argsort_d_basic.dir/parallel/test_fb_argsort_d_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_argsort_d_basic.dir/parallel/test_fb_argsort_d_basic.c.obj -MF tests\CMakeFiles\test_fb_argsort_d_basic.dir\parallel\test_fb_argsort_d_basic.c.obj.d -o tests/CMakeFiles/test_fb_argsort_d_basic.dir/parallel/test_fb_argsort_d_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_d_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_d_basic.c:43:5: error: redefinition of 'main'
+   43 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_argsort_d_basic.c:3:5: note: previous definition is here
+    3 | int main(void) {
+      |     ^
+1 error generated.
+[5/14] Building C object tests/CMakeFiles/test_fb_topk_d_basic.dir/parallel/test_fb_topk_d_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_topk_d_basic.dir/parallel/test_fb_topk_d_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_topk_d_basic.dir/parallel/test_fb_topk_d_basic.c.obj -MF tests\CMakeFiles\test_fb_topk_d_basic.dir\parallel\test_fb_topk_d_basic.c.obj.d -o tests/CMakeFiles/test_fb_topk_d_basic.dir/parallel/test_fb_topk_d_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_d_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_d_basic.c:28:5: error: redefinition of 'main'
+   28 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_d_basic.c:3:5: note: previous definition is here
+    3 | int main(void) {
+      |     ^
+1 error generated.
+[6/14] Building C object tests/CMakeFiles/test_fb_unique_i32_basic.dir/parallel/test_fb_unique_i32_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_unique_i32_basic.dir/parallel/test_fb_unique_i32_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_unique_i32_basic.dir/parallel/test_fb_unique_i32_basic.c.obj -MF tests\CMakeFiles\test_fb_unique_i32_basic.dir\parallel\test_fb_unique_i32_basic.c.obj.d -o tests/CMakeFiles/test_fb_unique_i32_basic.dir/parallel/test_fb_unique_i32_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_i32_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_i32_basic.c:28:2: error: expected identifier or '('
+   28 | }#include "sort_test_helpers.h"
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_i32_basic.c:55:2: warning: no newline at end of file [-Wnewline-eof]
+   55 | }
+      |  ^
+1 warning and 1 error generated.
+[7/14] Building C object tests/CMakeFiles/test_fb_topk_s_basic.dir/parallel/test_fb_topk_s_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_topk_s_basic.dir/parallel/test_fb_topk_s_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_topk_s_basic.dir/parallel/test_fb_topk_s_basic.c.obj -MF tests\CMakeFiles\test_fb_topk_s_basic.dir\parallel\test_fb_topk_s_basic.c.obj.d -o tests/CMakeFiles/test_fb_topk_s_basic.dir/parallel/test_fb_topk_s_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_s_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_s_basic.c:30:5: error: redefinition of 'main'
+   30 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_topk_s_basic.c:3:5: note: previous definition is here
+    3 | int main(void) {
+      |     ^
+1 error generated.
+[8/14] Building C object tests/CMakeFiles/test_fb_unique_u32_basic.dir/parallel/test_fb_unique_u32_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_unique_u32_basic.dir/parallel/test_fb_unique_u32_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_unique_u32_basic.dir/parallel/test_fb_unique_u32_basic.c.obj -MF tests\CMakeFiles\test_fb_unique_u32_basic.dir\parallel\test_fb_unique_u32_basic.c.obj.d -o tests/CMakeFiles/test_fb_unique_u32_basic.dir/parallel/test_fb_unique_u32_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_u32_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_u32_basic.c:31:5: error: redefinition of 'main'
+   31 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_unique_u32_basic.c:3:5: note: previous definition is here
+    3 | int main(void) {
+      |     ^
+1 error generated.
+ninja: build stopped: subcommand failed.

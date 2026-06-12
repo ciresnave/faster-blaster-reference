@@ -1,0 +1,10 @@
+
+fb_dftd3_dispersion_forces basic
+  fb_dftd3_dispersion_forces matches the attractive two-atom force
+  fb_dftd3_dispersion_forces rejects invalid arguments
+
+fb_dftd3_dispersion_forces basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

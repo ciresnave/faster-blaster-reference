@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:54:58",
+  "results": [
+    {
+      "target": "test_psgeevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgeevx_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.043,
+      "logFile": ".\\external-test-logs\\run-scalapack-geevx-slice-rerun\\test_psgeevx_basic.log"
+    },
+    {
+      "target": "test_pdgeevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgeevx_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.04,
+      "logFile": ".\\external-test-logs\\run-scalapack-geevx-slice-rerun\\test_pdgeevx_basic.log"
+    }
+  ]
+}

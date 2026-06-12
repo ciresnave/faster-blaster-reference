@@ -13,7 +13,7 @@
 
 extern void slasv2_(float *f, float *g, float *h, float *ssmin, float *ssmax, float *snr, float *csr, float *snl,
                     float *csl);
-extern void clartg_(float _Complex *f, float _Complex *g, float *cs, float _Complex *sn, float _Complex *r);
+extern void clartg_(const float _Complex *f, const float _Complex *g, float *cs, float _Complex *sn, float _Complex *r);
 
 /* ABS1(z) = |Re(z)| + |Im(z)| — matches Fortran ABS1 statement function */
 static float abs1(float _Complex z) {

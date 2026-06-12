@@ -135,12 +135,57 @@ static void test_csyr2_zero_alpha_noop(void) {
     }
 }
 
+static void test_csyr2_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_csyr2: zero dimension quick return leaves matrix unchanged");
+    {
+        float_complex a[4] = {fc(NAN, -0.0F), fc(80.0F, 80.0F), fc(INFINITY, -INFINITY),
+                              fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[4] = {fc(NAN, -0.0F), fc(80.0F, 80.0F), fc(INFINITY, -INFINITY),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[2] = {fc(-INFINITY, NAN), fc(NAN, INFINITY)};
+
+        cblas_csyr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, fc(0.75F, -0.5F), x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_csyr2_offset_subset_windows(void) {
+    TEST_CASE("cblas_csyr2: offset subset uses only embedded x/y windows and submatrix");
+    {
+        float_complex a_storage[25] = {
+            fc(10.0F, 0.0F), fc(11.0F, 0.0F), fc(12.0F, 0.0F), fc(13.0F, 0.0F), fc(14.0F, 0.0F),
+            fc(20.0F, 0.0F), fc(21.0F, 1.0F), fc(22.0F, 1.0F), fc(23.0F, 1.0F), fc(24.0F, 1.0F),
+            fc(30.0F, 0.0F), fc(31.0F, 2.0F), fc(32.0F, 2.0F), fc(33.0F, 2.0F), fc(34.0F, 2.0F),
+            fc(40.0F, 0.0F), fc(41.0F, 3.0F), fc(42.0F, 3.0F), fc(43.0F, 3.0F), fc(44.0F, 3.0F),
+            fc(50.0F, 0.0F), fc(51.0F, 4.0F), fc(52.0F, 4.0F), fc(53.0F, 4.0F), fc(54.0F, 4.0F)};
+        float_complex expected_storage[25];
+        float_complex x_storage[7] = {fc(90.0F, 0.0F), fc(1.0F, 2.0F),  fc(80.0F, 0.0F), fc(-0.5F, 3.0F),
+                                      fc(70.0F, 0.0F), fc(2.5F, -1.0F), fc(60.0F, 0.0F)};
+        float_complex y_storage[7] = {fc(95.0F, 0.0F), fc(-1.5F, 0.5F), fc(85.0F, 0.0F), fc(2.0F, -0.25F),
+                                      fc(75.0F, 0.0F), fc(0.75F, 1.5F), fc(65.0F, 0.0F)};
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_syr2_expected_f('U', 3, fc(0.75F, -0.5F), &x_storage[1], 2, &y_storage[1], 2, &expected_storage[6], 5);
+
+        cblas_csyr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, fc(0.75F, -0.5F), &x_storage[1], 2, &y_storage[1], 2,
+                    &a_storage[6], 5);
+        assert_stored_triangle_close_f(&a_storage[6], &expected_storage[6], 3, 5, 0, 1.0e-5F, "offset-subset");
+        assert_complex_close_f(a_storage[0], expected_storage[0], 1.0e-6F, "offset-subset guard A[0,0]");
+        assert_complex_close_f(a_storage[4], expected_storage[4], 1.0e-6F, "offset-subset guard A[4,0]");
+        assert_complex_close_f(a_storage[20], expected_storage[20], 1.0e-6F, "offset-subset guard A[0,4]");
+        assert_complex_close_f(a_storage[24], expected_storage[24], 1.0e-6F, "offset-subset guard A[4,4]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_csyr2_upper_is_symmetric_not_hermitian();
     test_csyr2_lower_negative_strides();
     test_csyr2_row_major_flips_uplo();
     test_csyr2_zero_alpha_noop();
+    test_csyr2_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_csyr2_offset_subset_windows();
     print_test_summary("csyr2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,0 +1,19 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_missing_extensions.dir/test_missing_extensions.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_missing_extensions.c:340:12: warning: 'fb_agglomerative_fit' redeclared without 'dllimport' attribute: previous 'dllimport' ignored [-Winconsistent-dllimport]
+  340 | extern int fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_stats.h:160:24: note: previous declaration is here
+  160 | FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_stats.h:160:1: note: previous attribute is here
+  160 | FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
+      | ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fbr_export.h:27:35: note: expanded from macro 'FBR_EXPORT'
+   27 | #    define FBR_EXPORT __declspec(dllimport)
+      |                                   ^
+1 warning generated.
+[3/4] Linking C executable tests\test_missing_extensions.exe

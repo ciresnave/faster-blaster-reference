@@ -1,0 +1,19 @@
+
+psgebrd basic
+  psgebrd: invalid m sets info=-1
+  psgebrd: invalid n sets info=-2
+  psgebrd: invalid lwork sets info=-10
+  psgebrd: workspace query reports positive size
+  psgebrd: m=0 quick return preserves guards
+  psgebrd: exact 1x1 bidiagonal reduction
+
+psgebrd_ Results:
+  Total:  19
+  Passed: 14
+  Failed: 5
+  Success Rate: 73.7%
+  FAIL: psgebrd workspace query size (expected 1.000000e+00, got 1.920000e+02, diff 1.910000e+02)
+  FAIL: psgebrd 1x1 d (expected 3.000000e+00, got -3.000000e+00, diff 6.000000e+00)
+  FAIL: psgebrd 1x1 a
+  FAIL: psgebrd 1x1 tauq
+  FAIL: psgebrd 1x1 taup

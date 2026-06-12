@@ -1,45 +1,57 @@
-/* Test for ctr2sy_ - smoke test */
+/* Deterministic tests for ctr2sy_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void ctr2sy_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+extern void ctr2sy_(char *uplo, char *diag, int *n, float _Complex *a, int *lda, float _Complex *b, int *ldb);
+
+static float _Complex make_cf(float real_part, float imag_part) {
+    return __builtin_complex(real_part, imag_part);
+}
 
 static void test_ctr2sy_basic(void) {
     TEST_SUITE("ctr2sy_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Copies upper triangle symmetrically without conjugation");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        ctr2sy_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ctr2sy_ smoke test");
+        char uplo = 'U';
+        char diag = 'N';
+        int n = 2;
+        int lda = 2;
+        int ldb = 2;
+        float _Complex a[4] = {make_cf(1.0F, 2.0F), make_cf(9.0F, 9.0F), make_cf(3.0F, -4.0F), make_cf(5.0F, 6.0F)};
+        float _Complex b[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        ctr2sy_(&uplo, &diag, &n, a, &lda, b, &ldb);
+
+        ASSERT_EQ_FLT(__real__ b[0], 1.0F, 1.0E-6F, "ctr2sy upper (0,0) real");
+        ASSERT_EQ_FLT(__imag__ b[0], 2.0F, 1.0E-6F, "ctr2sy upper (0,0) imag");
+        ASSERT_EQ_FLT(__real__ b[1], 3.0F, 1.0E-6F, "ctr2sy upper mirrored lower real");
+        ASSERT_EQ_FLT(__imag__ b[1], -4.0F, 1.0E-6F, "ctr2sy upper mirrored lower imag");
+        ASSERT_EQ_FLT(__real__ b[2], 3.0F, 1.0E-6F, "ctr2sy upper stored upper real");
+        ASSERT_EQ_FLT(__imag__ b[2], -4.0F, 1.0E-6F, "ctr2sy upper stored upper imag");
+        ASSERT_EQ_FLT(__real__ b[3], 5.0F, 1.0E-6F, "ctr2sy upper (1,1) real");
+        ASSERT_EQ_FLT(__imag__ b[3], 6.0F, 1.0E-6F, "ctr2sy upper (1,1) imag");
+    }
+
+    TEST_CASE("Unit diagonal overrides the complex diagonal entries");
+    {
+        char uplo = 'L';
+        char diag = 'U';
+        int n = 2;
+        int lda = 2;
+        int ldb = 2;
+        float _Complex a[4] = {make_cf(7.0F, 1.0F), make_cf(-2.0F, 5.0F), make_cf(8.0F, 3.0F), make_cf(9.0F, -4.0F)};
+        float _Complex b[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        ctr2sy_(&uplo, &diag, &n, a, &lda, b, &ldb);
+
+        ASSERT_EQ_FLT(__real__ b[0], 1.0F, 1.0E-6F, "ctr2sy unit diag (0,0) real");
+        ASSERT_EQ_FLT(__imag__ b[0], 0.0F, 1.0E-6F, "ctr2sy unit diag (0,0) imag");
+        ASSERT_EQ_FLT(__real__ b[1], -2.0F, 1.0E-6F, "ctr2sy lower stored value real");
+        ASSERT_EQ_FLT(__imag__ b[1], 5.0F, 1.0E-6F, "ctr2sy lower stored value imag");
+        ASSERT_EQ_FLT(__real__ b[2], -2.0F, 1.0E-6F, "ctr2sy lower mirrored value real");
+        ASSERT_EQ_FLT(__imag__ b[2], 5.0F, 1.0E-6F, "ctr2sy lower mirrored value imag");
+        ASSERT_EQ_FLT(__real__ b[3], 1.0F, 1.0E-6F, "ctr2sy unit diag (1,1) real");
+        ASSERT_EQ_FLT(__imag__ b[3], 0.0F, 1.0E-6F, "ctr2sy unit diag (1,1) imag");
     }
 }
 

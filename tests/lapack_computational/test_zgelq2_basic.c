@@ -1,7 +1,6 @@
 /* Deterministic tests for zgelq2_. */
 #include "../test_common.h"
-
-extern void zgelq2_(int * m, int * n, double _Complex * a, int * lda, double _Complex * tau, double _Complex * work, int * info);
+#include <blas_reference.h>
 
 static void test_zgelq2_basic(void) {
     TEST_SUITE("zgelq2_ basic");

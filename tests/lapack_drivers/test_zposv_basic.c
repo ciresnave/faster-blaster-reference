@@ -1,63 +1,108 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+/* Deterministic tests for zposv_. */
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zposv_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb,
+                   int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double _Complex make_complex_double(double real_part, double imag_part) {
+    double _Complex value = 0.0;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef float _Complex float_complex;
+static void fill_hpd_lower(double _Complex *a) {
+    a[0] = make_complex_double(4.0, 0.0);
+    a[1] = make_complex_double(1.0, 1.0);
+    a[2] = make_complex_double(0.0, 0.0);
+    a[3] = make_complex_double(5.0, 0.0);
+}
 
-typedef double _Complex double_complex;
+static void test_zposv_basic(void) {
+    TEST_SUITE("zposv_ basic");
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Solves a 2x2 Hermitian positive definite system");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        double _Complex a[4];
+        double _Complex b[2] = {
+            make_complex_double(5.0, 1.0),
+            make_complex_double(10.0, -3.0),
+        };
 
-extern void zposv_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info);
+        fill_hpd_lower(a);
+        zposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
 
-int main() {
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    zposv_(uplo, n, nrhs, a, lda, b, ldb, info);
-    printf("zposv passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "zposv_ returns success");
+        ASSERT_EQ_DBL(__real__ b[0], 1.0, 1.0e-12, "zposv_ solves x[0].real");
+        ASSERT_EQ_DBL(__imag__ b[0], 1.0, 1.0e-12, "zposv_ solves x[0].imag");
+        ASSERT_EQ_DBL(__real__ b[1], 2.0, 1.0e-12, "zposv_ solves x[1].real");
+        ASSERT_EQ_DBL(__imag__ b[1], -1.0, 1.0e-12, "zposv_ solves x[1].imag");
+    }
+
+    TEST_CASE("Reports a non-HPD matrix during Cholesky factorization");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 2;
+        int info = -1;
+        double _Complex a[4] = {
+            make_complex_double(1.0, 0.0),
+            make_complex_double(2.0, 0.0),
+            make_complex_double(0.0, 0.0),
+            make_complex_double(1.0, 0.0),
+        };
+        double _Complex b[2] = {
+            make_complex_double(7.0, -2.0),
+            make_complex_double(3.0, 1.0),
+        };
+
+        zposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 2, "zposv_ reports the failing second pivot");
+        ASSERT_EQ_DBL(__real__ b[0], 7.0, 0.0, "zposv_ leaves B[0].real unchanged on factorization failure");
+        ASSERT_EQ_DBL(__imag__ b[0], -2.0, 0.0, "zposv_ leaves B[0].imag unchanged on factorization failure");
+        ASSERT_EQ_DBL(__real__ b[1], 3.0, 0.0, "zposv_ leaves B[1].real unchanged on factorization failure");
+        ASSERT_EQ_DBL(__imag__ b[1], 1.0, 0.0, "zposv_ leaves B[1].imag unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldb = 1;
+        int info = 0;
+        double _Complex a[4];
+        double _Complex b[2] = {
+            make_complex_double(123.0, -4.0),
+            make_complex_double(7.0, 2.0),
+        };
+
+        fill_hpd_lower(a);
+        zposv_(&uplo, &n, &nrhs, a, &lda, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, -7, "zposv_ reports an invalid leading dimension");
+        ASSERT_EQ_DBL(__real__ b[0], 123.0, 0.0, "zposv_ leaves B[0].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ b[0], -4.0, 0.0, "zposv_ leaves B[0].imag unchanged on error");
+        ASSERT_EQ_DBL(__real__ b[1], 7.0, 0.0, "zposv_ leaves B[1].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ b[1], 2.0, 0.0, "zposv_ leaves B[1].imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zposv_basic();
+    print_test_summary("zposv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

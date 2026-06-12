@@ -1,0 +1,10 @@
+
+fb_dbscan basic
+  fb_dbscan rejects invalid arguments
+  fb_dbscan finds two dense clusters
+
+fb_dbscan basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

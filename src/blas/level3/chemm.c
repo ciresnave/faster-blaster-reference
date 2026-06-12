@@ -1,6 +1,14 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "blas_complex.h"
 
+static int hemm_side_valid(char side) {
+    return side == 'L' || side == 'l' || side == 'R' || side == 'r';
+}
+
+static int hemm_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 /*
  *
  * @file chemm.c
@@ -28,13 +36,33 @@ BLAS_L3_KERNEL void chemm_ref(char side, char uplo, int m, int n, float_complex 
                               const float_complex *B, int ldb, float_complex beta, float_complex *C, int ldc) {
     int left;
     int upper;
+    int do_multiply;
 
-    if (!A || !B || !C || m <= 0 || n <= 0) {
+    if (!C || m <= 0 || n <= 0) {
+        return;
+    }
+
+    if (!hemm_side_valid(side) || !hemm_uplo_valid(uplo) || ldc < m) {
         return;
     }
 
     left = (side == 'L' || side == 'l');
     upper = (uplo == 'U' || uplo == 'u');
+    do_multiply = (alpha != csetf(0.0F, 0.0F));
+
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < m; ++row) {
+            C[row + (col * ldc)] = beta * C[row + (col * ldc)];
+        }
+    }
+
+    if (!do_multiply) {
+        return;
+    }
+
+    if (!A || !B || lda < (left ? m : n) || ldb < m) {
+        return;
+    }
 
     for (int col = 0; col < n; ++col) {
         for (int row = 0; row < m; ++row) {
@@ -50,7 +78,7 @@ BLAS_L3_KERNEL void chemm_ref(char side, char uplo, int m, int n, float_complex 
                 }
             }
 
-            C[row + (col * ldc)] = (alpha * sum) + (beta * C[row + (col * ldc)]);
+            C[row + (col * ldc)] += alpha * sum;
         }
     }
 }

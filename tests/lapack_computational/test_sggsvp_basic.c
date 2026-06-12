@@ -1,65 +1,83 @@
-/* Test for sggsvp_ - smoke test */
+/* Deterministic tests for sggsvp_. */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void sggsvp_(const char *jobu, const char *jobv, const char *jobq, const int *m, const int *p, const int *n, float *a, const int *lda, float *b, const int *ldb, const float *tola, const float *tolb, int *k, int *l, float *u, const int *ldu, float *v, const int *ldv, float *q, const int *ldq, int *iwork, float *tau, float *work, int *info);
 
 static void test_sggsvp_basic(void) {
     TEST_SUITE("sggsvp_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n=0 returns trivial split");
     {
-    char _p_jobu = 'N';
-    char _p_jobv = 'N';
-    char _p_jobq = 'N';
-    int _p_m = 0;
-    int _p_p = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_tola[4] = {0.0f};
-    static float _buf_tolb[4] = {0.0f};
-    int _p_k = 0;
-    int _p_l = 0;
-    static float _buf_u[4] = {0.0f};
-    int _p_ldu = 0;
-    static float _buf_v[4] = {0.0f};
-    int _p_ldv = 0;
-    static float _buf_q[4] = {0.0f};
-    int _p_ldq = 0;
-    int _p_iwork = 0;
-    static float _buf_tau[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        sggsvp_(
-        &_p_jobu,
-        &_p_jobv,
-        &_p_jobq,
-        &_p_m,
-        &_p_p,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_tola,
-        _buf_tolb,
-        &_p_k,
-        &_p_l,
-        _buf_u,
-        &_p_ldu,
-        _buf_v,
-        &_p_ldv,
-        _buf_q,
-        &_p_ldq,
-        &_p_iwork,
-        _buf_tau,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sggsvp_ smoke test");
+        char jobu = 'N';
+        char jobv = 'N';
+        char jobq = 'N';
+        int m = 0;
+        int p = 0;
+        int n = 0;
+        int lda = 1;
+        int ldb = 1;
+        int k = -1;
+        int l = -1;
+        int ldu = 1;
+        int ldv = 1;
+        int ldq = 1;
+        int info = -1;
+        int iwork = 0;
+        float tola = 0.0F;
+        float tolb = 0.0F;
+        float a[1] = {0.0F};
+        float b[1] = {0.0F};
+        float u[1] = {0.0F};
+        float v[1] = {0.0F};
+        float q[1] = {0.0F};
+        float tau[1] = {0.0F};
+        float work[1] = {0.0F};
+
+        sggsvp_(&jobu, &jobv, &jobq, &m, &p, &n, a, &lda, b, &ldb, &tola, &tolb, &k, &l, u, &ldu, v, &ldv, q, &ldq,
+                &iwork, tau, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "sggsvp_ accepts n=0");
+        ASSERT_EQ_INT(k, 0, "sggsvp_ keeps k at zero for empty input");
+        ASSERT_EQ_INT(l, 0, "sggsvp_ keeps l at zero for empty input");
+    }
+
+    TEST_CASE("1x1 preprocessing preserves fallback identities");
+    {
+        char jobu = 'U';
+        char jobv = 'V';
+        char jobq = 'Q';
+        int m = 1;
+        int p = 1;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int k = -1;
+        int l = -1;
+        int ldu = 1;
+        int ldv = 1;
+        int ldq = 1;
+        int info = -1;
+        int iwork = 0;
+        float tola = 0.1F;
+        float tolb = 0.1F;
+        float a[1] = {3.0F};
+        float b[1] = {4.0F};
+        float u[1] = {0.0F};
+        float v[1] = {0.0F};
+        float q[1] = {0.0F};
+        float tau[1] = {0.0F};
+        float work[64] = {0.0F};
+
+        sggsvp_(&jobu, &jobv, &jobq, &m, &p, &n, a, &lda, b, &ldb, &tola, &tolb, &k, &l, u, &ldu, v, &ldv, q, &ldq,
+                &iwork, tau, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "sggsvp_ 1x1 case succeeds");
+        ASSERT_EQ_INT(k, 0, "sggsvp_ keeps k at zero in fallback mode");
+        ASSERT_EQ_INT(l, 1, "sggsvp_ detects one significant B column");
+        ASSERT_EQ_FLT(u[0], 1.0F, 1.0e-6F, "sggsvp_ fills U with identity");
+        ASSERT_EQ_FLT(v[0], 1.0F, 1.0e-6F, "sggsvp_ fills V with identity");
+        ASSERT_EQ_FLT(q[0], 1.0F, 1.0e-6F, "sggsvp_ fills Q with identity");
     }
 }
 

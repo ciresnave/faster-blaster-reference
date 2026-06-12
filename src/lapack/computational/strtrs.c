@@ -4,8 +4,8 @@
  */
 #include <blas_reference.h>
 
-LAPACK_KERNEL FBR_EXPORT void strtrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs,
-                           float *A, int *lda, float *B, int *ldb, int *info) {
+LAPACK_KERNEL FBR_EXPORT void strtrs_(const char *uplo, const char *trans, const char *diag, int *n, int *nrhs,
+                                      const float *A, int *lda, float *B, int *ldb, int *info) {
     int nn = *n;
     int nrhs_val = *nrhs;
     int lda_val = *lda;
@@ -13,13 +13,45 @@ LAPACK_KERNEL FBR_EXPORT void strtrs_(char *uplo, char *trans, char *diag, int *
     char uplo_val = *uplo;
     char trans_val = *trans;
     char diag_val = *diag;
-
-    if (nn <= 0 || nrhs_val <= 0) { *info = 0; return; }
-    *info = 0;
-
+    int is_upper = (uplo_val == 'U' || uplo_val == 'u');
     int is_lower = (uplo_val == 'L' || uplo_val == 'l');
     int is_notrans = (trans_val == 'N' || trans_val == 'n');
+    int is_trans = (trans_val == 'T' || trans_val == 't' || trans_val == 'C' || trans_val == 'c');
     int is_unit = (diag_val == 'U' || diag_val == 'u');
+    int is_nonunit = (diag_val == 'N' || diag_val == 'n');
+
+    *info = 0;
+    if (!is_upper && !is_lower) {
+        *info = -1;
+        return;
+    }
+    if (!is_notrans && !is_trans) {
+        *info = -2;
+        return;
+    }
+    if (!is_unit && !is_nonunit) {
+        *info = -3;
+        return;
+    }
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (nrhs_val < 0) {
+        *info = -5;
+        return;
+    }
+    if (lda_val < ((nn > 1) ? nn : 1)) {
+        *info = -7;
+        return;
+    }
+    if (ldb_val < ((nn > 1) ? nn : 1)) {
+        *info = -9;
+        return;
+    }
+    if (nn == 0 || nrhs_val == 0) {
+        return;
+    }
 
     for (int j = 0; j < nrhs_val; j++) {
         float *b = &B[j * ldb_val];

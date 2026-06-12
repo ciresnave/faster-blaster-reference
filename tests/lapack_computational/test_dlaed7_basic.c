@@ -69,6 +69,43 @@ static void test_dlaed7_basic(void) {
         ASSERT_EQ_INT(info, -12, "dlaed7 invalid cutpnt");
     }
 
+    TEST_CASE("Rejects invalid QSIZ and LDQ when eigenvectors are requested");
+    {
+        int icompq = 1;
+        int n = 3;
+        int qsiz = 2;
+        int tlvls = 1;
+        int curlvl = 1;
+        int curpbm = 0;
+        double d[3] = {3.0, 1.0, 2.0};
+        double q[9] = {0.0};
+        int ldq = 3;
+        int indxq[3] = {0, 0, 0};
+        double rho = 0.5;
+        int cutpnt = 1;
+        double qstore[16] = {0.0};
+        int qptr[8] = {0};
+        int prmptr[8] = {0};
+        int perm[8] = {0};
+        int givptr[8] = {0};
+        int givcol[16] = {0};
+        double givnum[16] = {0.0};
+        double work[32] = {0.0};
+        int iwork[16] = {0};
+        int info = 0;
+
+        dlaed7_(&icompq, &n, &qsiz, &tlvls, &curlvl, &curpbm, d, q, &ldq, indxq, &rho, &cutpnt, qstore, qptr, prmptr,
+                perm, givptr, givcol, givnum, work, iwork, &info);
+        ASSERT_EQ_INT(info, -3, "dlaed7 invalid qsiz");
+
+        qsiz = 3;
+        ldq = 2;
+        info = 0;
+        dlaed7_(&icompq, &n, &qsiz, &tlvls, &curlvl, &curpbm, d, q, &ldq, indxq, &rho, &cutpnt, qstore, qptr, prmptr,
+                perm, givptr, givcol, givnum, work, iwork, &info);
+        ASSERT_EQ_INT(info, -9, "dlaed7 invalid ldq");
+    }
+
     TEST_CASE("Sorts eigenvalues and tracks one-based permutation");
     {
         int icompq = 0;
@@ -140,6 +177,40 @@ static void test_dlaed7_basic(void) {
         ASSERT_EQ_DBL(q[2], 22.0, 1.0e-12, "dlaed7 q col0 row2");
         ASSERT_EQ_DBL(q[3], 30.0, 1.0e-12, "dlaed7 q col1 row0");
         ASSERT_EQ_DBL(q[6], 10.0, 1.0e-12, "dlaed7 q col2 row0");
+    }
+
+    TEST_CASE("leaf level marks qptr givptr and prmptr entries");
+    {
+        int icompq = 0;
+        int n = 2;
+        int qsiz = 2;
+        int tlvls = 2;
+        int curlvl = 2;
+        int curpbm = 1;
+        double d[2] = {2.0, 1.0};
+        double q[4] = {0.0};
+        int ldq = 2;
+        int indxq[2] = {0, 0};
+        double rho = 0.5;
+        int cutpnt = 1;
+        double qstore[8] = {0.0};
+        int qptr[16] = {0};
+        int prmptr[16] = {0};
+        int perm[16] = {0};
+        int givptr[16] = {0};
+        int givcol[16] = {0};
+        double givnum[16] = {0.0};
+        double work[16] = {0.0};
+        int iwork[16] = {0};
+        int info = 0;
+
+        dlaed7_(&icompq, &n, &qsiz, &tlvls, &curlvl, &curpbm, d, q, &ldq, indxq, &rho, &cutpnt, qstore, qptr, prmptr,
+                perm, givptr, givcol, givnum, work, iwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "dlaed7 leaf info");
+        ASSERT_EQ_INT(qptr[8], 1, "dlaed7 leaf qptr entry");
+        ASSERT_EQ_INT(givptr[8], 1, "dlaed7 leaf givptr entry");
+        ASSERT_EQ_INT(prmptr[8], 1, "dlaed7 leaf prmptr entry");
     }
 }
 

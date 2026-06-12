@@ -2,7 +2,8 @@
 #include <blas_reference.h>
 #include <ctype.h>
 
-LAPACK_AUX FBR_EXPORT double zlanhe_(char *norm, char *uplo, int *n, double _Complex *a, int *lda, double *work) {
+LAPACK_AUX FBR_EXPORT double zlanhe_(const char *norm, const char *uplo, const int *n, const double _Complex *a,
+                                     const int *lda, double *work) {
     int nn = *n;
     int leading_dim = *lda;
     char norm_type = (char)toupper((unsigned char)norm[0]);

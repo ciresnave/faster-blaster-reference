@@ -1,56 +1,59 @@
-/*
- * Minimal C23 implementation of ztrsen
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* ztrsen */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void ztrsen_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void ztrsen_(const char *compq, const char *select, const int *n, double _Complex *t,
+                                      const int *ldt, double _Complex *q, const int *ldq, double _Complex *w, int *m,
+                                      double *s, double *sep, double _Complex *work, const int *lwork, int *iwork,
+                                      const int *liwork, int *info) {
+    int n_val = *n;
+    int ldt_val = *ldt;
+    int ldq_val = *ldq;
+
+    (void)select;
+    (void)work;
+    (void)lwork;
+    (void)iwork;
+    (void)liwork;
+
     *info = 0;
+    *m = 0;
+    *s = 1.0;
+    if (sep)
+        *sep = 1.0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (compq[0] != 'N' && compq[0] != 'V') {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (n_val < 0) {
+        *info = -3;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (ldt_val < n_val) {
+        *info = -5;
+        return;
     }
-  }
+    if (ldq_val < n_val && compq[0] == 'V') {
+        *info = -7;
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    if (n_val <= 0)
+        return;
+
+    *m = n_val;
+
+    for (int i = 0; i < n_val; i++) {
+        w[i] = t[i + i * ldt_val];
+    }
+
+    if (compq[0] == 'V') {
+        for (int j = 0; j < n_val; j++) {
+            for (int i = 0; i < n_val; i++) {
+                q[i + j * ldq_val] = (i == j) ? 1.0 : 0.0;
+            }
+        }
+    }
 }

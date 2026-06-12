@@ -19,9 +19,16 @@ int dgesdd_ref(char jobz, int m, int n, double *a, int lda, double *s, double *u
     minmn = (m < n) ? m : n;
     wantq = (jobz == 'A' || jobz == 'a') ? 1 : ((jobz == 'S' || jobz == 's') ? 2 : 0);
 
-    if ((jobz != 'A' && jobz != 'a' && jobz != 'S' && jobz != 's' && jobz != 'N' && jobz != 'n') ||
-        (lwork < 5 * minmn)) {
+    if (jobz != 'A' && jobz != 'a' && jobz != 'S' && jobz != 's' && jobz != 'N' && jobz != 'n') {
         *info = -1;
+        return *info;
+    }
+    if (lwork == -1) {
+        work[0] = (double)(5 * minmn + 1);
+        return 0;
+    }
+    if (lwork < 5 * minmn) {
+        *info = -11;
         return *info;
     }
 

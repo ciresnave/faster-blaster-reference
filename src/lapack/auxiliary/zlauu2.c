@@ -2,8 +2,22 @@
 #include <blas_reference.h>
 #include <string.h>
 LAPACK_AUX FBR_EXPORT void zlauu2_(char *uplo, int *n, double _Complex *a, int *lda, int *info) {
+    int nn = *n;
+    int ldav = *lda;
+
     *info = 0;
-    int nn = *n, ldav = *lda;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (ldav < ((nn > 0) ? nn : 1)) {
+        *info = -4;
+        return;
+    }
 
     if (nn == 0)
         return;

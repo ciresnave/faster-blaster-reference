@@ -1,8 +1,7 @@
 /* Tests for dlarft_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dlarft_(const char *direct, const char *storev, int *n, int *k, double *v, int *ldv, double *tau, double *t, int *ldt, int *info);
 
 static void test_dlarft_basic(void) {
     TEST_SUITE("dlarft_ basic");

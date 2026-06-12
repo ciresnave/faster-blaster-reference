@@ -1,0 +1,68 @@
+
+sorgqr basic
+  sorgqr: invalid m sets info=-1
+  sorgqr: invalid n sets info=-2
+  sorgqr: invalid k sets info=-3
+  sorgqr: invalid lda sets info=-5
+  sorgqr: invalid lwork sets info=-8
+  sorgqr: workspace query returns positive size
+  sorgqr: quick return preserves buffers
+  sorgqr: k=0 produces leading identity columns
+  sorgqr: 2x2 result has orthonormal columns
+
+sorgqr_ Results:
+  Total:  23
+  Passed: 23
+  Failed: 0
+  Success Rate: 100.0%
+
+dorgqr basic
+  dorgqr: invalid m sets info=-1
+  dorgqr: invalid n sets info=-2
+  dorgqr: invalid k sets info=-3
+  dorgqr: invalid lda sets info=-5
+  dorgqr: invalid lwork sets info=-8
+  dorgqr: workspace query returns positive size
+  dorgqr: quick return preserves buffers
+  dorgqr: k=0 produces leading identity columns
+  dorgqr: 2x2 result has orthonormal columns
+
+dorgqr_ Results:
+  Total:  23
+  Passed: 23
+  Failed: 0
+  Success Rate: 100.0%
+
+cungqr basic
+  cungqr: invalid m sets info=-1
+  cungqr: invalid n sets info=-2
+  cungqr: invalid k sets info=-3
+  cungqr: invalid lda sets info=-5
+  cungqr: invalid lwork sets info=-8
+  cungqr: workspace query returns positive size
+  cungqr: quick return preserves buffers
+  cungqr: k=0 produces leading identity columns
+  cungqr: 1x1 result is unitary after geqrf
+
+cungqr_ Results:
+  Total:  30
+  Passed: 30
+  Failed: 0
+  Success Rate: 100.0%
+
+zungqr basic
+  zungqr: invalid m sets info=-1
+  zungqr: invalid n sets info=-2
+  zungqr: invalid k sets info=-3
+  zungqr: invalid lda sets info=-5
+  zungqr: invalid lwork sets info=-8
+  zungqr: workspace query returns positive size
+  zungqr: quick return preserves buffers
+  zungqr: k=0 produces leading identity columns
+  zungqr: 1x1 result is unitary after geqrf
+
+zungqr_ Results:
+  Total:  30
+  Passed: 30
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,23 +1,20 @@
-/* Test for ctrcon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ctrcon_(char *norm, char *uplo, char *diag, int *n, float _Complex *a, int *lda, float *rcond, float _Complex *work, int *info);
+#define TRCON_LABEL "ctrcon"
+#define TRCON_MATRIX_TYPE float _Complex
+#define TRCON_REAL_TYPE float
+#define TRCON_CALL ctrcon_
+#define TRCON_COMPLEX_ZERO (0.0F + 0.0F * _Complex_I)
+#define TRCON_COMPLEX_TWO (2.0F + 0.0F * _Complex_I)
+#define TRCON_REAL_ZERO 0.0F
+#define TRCON_REAL_ONE 1.0F
+#define TRCON_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-5F, (label))
 
-static void test_ctrcon_basic(void) {
-    TEST_SUITE("ctrcon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char norm = '1', uplo = 'U', diag = 'N'; int n = 0, lda = 1, info = 0; float _Complex a = 0.f, work = 0.f; float rcond = 0.f;
-    ctrcon_(&norm, &uplo, &diag, &n, &a, &lda, &rcond, &work, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "ctrcon_ smoke test (n=0)");
-    }
-}
+#include "trcon_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ctrcon_basic();
+    TRCON_RUN_COMPLEX_TESTS();
     print_test_summary("ctrcon_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

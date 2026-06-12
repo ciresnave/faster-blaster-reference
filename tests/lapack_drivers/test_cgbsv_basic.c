@@ -1,67 +1,112 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+/* Deterministic tests for cgbsv_. */
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void cgbsv_(int *n, int *kl, int *ku, int *nrhs, float _Complex *ab, int *ldab, int *ipiv, float _Complex *b,
+                   int *ldb, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float _Complex make_complex_float(float real_part, float imag_part) {
+    float _Complex value = 0.0F;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef float _Complex float_complex;
+static void fill_reference_band(float _Complex *ab) {
+    memset(ab, 0, 12 * sizeof(*ab));
+    ab[2] = make_complex_float(4.0F, 0.0F);
+    ab[3] = make_complex_float(2.0F, 0.0F);
+    ab[5] = make_complex_float(1.0F, 0.0F);
+    ab[6] = make_complex_float(5.0F, 0.0F);
+    ab[7] = make_complex_float(3.0F, 0.0F);
+    ab[9] = make_complex_float(1.0F, 0.0F);
+    ab[10] = make_complex_float(6.0F, 0.0F);
+}
 
-typedef double _Complex double_complex;
+static void test_cgbsv_basic(void) {
+    TEST_SUITE("cgbsv_ basic");
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Solves a 3x3 complex banded system");
+    {
+        int n = 3;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 3;
+        int info = -1;
+        int ipiv[3] = {0, 0, 0};
+        float _Complex ab[12];
+        float _Complex b[3] = {
+            make_complex_float(6.0F, 3.0F),
+            make_complex_float(11.0F, -1.0F),
+            make_complex_float(0.0F, 9.0F),
+        };
 
-extern void cgbsv_(int *n, int *kl, int *ku, int *nrhs,
-            float_complex *ab, int *ldab, int *ipiv,
-            float_complex *b, int *ldb, int *info);
+        fill_reference_band(ab);
+        cgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
 
-int main() {
-    static int n[2001] = {0};
-    static int kl[2001] = {0};
-    static int ku[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float_complex ab[2001] = {0};
-    static int ldab[2001] = {0};
-    static int ipiv[2001] = {0};
-    static float_complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    cgbsv_(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
-    printf("cgbsv passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "cgbsv_ returns success");
+        ASSERT_EQ_FLT(__real__ b[0], 1.0F, 1.0e-4F, "cgbsv_ solves x[0].real");
+        ASSERT_EQ_FLT(__imag__ b[0], 1.0F, 1.0e-4F, "cgbsv_ solves x[0].imag");
+        ASSERT_EQ_FLT(__real__ b[1], 2.0F, 1.0e-4F, "cgbsv_ solves x[1].real");
+        ASSERT_EQ_FLT(__imag__ b[1], -1.0F, 1.0e-4F, "cgbsv_ solves x[1].imag");
+        ASSERT_EQ_FLT(__real__ b[2], -1.0F, 1.0e-4F, "cgbsv_ solves x[2].real");
+        ASSERT_EQ_FLT(__imag__ b[2], 2.0F, 1.0e-4F, "cgbsv_ solves x[2].imag");
+        ASSERT_TRUE(ipiv[0] >= 1, "cgbsv_ writes pivot data");
+    }
+
+    TEST_CASE("Reports a singular 1x1 banded system");
+    {
+        int n = 1;
+        int kl = 0;
+        int ku = 0;
+        int nrhs = 1;
+        int ldab = 1;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {0};
+        float _Complex ab[1] = {make_complex_float(0.0F, 0.0F)};
+        float _Complex b[1] = {make_complex_float(5.0F, -2.0F)};
+
+        cgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 1, "cgbsv_ reports a singular pivot");
+        ASSERT_EQ_FLT(__real__ b[0], 5.0F, 0.0F, "cgbsv_ leaves B.real unchanged on singular factorization");
+        ASSERT_EQ_FLT(__imag__ b[0], -2.0F, 0.0F, "cgbsv_ leaves B.imag unchanged on singular factorization");
+    }
+
+    TEST_CASE("Quick-returns when there are no equations");
+    {
+        int n = 0;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {77};
+        float _Complex ab[4] = {
+            make_complex_float(9.0F, 0.0F),
+            make_complex_float(8.0F, 0.0F),
+            make_complex_float(7.0F, 0.0F),
+            make_complex_float(6.0F, 0.0F),
+        };
+        float _Complex b[1] = {make_complex_float(123.0F, -4.0F)};
+
+        cgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 0, "cgbsv_ quick-return succeeds");
+        ASSERT_EQ_FLT(__real__ b[0], 123.0F, 0.0F, "cgbsv_ leaves B.real unchanged on quick return");
+        ASSERT_EQ_FLT(__imag__ b[0], -4.0F, 0.0F, "cgbsv_ leaves B.imag unchanged on quick return");
+        ASSERT_EQ_INT(ipiv[0], 77, "cgbsv_ leaves pivot data unchanged on quick return");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_cgbsv_basic();
+    print_test_summary("cgbsv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,11 +1,9 @@
 /* Tests for cstein_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
 #include <stdio.h>
-
-extern void cstein_(int *n, const float *d, const float *e, int *m, const float *w, const int *iblock,
-                    const int *isplit, float _Complex *z, int *ldz, float *work, int *iwork, int *ifail, int *info);
 
 static void assert_complex_column_normalized(const float _Complex *z, int n, int ldz, int column, const char *label) {
     float norm_sq = 0.0F;

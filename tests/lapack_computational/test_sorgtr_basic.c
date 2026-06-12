@@ -1,7 +1,6 @@
 /* Test for sorgtr_ */
 #include "../test_common.h"
-
-extern void sorgtr_(char *uplo, int *n, float *a, int *lda, const float *tau, float *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void assert_identity_matrix(const float *a, int lda, int n, const char *label) {
     for (int col = 0; col < n; ++col) {

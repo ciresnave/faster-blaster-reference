@@ -1,0 +1,8 @@
+buildExitCode=0
+passed=5
+failed=0
+test_fb_mpfr_config_default_basic exit=0 durationSeconds=0.049 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_mpfr_config_default_basic.exe log=.\external-test-logs\run-mpfr-direct-slice-fixed\test_fb_mpfr_config_default_basic.log
+test_fb_mpfr_config_custom_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_mpfr_config_custom_basic.exe log=.\external-test-logs\run-mpfr-direct-slice-fixed\test_fb_mpfr_config_custom_basic.log
+test_fb_mpfr_config_high_basic exit=0 durationSeconds=0.045 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_mpfr_config_high_basic.exe log=.\external-test-logs\run-mpfr-direct-slice-fixed\test_fb_mpfr_config_high_basic.log
+test_fb_mpfr_config_validate_basic exit=0 durationSeconds=0.037 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_mpfr_config_validate_basic.exe log=.\external-test-logs\run-mpfr-direct-slice-fixed\test_fb_mpfr_config_validate_basic.log
+test_fb_mpfr_version_basic exit=0 durationSeconds=0.048 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_mpfr_version_basic.exe log=.\external-test-logs\run-mpfr-direct-slice-fixed\test_fb_mpfr_version_basic.log

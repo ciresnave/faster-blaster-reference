@@ -1,0 +1,12 @@
+
+pssymm basic
+  pssymm: left upper ignores offsets and descriptors
+  pssymm: right lower uses n-based lda
+  pssymm: alpha zero reduces to beta scaling of C
+  pssymm: m = 0 quick return leaves C unchanged
+
+pssymm Results:
+  Total:  20
+  Passed: 20
+  Failed: 0
+  Success Rate: 100.0%

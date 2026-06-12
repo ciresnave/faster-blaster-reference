@@ -1,8 +1,6 @@
 /* Test for cungbr_. */
 #include "../test_common.h"
-
-extern void cungbr_(char *vect, int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_corgbr_basic(void) {
     TEST_SUITE("cungbr_ basic");

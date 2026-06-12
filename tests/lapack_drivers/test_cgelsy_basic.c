@@ -1,71 +1,35 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+static float _Complex make_cgelsy_value(double real_part, double imag_part) {
+    float _Complex value = 0.0F;
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+    __real__ value = (float)real_part;
+    __imag__ value = (float)imag_part;
+    return value;
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float cgelsy_query_value(float _Complex value) {
+    return __real__ value;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void assert_cgelsy_eq(float _Complex actual, float _Complex expected, float tolerance) {
+    ASSERT_EQ_FLT(__real__ actual, __real__ expected, tolerance, "cgelsy real component mismatch");
+    ASSERT_EQ_FLT(__imag__ actual, __imag__ expected, tolerance, "cgelsy imaginary component mismatch");
+}
 
-typedef float _Complex float_complex;
+#define GELSY_LABEL "cgelsy"
+#define GELSY_TYPE float _Complex
+#define GELSY_REAL_TYPE float
+#define GELSY_CALL cgelsy_
+#define GELSY_VALUE(real_part, imag_part) make_cgelsy_value((real_part), (imag_part))
+#define GELSY_QUERY_VALUE(buffer) cgelsy_query_value((buffer)[0])
+#define GELSY_ASSERT_VALUE_EQ(actual, expected, tolerance) assert_cgelsy_eq((actual), (expected), (float)(tolerance))
 
-typedef double _Complex double_complex;
+#include "gelsy_complex_test_template.h"
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void cgelsy_(int *m, int *n, int *nrhs,
-    float _Complex *a, int *lda, float _Complex *b, int *ldb,
-    int *jpvt, float _Complex *rcond, int *rank,
-    float _Complex *work, int *lwork, int *info);
-
-int main() {
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static float _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int jpvt[2001] = {0};
-    static float _Complex rcond[2001] = {0};
-    static int rank[2001] = {0};
-    static float _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    cgelsy_(m, n, nrhs, a, lda, b, ldb, jpvt, rcond, rank, work, lwork, info);
-    printf("cgelsy passed\n");
-    return 0;
+int main(void) {
+    GELSY_RUN_COMPLEX_TESTS();
+    print_test_summary("cgelsy");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

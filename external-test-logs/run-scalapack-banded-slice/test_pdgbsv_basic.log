@@ -1,0 +1,11 @@
+
+pdgbsv basic
+  pdgbsv: invalid n sets info=-1
+  pdgbsv: n=0 quick return leaves buffers unchanged
+  pdgbsv: exact 1x1 band solve
+
+pdgbsv Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

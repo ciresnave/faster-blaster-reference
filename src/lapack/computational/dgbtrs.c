@@ -7,13 +7,20 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
              const int *ipiv, double *B, const int *ldb, int *info) {
   int nn = *n, kl_val = *kl, ku_val = *ku, nrhs_val = *nrhs;
   int ldab_val = *ldab, ldb_val = *ldb;
+  int upper_bw = kl_val + ku_val;
   int i, j, k, kp;
   double diag;
+  int is_valid_trans =
+      (trans[0] == 'N' || trans[0] == 'n' || trans[0] == 'T' || trans[0] == 't' || trans[0] == 'C' || trans[0] == 'c');
   int is_notrans = (trans[0] == 'N' || trans[0] == 'n');
 
   *info = 0;
 
   /* Error checking */
+  if (!is_valid_trans) {
+      *info = -1;
+      return;
+  }
   if (nn < 0) {
     *info = -2;
     return;
@@ -55,18 +62,6 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
         }
       }
     }
-  } else {
-    /* Backward interchanges for solving (L*U)^T*x = P^T*b */
-    for (i = nn - 1; i >= 0; i--) {
-      kp = ipiv[i] - 1;
-      if (kp != i) {
-        for (j = 0; j < nrhs_val; j++) {
-          double tmp = B[i + j * ldb_val];
-          B[i + j * ldb_val] = B[kp + j * ldb_val];
-          B[kp + j * ldb_val] = tmp;
-        }
-      }
-    }
   }
 
   if (is_notrans) {
@@ -84,7 +79,7 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
 
     /* Solve U*x = y (backward substitution) */
     for (i = nn - 1; i >= 0; i--) {
-      int i_end = (i + ku_val < nn) ? (i + ku_val) : (nn - 1);
+      int i_end = (i + upper_bw < nn) ? (i + upper_bw) : (nn - 1);
       diag = AB[kl_val + ku_val + i * ldab_val];
 
       for (j = 0; j < nrhs_val; j++) {
@@ -101,7 +96,7 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
   } else {
     /* Solve U^T*y = b (forward substitution) */
     for (i = 0; i < nn; i++) {
-      int i_end = (i + ku_val < nn) ? (i + ku_val) : (nn - 1);
+      int i_end = (i + upper_bw < nn) ? (i + upper_bw) : (nn - 1);
       diag = AB[kl_val + ku_val + i * ldab_val];
 
       for (j = 0; j < nrhs_val; j++) {
@@ -125,6 +120,17 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrs_(const char *trans, const int *n, const int
         for (k = i_start; k < i; k++) {
             int band_idx = kl_val + ku_val + i - k;
             B[k + j * ldb_val] -= AB[band_idx + k * ldab_val] * B[i + j * ldb_val];
+        }
+      }
+    }
+
+    for (i = nn - 1; i >= 0; i--) {
+      kp = ipiv[i] - 1;
+      if (kp != i) {
+        for (j = 0; j < nrhs_val; j++) {
+          double tmp = B[i + j * ldb_val];
+          B[i + j * ldb_val] = B[kp + j * ldb_val];
+          B[kp + j * ldb_val] = tmp;
         }
       }
     }

@@ -1,6 +1,14 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+static int syr2k_complex_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't';
+}
+
+static int syr2k_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 /**
  * @file zsyr2k.c
  * @brief ZSYR2K - double_complex Symmetric Rank-2K Update
@@ -30,8 +38,14 @@ BLAS_L3_KERNEL void zsyr2k_ref(char uplo, char trans, int n, int k, double_compl
                                int lda, const double_complex *b, int ldb, double_complex beta, double_complex *c,
                                int ldc) {
     int upper;
+    int is_trans;
+    int do_multiply;
 
-    if (!a || !b || !c || n <= 0) {
+    if (!c || n <= 0) {
+        return;
+    }
+
+    if (!syr2k_uplo_valid(uplo) || !syr2k_complex_trans_valid(trans) || ldc < n) {
         return;
     }
 
@@ -40,6 +54,24 @@ BLAS_L3_KERNEL void zsyr2k_ref(char uplo, char trans, int n, int k, double_compl
     }
 
     upper = (uplo == 'U' || uplo == 'u');
+    is_trans = (trans == 'T' || trans == 't');
+    do_multiply = (alpha != cset(0.0, 0.0) && k > 0);
+
+    if (!do_multiply) {
+        for (int col = 0; col < n; ++col) {
+            int row_start = upper ? 0 : col;
+            int row_end = upper ? col : (n - 1);
+
+            for (int row = row_start; row <= row_end; ++row) {
+                c[row + (col * ldc)] = beta * c[row + (col * ldc)];
+            }
+        }
+        return;
+    }
+
+    if (!a || !b || lda < (is_trans ? k : n) || ldb < (is_trans ? k : n)) {
+        return;
+    }
 
     for (int col = 0; col < n; ++col) {
         int row_start = upper ? 0 : col;

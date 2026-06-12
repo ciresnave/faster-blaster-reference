@@ -1,0 +1,10 @@
+
+fb_dftd3_dispersion_energy basic
+  fb_dftd3_dispersion_energy matches the simplified C6 over r^6 formula
+  fb_dftd3_dispersion_energy rejects invalid arguments
+
+fb_dftd3_dispersion_energy basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

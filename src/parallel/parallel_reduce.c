@@ -87,7 +87,11 @@ FBR_EXPORT fb_status_t fb_reduce_norminf_s(int n, const float *x, float *result)
     return FB_STATUS_SUCCESS;
 }
 FBR_EXPORT fb_status_t fb_reduce_var_s(int n, const float *x, float *result) {
-    if (!x || !result || n < 2) { if (result) *result = 0.0f; return n < 2 ? FB_STATUS_INVALID_ARG : FB_STATUS_SUCCESS; }
+    if (!result) return FB_STATUS_INVALID_ARG;
+    if (!x || n < 2) {
+        *result = 0.0f;
+        return FB_STATUS_INVALID_ARG;
+    }
     double sum = 0.0, sum2 = 0.0;
     for (int i = 0; i < n; ++i) { sum += x[i]; sum2 += (double)x[i] * x[i]; }
     double mean = sum / n;
@@ -173,7 +177,11 @@ FBR_EXPORT fb_status_t fb_reduce_norminf_d(int n, const double *x, double *resul
     return FB_STATUS_SUCCESS;
 }
 FBR_EXPORT fb_status_t fb_reduce_var_d(int n, const double *x, double *result) {
-    if (!x || !result || n < 2) { if (result) *result = 0.0; return n < 2 ? FB_STATUS_INVALID_ARG : FB_STATUS_SUCCESS; }
+    if (!result) return FB_STATUS_INVALID_ARG;
+    if (!x || n < 2) {
+        *result = 0.0;
+        return FB_STATUS_INVALID_ARG;
+    }
     double sum = 0.0, sum2 = 0.0;
     for (int i = 0; i < n; ++i) { sum += x[i]; sum2 += x[i] * x[i]; }
     double mean = sum / n;

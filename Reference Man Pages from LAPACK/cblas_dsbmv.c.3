@@ -1,0 +1,65 @@
+.TH "CBLAS/src/cblas_dsbmv.c" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/src/cblas_dsbmv.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include 'cblas\&.h'\fP
+.br
+\fC#include 'cblas_f77\&.h'\fP
+.br
+
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBF77_UL\fP   &UL"
+.br
+.ti -1c
+.RI "#define \fBF77_N\fP   N"
+.br
+.ti -1c
+.RI "#define \fBF77_K\fP   K"
+.br
+.ti -1c
+.RI "#define \fBF77_lda\fP   lda"
+.br
+.ti -1c
+.RI "#define \fBF77_incX\fP   incX"
+.br
+.ti -1c
+.RI "#define \fBF77_incY\fP   incY"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBAPI_SUFFIX\fP() \fBcblas_dsbmv\fP (const \fBCBLAS_LAYOUT\fP layout, const \fBCBLAS_UPLO\fP Uplo, const \fBCBLAS_INT\fP N, const \fBCBLAS_INT\fP K, const double alpha, const double *A, const \fBCBLAS_INT\fP lda, const double *X, const \fBCBLAS_INT\fP incX, const double beta, double *Y, const \fBCBLAS_INT\fP incY)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define F77_incX   incX"
+
+.SS "#define F77_incY   incY"
+
+.SS "#define F77_K   K"
+
+.SS "#define F77_lda   lda"
+
+.SS "#define F77_N   N"
+
+.SS "#define F77_UL   &UL"
+
+.SH "Function Documentation"
+.PP 
+.SS "void \fBAPI_SUFFIX\fP() cblas_dsbmv (const \fBCBLAS_LAYOUT\fP layout, const \fBCBLAS_UPLO\fP Uplo, const \fBCBLAS_INT\fP N, const \fBCBLAS_INT\fP K, const double alpha, const double * A, const \fBCBLAS_INT\fP lda, const double * X, const \fBCBLAS_INT\fP incX, const double beta, double * Y, const \fBCBLAS_INT\fP incY)"
+
+.PP
+Definition at line \fB12\fP of file \fBcblas_dsbmv\&.c\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

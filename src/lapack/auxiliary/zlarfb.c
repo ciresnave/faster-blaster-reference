@@ -1,9 +1,10 @@
 /* zlarfb - Apply block Householder reflector H = I - V*T*V^H to matrix C (complex double) */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k,
-                                   double _Complex *v, int *ldv, double _Complex *t, int *ldt, double _Complex *c,
-                                   int *ldc, double _Complex *work, int *ldwork) {
+LAPACK_AUX FBR_EXPORT void zlarfb_(const char *side, const char *trans, const char *direct, const char *storev,
+                                   const int *m, const int *n, const int *k, const double _Complex *v, const int *ldv,
+                                   const double _Complex *t, const int *ldt, double _Complex *c, const int *ldc,
+                                   double _Complex *work, const int *ldwork) {
     int mm = *m, nn = *n, kk = *k;
     int lv = *ldv, lt = *ldt, lc = *ldc, lw = *ldwork;
     if (kk == 0 || mm == 0 || nn == 0)

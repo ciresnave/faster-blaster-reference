@@ -1,0 +1,10 @@
+
+fb_pca_fit_transform basic
+  fb_pca_fit_transform matches the centered one-dimensional projection
+  fb_pca_fit_transform rejects invalid arguments
+
+fb_pca_fit_transform basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

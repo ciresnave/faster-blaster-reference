@@ -4,8 +4,12 @@
  */
 #include <blas_reference.h>
 
-static inline int csptrf_pu(int i, int j) { return j * (j + 1) / 2 + i; }
-static inline int csptrf_pl(int i, int j, int n) { return i * (2 * n - i + 1) / 2 + j; }
+static inline int csptrf_pu(int i, int j) {
+    return ((j * (j + 1)) / 2) + i;
+}
+static inline int csptrf_pl(int i, int j, int n) {
+    return ((j * (((2 * n) - j) + 1)) / 2) + (i - j);
+}
 
 LAPACK_KERNEL FBR_EXPORT void csptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info)
 {

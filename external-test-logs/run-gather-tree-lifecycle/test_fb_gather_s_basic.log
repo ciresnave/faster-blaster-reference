@@ -1,0 +1,9 @@
+
+fb_gather_s basic
+  fb_gather_s collects requested float elements
+
+fb_gather_s basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

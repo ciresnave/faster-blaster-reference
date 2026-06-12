@@ -55,6 +55,49 @@ static void test_sgemm_jit(void) {
     mkl_jit_destroy(handle);
 }
 
+static void test_jit_creation_rejects_nonpositive_dimensions(void) {
+    TEST_CASE("mkl_jit_create_* reject nonpositive dimensions");
+
+    void *handle = NULL;
+    int s_status = mkl_jit_create_sgemm(&handle, 'N', 'N', 0, 2, 2, 1.0F, 2, 2, 0.0F, 2);
+    ASSERT_EQ_INT(s_status, -1, "mkl_jit_create_sgemm rejects m=0");
+    ASSERT_TRUE(handle == NULL, "sgemm handle stays null on failure");
+
+    int d_status = mkl_jit_create_dgemm(&handle, 'N', 'N', 2, 0, 2, 1.0, 2, 2, 0.0, 2);
+    ASSERT_EQ_INT(d_status, -1, "mkl_jit_create_dgemm rejects n=0");
+    ASSERT_TRUE(handle == NULL, "dgemm handle stays null on failure");
+}
+
+static void test_jit_get_ptr_rejects_wrong_handle_kind(void) {
+    TEST_CASE("mkl_jit_get_*_ptr returns null for wrong handle kind");
+
+    void *handle = NULL;
+    int status = mkl_jit_create_dgemm(&handle, 'N', 'N', 2, 2, 2, 1.0, 2, 2, 0.0, 2);
+    ASSERT_EQ_INT(status, 0, "mkl_jit_create_dgemm status");
+    ASSERT_TRUE(handle != NULL, "mkl_jit_create_dgemm handle");
+    ASSERT_TRUE(mkl_jit_get_sgemm_ptr(handle) == NULL, "sgemm ptr rejected for dgemm handle");
+    mkl_jit_destroy(handle);
+}
+
+static void test_sgemm_jit_kernel_ignores_null_jitter(void) {
+    TEST_CASE("mkl_jit sgemm kernel ignores null jitter handle");
+
+    void *handle = NULL;
+    int status = mkl_jit_create_sgemm(&handle, 'N', 'N', 2, 2, 2, 1.0F, 2, 2, 0.0F, 2);
+    ASSERT_EQ_INT(status, 0, "mkl_jit_create_sgemm status for null-jitter test");
+    ASSERT_TRUE(handle != NULL, "mkl_jit_create_sgemm handle for null-jitter test");
+
+    jit_sgemm_kernel_t kernel = (jit_sgemm_kernel_t)mkl_jit_get_sgemm_ptr(handle);
+    float a[4] = {1.0F, 3.0F, 2.0F, 4.0F};
+    float b[4] = {5.0F, 7.0F, 6.0F, 8.0F};
+    float c[4] = {9.0F, -8.0F, 7.0F, -6.0F};
+
+    kernel(NULL, a, b, c);
+    ASSERT_TRUE(compare_float_array(c, (float[4]){9.0F, -8.0F, 7.0F, -6.0F}, 4, 0.0F),
+                "null jitter leaves output unchanged");
+    mkl_jit_destroy(handle);
+}
+
 static void test_dgemm_jit(void) {
     TEST_CASE("mkl_jit_create_dgemm / get ptr / destroy");
 
@@ -120,6 +163,9 @@ static void test_zgemm_jit(void) {
 int main(void) {
     TEST_SUITE("mkl_jit_ext_basic");
     test_sgemm_jit();
+    test_jit_creation_rejects_nonpositive_dimensions();
+    test_jit_get_ptr_rejects_wrong_handle_kind();
+    test_sgemm_jit_kernel_ignores_null_jitter();
     test_dgemm_jit();
     test_cgemm_jit();
     test_zgemm_jit();

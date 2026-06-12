@@ -1,56 +1,52 @@
-/*
- * Minimal C23 implementation of csytrf_rook
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
+/**
+ * @file csytrf_rook.c
+ * @brief Minimal reference implementation of CSYTRF_ROOK with canonical LAPACK signature
  */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#define MAX(a, b) (((a) > (b)) ? (a) : (b))
 
-LAPACK_KERNEL FBR_EXPORT void csytrf_rook_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-                  float_complex *w, float_complex *vl, int *ldvl,
-                  float_complex *vr, int *ldvr, float_complex *work, int *lwork,
-                  float *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void csytrf_rook_(const char *uplo, const int *n, float _Complex *a, const int *lda, int *ipiv,
+                                           float _Complex *work, const int *lwork, int *info) {
+    int nn = n ? *n : 0;
+    int ldaa = lda ? *lda : 0;
+    int lquery = (lwork && *lwork == -1);
+
+    if (!info) {
+        return;
+    }
     *info = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (!n || nn < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (!lda || ldaa < MAX(1, nn)) {
+        *info = -4;
+        return;
     }
-  }
+    if (!lwork || (*lwork < 1 && !lquery)) {
+        *info = -7;
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    if (lquery) {
+        work[0] = (float)nn;
+        return;
+    }
+
+    if (nn == 0) {
+        return;
+    }
+
+    for (int i = 0; i < nn; i++) {
+        ipiv[i] = i;
+    }
+    if (a[0] == 0.0F) {
+        *info = 1;
+    }
 }

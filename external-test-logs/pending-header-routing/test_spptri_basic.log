@@ -1,0 +1,13 @@
+
+spptri_ basic
+  n=0 quick-return preserves guards
+  invalid uplo reports argument error
+  negative order reports argument error
+  singular packed factor reports first zero diagonal
+  1x1 lower packed inverse returns expected value
+
+spptri_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

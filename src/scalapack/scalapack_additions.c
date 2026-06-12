@@ -86,7 +86,7 @@ FBR_EXPORT void psorgrq_(int *m, int *n, int *k, float *a, int *ia, int *ja, int
                           const float *tau, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = (*m > 1) ? *m : 1;
-    sorgrq_(m, n, k, a, &lda, tau, work, lwork, info);
+    sorgrq_(m, n, k, a, &lda, (float *)tau, work, lwork, info);
 }
 FBR_EXPORT void psorgrq(int *m, int *n, int *k, float *a, int *ia, int *ja, int *desca,
                          const float *tau, float *work, int *lwork, int *info) {
@@ -122,8 +122,10 @@ FBR_EXPORT void psormrq_(const char *side, const char *trans, int *m, int *n, in
                           const float *a, int *ia, int *ja, int *desca, const float *tau,
                           float *c, int *ic, int *jc, int *descc, float *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca; (void)ic; (void)jc; (void)descc;
+    char side_local = *side;
+    char trans_local = *trans;
     int lda = (*k > 1) ? *k : 1, ldc = (*m > 1) ? *m : 1;
-    sormrq_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+    sormrq_(&side_local, &trans_local, m, n, k, (float *)a, &lda, (float *)tau, c, &ldc, work, lwork, info);
 }
 FBR_EXPORT void psormrq(const char *side, const char *trans, int *m, int *n, int *k,
                          const float *a, int *ia, int *ja, int *desca, const float *tau,
@@ -164,7 +166,7 @@ FBR_EXPORT void pdorgrq_(int *m, int *n, int *k, double *a, int *ia, int *ja, in
                           const double *tau, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca;
     int lda = (*m > 1) ? *m : 1;
-    dorgrq_(m, n, k, a, &lda, tau, work, lwork, info);
+    dorgrq_(m, n, k, a, &lda, (double *)tau, work, lwork, info);
 }
 FBR_EXPORT void pdorgrq(int *m, int *n, int *k, double *a, int *ia, int *ja, int *desca,
                          const double *tau, double *work, int *lwork, int *info) {
@@ -198,8 +200,10 @@ FBR_EXPORT void pdormrq_(const char *side, const char *trans, int *m, int *n, in
                           const double *a, int *ia, int *ja, int *desca, const double *tau,
                           double *c, int *ic, int *jc, int *descc, double *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca; (void)ic; (void)jc; (void)descc;
+    char side_local = *side;
+    char trans_local = *trans;
     int lda = (*k > 1) ? *k : 1, ldc = (*m > 1) ? *m : 1;
-    dormrq_(side, trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+    dormrq_(&side_local, &trans_local, m, n, k, (double *)a, &lda, (double *)tau, c, &ldc, work, lwork, info);
 }
 FBR_EXPORT void pdormrq(const char *side, const char *trans, int *m, int *n, int *k,
                          const double *a, int *ia, int *ja, int *desca, const double *tau,
@@ -273,8 +277,11 @@ FBR_EXPORT void pcunmrq_(const char *side, const char *trans, int *m, int *n, in
                           const float _Complex *tau, float _Complex *c, int *ic, int *jc,
                           int *descc, float _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca; (void)ic; (void)jc; (void)descc;
+    char side_local = *side;
+    char trans_local = *trans;
     int lda = (*k > 1) ? *k : 1, ldc = (*m > 1) ? *m : 1;
-    cunmrq_((char *)side, (char *)trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+    cunmrq_(&side_local, &trans_local, m, n, k, (float _Complex *)a, &lda, (float _Complex *)tau, c, &ldc, work, lwork,
+            info);
 }
 FBR_EXPORT void pcunmrq(const char *side, const char *trans, int *m, int *n, int *k,
                          const float _Complex *a, int *ia, int *ja, int *desca,
@@ -353,8 +360,11 @@ FBR_EXPORT void pzunmrq_(const char *side, const char *trans, int *m, int *n, in
                           const double _Complex *tau, double _Complex *c, int *ic, int *jc,
                           int *descc, double _Complex *work, int *lwork, int *info) {
     (void)ia; (void)ja; (void)desca; (void)ic; (void)jc; (void)descc;
+    char side_local = *side;
+    char trans_local = *trans;
     int lda = (*k > 1) ? *k : 1, ldc = (*m > 1) ? *m : 1;
-    zunmrq_((char *)side, (char *)trans, m, n, k, a, &lda, tau, c, &ldc, work, lwork, info);
+    zunmrq_(&side_local, &trans_local, m, n, k, (double _Complex *)a, &lda, (double _Complex *)tau, c, &ldc, work,
+            lwork, info);
 }
 FBR_EXPORT void pzunmrq(const char *side, const char *trans, int *m, int *n, int *k,
                          const double _Complex *a, int *ia, int *ja, int *desca,

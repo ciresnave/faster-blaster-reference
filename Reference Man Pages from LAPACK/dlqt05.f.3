@@ -1,0 +1,103 @@
+.TH "TESTING/LIN/dlqt05.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/dlqt05.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdlqt05\fP (m, n, l, nb, result)"
+.br
+.RI "\fBDLQT05\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dlqt05 (integer m, integer n, integer l, integer nb, double precision, dimension(6) result)"
+
+.PP
+\fBDLQT05\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DQRT05 tests DTPLQT and DTPMLQT\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          Number of rows in lower part of the test matrix\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          Number of columns in test matrix\&.
+.fi
+.PP
+.br
+\fIL\fP 
+.PP
+.nf
+          L is INTEGER
+          The number of rows of the upper trapezoidal part the
+          lower test matrix\&.  0 <= L <= M\&.
+.fi
+.PP
+.br
+\fINB\fP 
+.PP
+.nf
+          NB is INTEGER
+          Block size of test matrix\&.  NB <= N\&.
+.fi
+.PP
+.br
+\fIRESULT\fP 
+.PP
+.nf
+          RESULT is DOUBLE PRECISION array, dimension (6)
+          Results of each of the six tests below\&.
+
+          RESULT(1) = | A - Q R |
+          RESULT(2) = | I - Q^H Q |
+          RESULT(3) = | Q C - Q C |
+          RESULT(4) = | Q^H C - Q^H C |
+          RESULT(5) = | C Q - C Q |
+          RESULT(6) = | C Q^H - C Q^H |
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB79\fP of file \fBdlqt05\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

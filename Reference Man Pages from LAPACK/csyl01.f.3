@@ -1,0 +1,105 @@
+.TH "TESTING/EIG/csyl01.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/csyl01.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBcsyl01\fP (thresh, nfail, rmax, ninfo, knt)"
+.br
+.RI "\fBCSYL01\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine csyl01 (real thresh, integer, dimension( 3 ) nfail, real, dimension( 2 ) rmax, integer, dimension( 2 ) ninfo, integer knt)"
+
+.PP
+\fBCSYL01\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CSYL01 tests CTRSYL and CTRSYL3, routines for solving the Sylvester matrix
+ equation
+
+    op(A)*X + ISGN*X*op(B) = scale*C,
+
+ where op(A) and op(B) are both upper triangular form, op() represents an
+ optional conjugate transpose, and ISGN can be -1 or +1\&. Scale is an output
+ less than or equal to 1, chosen to avoid overflow in X\&.
+
+ The test code verifies that the following residual does not exceed
+ the provided threshold:
+
+    norm(op(A)*X + ISGN*X*op(B) - scale*C) /
+        (EPS*max(norm(A),norm(B))*norm(X))
+
+ This routine complements CGET35 by testing with larger,
+ random matrices, of which some require rescaling of X to avoid overflow\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fITHRESH\fP 
+.PP
+.nf
+          THRESH is REAL
+          A test will count as 'failed' if the residual, computed as
+          described above, exceeds THRESH\&.
+.fi
+.PP
+.br
+\fINFAIL\fP 
+.PP
+.nf
+          NFAIL is INTEGER array, dimension (3)
+          NFAIL(1) = No\&. of times residual CTRSYL exceeds threshold THRESH
+          NFAIL(2) = No\&. of times residual CTRSYL3 exceeds threshold THRESH
+          NFAIL(3) = No\&. of times CTRSYL3 and CTRSYL deviate
+.fi
+.PP
+.br
+\fIRMAX\fP 
+.PP
+.nf
+          RMAX is DOUBLE PRECISION array, dimension (2)
+          RMAX(1) = Value of the largest test ratio of CTRSYL
+          RMAX(2) = Value of the largest test ratio of CTRSYL3
+.fi
+.PP
+.br
+\fININFO\fP 
+.PP
+.nf
+          NINFO is INTEGER array, dimension (2)
+          NINFO(1) = No\&. of times CTRSYL where INFO is nonzero
+          NINFO(2) = No\&. of times CTRSYL3 where INFO is nonzero
+.fi
+.PP
+.br
+\fIKNT\fP 
+.PP
+.nf
+          KNT is INTEGER
+          Total number of examples tested\&.
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB88\fP of file \fBcsyl01\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

@@ -1,67 +1,12 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void ssbev_(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab, float *w, float *z, int *ldz,
+                   float *work, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#define LAPACK_SBEV_REAL_FN ssbev_
+#define LAPACK_SBEV_LABEL "ssbev_"
+#define LAPACK_SBEV_REAL_TYPE float
+#define LAPACK_SBEV_VALUE(value) value##F
+#define LAPACK_SBEV_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 3.0E-4F, (label))
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void ssbev_(char *jobz, char *uplo, int *n, int *kd, float *ab, int *ldab,
-            float *w, float *z, int *ldz, float *work, int *info);
-
-int main() {
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static int kd[2001] = {0};
-    static float ab[2001] = {0};
-    static int ldab[2001] = {0};
-    static float w[2001] = {0};
-    static float z[2001] = {0};
-    static int ldz[2001] = {0};
-    static float work[2001] = {0};
-    static int info[2001] = {0};
-    ssbev_(jobz, uplo, n, kd, ab, ldab, w, z, ldz, work, info);
-    printf("ssbev passed\n");
-    return 0;
-}
+#include "lapack_sbev_real_test_template.h"

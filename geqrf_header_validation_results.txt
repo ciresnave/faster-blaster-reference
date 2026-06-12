@@ -1,0 +1,68 @@
+=== build-extended/tests/test_sgeqrf_basic.exe :: 2026-04-30 10:12:14 ===
+
+sgeqrf_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than m
+  Rejects insufficient lwork
+  Workspace query returns positive size
+  m=0 quick-return preserves guards
+  Single column stores deterministic reflector
+
+sgeqrf_ Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_dgeqrf_basic.exe :: 2026-04-30 10:12:14 ===
+
+dgeqrf_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than m
+  Rejects insufficient lwork
+  Workspace query returns positive size
+  m=0 quick-return preserves guards
+  Single column stores deterministic reflector
+
+dgeqrf_ Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_cgeqrf_basic.exe :: 2026-04-30 10:12:14 ===
+
+cgeqrf_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than m
+  Rejects insufficient lwork
+  Workspace query returns positive size
+  m=0 quick-return preserves guards
+  Single column stores deterministic reflector
+
+cgeqrf_ Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_zgeqrf_basic.exe :: 2026-04-30 10:12:14 ===
+
+zgeqrf_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than m
+  Rejects insufficient lwork
+  Workspace query returns positive size
+  m=0 quick-return preserves guards
+  Single column stores deterministic reflector
+
+zgeqrf_ Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%
+

@@ -98,12 +98,76 @@ static void test_clapmt_quick_return(void) {
     }
 }
 
+static void test_clapmt_round_trip_with_padding(void) {
+    TEST_CASE("Forward and backward permutations round-trip a padded complex four-column matrix");
+    {
+        int forward = 1;
+        int backward = 0;
+        int m = 3;
+        int n = 4;
+        int ldx = 5;
+        float _Complex x[20] = {
+            __builtin_complex(1.0F, 10.0F),   __builtin_complex(2.0F, 20.0F),   __builtin_complex(3.0F, 30.0F),
+            __builtin_complex(-11.0F, 0.5F),  __builtin_complex(-12.0F, 0.75F), __builtin_complex(4.0F, 40.0F),
+            __builtin_complex(5.0F, 50.0F),   __builtin_complex(6.0F, 60.0F),   __builtin_complex(-21.0F, 1.5F),
+            __builtin_complex(-22.0F, 1.75F), __builtin_complex(7.0F, 70.0F),   __builtin_complex(8.0F, 80.0F),
+            __builtin_complex(9.0F, 90.0F),   __builtin_complex(-31.0F, 2.5F),  __builtin_complex(-32.0F, 2.75F),
+            __builtin_complex(10.0F, 100.0F), __builtin_complex(11.0F, 110.0F), __builtin_complex(12.0F, 120.0F),
+            __builtin_complex(-41.0F, 3.5F),  __builtin_complex(-42.0F, 3.75F)};
+        const float _Complex expected[20] = {
+            __builtin_complex(1.0F, 10.0F),   __builtin_complex(2.0F, 20.0F),   __builtin_complex(3.0F, 30.0F),
+            __builtin_complex(-11.0F, 0.5F),  __builtin_complex(-12.0F, 0.75F), __builtin_complex(4.0F, 40.0F),
+            __builtin_complex(5.0F, 50.0F),   __builtin_complex(6.0F, 60.0F),   __builtin_complex(-21.0F, 1.5F),
+            __builtin_complex(-22.0F, 1.75F), __builtin_complex(7.0F, 70.0F),   __builtin_complex(8.0F, 80.0F),
+            __builtin_complex(9.0F, 90.0F),   __builtin_complex(-31.0F, 2.5F),  __builtin_complex(-32.0F, 2.75F),
+            __builtin_complex(10.0F, 100.0F), __builtin_complex(11.0F, 110.0F), __builtin_complex(12.0F, 120.0F),
+            __builtin_complex(-41.0F, 3.5F),  __builtin_complex(-42.0F, 3.75F)};
+        int k_forward[4] = {2, 4, 1, 3};
+        int k_backward[4] = {2, 4, 1, 3};
+        const int expected_k[4] = {2, 4, 1, 3};
+
+        clapmt_(&forward, &m, &n, x, &ldx, k_forward);
+        clapmt_(&backward, &m, &n, x, &ldx, k_backward);
+
+        assert_clapmt_matrix(x, expected, 20, "clapmt_ round trip");
+        assert_clapmt_perm(k_forward, expected_k, 4, "clapmt_ round trip forward k");
+        assert_clapmt_perm(k_backward, expected_k, 4, "clapmt_ round trip backward k");
+    }
+}
+
+static void test_clapmt_zero_rows_preserve_storage(void) {
+    TEST_CASE("Zero-row input leaves padded complex storage and permutation unchanged");
+    {
+        int forwrd = 1;
+        int m = 0;
+        int n = 4;
+        int ldx = 2;
+        float _Complex x[8] = {__builtin_complex(101.0F, 1.0F), __builtin_complex(102.0F, 2.0F),
+                               __builtin_complex(201.0F, 3.0F), __builtin_complex(202.0F, 4.0F),
+                               __builtin_complex(301.0F, 5.0F), __builtin_complex(302.0F, 6.0F),
+                               __builtin_complex(401.0F, 7.0F), __builtin_complex(402.0F, 8.0F)};
+        int k[4] = {2, 4, 1, 3};
+        const float _Complex expected[8] = {__builtin_complex(101.0F, 1.0F), __builtin_complex(102.0F, 2.0F),
+                                            __builtin_complex(201.0F, 3.0F), __builtin_complex(202.0F, 4.0F),
+                                            __builtin_complex(301.0F, 5.0F), __builtin_complex(302.0F, 6.0F),
+                                            __builtin_complex(401.0F, 7.0F), __builtin_complex(402.0F, 8.0F)};
+        const int expected_k[4] = {2, 4, 1, 3};
+
+        clapmt_(&forwrd, &m, &n, x, &ldx, k);
+
+        assert_clapmt_matrix(x, expected, 8, "clapmt_ zero rows");
+        assert_clapmt_perm(k, expected_k, 4, "clapmt_ zero rows k");
+    }
+}
+
 int main(void) {
     srand(42);
     TEST_SUITE("clapmt_ basic");
     test_clapmt_forward_cycle();
     test_clapmt_backward_cycle();
     test_clapmt_quick_return();
+    test_clapmt_round_trip_with_padding();
+    test_clapmt_zero_rows_preserve_storage();
     print_test_summary("clapmt_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

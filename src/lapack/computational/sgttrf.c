@@ -7,8 +7,13 @@ LAPACK_KERNEL FBR_EXPORT void sgttrf_(const int *n, float *dl, float *d, float *
   int n_val = *n;
   *info = 0;
 
-  if (n_val <= 0)
-    return;
+  if (n_val < 0) {
+      *info = -1;
+      return;
+  }
+
+  if (n_val == 0)
+      return;
 
   /* Gaussian elimination with partial pivoting */
   for (int i = 0; i < n_val - 2; i++)

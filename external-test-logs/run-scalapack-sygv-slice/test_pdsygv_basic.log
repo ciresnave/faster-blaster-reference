@@ -1,0 +1,13 @@
+
+pdsygv basic
+  pdsygv: eigenvector path matches direct call while offsets and descriptors are ignored
+  pdsygv: eigenvalues-only path matches direct call
+  pdsygv: invalid uplo matches direct error path
+  pdsygv: n=0 quick return matches direct call
+  pdsygv: singleton matrix matches direct call
+
+pdsygv Results:
+  Total:  42
+  Passed: 42
+  Failed: 0
+  Success Rate: 100.0%

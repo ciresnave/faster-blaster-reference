@@ -1,7 +1,6 @@
 /* Test for sorgbr_. */
 #include "../test_common.h"
-
-extern void sorgbr_(const char *vect, const int *m, const int *n, const int *k, float *a, const int *lda, const float *tau, float *work, const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_sorgbr_basic(void) {
     TEST_SUITE("sorgbr_ basic");

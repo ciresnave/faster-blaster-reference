@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T11:21:27",
+  "results": [
+    {
+      "target": "test_pssyevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyevx_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-scalapack-syevx-slice\\test_pssyevx_basic.log"
+    }
+  ]
+}

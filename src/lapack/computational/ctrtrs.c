@@ -6,14 +6,48 @@ LAPACK_KERNEL FBR_EXPORT void ctrtrs_(const char *uplo, const char *trans, const
     float _Complex *b, int *ldb, int *info)
 {
     int nn = *n, nr = *nrhs, ldav = *lda, ldbv = *ldb;
-    *info = 0;
-    if (nn <= 0 || nr <= 0)
-        return;
+    char uplo_val = *uplo;
+    char trans_val = *trans;
+    char diag_val = *diag;
+    int is_upper = (uplo_val == 'U' || uplo_val == 'u');
+    int lo = (uplo_val == 'L' || uplo_val == 'l');
+    int nt = (trans_val == 'N' || trans_val == 'n');
+    int nc = (trans_val == 'C' || trans_val == 'c');
+    int tt = (trans_val == 'T' || trans_val == 't');
+    int uni = (diag_val == 'U' || diag_val == 'u');
+    int nonunit = (diag_val == 'N' || diag_val == 'n');
 
-    int lo = (*uplo == 'L' || *uplo == 'l');
-    int nt = (*trans == 'N' || *trans == 'n');
-    int nc = (*trans == 'C' || *trans == 'c');
-    int uni = (*diag == 'U' || *diag == 'u');
+    *info = 0;
+    if (!is_upper && !lo) {
+        *info = -1;
+        return;
+    }
+    if (!nt && !tt && !nc) {
+        *info = -2;
+        return;
+    }
+    if (!uni && !nonunit) {
+        *info = -3;
+        return;
+    }
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (nr < 0) {
+        *info = -5;
+        return;
+    }
+    if (ldav < ((nn > 1) ? nn : 1)) {
+        *info = -7;
+        return;
+    }
+    if (ldbv < ((nn > 1) ? nn : 1)) {
+        *info = -9;
+        return;
+    }
+    if (nn == 0 || nr == 0)
+        return;
 
     /* Check for zero diagonal if non-unit */
     if (!uni) {

@@ -1,0 +1,72 @@
+.TH "TESTING/EIG/derrhs.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/derrhs.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBderrhs\fP (path, nunit)"
+.br
+.RI "\fBDERRHS\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine derrhs (character*3 path, integer nunit)"
+
+.PP
+\fBDERRHS\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DERRHS tests the error exits for DGEBAK, DGEBAL, DGEHRD, DGEHD2,
+ DORGHR, DORMHR, DHSEQR, DHSEIN, DTREVC, and DTREVC3\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIPATH\fP 
+.PP
+.nf
+          PATH is CHARACTER*3
+          The LAPACK path name for the routines to be tested\&.
+.fi
+.PP
+.br
+\fINUNIT\fP 
+.PP
+.nf
+          NUNIT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB54\fP of file \fBderrhs\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

@@ -1,4 +1,4 @@
-/* Test for ddot_batch_ - smoke test */
+/* Test for ddot_batch_ */
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,31 +7,61 @@ extern void ddot_batch_(int *n, double *x, int *incx, int *stride_x, double *y, 
 
 static void test_ddot_batch_basic(void) {
     TEST_SUITE("ddot_batch_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes two batch dot products with explicit strides");
     {
-    int _p_n = 0;
-    static double _buf_x[4] = {0.0};
-    int _p_incx = 0;
-    int _p_stride_x = 0;
-    static double _buf_y[4] = {0.0};
-    int _p_incy = 0;
-    int _p_stride_y = 0;
-    static double _buf_dot[4] = {0.0};
-    int _p_batch_size = 0;
-    int _p_info = 0;
-        ddot_batch_(
-        &_p_n,
-        _buf_x,
-        &_p_incx,
-        &_p_stride_x,
-        _buf_y,
-        &_p_incy,
-        &_p_stride_y,
-        _buf_dot,
-        &_p_batch_size,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ddot_batch_ smoke test");
+        int n = 3;
+        int incx = 1;
+        int stride_x = 3;
+        int incy = 1;
+        int stride_y = 3;
+        int batch_size = 2;
+        int info = -1;
+        double x[6] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+        double y[6] = {7.0, 8.0, 9.0, 1.0, 2.0, 3.0};
+        double dot[2] = {0.0, 0.0};
+
+        ddot_batch_(&n, x, &incx, &stride_x, y, &incy, &stride_y, dot, &batch_size, &info);
+        ASSERT_EQ_INT(info, 0, "info success");
+        ASSERT_EQ_DBL(dot[0], 50.0, 1e-12, "batch0 dot");
+        ASSERT_EQ_DBL(dot[1], 32.0, 1e-12, "batch1 dot");
+    }
+
+    TEST_CASE("supports padded batch strides");
+    {
+        int n = 2;
+        int incx = 1;
+        int stride_x = 3;
+        int incy = 1;
+        int stride_y = 3;
+        int batch_size = 2;
+        int info = -1;
+        double x[6] = {1.0, 2.0, 99.0, 3.0, 4.0, 98.0};
+        double y[6] = {5.0, 6.0, 97.0, 7.0, 8.0, 96.0};
+        double dot[2] = {0.0, 0.0};
+
+        ddot_batch_(&n, x, &incx, &stride_x, y, &incy, &stride_y, dot, &batch_size, &info);
+        ASSERT_EQ_INT(info, 0, "padded stride info success");
+        ASSERT_EQ_DBL(dot[0], 17.0, 1e-12, "padded batch0 dot");
+        ASSERT_EQ_DBL(dot[1], 53.0, 1e-12, "padded batch1 dot");
+    }
+
+    TEST_CASE("negative n reports parameter error");
+    {
+        int n = -1;
+        int incx = 1;
+        int stride_x = 1;
+        int incy = 1;
+        int stride_y = 1;
+        int batch_size = 1;
+        int info = 123;
+        double x[1] = {1.0};
+        double y[1] = {2.0};
+        double dot[1] = {9.0};
+
+        ddot_batch_(&n, x, &incx, &stride_x, y, &incy, &stride_y, dot, &batch_size, &info);
+        ASSERT_EQ_INT(info, -1, "negative n info");
+        ASSERT_EQ_DBL(dot[0], 9.0, 1e-12, "negative n leaves output unchanged");
     }
 }
 

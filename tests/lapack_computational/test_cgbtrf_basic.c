@@ -1,28 +1,16 @@
-/* Test for cgbtrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void cgbtrf_(const int *m, const int *n, const int *kl, const int *ku, float _Complex *ab, const int *ldab, int *ipiv, int *info);
-
-static void test_cgbtrf_basic(void) {
-    TEST_SUITE("cgbtrf_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    cgbtrf_(&_iv0, &_iv1, &_iv2, &_iv3, NULL, &_iv4, &_iv5, &_iv6);
-    ASSERT_TRUE(1, "cgbtrf_ smoke test");
-    }
+static void assert_cgbtrf_matrix_eq(float _Complex actual, float _Complex expected, const char *label) {
+    ASSERT_EQ_FLT(crealf(actual), crealf(expected), 1.0e-6F, label);
+    ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), 1.0e-6F, label);
 }
 
-int main(void) {
-    srand(42);
-    test_cgbtrf_basic();
-    print_test_summary("cgbtrf_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBTRF_FN cgbtrf_
+#define GBTRF_LABEL "cgbtrf_"
+#define GBTRF_MATRIX_TYPE float _Complex
+#define GBTRF_MATRIX_VALUE(real_part, imag_part)                                                                       \
+    ((float _Complex)((float)(real_part) + (float)(imag_part) * _Complex_I))
+#define GBTRF_ASSERT_MATRIX_EQ(actual, expected, label) assert_cgbtrf_matrix_eq((actual), (expected), (label))
+
+#include "gbtrf_test_template.h"

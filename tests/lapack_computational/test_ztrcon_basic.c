@@ -1,23 +1,20 @@
-/* Test for ztrcon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ztrcon_(char *norm, char *uplo, char *diag, int *n, double _Complex *a, int *lda, double *rcond, double _Complex *work, int *info);
+#define TRCON_LABEL "ztrcon"
+#define TRCON_MATRIX_TYPE double _Complex
+#define TRCON_REAL_TYPE double
+#define TRCON_CALL ztrcon_
+#define TRCON_COMPLEX_ZERO (0.0 + 0.0 * _Complex_I)
+#define TRCON_COMPLEX_TWO (2.0 + 0.0 * _Complex_I)
+#define TRCON_REAL_ZERO 0.0
+#define TRCON_REAL_ONE 1.0
+#define TRCON_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-12, (label))
 
-static void test_ztrcon_basic(void) {
-    TEST_SUITE("ztrcon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char norm = '1', uplo = 'U', diag = 'N'; int n = 0, lda = 1, info = 0; double _Complex a = 0., work = 0.; double rcond = 0.;
-    ztrcon_(&norm, &uplo, &diag, &n, &a, &lda, &rcond, &work, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "ztrcon_ smoke test (n=0)");
-    }
-}
+#include "trcon_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ztrcon_basic();
+    TRCON_RUN_COMPLEX_TESTS();
     print_test_summary("ztrcon_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

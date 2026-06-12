@@ -13,6 +13,7 @@
 
 #pragma once
 
+#include "blas_l1_reference.h"
 #include "blas_l2_reference.h"
 #include "blas_l3_reference.h"
 #include <blas_complex.h>
@@ -37,6 +38,57 @@ static inline int _blas_diag(char c) {
 }
 
 #define COL_MAJ 102   /* CblasColMajor */
+
+/* ====================================================================
+   BLAS Level 1 bridges
+   ==================================================================== */
+
+/* ---------- AXPY ---------------------------------------------------- */
+static inline void saxpy_ref(int n, float alpha, const float *x, int incx, float *y, int incy) {
+    cblas_saxpy(n, alpha, x, incx, y, incy);
+}
+static inline void daxpy_ref(int n, double alpha, const double *x, int incx, double *y, int incy) {
+    cblas_daxpy(n, alpha, x, incx, y, incy);
+}
+static inline void caxpy_ref(int n, float_complex alpha, const float_complex *x, int incx, float_complex *y, int incy) {
+    cblas_caxpy(n, &alpha, x, incx, y, incy);
+}
+static inline void zaxpy_ref(int n, double_complex alpha, const double_complex *x, int incx, double_complex *y,
+                             int incy) {
+    cblas_zaxpy(n, &alpha, x, incx, y, incy);
+}
+
+/* ---------- DOT ----------------------------------------------------- */
+static inline float sdot_ref(int n, const float *x, int incx, const float *y, int incy) {
+    return cblas_sdot(n, x, incx, y, incy);
+}
+static inline double ddot_ref(int n, const double *x, int incx, const double *y, int incy) {
+    return cblas_ddot(n, x, incx, y, incy);
+}
+static inline float_complex cdotc_ref(int n, const float_complex *x, int incx, const float_complex *y, int incy) {
+    float_complex result = csetf(0.0F, 0.0F);
+    cblas_cdotc(&result, n, x, incx, y, incy);
+    return result;
+}
+static inline double_complex zdotc_ref(int n, const double_complex *x, int incx, const double_complex *y, int incy) {
+    double_complex result = cset(0.0, 0.0);
+    cblas_zdotc(&result, n, x, incx, y, incy);
+    return result;
+}
+
+/* ---------- SCAL ---------------------------------------------------- */
+static inline void sscal_ref(int n, float alpha, float *x, int incx) {
+    cblas_sscal(n, alpha, x, incx);
+}
+static inline void dscal_ref(int n, double alpha, double *x, int incx) {
+    cblas_dscal(n, alpha, x, incx);
+}
+static inline void cscal_ref(int n, float_complex alpha, float_complex *x, int incx) {
+    cblas_cscal(n, &alpha, x, incx);
+}
+static inline void zscal_ref(int n, double_complex alpha, double_complex *x, int incx) {
+    cblas_zscal(n, &alpha, x, incx);
+}
 
 /* ====================================================================
    BLAS Level 2 bridges

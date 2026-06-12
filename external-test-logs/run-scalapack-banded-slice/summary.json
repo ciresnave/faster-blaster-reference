@@ -1,0 +1,50 @@
+{
+  "buildExitCode": 0,
+  "passed": 6,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:30:20",
+  "results": [
+    {
+      "target": "test_psgbsv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgbsv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_psgbsv_basic.log"
+    },
+    {
+      "target": "test_pdgbsv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgbsv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_pdgbsv_basic.log"
+    },
+    {
+      "target": "test_psgbtrf_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgbtrf_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_psgbtrf_basic.log"
+    },
+    {
+      "target": "test_pdgbtrf_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgbtrf_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_pdgbtrf_basic.log"
+    },
+    {
+      "target": "test_psgbtrs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgbtrs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_psgbtrs_basic.log"
+    },
+    {
+      "target": "test_pdgbtrs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgbtrs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.037,
+      "logFile": ".\\external-test-logs\\run-scalapack-banded-slice\\test_pdgbtrs_basic.log"
+    }
+  ]
+}

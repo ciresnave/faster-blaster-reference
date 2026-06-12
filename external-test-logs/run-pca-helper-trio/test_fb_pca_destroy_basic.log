@@ -1,0 +1,10 @@
+
+fb_pca_destroy basic
+  fb_pca_destroy rejects null model
+  fb_pca_destroy releases a fitted PCA model
+
+fb_pca_destroy basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

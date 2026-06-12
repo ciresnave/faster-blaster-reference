@@ -1,7 +1,6 @@
 /* Deterministic tests for cungl2_. */
 #include "../test_common.h"
-
-extern void cungl2_(int * m, int * n, int * k, float _Complex * a, int * lda, const float _Complex * tau, float _Complex * work, int * info);
+#include <blas_reference.h>
 
 static void test_cungl2_basic(void) {
     TEST_SUITE("cungl2_ basic");

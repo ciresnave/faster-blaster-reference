@@ -1,64 +1,15 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
-
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void cgesv_(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
-            float _Complex *b, int *ldb, int *info);
-
-int main() {
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static int ipiv[2001] = {0};
-    static float _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    cgesv_(n, nrhs, a, lda, ipiv, b, ldb, info);
-    printf("cgesv passed\n");
-    return 0;
+static void assert_cgesv_eq(float _Complex actual, float _Complex expected, const char *label) {
+    ASSERT_EQ_FLT(crealf(actual), crealf(expected), 1.0e-5F, label);
+    ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), 1.0e-5F, label);
 }
+
+#define GESV_LABEL "cgesv_"
+#define GESV_TYPE float _Complex
+#define GESV_VALUE(real_part, imag_part) csetf((float)(real_part), (float)(imag_part))
+#define GESV_ASSERT_EQ(actual, expected, label) assert_cgesv_eq((actual), (expected), (label))
+#define GESV_CALL(n, nrhs, a, lda, ipiv, b, ldb, info) cgesv_((n), (nrhs), (a), (lda), (ipiv), (b), (ldb), (info))
+
+#include "gesv_test_template.h"

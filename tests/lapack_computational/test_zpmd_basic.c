@@ -1,50 +1,68 @@
-/* Test for zpmd_ - smoke test */
+/* Deterministic tests for zpmd_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-extern void zpmd_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+#include <blas_reference.h>
 
 static void test_zpmd_basic(void) {
     TEST_SUITE("zpmd_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid sizes and strides");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_w[4] = {0};
-    static double _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static double _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static double _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static double _buf_rwork[4] = {0.0};
-    int _p_info = 0;
-        zpmd_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zpmd_ smoke test");
+        int n = -1;
+        int incx = 1;
+        int incy = 1;
+        int info = 0;
+        double _Complex x[3] = {1.0 + (0.0 * _Complex_I), 4.0 + (0.0 * _Complex_I), 2.0 + (0.0 * _Complex_I)};
+        double _Complex y[2] = {0.5 + (0.0 * _Complex_I), 0.0 + (1.0 * _Complex_I)};
+        double dist = -1.0;
+
+        zpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -1, "zpmd_ rejects negative n");
+
+        n = 3;
+        incx = 0;
+        info = 0;
+        zpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -3, "zpmd_ rejects nonpositive incx");
+
+        incx = 1;
+        incy = 0;
+        info = 0;
+        zpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -5, "zpmd_ rejects nonpositive incy");
+    }
+
+    TEST_CASE("Returns zero distance for empty input");
+    {
+        int n = 0;
+        int incx = 1;
+        int incy = 1;
+        int info = -1;
+        double _Complex x[1] = {0.0};
+        double _Complex y[1] = {0.0};
+        double dist = -1.0;
+
+        zpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, 0, "zpmd_ accepts empty input");
+        ASSERT_EQ_DBL(dist, 0.0, 1.0e-12, "zpmd_ returns zero distance for empty input");
+    }
+
+    TEST_CASE("Computes the complex spread estimate from magnitudes");
+    {
+        int n = 3;
+        int incx = 1;
+        int incy = 1;
+        int info = -1;
+        double _Complex x[3] = {1.0 + (0.0 * _Complex_I), 4.0 + (0.0 * _Complex_I), 2.0 + (0.0 * _Complex_I)};
+        double _Complex y[2] = {0.5 + (0.0 * _Complex_I), 0.0 + (1.0 * _Complex_I)};
+        double dist = 0.0;
+
+        zpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, 0, "zpmd_ accepts valid input");
+        ASSERT_EQ_DBL(dist, 4.5, 1.0e-12, "zpmd_ computes the expected spread estimate");
     }
 }
 
 int main(void) {
-    srand(42);
     test_zpmd_basic();
     print_test_summary("zpmd_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

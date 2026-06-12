@@ -91,11 +91,48 @@ static void test_dher2_zero_alpha_noop(void) {
     }
 }
 
+static void test_dher2_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_dher2: zero dimension quick return leaves matrix unchanged");
+    {
+        double x[2] = {NAN, INFINITY};
+        double y[2] = {-INFINITY, NAN};
+        double a[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+        double expected[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+
+        cblas_dher2('U', 0, 1.25, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_double_array_ieee(a, expected, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_dher2_offset_subset_windows(void) {
+    TEST_CASE("cblas_dher2: offset subset uses only embedded x/y windows and submatrix");
+    {
+        double alpha = 1.25;
+        double x_storage[7] = {90.0, 1.0, 80.0, -2.0, 70.0, 0.5, 60.0};
+        double y_storage[7] = {95.0, -0.5, 85.0, 3.0, 75.0, 1.25, 65.0};
+        double a_storage[25] = {10.0, 11.0, 12.0, 13.0, 14.0, 20.0, 21.0, 22.0, 23.0, 24.0, 30.0, 31.0, 32.0,
+                                33.0, 34.0, 40.0, 41.0, 42.0, 43.0, 44.0, 50.0, 51.0, 52.0, 53.0, 54.0};
+        double expected_storage[25];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_her2_expected_d('U', 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &expected_storage[6], 5);
+
+        cblas_dher2('U', 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &a_storage[6], 5);
+        assert_matrix_close_d(&a_storage[6], &expected_storage[6], 3, 5, 1.0e-12, "offset-subset");
+        ASSERT_EQ_DBL(a_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard A(0,0)");
+        ASSERT_EQ_DBL(a_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard A(4,0)");
+        ASSERT_EQ_DBL(a_storage[20], expected_storage[20], 1.0e-12, "offset-subset guard A(0,4)");
+        ASSERT_EQ_DBL(a_storage[24], expected_storage[24], 1.0e-12, "offset-subset guard A(4,4)");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dher2_upper_general_case();
     test_dher2_lower_negative_strides();
     test_dher2_zero_alpha_noop();
+    test_dher2_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_dher2_offset_subset_windows();
     print_test_summary("dher2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

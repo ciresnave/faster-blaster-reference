@@ -6,10 +6,48 @@
    out columns m..n-1 of A. */
 LAPACK_KERNEL FBR_EXPORT void stzrzf_(int *m, int *n, float *A, int *lda,
     float *tau, float *work, int *lwork, int *info) {
-    if (!m || !n || !lda || !info) return;
-    int m_val = *m, n_val = *n, lda_val = *lda;
+    if (!m || !n || !lda || !lwork || !info)
+        return;
+
+    int m_val = *m;
+    int n_val = *n;
+    int lda_val = *lda;
+    int min_lda = (m_val > 1) ? m_val : 1;
+    int min_work = (m_val > 1) ? m_val : 1;
+
     *info = 0;
-    if (m_val <= 0 || n_val <= 0 || m_val > n_val) return;
+    if (m_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val < m_val) {
+        *info = -2;
+        return;
+    }
+    if (lda_val < min_lda) {
+        *info = -4;
+        return;
+    }
+    if (*lwork != -1 && *lwork < min_work) {
+        *info = -7;
+        return;
+    }
+
+    if (work) {
+        work[0] = (float)min_work;
+    }
+    if (*lwork == -1) {
+        return;
+    }
+    if (m_val == 0) {
+        return;
+    }
+    if (n_val == m_val) {
+        for (int k = 0; k < m_val; ++k) {
+            tau[k] = 0.0F;
+        }
+        return;
+    }
 
     for (int k = m_val - 1; k >= 0; k--) {
         /* Householder reflector for row k: zero out A[k, m:n-1] keeping A[k, n-1] */
@@ -40,6 +78,5 @@ LAPACK_KERNEL FBR_EXPORT void stzrzf_(int *m, int *n, float *A, int *lda,
             for (int j = col_start; j < n_val; j++) A[i + j*lda_val] -= dot * A[k + j*lda_val];
         }
     }
-    (void)work; (void)lwork;
 }
 

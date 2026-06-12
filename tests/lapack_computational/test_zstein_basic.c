@@ -1,11 +1,9 @@
 /* Tests for zstein_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
 #include <stdio.h>
-
-extern void zstein_(int *n, const double *d, const double *e, int *m, const double *w, const int *iblock,
-                    const int *isplit, double _Complex *z, int *ldz, double *work, int *iwork, int *ifail, int *info);
 
 static void assert_complex_column_normalized(const double _Complex *z, int n, int ldz, int column, const char *label) {
     double norm_sq = 0.0;

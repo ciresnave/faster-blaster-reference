@@ -1,8 +1,6 @@
 /* Test for csptrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void csptrf_(char *uplo, int *n, float _Complex *ap, int *ipiv, int *info);
+#include <blas_reference.h>
 
 static void test_csptrf_basic(void) {
     TEST_SUITE("csptrf_ basic");

@@ -1,22 +1,19 @@
-/* Test for zgetrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zgetrs_(const char *trans, int *n, int *nrhs, const double _Complex *a, int *lda, const int *ipiv, double _Complex *b, int *ldb, int *info);
-
-static void test_zgetrs_basic(void) {
-    TEST_SUITE("zgetrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char tr='N'; int n0=0,nrhs0=0,lda0=1,ldb0=1; int ipiv0[1]={0}; int info0=0;
-    zgetrs_(&tr,&n0,&nrhs0,NULL,&lda0,ipiv0,NULL,&ldb0,&info0);;
-    ASSERT_TRUE(info0 == 0, "zgetrs_ smoke test (n=0)");
-    }
+static void assert_zgetrs_eq(double _Complex actual, double _Complex expected, const char *label) {
+    ASSERT_EQ_DBL(creal(actual), creal(expected), 1.0e-12, label);
+    ASSERT_EQ_DBL(cimag(actual), cimag(expected), 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_zgetrs_basic();
-    print_test_summary("zgetrs_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GETRS_LABEL "zgetrs_"
+#define GETRS_TYPE double _Complex
+#define GETRS_MAKE(real_part, imag_part) cset((double)(real_part), (double)(imag_part))
+#define GETRS_ASSERT_EQ(actual, expected, label) assert_zgetrs_eq((actual), (expected), (label))
+#define GETRS_ADJOINT(value) conj(value)
+#define GETRS_ADJOINT_TRANS 'C'
+#define GETRF_CALL(m, n, a, lda, ipiv, info) zgetrf_((m), (n), (a), (lda), (ipiv), (info))
+#define GETRS_CALL(trans, n, nrhs, a, lda, ipiv, b, ldb, info)                                                         \
+    zgetrs_((trans), (n), (nrhs), (a), (lda), (ipiv), (b), (ldb), (info))
+
+#include "getrs_test_template.h"

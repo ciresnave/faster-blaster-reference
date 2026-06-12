@@ -2,16 +2,16 @@
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT void stoleq_(float *a, float *b, float *eps, int *result) {
-  if (!a || !b || !eps || !result)
-    return;
+    if (!a || !b || !eps || !result) {
+        return;
+    }
 
-  // Check if |a - b| <= eps * max(|a|, |b|, 1.0)
-  float diff = fabsf(*a - *b);
-  float max_mag = fmaxf(fabsf(*a), fabsf(*b));
-  if (max_mag < 1.0f)
-    max_mag = 1.0f;
+    {
+        const float eps_abs = fabsf(*eps);
+        const float diff = fabsf(*a - *b);
+        const float scale = fmaxf(fmaxf(fabsf(*a), fabsf(*b)), 1.0F);
+        const float tol = eps_abs * scale;
 
-  float tol = (*eps) * max_mag;
-
-  *result = (diff <= tol) ? 1 : 0;
+        *result = (diff <= tol) ? 1 : 0;
+    }
 }

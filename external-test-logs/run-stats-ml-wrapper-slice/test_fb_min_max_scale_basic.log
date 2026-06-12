@@ -1,0 +1,10 @@
+
+fb_min_max_scale basic
+  fb_min_max_scale maps a sample onto the requested interval
+  fb_min_max_scale rejects invalid arguments
+
+fb_min_max_scale basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

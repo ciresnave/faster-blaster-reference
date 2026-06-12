@@ -16,6 +16,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define MAKE_CFLOAT(r, i) (__builtin_complex((float)(r), (float)(i)))
+#define MAKE_CDOUBLE(r, i) (__builtin_complex((double)(r), (double)(i)))
+
 /* Build a simple 3x3 lower-triangular matrix (float):
  *   L = [ 1  0  0 ]
  *       [ 2  1  0 ]
@@ -37,6 +40,71 @@ static fb_sparse_mat_t *make_lower_tri_s(void) {
     memcpy(values,  vs, 6 * sizeof(float));
     fb_sparse_mat_t *mat = NULL;
     fb_sparse_s_create_csr(&mat, 3, 3, 6, row_ptr, col_ind, values);
+    return mat;
+}
+
+static fb_sparse_mat_t *make_upper_tri_d(void) {
+    int *row_ptr = (int *)malloc(4 * sizeof(int));
+    int *col_ind = (int *)malloc(6 * sizeof(int));
+    double *values = (double *)malloc(6 * sizeof(double));
+    if (!row_ptr || !col_ind || !values) {
+        free(row_ptr);
+        free(col_ind);
+        free(values);
+        return NULL;
+    }
+    int rp[4] = {0, 3, 5, 6};
+    int ci[6] = {0, 1, 2, 1, 2, 2};
+    double vs[6] = {1.0, 2.0, 3.0, 1.0, 4.0, 2.0};
+    memcpy(row_ptr, rp, 4 * sizeof(int));
+    memcpy(col_ind, ci, 6 * sizeof(int));
+    memcpy(values, vs, 6 * sizeof(double));
+    fb_sparse_mat_t *mat = NULL;
+    fb_sparse_d_create_csr(&mat, 3, 3, 6, row_ptr, col_ind, values);
+    return mat;
+}
+
+static fb_sparse_mat_t *make_lower_tri_c(void) {
+    int *row_ptr = (int *)malloc(4 * sizeof(int));
+    int *col_ind = (int *)malloc(6 * sizeof(int));
+    float _Complex *values = (float _Complex *)malloc(6 * sizeof(float _Complex));
+    if (!row_ptr || !col_ind || !values) {
+        free(row_ptr);
+        free(col_ind);
+        free(values);
+        return NULL;
+    }
+    int rp[4] = {0, 1, 3, 6};
+    int ci[6] = {0, 0, 1, 0, 1, 2};
+    float _Complex vs[6] = {MAKE_CFLOAT(1.0f, 1.0f),  MAKE_CFLOAT(2.0f, -1.0f),  MAKE_CFLOAT(1.0f, 2.0f),
+                            MAKE_CFLOAT(-1.0f, 0.5f), MAKE_CFLOAT(0.25f, -1.5f), MAKE_CFLOAT(2.0f, -1.0f)};
+    memcpy(row_ptr, rp, 4 * sizeof(int));
+    memcpy(col_ind, ci, 6 * sizeof(int));
+    memcpy(values, vs, 6 * sizeof(float _Complex));
+    fb_sparse_mat_t *mat = NULL;
+    fb_sparse_c_create_csr(&mat, 3, 3, 6, row_ptr, col_ind, values);
+    return mat;
+}
+
+static fb_sparse_mat_t *make_upper_tri_z(void) {
+    int *row_ptr = (int *)malloc(4 * sizeof(int));
+    int *col_ind = (int *)malloc(6 * sizeof(int));
+    double _Complex *values = (double _Complex *)malloc(6 * sizeof(double _Complex));
+    if (!row_ptr || !col_ind || !values) {
+        free(row_ptr);
+        free(col_ind);
+        free(values);
+        return NULL;
+    }
+    int rp[4] = {0, 3, 5, 6};
+    int ci[6] = {0, 1, 2, 1, 2, 2};
+    double _Complex vs[6] = {MAKE_CDOUBLE(1.0, -1.0), MAKE_CDOUBLE(2.0, 0.5),  MAKE_CDOUBLE(-1.0, 2.0),
+                             MAKE_CDOUBLE(2.0, 1.0),  MAKE_CDOUBLE(0.5, -1.0), MAKE_CDOUBLE(-0.75, 0.25)};
+    memcpy(row_ptr, rp, 4 * sizeof(int));
+    memcpy(col_ind, ci, 6 * sizeof(int));
+    memcpy(values, vs, 6 * sizeof(double _Complex));
+    fb_sparse_mat_t *mat = NULL;
+    fb_sparse_z_create_csr(&mat, 3, 3, 6, row_ptr, col_ind, values);
     return mat;
 }
 
@@ -332,6 +400,97 @@ int main(void) {
         fb_status_t st = fb_sparse_s_trsm(L, FB_SPARSE_NON_TRANSPOSE, FB_SPARSE_FILL_LOWER,
                                            FB_SPARSE_DIAG_NON_UNIT, 1, 1.0f, x, 3, x, 3);
         ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "s_trsm alias");
+        fb_sparse_destroy(L);
+    }
+
+    /* --- s_sv transpose solve: L^T x = y --- */
+    {
+        fb_sparse_mat_t *L = make_lower_tri_s();
+        float y[3] = {6.0f, 3.0f, 1.0f};
+        float x[3] = {0.0f, 0.0f, 0.0f};
+        fb_status_t st =
+            fb_sparse_s_sv(L, FB_SPARSE_TRANSPOSE, FB_SPARSE_FILL_LOWER, FB_SPARSE_DIAG_NON_UNIT, 1.0f, y, x);
+        ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "s_sv transpose status");
+        ASSERT_EQ_FLT(x[0], 1.0f, 1e-5f, "s_sv transpose x[0]");
+        ASSERT_EQ_FLT(x[1], 1.0f, 1e-5f, "s_sv transpose x[1]");
+        ASSERT_EQ_FLT(x[2], 1.0f, 1e-5f, "s_sv transpose x[2]");
+        fb_sparse_destroy(L);
+    }
+
+    /* --- d_sv transpose solve on stored upper triangle: U^T x = y --- */
+    {
+        fb_sparse_mat_t *U = make_upper_tri_d();
+        double y[3] = {1.0, 3.0, 9.0};
+        double x[3] = {0.0, 0.0, 0.0};
+        fb_status_t st =
+            fb_sparse_d_sv(U, FB_SPARSE_TRANSPOSE, FB_SPARSE_FILL_UPPER, FB_SPARSE_DIAG_NON_UNIT, 1.0, y, x);
+        ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "d_sv transpose status");
+        ASSERT_EQ_DBL(x[0], 1.0, 1e-12, "d_sv transpose x[0]");
+        ASSERT_EQ_DBL(x[1], 1.0, 1e-12, "d_sv transpose x[1]");
+        ASSERT_EQ_DBL(x[2], 1.0, 1e-12, "d_sv transpose x[2]");
+        fb_sparse_destroy(U);
+    }
+
+    /* --- c_sv conjugate-transpose solve: L^H x = y --- */
+    {
+        fb_sparse_mat_t *L = make_lower_tri_c();
+        float _Complex dense[3][3] = {{MAKE_CFLOAT(1.0f, 1.0f), MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f)},
+                                      {MAKE_CFLOAT(2.0f, -1.0f), MAKE_CFLOAT(1.0f, 2.0f), MAKE_CFLOAT(0.0f, 0.0f)},
+                                      {MAKE_CFLOAT(-1.0f, 0.5f), MAKE_CFLOAT(0.25f, -1.5f), MAKE_CFLOAT(2.0f, -1.0f)}};
+        float _Complex x_expected[3] = {MAKE_CFLOAT(1.0f, 0.0f), MAKE_CFLOAT(-1.0f, 0.0f), MAKE_CFLOAT(0.5f, 0.0f)};
+        float _Complex y[3] = {MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f)};
+        float _Complex x[3] = {MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f), MAKE_CFLOAT(0.0f, 0.0f)};
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col <= row; ++col) {
+                y[col] += conjf(dense[row][col]) * x_expected[row];
+            }
+        }
+        fb_status_t st = fb_sparse_c_sv(L, FB_SPARSE_CONJUGATE_TRANSPOSE, FB_SPARSE_FILL_LOWER, FB_SPARSE_DIAG_NON_UNIT,
+                                        MAKE_CFLOAT(1.0f, 0.0f), y, x);
+        ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "c_sv conjugate-transpose status");
+        ASSERT_TRUE(cabsf(x[0] - x_expected[0]) < 1e-5f, "c_sv conjugate-transpose x[0]");
+        ASSERT_TRUE(cabsf(x[1] - x_expected[1]) < 1e-5f, "c_sv conjugate-transpose x[1]");
+        ASSERT_TRUE(cabsf(x[2] - x_expected[2]) < 1e-5f, "c_sv conjugate-transpose x[2]");
+        fb_sparse_destroy(L);
+    }
+
+    /* --- z_sv conjugate-transpose solve on stored upper triangle: U^H x = y --- */
+    {
+        fb_sparse_mat_t *U = make_upper_tri_z();
+        double _Complex dense[3][3] = {{MAKE_CDOUBLE(1.0, -1.0), MAKE_CDOUBLE(2.0, 0.5), MAKE_CDOUBLE(-1.0, 2.0)},
+                                       {MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(2.0, 1.0), MAKE_CDOUBLE(0.5, -1.0)},
+                                       {MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(-0.75, 0.25)}};
+        double _Complex x_expected[3] = {MAKE_CDOUBLE(1.0, 0.5), MAKE_CDOUBLE(-0.25, 1.0), MAKE_CDOUBLE(2.0, -1.0)};
+        double _Complex y[3] = {MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(0.0, 0.0)};
+        double _Complex x[3] = {MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(0.0, 0.0), MAKE_CDOUBLE(0.0, 0.0)};
+        for (int row = 0; row < 3; ++row) {
+            for (int col = row; col < 3; ++col) {
+                y[col] += conj(dense[row][col]) * x_expected[row];
+            }
+        }
+        fb_status_t st = fb_sparse_z_sv(U, FB_SPARSE_CONJUGATE_TRANSPOSE, FB_SPARSE_FILL_UPPER, FB_SPARSE_DIAG_NON_UNIT,
+                                        MAKE_CDOUBLE(1.0, 0.0), y, x);
+        ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "z_sv conjugate-transpose status");
+        ASSERT_TRUE(cabs(x[0] - x_expected[0]) < 1e-12, "z_sv conjugate-transpose x[0]");
+        ASSERT_TRUE(cabs(x[1] - x_expected[1]) < 1e-12, "z_sv conjugate-transpose x[1]");
+        ASSERT_TRUE(cabs(x[2] - x_expected[2]) < 1e-12, "z_sv conjugate-transpose x[2]");
+        fb_sparse_destroy(U);
+    }
+
+    /* --- s_trsm transpose solve with two RHS columns --- */
+    {
+        fb_sparse_mat_t *L = make_lower_tri_s();
+        float B[6] = {6.0f, 3.0f, 1.0f, -1.0f, -2.0f, -1.0f};
+        float X[6] = {0.0f};
+        fb_status_t st = fb_sparse_s_trsm(L, FB_SPARSE_TRANSPOSE, FB_SPARSE_FILL_LOWER, FB_SPARSE_DIAG_NON_UNIT, 2,
+                                          1.0f, B, 3, X, 3);
+        ASSERT_EQ_INT((int)st, (int)FB_STATUS_SUCCESS, "s_trsm transpose status");
+        ASSERT_EQ_FLT(X[0], 1.0f, 1e-5f, "s_trsm transpose X(0,0)");
+        ASSERT_EQ_FLT(X[1], 1.0f, 1e-5f, "s_trsm transpose X(1,0)");
+        ASSERT_EQ_FLT(X[2], 1.0f, 1e-5f, "s_trsm transpose X(2,0)");
+        ASSERT_EQ_FLT(X[3], 2.0f, 1e-5f, "s_trsm transpose X(0,1)");
+        ASSERT_EQ_FLT(X[4], 0.0f, 1e-5f, "s_trsm transpose X(1,1)");
+        ASSERT_EQ_FLT(X[5], -1.0f, 1e-5f, "s_trsm transpose X(2,1)");
         fb_sparse_destroy(L);
     }
 

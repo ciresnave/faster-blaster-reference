@@ -1,33 +1,58 @@
-/* Test for slakp_ - smoke test */
+/* Tests for slakp_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slakp_(int *n, float *d, float *e, int *k, float *z, float *w, float *lambd, float *relerr);
 
 static void test_slakp_basic(void) {
     TEST_SUITE("slakp_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n less than one returns zero relative error");
     {
-    int _p_n = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_e[4] = {0.0f};
-    int _p_k = 0;
-    static float _buf_z[4] = {0.0f};
-    static float _buf_w[4] = {0.0f};
-    static float _buf_lambd[4] = {0.0f};
-    static float _buf_relerr[4] = {0.0f};
-        slakp_(
-        &_p_n,
-        _buf_d,
-        _buf_e,
-        &_p_k,
-        _buf_z,
-        _buf_w,
-        _buf_lambd,
-        _buf_relerr
-    );
-        ASSERT_TRUE(1, "slakp_ smoke test");
+        int n = 0;
+        int k = 2;
+        float d[2] = {1.0F, 2.0F};
+        float e[1] = {3.0F};
+        float z[2] = {4.0F, 5.0F};
+        float w = -6.0F;
+        float lambd = 2.0F;
+        float relerr = -1.0F;
+
+        slakp_(&n, d, e, &k, z, &w, &lambd, &relerr);
+
+        ASSERT_EQ_FLT(relerr, 0.0F, 0.0F, "slakp n<1 relerr");
+    }
+
+    TEST_CASE("nonzero denominator returns absolute ratio");
+    {
+        int n = 3;
+        int k = 1;
+        float d[3] = {1.0F, 2.0F, 3.0F};
+        float e[2] = {4.0F, 5.0F};
+        float z[3] = {6.0F, 7.0F, 8.0F};
+        float w = -3.0F;
+        float lambd = -12.0F;
+        float relerr = 0.0F;
+
+        slakp_(&n, d, e, &k, z, &w, &lambd, &relerr);
+
+        ASSERT_EQ_FLT(relerr, 0.25F, 0.0F, "slakp abs ratio");
+    }
+
+    TEST_CASE("zero denominator falls back to absolute numerator");
+    {
+        int n = 2;
+        int k = 1;
+        float d[2] = {1.0F, 2.0F};
+        float e[1] = {3.0F};
+        float z[2] = {4.0F, 5.0F};
+        float w = -3.5F;
+        float lambd = 0.0F;
+        float relerr = 0.0F;
+
+        slakp_(&n, d, e, &k, z, &w, &lambd, &relerr);
+
+        ASSERT_EQ_FLT(relerr, 3.5F, 0.0F, "slakp zero denominator fallback");
     }
 }
 

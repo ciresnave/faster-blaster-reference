@@ -1,8 +1,7 @@
 /* Tests for slarfp_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void slarfp_(const int *n, float *alpha, float *x, const int *incx, float *tau);
 
 static void test_slarfp_basic(void) {
     TEST_SUITE("slarfp_ basic");

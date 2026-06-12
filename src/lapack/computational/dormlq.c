@@ -15,7 +15,7 @@ LAPACK_KERNEL FBR_EXPORT void dormlq_(const char *side, const char *trans, const
 
   if (is_left) {
     if (is_notrans) {
-      for (i = *k - 1; i >= 0; i--) {
+      for (i = 0; i < *k; i++) {
         if (tau[i] == 0.0)
           continue;
         for (j = 0; j < *n; j++) {
@@ -31,7 +31,7 @@ LAPACK_KERNEL FBR_EXPORT void dormlq_(const char *side, const char *trans, const
         }
       }
     } else {
-      for (i = 0; i < *k; i++) {
+      for (i = *k - 1; i >= 0; i--) {
         if (tau[i] == 0.0)
           continue;
         for (j = 0; j < *n; j++) {
@@ -49,7 +49,7 @@ LAPACK_KERNEL FBR_EXPORT void dormlq_(const char *side, const char *trans, const
     }
   } else {
     if (is_notrans) {
-      for (i = 0; i < *k; i++) {
+      for (i = *k - 1; i >= 0; i--) {
         if (tau[i] == 0.0)
           continue;
         for (j = 0; j < *m; j++) {
@@ -65,7 +65,7 @@ LAPACK_KERNEL FBR_EXPORT void dormlq_(const char *side, const char *trans, const
         }
       }
     } else {
-      for (i = *k - 1; i >= 0; i--) {
+      for (i = 0; i < *k; i++) {
         if (tau[i] == 0.0)
           continue;
         for (j = 0; j < *m; j++) {

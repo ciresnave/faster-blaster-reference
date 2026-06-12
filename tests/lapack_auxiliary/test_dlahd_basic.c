@@ -1,29 +1,48 @@
 /* Test for dlahd_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dlahd_(int *m, int *n, double *d, double *scale, double *norm, int *info);
 
 static void test_dlahd_basic(void) {
     TEST_SUITE("dlahd_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("fills d with ones and resets scale and norm");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_d[4] = {0.0};
-    static double _buf_scale[4] = {0.0};
-    static double _buf_norm[4] = {0.0};
-    int _p_info = 0;
-        dlahd_(
-        &_p_m,
-        &_p_n,
-        _buf_d,
-        _buf_scale,
-        _buf_norm,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dlahd_ smoke test");
+        int m = 3;
+        int n = 2;
+        double d[3] = {5.0, 6.0, 7.0};
+        double scale = -1.0;
+        double norm = 4.0;
+        int info = -1;
+
+        dlahd_(&m, &n, d, &scale, &norm, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_DBL(d[0], 1.0, 0.0, "d[0]");
+        ASSERT_EQ_DBL(d[1], 1.0, 0.0, "d[1]");
+        ASSERT_EQ_DBL(d[2], 1.0, 0.0, "d[2]");
+        ASSERT_EQ_DBL(scale, 1.0, 0.0, "scale");
+        ASSERT_EQ_DBL(norm, 0.0, 0.0, "norm");
+    }
+
+    TEST_CASE("reports invalid dimensions without modifying outputs");
+    {
+        int m = -1;
+        int n = 2;
+        double d[1] = {5.0};
+        double scale = -1.0;
+        double norm = 4.0;
+        int info = 0;
+
+        dlahd_(&m, &n, d, &scale, &norm, &info);
+        ASSERT_EQ_INT(info, -1, "negative m info");
+        ASSERT_EQ_DBL(d[0], 5.0, 0.0, "d unchanged");
+
+        m = 1;
+        n = -1;
+        info = 0;
+        dlahd_(&m, &n, d, &scale, &norm, &info);
+        ASSERT_EQ_INT(info, -2, "negative n info");
     }
 }
 

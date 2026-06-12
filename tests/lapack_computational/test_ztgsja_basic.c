@@ -2,14 +2,8 @@
  * Uses CORRECT char* job parameters.
  * Tests will fail until ztgsja_ is correctly implemented. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-/* CORRECT LAPACK ztgsja_ signature */
-extern void ztgsja_(const char *jobu, const char *jobv, const char *jobq, const int *m, const int *p, const int *n,
-                    const int *k, const int *l, double _Complex *a, const int *lda, double _Complex *b, const int *ldb,
-                    const double *tola, const double *tolb, double *alpha, double *beta, double _Complex *u,
-                    const int *ldu, double _Complex *v, const int *ldv, double _Complex *q, const int *ldq,
-                    double _Complex *work, int *ncycle, int *info);
 
 static void test_ztgsja_n_zero(void) {
     TEST_SUITE("ztgsja_ n=0 trivial case");
@@ -80,6 +74,8 @@ static void test_ztgsja_trivial_diagonal(void) {
                 &ldv, q, &ldq, work, &ncycle, &info);
         ASSERT_EQ_INT(info, 0, "ztgsja_: 1x1 diagonal GSVD returns info=0");
         ASSERT_TRUE(ncycle >= 0, "ztgsja_: ncycle is non-negative");
+        ASSERT_EQ_DBL(alpha[0], 0.5547001962252291, 1.0e-12, "ztgsja_: alpha uses normalized A magnitude");
+        ASSERT_EQ_DBL(beta_v[0], 0.8320502943378437, 1.0e-12, "ztgsja_: beta uses normalized B magnitude");
     }
 }
 

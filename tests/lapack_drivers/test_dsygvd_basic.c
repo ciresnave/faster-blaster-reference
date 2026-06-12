@@ -110,7 +110,43 @@ static void test_dsygvd_basic(void) {
         int info = 0;
 
         dsygvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, iwork, &liwork, &info);
-        ASSERT_EQ_INT(info, -9, "dsygvd insufficient work");
+        ASSERT_EQ_INT(info, -11, "dsygvd insufficient work");
+    }
+
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double a_query[9] = {2.0, 0.0, 0.0, 0.0, 6.0, 0.0, 0.0, 0.0, 5.0};
+        int lda = 3;
+        double b_query[9] = {1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0};
+        int ldb = 3;
+        double w[3] = {0.0};
+        double work_query[1] = {0.0};
+        int lwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        double a[9] = {2.0, 0.0, 0.0, 0.0, 6.0, 0.0, 0.0, 0.0, 5.0};
+        double b[9] = {1.0, 0.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 1.0};
+        double work[9] = {0.0};
+        int iwork[1] = {0};
+
+        dsygvd_(&itype, &jobz, &uplo, &n, a_query, &lda, b_query, &ldb, w, work_query, &lwork, iwork_query, &liwork,
+                &info);
+        ASSERT_EQ_INT(info, 0, "dsygvd workspace query info");
+        ASSERT_EQ_DBL(work_query[0], 9.0, 0.0, "dsygvd workspace query reports minimal work");
+        ASSERT_EQ_INT(iwork_query[0], 1, "dsygvd workspace query reports minimal iwork");
+
+        lwork = (int)work_query[0];
+        liwork = iwork_query[0];
+        dsygvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "dsygvd exact-work execution info");
+        ASSERT_EQ_DBL(w[0], 2.0, 4.0E-10, "dsygvd exact-work eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 4.0E-10, "dsygvd exact-work eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 4.0E-10, "dsygvd exact-work eigenvalue 2");
     }
 
     TEST_CASE("All eigenvalues are returned in ascending order");

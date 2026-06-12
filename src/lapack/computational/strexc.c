@@ -58,6 +58,22 @@ LAPACK_KERNEL FBR_EXPORT void strexc_(const char *compq, const int *n, float *t,
     int i = (dir > 0) ? idx : idx + 1;
     int j = (dir > 0) ? idx + 1 : idx;
 
+    /* Fast path for decoupled adjacent 1x1 blocks: a diagonal swap is exact. */
+    if (fabsf(t[j + i * ldt_val]) <= 1.0e-30F && fabsf(t[i + j * ldt_val]) <= 1.0e-30F) {
+        float tmp = t[i + i * ldt_val];
+        t[i + i * ldt_val] = t[j + j * ldt_val];
+        t[j + j * ldt_val] = tmp;
+
+        if (compq[0] == 'V') {
+            for (int row = 0; row < n_val; ++row) {
+                tmp = q[row + i * ldq_val];
+                q[row + i * ldq_val] = q[row + j * ldq_val];
+                q[row + j * ldq_val] = tmp;
+            }
+        }
+        continue;
+    }
+
     /* Swap rows i and j, then columns i and j */
     /* Use Givens rotation to achieve swap */
     float c = 1.0f, s = 0.0f;

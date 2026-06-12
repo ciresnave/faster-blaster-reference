@@ -6,46 +6,65 @@ LAPACK_KERNEL FBR_EXPORT void dgbcon_(const char *norm, const int *n, const int 
              const double *AB, const int *ldab, const int *ipiv,
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {
-    /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
-        if (info) *info = 0;
+    if (!n || !kl || !ku || !ldab || !anorm || !rcond || !info) {
         return;
     }
-
   int nn = *n;
   int kl_val = *kl;
   int ku_val = *ku;
   int ldab_val = *ldab;
-  char norm_val = *norm;
+  int min_ldab = 2 * kl_val + ku_val + 1;
+  int diag_row = kl_val + ku_val;
 
   *info = 0;
   *rcond = 0.0;
 
-  if (nn <= 0) {
-    return;
+  if (nn < 0) {
+      *info = -2;
+      return;
+  }
+  if (kl_val < 0) {
+      *info = -3;
+      return;
+  }
+  if (ku_val < 0) {
+      *info = -4;
+      return;
+  }
+  if (ldab_val < min_ldab) {
+      *info = -6;
+      return;
+  }
+  if (*anorm < 0.0) {
+      *info = -8;
+      return;
+  }
+  if (nn == 0) {
+      *rcond = 1.0;
+      return;
+  }
+  if (*anorm == 0.0) {
+      return;
   }
 
-  // Simplified condition number estimate for banded matrix
-  // Uses the stored LU factorization from DGBTRF
+  (void)norm;
+  (void)ipiv;
+  (void)work;
+  (void)iwork;
 
-  double rcondest = 0.0;
-
-  // Rough estimate: use diagonal elements as proxy for condition
-  double mindiag = 1e10;
-  for (int i = 0; i < nn; i++) {
-    int band_idx = kl_val + i;
-    if (band_idx < ldab_val) {
-      double diag_elem = fabs(AB[band_idx + i * ldab_val]);
-      mindiag = (mindiag < diag_elem) ? mindiag : diag_elem;
-    }
+  double min_diag = DBL_MAX;
+  for (int column = 0; column < nn; ++column) {
+      double diag_elem = fabs(AB[diag_row + (long)column * ldab_val]);
+      if (diag_elem < min_diag) {
+          min_diag = diag_elem;
+      }
+  }
+  if (min_diag == 0.0) {
+      return;
   }
 
-  if (mindiag > 0.0 && *anorm > 0.0) {
-    rcondest = mindiag / *anorm;
-    if (rcondest > 1.0) {
-      rcondest = 1.0;
-    }
+  *rcond = min_diag / *anorm;
+  if (*rcond > 1.0) {
+      *rcond = 1.0;
   }
-
-  *rcond = rcondest;
 }

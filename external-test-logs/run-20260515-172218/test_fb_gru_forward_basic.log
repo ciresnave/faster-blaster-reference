@@ -1,0 +1,10 @@
+
+fb_gru_forward basic
+  fb_gru_forward falls back to the update-gated hidden state when weights are zero
+  fb_gru_forward rejects invalid arguments
+
+fb_gru_forward basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

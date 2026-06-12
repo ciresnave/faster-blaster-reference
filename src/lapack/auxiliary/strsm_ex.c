@@ -1,95 +1,183 @@
-/* strsm_ex */
+/* strsm_ex - Extended triangular solve. */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void strsm_ex_(char *side, char *uplo, char *transa, char *diag,
-                             int *m, int *n, float *alpha, float *a, int *lda,
-                             float *b, int *ldb, int *info) {
-  int mm = *m, nn = *n, ldaa = *lda, ldbb = *ldb;
-  char si = *side, up = *uplo, tr = *transa, di = *diag;
-  float alph = *alpha;
-  *info = 0;
 
-  if (!a || !b) {
-    *info = -1;
-    return;
-  }
-  if (mm < 0) {
-    *info = -4;
-    return;
-  }
-  if (nn < 0) {
-    *info = -5;
-    return;
-  }
-
-  if (mm == 0 || nn == 0)
-    return;
-  if (alph == 0.0f) {
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        b[i + j * ldbb] = 0.0f;
-      }
+static int strsm_ex_lsame(char lhs, char rhs) {
+    if (lhs >= 'a' && lhs <= 'z') {
+        lhs = (char)(lhs - ('a' - 'A'));
     }
-    return;
-  }
+    if (rhs >= 'a' && rhs <= 'z') {
+        rhs = (char)(rhs - ('a' - 'A'));
+    }
+    return lhs == rhs;
+}
 
-  // Check for zero diagonal elements
-  int nk = (si == 'L') ? mm : nn;
-  if (di != 'U') {
-    for (int k = 0; k < nk; k++) {
-      if (a[k + k * ldaa] == 0.0f) {
-        *info = k + 1;
+static float strsm_ex_op_entry(const float *a, int lda, char transa, int row, int col) {
+    return strsm_ex_lsame(transa, 'N') ? a[row + (col * lda)] : a[col + (row * lda)];
+}
+
+LAPACK_AUX FBR_EXPORT void strsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, float *alpha,
+                                     float *a, int *lda, float *b, int *ldb, int *info) {
+    int m_val;
+    int n_val;
+    int lda_val;
+    int ldb_val;
+    int side_left;
+    int unit_diag;
+    int op_upper;
+    int a_order;
+
+    if (!info) {
         return;
-      }
     }
-  }
+    if (!side || !uplo || !transa || !diag || !m || !n || !alpha || !a || !lda || !b || !ldb) {
+        *info = -1;
+        return;
+    }
 
-  // Extended triangular solve: B := alpha*op(A)^-1*B or B := alpha*B*op(A)^-1
-  if (si == 'L') {
-    // Left side: B := alpha*op(A)^-1*B
-    if (tr == 'N') {
-      for (int j = 0; j < nn; j++) {
-        for (int i = 0; i < mm; i++) {
-          float sum = b[i + j * ldbb];
-          if (up == 'U') {
-            for (int k = 0; k < i; k++) {
-              sum -= a[k + i * ldaa] * b[k + j * ldbb];
-            }
-          } else {
-            for (int k = i + 1; k < mm; k++) {
-              sum -= a[k + i * ldaa] * b[k + j * ldbb];
-            }
-          }
-          float aii = (di == 'U') ? 1.0f : a[i + i * ldaa];
-          b[i + j * ldbb] = (alph * sum) / aii;
-        }
-      }
-    } else {
-      // Transpose
-      for (int j = 0; j < nn; j++) {
-        for (int i = mm - 1; i >= 0; i--) {
-          float sum = b[i + j * ldbb];
-          if (up == 'U') {
-            for (int k = i + 1; k < mm; k++) {
-              sum -= a[i + k * ldaa] * b[k + j * ldbb];
-            }
-          } else {
-            for (int k = 0; k < i; k++) {
-              sum -= a[i + k * ldaa] * b[k + j * ldbb];
-            }
-          }
-          float aii = (di == 'U') ? 1.0f : a[i + i * ldaa];
-          b[i + j * ldbb] = (alph * sum) / aii;
-        }
-      }
+    *info = 0;
+    side_left = strsm_ex_lsame(*side, 'L');
+    m_val = *m;
+    n_val = *n;
+    lda_val = *lda;
+    ldb_val = *ldb;
+    a_order = side_left ? m_val : n_val;
+    unit_diag = strsm_ex_lsame(*diag, 'U');
+
+    if (!side_left && !strsm_ex_lsame(*side, 'R')) {
+        *info = -1;
+        return;
     }
-  } else {
-    // Right side: B := alpha*B*op(A)^-1
-    for (int i = 0; i < mm; i++) {
-      for (int j = 0; j < nn; j++) {
-        float sum = b[i + j * ldbb];
-        float ajj = (di == 'U') ? 1.0f : a[j + j * ldaa];
-        b[i + j * ldbb] = (alph * sum) / ajj;
-      }
+    if (!strsm_ex_lsame(*uplo, 'U') && !strsm_ex_lsame(*uplo, 'L')) {
+        *info = -2;
+        return;
     }
-  }
+    if (!strsm_ex_lsame(*transa, 'N') && !strsm_ex_lsame(*transa, 'T') && !strsm_ex_lsame(*transa, 'C')) {
+        *info = -3;
+        return;
+    }
+    if (!unit_diag && !strsm_ex_lsame(*diag, 'N')) {
+        *info = -4;
+        return;
+    }
+    if (m_val < 0) {
+        *info = -5;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -6;
+        return;
+    }
+    if (lda_val < ((a_order > 0) ? a_order : 1)) {
+        *info = -9;
+        return;
+    }
+    if (ldb_val < ((m_val > 0) ? m_val : 1)) {
+        *info = -11;
+        return;
+    }
+    if (m_val == 0 || n_val == 0) {
+        return;
+    }
+
+    if (*alpha == 0.0F) {
+        for (int col = 0; col < n_val; ++col) {
+            for (int row = 0; row < m_val; ++row) {
+                b[row + (col * ldb_val)] = 0.0F;
+            }
+        }
+        return;
+    }
+
+    op_upper = strsm_ex_lsame(*transa, 'N') ? strsm_ex_lsame(*uplo, 'U') : strsm_ex_lsame(*uplo, 'L');
+
+    if (side_left) {
+        for (int col = 0; col < n_val; ++col) {
+            if (op_upper) {
+                for (int row = m_val - 1; row >= 0; --row) {
+                    float temp = (*alpha) * b[row + (col * ldb_val)];
+
+                    for (int k = row + 1; k < m_val; ++k) {
+                        temp -= strsm_ex_op_entry(a, lda_val, *transa, row, k) * b[k + (col * ldb_val)];
+                    }
+
+                    if (!unit_diag) {
+                        const float diagonal = strsm_ex_op_entry(a, lda_val, *transa, row, row);
+
+                        if (diagonal == 0.0F) {
+                            *info = row + 1;
+                            return;
+                        }
+                        temp /= diagonal;
+                    }
+
+                    b[row + (col * ldb_val)] = temp;
+                }
+            } else {
+                for (int row = 0; row < m_val; ++row) {
+                    float temp = (*alpha) * b[row + (col * ldb_val)];
+
+                    for (int k = 0; k < row; ++k) {
+                        temp -= strsm_ex_op_entry(a, lda_val, *transa, row, k) * b[k + (col * ldb_val)];
+                    }
+
+                    if (!unit_diag) {
+                        const float diagonal = strsm_ex_op_entry(a, lda_val, *transa, row, row);
+
+                        if (diagonal == 0.0F) {
+                            *info = row + 1;
+                            return;
+                        }
+                        temp /= diagonal;
+                    }
+
+                    b[row + (col * ldb_val)] = temp;
+                }
+            }
+        }
+        return;
+    }
+
+    for (int row = 0; row < m_val; ++row) {
+        if (op_upper) {
+            for (int col = 0; col < n_val; ++col) {
+                float temp = (*alpha) * b[row + (col * ldb_val)];
+
+                for (int k = 0; k < col; ++k) {
+                    temp -= b[row + (k * ldb_val)] * strsm_ex_op_entry(a, lda_val, *transa, k, col);
+                }
+
+                if (!unit_diag) {
+                    const float diagonal = strsm_ex_op_entry(a, lda_val, *transa, col, col);
+
+                    if (diagonal == 0.0F) {
+                        *info = col + 1;
+                        return;
+                    }
+                    temp /= diagonal;
+                }
+
+                b[row + (col * ldb_val)] = temp;
+            }
+        } else {
+            for (int col = n_val - 1; col >= 0; --col) {
+                float temp = (*alpha) * b[row + (col * ldb_val)];
+
+                for (int k = col + 1; k < n_val; ++k) {
+                    temp -= b[row + (k * ldb_val)] * strsm_ex_op_entry(a, lda_val, *transa, k, col);
+                }
+
+                if (!unit_diag) {
+                    const float diagonal = strsm_ex_op_entry(a, lda_val, *transa, col, col);
+
+                    if (diagonal == 0.0F) {
+                        *info = col + 1;
+                        return;
+                    }
+                    temp /= diagonal;
+                }
+
+                b[row + (col * ldb_val)] = temp;
+            }
+        }
+    }
 }

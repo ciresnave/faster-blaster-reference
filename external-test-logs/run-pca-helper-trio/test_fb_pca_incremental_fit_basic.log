@@ -1,0 +1,10 @@
+
+fb_pca_incremental_fit basic
+  fb_pca_incremental_fit rejects invalid arguments
+  fb_pca_incremental_fit preserves the 1d centered projection
+
+fb_pca_incremental_fit basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

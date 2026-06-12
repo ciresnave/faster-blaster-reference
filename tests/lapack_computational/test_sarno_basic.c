@@ -1,34 +1,62 @@
-/* Test for sarno_ - smoke test */
+/* Deterministic tests for sarno_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm, int *info);
+extern void sarno_(int *m, int *n, int *k, float *a, int *lda, float *v, int *ldv, float *h, int *ldh, float *work,
+                   int *info);
 
 static void test_sarno_basic(void) {
     TEST_SUITE("sarno_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects non-positive dimensions");
     {
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_arn[4] = {0.0f};
-    static float _buf_arnorm[4] = {0.0f};
-    int _p_info = 0;
-        sarno_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_arn,
-        _buf_arnorm,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sarno_ smoke test");
+        int m = 0;
+        int n = 3;
+        int k = 1;
+        int lda = 3;
+        int ldv = 3;
+        int ldh = 1;
+        int info = 0;
+        float a[9] = {0.0F};
+        float v[3] = {0.0F};
+        float h[1] = {0.0F};
+        float work[3] = {0.0F};
+
+        sarno_(&m, &n, &k, a, &lda, v, &ldv, h, &ldh, work, &info);
+
+        ASSERT_EQ_INT(info, -1, "sarno invalid dimensions info");
+    }
+
+    TEST_CASE("Builds identity Arnoldi basis and zero Hessenberg");
+    {
+        int m = 3;
+        int n = 3;
+        int k = 2;
+        int lda = 3;
+        int ldv = 3;
+        int ldh = 2;
+        int info = 0;
+        float a[9] = {1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F, 7.0F, 8.0F, 9.0F};
+        float v[6] = {0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F};
+        float h[4] = {1.0F, 1.0F, 1.0F, 1.0F};
+        float work[3] = {0.0F, 0.0F, 0.0F};
+
+        sarno_(&m, &n, &k, a, &lda, v, &ldv, h, &ldh, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "sarno successful info");
+        ASSERT_EQ_FLT(v[0], 1.0F, 1.0E-6F, "sarno V(0,0)");
+        ASSERT_EQ_FLT(v[1], 0.0F, 1.0E-6F, "sarno V(1,0)");
+        ASSERT_EQ_FLT(v[2], 0.0F, 1.0E-6F, "sarno V(2,0)");
+        ASSERT_EQ_FLT(v[3], 0.0F, 1.0E-6F, "sarno V(0,1)");
+        ASSERT_EQ_FLT(v[4], 1.0F, 1.0E-6F, "sarno V(1,1)");
+        ASSERT_EQ_FLT(v[5], 0.0F, 1.0E-6F, "sarno V(2,1)");
+        ASSERT_EQ_FLT(h[0], 0.0F, 1.0E-6F, "sarno H(0,0)");
+        ASSERT_EQ_FLT(h[1], 0.0F, 1.0E-6F, "sarno H(1,0)");
+        ASSERT_EQ_FLT(h[2], 0.0F, 1.0E-6F, "sarno H(0,1)");
+        ASSERT_EQ_FLT(h[3], 0.0F, 1.0E-6F, "sarno H(1,1)");
     }
 }
 
 int main(void) {
-    srand(42);
     test_sarno_basic();
     print_test_summary("sarno_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

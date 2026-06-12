@@ -59,14 +59,12 @@ LAPACK_AUX FBR_EXPORT void dspgvd_(int *itype, char *jobz, char *uplo, int *n, d
     int full_liwork = 1;
     int full_lda = (nn > 0) ? nn : 1;
     int full_iwork = 0;
+    const int workspace_query = (*lwork == -1) || (*liwork == -1);
     char dense_jobz;
     char dense_uplo;
     double *full_a;
     double *full_b;
     double *full_work;
-
-    (void)work;
-    (void)iwork;
 
     *info = 0;
 
@@ -92,6 +90,11 @@ LAPACK_AUX FBR_EXPORT void dspgvd_(int *itype, char *jobz, char *uplo, int *n, d
     }
     if (!want_vectors && *ldz < 1) {
         *info = -9;
+        return;
+    }
+    if (workspace_query) {
+        work[0] = (double)full_lwork;
+        iwork[0] = full_liwork;
         return;
     }
     if (*lwork < full_lwork) {

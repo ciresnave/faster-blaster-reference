@@ -9,12 +9,16 @@
  * Double precision version. Uses Cholesky factorization.
  */
 
-extern void dsymm_(char *side, char *uplo, int *m, int *n,
-                   double *alpha, double *a, int *lda,
-                   double *b, int *ldb, double *beta,
-                   double *c, int *ldc);
-extern void dpotrs_(char *uplo, int *n, int *nrhs, double *a,
-                    int *lda, double *b, int *ldb, int *info);
+extern void dsymm_(char *side, char *uplo, int *m, int *n, double *alpha, double *a, int *lda, double *b, int *ldb,
+                   double *beta, double *c, int *ldc);
+
+static int dporfsx_valid_uplo(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int dporfsx_valid_equed(char equed) {
+    return equed == 'N' || equed == 'n' || equed == 'Y' || equed == 'y';
+}
 
 LAPACK_KERNEL FBR_EXPORT void dporfsx_(char *uplo, char *equed, int *n, int *nrhs,
                                         double *a, int *lda,
@@ -28,17 +32,70 @@ LAPACK_KERNEL FBR_EXPORT void dporfsx_(char *uplo, char *equed, int *n, int *nrh
                                         int *nparams, double *params,
                                         double *work, double *rwork,
                                         int *info) {
-    *info = 0;
     const int nv = *n;
     const int nrhsv = *nrhs;
     const int ldxv = *ldx;
     const int ldbv = *ldb;
     const int ldav = *lda;
-    (void)equed; (void)s;
-    (void)n_err_bnds; (void)err_bnds_norm; (void)err_bnds_comp;
-    (void)nparams; (void)params; (void)rwork;
+    int min_leading;
 
-    if (nv <= 0 || nrhsv <= 0) { *rcond = 1.0; return; }
+    if (!uplo || !equed || !n || !nrhs || !lda || !ldaf || !ldb || !ldx || !rcond || !berr || !info) {
+        return;
+    }
+
+    *info = 0;
+
+    min_leading = (nv > 0) ? nv : 1;
+    if (!dporfsx_valid_uplo(*uplo)) {
+        *info = -1;
+        return;
+    }
+    if (!dporfsx_valid_equed(*equed)) {
+        *info = -2;
+        return;
+    }
+    if (nv < 0) {
+        *info = -3;
+        return;
+    }
+    if (nrhsv < 0) {
+        *info = -4;
+        return;
+    }
+    if (*lda < min_leading) {
+        *info = -6;
+        return;
+    }
+    if (*ldaf < min_leading) {
+        *info = -8;
+        return;
+    }
+    if (*ldb < min_leading) {
+        *info = -11;
+        return;
+    }
+    if (*ldx < min_leading) {
+        *info = -13;
+        return;
+    }
+
+    (void)equed;
+    (void)s;
+    (void)nparams;
+    (void)params;
+    (void)rwork;
+
+    if (nv == 0 || nrhsv == 0) {
+        *rcond = 1.0;
+        for (int j = 0; j < nrhsv; ++j) {
+            berr[j] = 0.0;
+            if (n_err_bnds && *n_err_bnds > 0 && err_bnds_norm && err_bnds_comp) {
+                err_bnds_norm[j] = 1.0;
+                err_bnds_comp[j] = 1.0;
+            }
+        }
+        return;
+    }
 
     *rcond = 1.0;
 
@@ -71,6 +128,10 @@ LAPACK_KERNEL FBR_EXPORT void dporfsx_(char *uplo, char *equed, int *n, int *nrh
         }
         double denom = anorm * xnorm + bnorm;
         berr[j] = (denom > 0.0) ? rnorm / denom : 0.0;
+        if (n_err_bnds && *n_err_bnds > 0 && err_bnds_norm && err_bnds_comp) {
+            err_bnds_norm[j] = berr[j];
+            err_bnds_comp[j] = berr[j];
+        }
     }
 
     int solve_info = 0;

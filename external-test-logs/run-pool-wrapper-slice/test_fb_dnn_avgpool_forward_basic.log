@@ -1,0 +1,11 @@
+
+fb_dnn_avgpool_forward basic
+  fb_dnn_avgpool_forward averages all values in a full window
+  fb_dnn_avgpool_forward divides only by valid elements
+  fb_dnn_avgpool_forward rejects invalid arguments
+
+fb_dnn_avgpool_forward basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

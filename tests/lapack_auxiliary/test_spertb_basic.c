@@ -1,27 +1,46 @@
 /* Test for spertb_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void spertb_(int *n, float *d, float *e, float *sep, float *bound);
 
 static void test_spertb_basic(void) {
     TEST_SUITE("spertb_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the current perturbation bound from tridiagonal row sums");
     {
-    int _p_n = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_e[4] = {0.0f};
-    static float _buf_sep[4] = {0.0f};
-    static float _buf_bound[4] = {0.0f};
-        spertb_(
-        &_p_n,
-        _buf_d,
-        _buf_e,
-        _buf_sep,
-        _buf_bound
-    );
-        ASSERT_TRUE(1, "spertb_ smoke test");
+        int n = 3;
+        float d[3] = {2.0F, -4.0F, 1.0F};
+        float e[2] = {1.0F, 2.0F};
+        float sep = 0.5F;
+        float bound = 0.0F;
+
+        spertb_(&n, d, e, &sep, &bound);
+        ASSERT_EQ_FLT(bound, 1.66893006e-6F, 1.0e-11F, "bound formula");
+    }
+
+    TEST_CASE("small separation clamps the denominator to epsilon");
+    {
+        int n = 3;
+        float d[3] = {2.0F, -4.0F, 1.0F};
+        float e[2] = {1.0F, 2.0F};
+        float sep = 0.0F;
+        float bound = 0.0F;
+
+        spertb_(&n, d, e, &sep, &bound);
+        ASSERT_EQ_FLT(bound, 7.0F, 1.0e-6F, "clamped denominator bound");
+    }
+
+    TEST_CASE("non-positive n leaves bound unchanged");
+    {
+        int n = 0;
+        float d[1] = {1.0F};
+        float e[1] = {1.0F};
+        float sep = 1.0F;
+        float bound = 9.0F;
+
+        spertb_(&n, d, e, &sep, &bound);
+        ASSERT_EQ_FLT(bound, 9.0F, 0.0F, "quick return bound");
     }
 }
 

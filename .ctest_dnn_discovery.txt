@@ -1,0 +1,12 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+  Test #523: test_fb_dnn_flash_attention_backward_basic
+  Test #524: test_fb_dnn_flash_attention_forward_basic
+  Test #529: test_fb_dnn_gru_forward_basic
+  Test #538: test_fb_dnn_lstm_forward_basic
+  Test #543: test_fb_dnn_multi_head_attention_basic
+  Test #547: test_fb_dnn_rnn_backward_data_basic
+  Test #548: test_fb_dnn_rnn_backward_weights_basic
+  Test #549: test_fb_dnn_rnn_forward_basic
+  Test #550: test_fb_dnn_scaled_dot_product_attention_basic
+
+Total Tests: 9

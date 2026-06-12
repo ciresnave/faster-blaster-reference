@@ -1,0 +1,25 @@
+
+cgelsd basic
+  cgelsd: negative m is rejected
+  cgelsd: negative n is rejected
+** On entry to CGELSD, parameter number  1 had an illegal value
+  cgelsd: short lda is rejected
+  cgelsd: short ldb is rejected
+** On entry to CGELSD, parameter number  2 had an illegal value
+** On entry to CGELSD, parameter number  5 had an illegal value
+** On entry to CGELSD, parameter number  7 had an illegal value
+  cgelsd: short lwork is rejected
+  cgelsd: workspace query reports positive sizes
+** On entry to CGELSD, parameter number 12 had an illegal value
+  cgelsd: zero-size quick return preserves B
+  cgelsd: exact 2x2 solve reports rank and singular values
+  FAIL: cgelsd exact solve b[0] (expected 1.000000e+00, got 0.000000e+00, diff 1.000000e+00)
+  FAIL: cgelsd exact solve b[0] (expected 2.000000e+00, got 0.000000e+00, diff 2.000000e+00)
+  FAIL: cgelsd exact solve b[1] (expected 5.000000e-01, got 0.000000e+00, diff 5.000000e-01)
+  FAIL: cgelsd exact solve b[1] (expected -5.000000e-01, got 0.000000e+00, diff 5.000000e-01)
+
+cgelsd Results:
+  Total:  29
+  Passed: 25
+  Failed: 4
+  Success Rate: 86.2%

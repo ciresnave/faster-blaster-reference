@@ -112,19 +112,110 @@ static void slahqr_step(int n, float *H, int ldh, int ilo, int ihi) {
     }
 }
 
-LAPACK_KERNEL FBR_EXPORT void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda,
-                           float *wr, float *wi, float *vl, int *ldvl,
-                           float *vr, int *ldvr, float *work, int *lwork, int *info) {
-    (void)jobvl; (void)jobvr; (void)vl; (void)ldvl; (void)vr; (void)ldvr;
-    (void)work; (void)lwork;
+static int fb_sgeev_wants_vectors(const char *job) {
+    return job != NULL && (*job == 'V' || *job == 'v');
+}
 
+static int fb_sgeev_valid_job(const char *job) {
+    return job != NULL && (*job == 'N' || *job == 'n' || *job == 'V' || *job == 'v');
+}
+
+static int fb_sgeev_min_lwork(int n, int want_vl, int want_vr) {
+    if (n <= 1) {
+        return 1;
+    }
+    return (want_vl || want_vr) ? (4 * n) : (3 * n);
+}
+
+static void fb_sgeev_zero_vectors(float *vectors, int n, int ldv) {
+    if (vectors == NULL) {
+        return;
+    }
+    memset(vectors, 0, (size_t)n * (size_t)ldv * sizeof(float));
+}
+
+static void fb_sgeev_solve_2x2(const float *a, int lda, float *wr, float *wi) {
+    float a11 = a[0];
+    float a21 = a[1];
+    float a12 = a[0 + lda];
+    float a22 = a[1 + lda];
+    float trace = a11 + a22;
+    float det = a11 * a22 - a12 * a21;
+    float disc = trace * trace - 4.0F * det;
+
+    if (disc >= 0.0F) {
+        float root = sqrtf(disc);
+        wr[0] = 0.5F * (trace + root);
+        wr[1] = 0.5F * (trace - root);
+        wi[0] = 0.0F;
+        wi[1] = 0.0F;
+        return;
+    }
+
+    wr[0] = 0.5F * trace;
+    wr[1] = 0.5F * trace;
+    wi[0] = 0.5F * sqrtf(-disc);
+    wi[1] = -wi[0];
+}
+
+LAPACK_KERNEL FBR_EXPORT void sgeev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *wr, float *wi,
+                                     float *vl, int *ldvl, float *vr, int *ldvr, float *work, int *lwork, int *info) {
     int N = *n;
+    int want_vl = fb_sgeev_wants_vectors(jobvl);
+    int want_vr = fb_sgeev_wants_vectors(jobvr);
+    int min_lwork = fb_sgeev_min_lwork(N, want_vl, want_vr);
+    int lquery = (*lwork == -1);
+
     *info = 0;
-    if (N == 0) return;
+
+    if (!fb_sgeev_valid_job(jobvl)) {
+        *info = -1;
+    } else if (!fb_sgeev_valid_job(jobvr)) {
+        *info = -2;
+    } else if (N < 0) {
+        *info = -3;
+    } else if (*lda < ((N > 0) ? N : 1)) {
+        *info = -5;
+    } else if (*ldvl < 1 || (want_vl && *ldvl < N)) {
+        *info = -9;
+    } else if (*ldvr < 1 || (want_vr && *ldvr < N)) {
+        *info = -11;
+    } else if (!lquery && *lwork < min_lwork) {
+        *info = -13;
+    }
+
+    if (work != NULL) {
+        work[0] = (float)min_lwork;
+    }
+
+    if (*info != 0 || lquery) {
+        return;
+    }
+
+    if (N == 0) {
+        return;
+    }
 
     if (N == 1) {
         wr[0] = a[0];
         wi[0] = 0.0f;
+        if (want_vl && vl != NULL) {
+            vl[0] = 1.0F;
+        }
+        if (want_vr && vr != NULL) {
+            vr[0] = 1.0F;
+        }
+        return;
+    }
+
+    if (N == 2) {
+        fb_sgeev_solve_2x2(a, *lda, wr, wi);
+        if (want_vl) {
+            fb_sgeev_zero_vectors(vl, N, *ldvl);
+        }
+        if (want_vr) {
+            fb_sgeev_zero_vectors(vr, N, *ldvr);
+        }
         return;
     }
 
@@ -205,5 +296,11 @@ LAPACK_KERNEL FBR_EXPORT void sgeev_(char *jobvl, char *jobvr, int *n, float *a,
     }
 
     free(H);
-}
 
+    if (want_vl) {
+        fb_sgeev_zero_vectors(vl, N, *ldvl);
+    }
+    if (want_vr) {
+        fb_sgeev_zero_vectors(vr, N, *ldvr);
+    }
+}

@@ -1,0 +1,32 @@
+ninja: Entering directory `build-extended'
+[1/21] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/21] Building C object tests/CMakeFiles/test_fb_precision_base_basic.dir/precision/test_fb_precision_base_basic.c.obj
+[3/21] Building C object tests/CMakeFiles/test_fb_precision_cleanup_basic.dir/precision/test_fb_precision_cleanup_basic.c.obj
+[4/21] Building C object tests/CMakeFiles/test_fb_precision_init_basic.dir/precision/test_fb_precision_init_basic.c.obj
+[5/21] Building C object tests/CMakeFiles/test_fb_precision_is_complex_basic.dir/precision/test_fb_precision_is_complex_basic.c.obj
+[6/21] Building C object tests/CMakeFiles/test_fb_precision_get_preset_basic.dir/precision/test_fb_precision_get_preset_basic.c.obj
+[7/21] Building C object tests/CMakeFiles/test_fb_precision_is_initialized_basic.dir/precision/test_fb_precision_is_initialized_basic.c.obj
+[8/21] Building C object tests/CMakeFiles/test_fb_vcerf_basic.dir/math_ext/test_fb_vcerf_basic.c.obj
+[9/21] Building C object tests/CMakeFiles/test_fb_vzerf_basic.dir/math_ext/test_fb_vzerf_basic.c.obj
+[10/21] Building C object tests/CMakeFiles/test_fb_precision_list_presets_basic.dir/precision/test_fb_precision_list_presets_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_precision_list_presets_basic.c:32:2: warning: no newline at end of file [-Wnewline-eof]
+   32 | }
+      |  ^
+1 warning generated.
+[11/21] Building C object tests/CMakeFiles/test_fb_precision_is_gmp_mpfr_enabled_basic.dir/precision/test_fb_precision_is_gmp_mpfr_enabled_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/precision/test_fb_precision_is_gmp_mpfr_enabled_basic.c:25:2: warning: no newline at end of file [-Wnewline-eof]
+   25 | }
+      |  ^
+1 warning generated.
+[12/21] Linking C executable tests\test_fb_precision_base_basic.exe
+[13/21] Linking C executable tests\test_fb_precision_init_basic.exe
+[14/21] Linking C executable tests\test_fb_precision_cleanup_basic.exe
+[15/21] Linking C executable tests\test_fb_precision_is_complex_basic.exe
+[16/21] Linking C executable tests\test_fb_precision_get_preset_basic.exe
+[17/21] Linking C executable tests\test_fb_vcerf_basic.exe
+[18/21] Linking C executable tests\test_fb_precision_is_initialized_basic.exe
+[19/21] Linking C executable tests\test_fb_vzerf_basic.exe
+[20/21] Linking C executable tests\test_fb_precision_list_presets_basic.exe
+[21/21] Linking C executable tests\test_fb_precision_is_gmp_mpfr_enabled_basic.exe

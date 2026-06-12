@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_fb_dnn_maxpool_forward_basic exit=0 durationSeconds=0.045 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_maxpool_forward_basic.exe log=.\external-test-logs\run-pool-wrapper-slice\test_fb_dnn_maxpool_forward_basic.log
+test_fb_dnn_avgpool_forward_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_avgpool_forward_basic.exe log=.\external-test-logs\run-pool-wrapper-slice\test_fb_dnn_avgpool_forward_basic.log
+test_fb_dnn_maxpool_backward_basic exit=0 durationSeconds=0.037 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_maxpool_backward_basic.exe log=.\external-test-logs\run-pool-wrapper-slice\test_fb_dnn_maxpool_backward_basic.log
+test_fb_dnn_avgpool_backward_basic exit=0 durationSeconds=0.04 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_avgpool_backward_basic.exe log=.\external-test-logs\run-pool-wrapper-slice\test_fb_dnn_avgpool_backward_basic.log

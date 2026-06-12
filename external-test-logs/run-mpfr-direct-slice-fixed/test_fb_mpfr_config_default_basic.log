@@ -1,0 +1,9 @@
+
+fb_mpfr_config_default basic
+  fb_mpfr_config_default returns a usable default config
+
+fb_mpfr_config_default Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%

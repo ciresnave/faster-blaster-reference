@@ -10,7 +10,7 @@
 
 extern void dlasv2_(double *f, double *g, double *h, double *ssmin, double *ssmax, double *snr, double *csr,
                     double *snl, double *csl);
-extern void dlartg_(double *f, double *g, double *cs, double *sn, double *r);
+extern void dlartg_(const double *f, const double *g, double *cs, double *sn, double *r);
 
 LAPACK_AUX FBR_EXPORT void dlags2_(int *upper, double *a1, double *a2, double *a3, double *b1, double *b2, double *b3,
                                    double *csu, double *snu, double *csv, double *snv, double *csq, double *snq) {

@@ -1,8 +1,7 @@
 /* Tests for dlarfx_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dlarfx_(const char *side, int *m, int *n, double *v, double *tau, double *c, int *ldc, double *work, int *info);
 
 static void test_dlarfx_basic(void) {
     TEST_SUITE("dlarfx_ basic");

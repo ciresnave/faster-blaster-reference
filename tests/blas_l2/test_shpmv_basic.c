@@ -112,12 +112,47 @@ static void test_shpmv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_shpmv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_shpmv: zero dimension quick return leaves y unchanged");
+    {
+        float ap[2] = {INFINITY, NAN};
+        float x[2] = {NAN, INFINITY};
+        float y[3] = {NAN, -0.0F, INFINITY};
+        float expected[3] = {NAN, -0.0F, INFINITY};
+
+        cblas_shpmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 1.25F, ap, x, 1, -0.5F, y, 1);
+        ASSERT_TRUE(compare_float_array_ieee(y, expected, 3, 0.0F), "zero-dimension y unchanged");
+    }
+}
+
+static void test_shpmv_offset_subset_windows(void) {
+    TEST_CASE("cblas_shpmv: offset subset uses only embedded x and y windows");
+    {
+        float ap[6] = {2.0F, 1.0F, 3.0F, -2.0F, 0.5F, 4.0F};
+        float x_storage[7] = {90.0F, 1.0F, 80.0F, -2.0F, 70.0F, 0.25F, 60.0F};
+        float y_storage[7] = {50.0F, 0.5F, 40.0F, -1.0F, 30.0F, 2.0F, 20.0F};
+        float expected_storage[7];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_shpmv_expected('U', 3, 1.25F, ap, &x_storage[1], 2, -0.5F, &expected_storage[1], 2);
+
+        cblas_shpmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, 1.25F, ap, &x_storage[1], 2, -0.5F, &y_storage[1], 2);
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], 3, 2, 1.0e-6F, "offset-subset");
+        ASSERT_EQ_FLT(y_storage[0], expected_storage[0], 1.0e-6F, "offset-subset guard y[0]");
+        ASSERT_EQ_FLT(y_storage[2], expected_storage[2], 1.0e-6F, "offset-subset guard y[2]");
+        ASSERT_EQ_FLT(y_storage[4], expected_storage[4], 1.0e-6F, "offset-subset guard y[4]");
+        ASSERT_EQ_FLT(y_storage[6], expected_storage[6], 1.0e-6F, "offset-subset guard y[6]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_shpmv_upper_respects_packed_storage();
     test_shpmv_lower_supports_negative_strides();
     test_shpmv_zero_alpha_scales_y_only();
     test_shpmv_row_major_flips_uplo();
+    test_shpmv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_shpmv_offset_subset_windows();
     print_test_summary("shpmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

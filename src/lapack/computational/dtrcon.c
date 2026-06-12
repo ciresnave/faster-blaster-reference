@@ -8,12 +8,35 @@
 #include <math.h>
 #include <stdlib.h>
 
-LAPACK_KERNEL FBR_EXPORT void dtrcon_(char *norm_ch, char *uplo, char *diag,
-    int *n, double *a, int *lda, double *rcond, double *work, int *iwork, int *info) {
+LAPACK_KERNEL FBR_EXPORT void dtrcon_(const char *norm_ch, const char *uplo, const char *diag, int *n, const double *a,
+                                      int *lda, double *rcond, double *work, int *iwork, int *info) {
     int nn = *n, lda_v = *lda;
     *info = 0;
     *rcond = 0;
-    if (nn <= 0) { *info = -4; return; }
+    if (!(*norm_ch == '1' || *norm_ch == 'O' || *norm_ch == 'o' || *norm_ch == 'I' || *norm_ch == 'i')) {
+        *info = -1;
+        return;
+    }
+    if (!(*uplo == 'U' || *uplo == 'u' || *uplo == 'L' || *uplo == 'l')) {
+        *info = -2;
+        return;
+    }
+    if (!(*diag == 'U' || *diag == 'u' || *diag == 'N' || *diag == 'n')) {
+        *info = -3;
+        return;
+    }
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (lda_v < ((nn > 1) ? nn : 1)) {
+        *info = -6;
+        return;
+    }
+    if (nn == 0) {
+        *rcond = 1.0;
+        return;
+    }
     (void)iwork; (void)work;
 
     int is_upper = (*uplo == 'U' || *uplo == 'u');
@@ -55,15 +78,18 @@ LAPACK_KERNEL FBR_EXPORT void dtrcon_(char *norm_ch, char *uplo, char *diag,
         for (int i = 0; i < nn; i++) work[i] = (i == col) ? (double)1 : (double)0;
         /* Solve A*x = e_col using triangular solve */
         char uplo_c[2] = {*uplo, 0};
-        char trans_c[2] = {'N', 0};
+        char trans_c[2] = {use_one ? 'N' : 'T', 0};
         char diag_c[2] = {*diag, 0};
         int one = 1;
         int linfo = 0;
         dtrtrs_(uplo_c, trans_c, diag_c, &nn, &one, a, &lda_v, work, &nn, &linfo);
+        if (linfo != 0) {
+            *rcond = 0;
+            return;
+        }
         double xnorm = 0;
         for (int i = 0; i < nn; i++) xnorm += (double)fabs((double)work[i]);
         if (xnorm > ainv_norm) ainv_norm = xnorm;
     }
     *rcond = (ainv_norm > 0) ? (double)(1.0 / ((double)anorm * (double)ainv_norm)) : (double)0;
 }
-

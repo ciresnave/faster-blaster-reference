@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T12:12:57",
+  "results": [
+    {
+      "target": "test_fb_dbscan_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dbscan_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.049,
+      "logFile": ".\\external-test-logs\\run-clustering-singletons\\test_fb_dbscan_basic.log"
+    },
+    {
+      "target": "test_fb_agglomerative_clustering_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_agglomerative_clustering_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-clustering-singletons\\test_fb_agglomerative_clustering_basic.log"
+    }
+  ]
+}

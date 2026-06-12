@@ -35,7 +35,7 @@ struct fb_sparse_mat {
  * Jacobi preconditioner: y[i] = x[i] / A[i][i]
  * ========================================================================= */
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, float *y) {
-    if (!mat || !x || !y) {
+    if (!mat || !x || !y || mat->dtype != FB_DTYPE_S) {
         return FB_STATUS_INVALID_ARG;
     }
     int n = mat->rows;
@@ -64,7 +64,7 @@ FBR_EXPORT fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const flo
 }
 
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_d(fb_sparse_mat_t *mat, const double *x, double *y) {
-    if (!mat || !x || !y) {
+    if (!mat || !x || !y || mat->dtype != FB_DTYPE_D) {
         return FB_STATUS_INVALID_ARG;
     }
     int n = mat->rows;

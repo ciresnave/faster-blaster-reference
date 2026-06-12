@@ -1,0 +1,169 @@
+.TH "TESTING/LIN/sqlt03.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/sqlt03.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBsqlt03\fP (m, n, k, af, c, cc, q, lda, tau, work, lwork, rwork, result)"
+.br
+.RI "\fBSQLT03\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine sqlt03 (integer m, integer n, integer k, real, dimension( lda, * ) af, real, dimension( lda, * ) c, real, dimension( lda, * ) cc, real, dimension( lda, * ) q, integer lda, real, dimension( * ) tau, real, dimension( lwork ) work, integer lwork, real, dimension( * ) rwork, real, dimension( * ) result)"
+
+.PP
+\fBSQLT03\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SQLT03 tests SORMQL, which computes Q*C, Q'*C, C*Q or C*Q'\&.
+
+ SQLT03 compares the results of a call to SORMQL with the results of
+ forming Q explicitly by a call to SORGQL and then performing matrix
+ multiplication by a call to SGEMM\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The order of the orthogonal matrix Q\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of rows or columns of the matrix C; C is m-by-n if
+          Q is applied from the left, or n-by-m if Q is applied from
+          the right\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIK\fP 
+.PP
+.nf
+          K is INTEGER
+          The number of elementary reflectors whose product defines the
+          orthogonal matrix Q\&.  M >= K >= 0\&.
+.fi
+.PP
+.br
+\fIAF\fP 
+.PP
+.nf
+          AF is REAL array, dimension (LDA,N)
+          Details of the QL factorization of an m-by-n matrix, as
+          returned by SGEQLF\&. See SGEQLF for further details\&.
+.fi
+.PP
+.br
+\fIC\fP 
+.PP
+.nf
+          C is REAL array, dimension (LDA,N)
+.fi
+.PP
+.br
+\fICC\fP 
+.PP
+.nf
+          CC is REAL array, dimension (LDA,N)
+.fi
+.PP
+.br
+\fIQ\fP 
+.PP
+.nf
+          Q is REAL array, dimension (LDA,M)
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the arrays AF, C, CC, and Q\&.
+.fi
+.PP
+.br
+\fITAU\fP 
+.PP
+.nf
+          TAU is REAL array, dimension (min(M,N))
+          The scalar factors of the elementary reflectors corresponding
+          to the QL factorization in AF\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is REAL array, dimension (LWORK)
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The length of WORK\&.  LWORK must be at least M, and should be
+          M*NB, where NB is the blocksize for this environment\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is REAL array, dimension (M)
+.fi
+.PP
+.br
+\fIRESULT\fP 
+.PP
+.nf
+          RESULT is REAL array, dimension (4)
+          The test ratios compare two techniques for multiplying a
+          random matrix C by an m-by-m orthogonal matrix Q\&.
+          RESULT(1) = norm( Q*C - Q*C )  / ( M * norm(C) * EPS )
+          RESULT(2) = norm( C*Q - C*Q )  / ( M * norm(C) * EPS )
+          RESULT(3) = norm( Q'*C - Q'*C )/ ( M * norm(C) * EPS )
+          RESULT(4) = norm( C*Q' - C*Q' )/ ( M * norm(C) * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB134\fP of file \fBsqlt03\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

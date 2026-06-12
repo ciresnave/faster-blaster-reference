@@ -18,6 +18,14 @@ extern void chemm_(char *side, char *uplo, int *m, int *n,
 extern void chetrs_(char *uplo, int *n, int *nrhs, float _Complex *a,
                     int *lda, int *ipiv, float _Complex *b, int *ldb, int *info);
 
+static int cherfsx_valid_uplo(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int cherfsx_valid_equed(char equed) {
+    return equed == 'N' || equed == 'n' || equed == 'Y' || equed == 'y';
+}
+
 LAPACK_KERNEL FBR_EXPORT void cherfsx_(char *uplo, char *equed, int *n, int *nrhs,
                                         float _Complex *a, int *lda,
                                         float _Complex *af, int *ldaf, int *ipiv,
@@ -30,17 +38,70 @@ LAPACK_KERNEL FBR_EXPORT void cherfsx_(char *uplo, char *equed, int *n, int *nrh
                                         int *nparams, float *params,
                                         float _Complex *work, float *rwork,
                                         int *info) {
-    *info = 0;
     const int nv = *n;
     const int nrhsv = *nrhs;
     const int ldxv = *ldx;
     const int ldbv = *ldb;
     const int ldav = *lda;
-    (void)equed; (void)s;
-    (void)n_err_bnds; (void)err_bnds_norm; (void)err_bnds_comp;
-    (void)nparams; (void)params; (void)rwork;
+    int min_leading;
 
-    if (nv <= 0 || nrhsv <= 0) { *rcond = 1.0F; return; }
+    if (!uplo || !equed || !n || !nrhs || !lda || !ldaf || !ldb || !ldx || !rcond || !berr || !info) {
+        return;
+    }
+
+    *info = 0;
+
+    min_leading = (nv > 0) ? nv : 1;
+    if (!cherfsx_valid_uplo(*uplo)) {
+        *info = -1;
+        return;
+    }
+    if (!cherfsx_valid_equed(*equed)) {
+        *info = -2;
+        return;
+    }
+    if (nv < 0) {
+        *info = -3;
+        return;
+    }
+    if (nrhsv < 0) {
+        *info = -4;
+        return;
+    }
+    if (*lda < min_leading) {
+        *info = -6;
+        return;
+    }
+    if (*ldaf < min_leading) {
+        *info = -8;
+        return;
+    }
+    if (*ldb < min_leading) {
+        *info = -12;
+        return;
+    }
+    if (*ldx < min_leading) {
+        *info = -14;
+        return;
+    }
+
+    (void)equed;
+    (void)s;
+    (void)nparams;
+    (void)params;
+    (void)rwork;
+
+    if (nv == 0 || nrhsv == 0) {
+        *rcond = 1.0F;
+        for (int j = 0; j < nrhsv; ++j) {
+            berr[j] = 0.0F;
+            if (n_err_bnds && *n_err_bnds > 0 && err_bnds_norm && err_bnds_comp) {
+                err_bnds_norm[j] = 1.0F;
+                err_bnds_comp[j] = 1.0F;
+            }
+        }
+        return;
+    }
 
     *rcond = 1.0F;  /* Simplified: no condition estimate */
 
@@ -53,8 +114,10 @@ LAPACK_KERNEL FBR_EXPORT void cherfsx_(char *uplo, char *equed, int *n, int *nrh
     /* r = b - A*x using chemm (Hermitian matrix times general matrix) */
     float _Complex alpha = -1.0F + 0.0F * _Complex_I;
     float _Complex beta_val = 1.0F + 0.0F * _Complex_I;
+    int hemm_n = nv;
+    int hemm_nrhs = nrhsv;
     int lres = nv;
-    chemm_("L", uplo, &nv, &nrhsv, &alpha, a, lda, x, ldx, &beta_val, res, &lres);
+    chemm_("L", uplo, &hemm_n, &hemm_nrhs, &alpha, a, lda, x, ldx, &beta_val, res, &lres);
 
     /* Backward error for each RHS */
     for (int j = 0; j < nrhsv; j++) {
@@ -77,11 +140,17 @@ LAPACK_KERNEL FBR_EXPORT void cherfsx_(char *uplo, char *equed, int *n, int *nrh
         }
         float denom = anorm * xnorm + bnorm;
         berr[j] = (denom > 0.0F) ? rnorm / denom : 0.0F;
+        if (n_err_bnds && *n_err_bnds > 0 && err_bnds_norm && err_bnds_comp) {
+            err_bnds_norm[j] = berr[j];
+            err_bnds_comp[j] = berr[j];
+        }
     }
 
     /* One step of iterative refinement */
     int solve_info = 0;
-    chetrs_(uplo, &nv, &nrhsv, af, ldaf, ipiv, res, &lres, &solve_info);
+    int solve_n = nv;
+    int solve_nrhs = nrhsv;
+    chetrs_(uplo, &solve_n, &solve_nrhs, af, ldaf, ipiv, res, &lres, &solve_info);
     if (solve_info == 0) {
         for (int j = 0; j < nrhsv; j++) {
             for (int i = 0; i < nv; i++) {

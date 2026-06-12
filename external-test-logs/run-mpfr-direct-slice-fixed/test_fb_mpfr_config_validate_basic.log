@@ -1,0 +1,9 @@
+
+fb_mpfr_config_validate basic
+  fb_mpfr_config_validate accepts defaults and rejects invalid input
+
+fb_mpfr_config_validate Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

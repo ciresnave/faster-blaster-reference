@@ -1,7 +1,6 @@
 /* Deterministic tests for sormrq_. */
 #include "../test_common.h"
-
-extern void sormrq_(char *, char *, int *, int *, int *, float *, int *, float *, float *, int *, float *, int *, int *);
+#include <blas_reference.h>
 
 static void test_sormrq_basic(void) {
     TEST_SUITE("sormrq_ basic");

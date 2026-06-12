@@ -1,25 +1,18 @@
-/* Test for dtptri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dtptri_(char *uplo, char *diag, int *n, double *ap, int *info);
+#define TPTRI_LABEL "dtptri"
+#define TPTRI_SCALAR_TYPE double
+#define TPTRI_CALL dtptri_
+#define TPTRI_ZERO 0.0
+#define TPTRI_HALF 0.5
+#define TPTRI_TWO 2.0
+#define TPTRI_ASSERT_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-12, (label))
 
-static void test_dtptri_basic(void) {
-    TEST_SUITE("dtptri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    dtptri_(&_cv0, &_cv1, &_iv0, NULL, &_iv1);
-    ASSERT_TRUE(1, "dtptri_ smoke test (n=0)");
-    }
-}
+#include "tptri_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_dtptri_basic();
+    TPTRI_RUN_REAL_TESTS();
     print_test_summary("dtptri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,56 +1,47 @@
-/*
- * Minimal C23 implementation of cpmd
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* cpmd - Parallel multisection distance estimate (complex float). */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void cpmd_(int *n, float _Complex *x, int *incx, float _Complex *y, int *incy, float *dist,
+                                    int *info) {
+    float vl;
+    float vu;
 
-LAPACK_KERNEL FBR_EXPORT void cpmd_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-           float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-           int *ldvr, float_complex *work, int *lwork, float *rwork,
-           int *info) {
-  /* Initialize output */
-  if (info)
     *info = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (*n < 0) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (*incx <= 0) {
+        *info = -3;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (*incy <= 0) {
+        *info = -5;
+        return;
     }
-  }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    if (*n == 0) {
+        *dist = 0.0F;
+        return;
+    }
+
+    vl = crealf(x[0]);
+    vu = crealf(x[0]);
+
+    for (int i = 0; i < *n; ++i) {
+        float xi = crealf(x[i * (*incx)]);
+        float yi = (i < (*n - 1)) ? cabsf(y[i * (*incy)]) : 0.0F;
+        float lower = xi - yi;
+        float upper = xi + yi;
+
+        if (lower < vl) {
+            vl = lower;
+        }
+        if (upper > vu) {
+            vu = upper;
+        }
+    }
+
+    *dist = vu - vl;
 }

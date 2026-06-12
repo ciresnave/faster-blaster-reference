@@ -1,82 +1,174 @@
-
-#include <stdio.h>
+#include "../test_common.h"
+#include <blas_reference.h>
+#include <math.h>
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_zgeevx_basic(void) {
+    TEST_SUITE("zgeevx_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Workspace query");
+    {
+        const char balanc = 'N';
+        const char jobvl = 'N';
+        const char jobvr = 'N';
+        const char sense = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int ilo = 0;
+        int ihi = 0;
+        int lwork = -1;
+        int info = -1;
+        double _Complex a[1] = {2.0};
+        double _Complex w[1] = {0.0};
+        double _Complex vl[1] = {0.0};
+        double _Complex vr[1] = {0.0};
+        double scale[1] = {0.0};
+        double abnrm = 0.0;
+        double rconde[1] = {0.0};
+        double rcondv[1] = {0.0};
+        double _Complex work[2] = {0.0};
+        double rwork[2] = {0.0};
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        zgeevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, w, vl, &ldvl, vr, &ldvr, &ilo, &ihi, scale, &abnrm,
+                rconde, rcondv, work, &lwork, rwork, &info);
 
-typedef float _Complex float_complex;
+        ASSERT_EQ_INT(0, info, "zgeevx_ workspace query succeeds");
+        ASSERT_TRUE(creal(work[0]) >= 1.0, "zgeevx_ reports workspace");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Condition estimates require both eigenvector sets");
+    {
+        const char balanc = 'N';
+        const char jobvl = 'N';
+        const char jobvr = 'V';
+        const char sense = 'B';
+        int n = 1;
+        int lda = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int ilo = 0;
+        int ihi = 0;
+        int lwork = 4;
+        int info = -1;
+        double _Complex a[1] = {2.0};
+        double _Complex w[1] = {0.0};
+        double _Complex vl[1] = {0.0};
+        double _Complex vr[1] = {0.0};
+        double scale[1] = {0.0};
+        double abnrm = 0.0;
+        double rconde[1] = {0.0};
+        double rcondv[1] = {0.0};
+        double _Complex work[4] = {0.0};
+        double rwork[2] = {0.0, 0.0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        zgeevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, w, vl, &ldvl, vr, &ldvr, &ilo, &ihi, scale, &abnrm,
+                rconde, rcondv, work, &lwork, rwork, &info);
 
-extern void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr,
-             const char *sense, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, int *ilo, int *ihi,
-             double *scale, double *abnrm, double *rconde, double *rcondv,
-             double_complex *work, int *lwork, double *rwork, int *info);
+        ASSERT_EQ_INT(-4, info, "zgeevx_ rejects condition-estimate requests without both eigenvector sets");
+    }
 
-int main() {
-    static const char balanc[2001] = {0};
-    static const char jobvl[2001] = {0};
-    static const char jobvr[2001] = {0};
-    static const char sense[2001] = {0};
-    static int n[2001] = {0};
-    static double_complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double_complex w[2001] = {0};
-    static double_complex vl[2001] = {0};
-    static int ldvl[2001] = {0};
-    static double_complex vr[2001] = {0};
-    static int ldvr[2001] = {0};
-    static int ilo[2001] = {0};
-    static int ihi[2001] = {0};
-    static double scale[2001] = {0};
-    static double abnrm[2001] = {0};
-    static double rconde[2001] = {0};
-    static double rcondv[2001] = {0};
-    static double_complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static double rwork[2001] = {0};
-    static int info[2001] = {0};
-    zgeevx_(balanc, jobvl, jobvr, sense, n, a, lda, w, vl, ldvl, vr, ldvr, ilo, ihi, scale, abnrm, rconde, rcondv, work, lwork, rwork, info);
-    printf("zgeevx passed\n");
-    return 0;
+    TEST_CASE("1x1 expert fallback");
+    {
+        const char balanc = 'N';
+        const char jobvl = 'V';
+        const char jobvr = 'V';
+        const char sense = 'B';
+        int n = 1;
+        int lda = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int ilo = 0;
+        int ihi = 0;
+        int lwork = 4;
+        int info = -1;
+        double _Complex a[1] = {3.0};
+        double _Complex w[1] = {0.0};
+        double _Complex vl[1] = {0.0};
+        double _Complex vr[1] = {0.0};
+        double scale[1] = {0.0};
+        double abnrm = 0.0;
+        double rconde[1] = {0.0};
+        double rcondv[1] = {0.0};
+        double _Complex work[4] = {0.0};
+        double rwork[2] = {0.0};
+
+        zgeevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, w, vl, &ldvl, vr, &ldvr, &ilo, &ihi, scale, &abnrm,
+                rconde, rcondv, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zgeevx_ 1x1 fallback succeeds");
+        ASSERT_EQ_INT(1, ilo, "zgeevx_ sets ilo");
+        ASSERT_EQ_INT(1, ihi, "zgeevx_ sets ihi");
+        ASSERT_EQ_DBL(creal(w[0]), 3.0, 1.0E-12, "zgeevx_ returns eigenvalue real part");
+        ASSERT_EQ_DBL(cimag(w[0]), 0.0, 1.0E-12, "zgeevx_ returns eigenvalue imaginary part");
+        ASSERT_EQ_DBL(creal(vl[0]), 1.0, 1.0E-12, "zgeevx_ returns left identity eigenvector");
+        ASSERT_EQ_DBL(creal(vr[0]), 1.0, 1.0E-12, "zgeevx_ returns right identity eigenvector");
+        ASSERT_EQ_DBL(scale[0], 1.0, 1.0E-12, "zgeevx_ sets balancing scale");
+        ASSERT_EQ_DBL(abnrm, 3.0, 1.0E-12, "zgeevx_ reports matrix norm");
+        ASSERT_EQ_DBL(rconde[0], 1.0, 1.0E-12, "zgeevx_ sets reciprocal condition estimate");
+        ASSERT_EQ_DBL(rcondv[0], 1.0, 1.0E-12, "zgeevx_ sets eigenvector condition estimate");
+    }
+
+    TEST_CASE("2x2 diagonal matrix");
+    {
+        const char balanc = 'N';
+        const char jobvl = 'V';
+        const char jobvr = 'V';
+        const char sense = 'B';
+        int n = 2;
+        int lda = 2;
+        int ldvl = 2;
+        int ldvr = 2;
+        int ilo = 0;
+        int ihi = 0;
+        int lwork = 8;
+        int info = -1;
+        double _Complex a[4] = {2.0, 0.0, 0.0, 5.0};
+        double _Complex w[2] = {0.0, 0.0};
+        double _Complex vl[4] = {0.0, 0.0, 0.0, 0.0};
+        double _Complex vr[4] = {0.0, 0.0, 0.0, 0.0};
+        double scale[2] = {0.0, 0.0};
+        double abnrm = 0.0;
+        double rconde[2] = {0.0, 0.0};
+        double rcondv[2] = {0.0, 0.0};
+        double _Complex work[8] = {0.0};
+        double rwork[4] = {0.0, 0.0, 0.0, 0.0};
+
+        zgeevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, w, vl, &ldvl, vr, &ldvr, &ilo, &ihi, scale, &abnrm,
+                rconde, rcondv, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zgeevx_ 2x2 diagonal case succeeds");
+        ASSERT_EQ_INT(1, ilo, "zgeevx_ sets ilo for 2x2 case");
+        ASSERT_EQ_INT(2, ihi, "zgeevx_ sets ihi for 2x2 case");
+        ASSERT_TRUE(((fabs(creal(w[0]) - 2.0) <= 1.0E-12 && fabs(creal(w[1]) - 5.0) <= 1.0E-12) ||
+                     (fabs(creal(w[0]) - 5.0) <= 1.0E-12 && fabs(creal(w[1]) - 2.0) <= 1.0E-12)),
+                    "zgeevx_ returns diagonal eigenvalues");
+        ASSERT_EQ_DBL(cimag(w[0]), 0.0, 1.0E-12, "zgeevx_ returns zero imaginary part for first eigenvalue");
+        ASSERT_EQ_DBL(cimag(w[1]), 0.0, 1.0E-12, "zgeevx_ returns zero imaginary part for second eigenvalue");
+        ASSERT_EQ_DBL(creal(vl[0]), 1.0, 1.0E-12, "zgeevx_ returns left identity basis entry (0,0)");
+        ASSERT_EQ_DBL(cimag(vl[0]), 0.0, 1.0E-12, "zgeevx_ returns zero imaginary part in left basis entry (0,0)");
+        ASSERT_EQ_DBL(creal(vl[1]), 0.0, 1.0E-12, "zgeevx_ returns left identity basis entry (1,0)");
+        ASSERT_EQ_DBL(creal(vl[2]), 0.0, 1.0E-12, "zgeevx_ returns left identity basis entry (0,1)");
+        ASSERT_EQ_DBL(creal(vl[3]), 1.0, 1.0E-12, "zgeevx_ returns left identity basis entry (1,1)");
+        ASSERT_EQ_DBL(creal(vr[0]), 1.0, 1.0E-12, "zgeevx_ returns right identity basis entry (0,0)");
+        ASSERT_EQ_DBL(cimag(vr[0]), 0.0, 1.0E-12, "zgeevx_ returns zero imaginary part in right basis entry (0,0)");
+        ASSERT_EQ_DBL(creal(vr[1]), 0.0, 1.0E-12, "zgeevx_ returns right identity basis entry (1,0)");
+        ASSERT_EQ_DBL(creal(vr[2]), 0.0, 1.0E-12, "zgeevx_ returns right identity basis entry (0,1)");
+        ASSERT_EQ_DBL(creal(vr[3]), 1.0, 1.0E-12, "zgeevx_ returns right identity basis entry (1,1)");
+        ASSERT_EQ_DBL(scale[0], 1.0, 1.0E-12, "zgeevx_ sets first balancing scale");
+        ASSERT_EQ_DBL(scale[1], 1.0, 1.0E-12, "zgeevx_ sets second balancing scale");
+        ASSERT_EQ_DBL(abnrm, 5.0, 1.0E-12, "zgeevx_ reports 2x2 matrix one-norm");
+        ASSERT_EQ_DBL(rconde[0], 1.0, 1.0E-12, "zgeevx_ sets first reciprocal condition estimate");
+        ASSERT_EQ_DBL(rconde[1], 1.0, 1.0E-12, "zgeevx_ sets second reciprocal condition estimate");
+        ASSERT_EQ_DBL(rcondv[0], 1.0, 1.0E-12, "zgeevx_ sets first eigenvector condition estimate");
+        ASSERT_EQ_DBL(rcondv[1], 1.0, 1.0E-12, "zgeevx_ sets second eigenvector condition estimate");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgeevx_basic();
+    print_test_summary("zgeevx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

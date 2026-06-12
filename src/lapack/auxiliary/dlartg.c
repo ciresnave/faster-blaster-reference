@@ -1,30 +1,26 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dlartg_(double *f, double *g, double *cs, double *sn, double *r) {
-    if (*g == 0.0) {
+LAPACK_AUX FBR_EXPORT void dlartg_(const double *f, const double *g, double *cs, double *sn, double *r) {
+    const double f_value = *f;
+    const double g_value = *g;
+
+    if (g_value == 0.0) {
         *cs = 1.0;
         *sn = 0.0;
-        *r = *f;
-    } else if (*f == 0.0) {
+        *r = f_value;
+    } else if (f_value == 0.0) {
         *cs = 0.0;
-        *sn = 1.0;
-        *r = *g;
+        *sn = copysign(1.0, g_value);
+        *r = fabs(g_value);
     } else {
-        double f1 = *f;
-        double g1 = *g;
-        double scale = fabs(f1) > fabs(g1) ? fabs(f1) : fabs(g1);
-        double fs = f1 / scale;
-        double gs = g1 / scale;
-        double r_val = scale * sqrt(fs * fs + gs * gs);
-        *cs = f1 / r_val;
-        *sn = g1 / r_val;
-        if (fabs(*f) > fabs(*g) && *cs < 0.0) {
-            *cs = -*cs;
-            *sn = -*sn;
-            r_val = -r_val;
-        }
-        *r = r_val;
+        const double scale = fmax(fabs(f_value), fabs(g_value));
+        const double fs = f_value / scale;
+        const double gs = g_value / scale;
+        const double norm = scale * sqrt((fs * fs) + (gs * gs));
+
+        *r = copysign(norm, f_value);
+        *cs = f_value / *r;
+        *sn = g_value / *r;
     }
 }
-

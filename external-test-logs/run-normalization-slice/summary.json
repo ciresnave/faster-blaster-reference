@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T07:41:44",
+  "results": [
+    {
+      "target": "test_fb_dnn_batchnorm_forward_training_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_batchnorm_forward_training_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.04,
+      "logFile": ".\\external-test-logs\\run-normalization-slice\\test_fb_dnn_batchnorm_forward_training_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_batchnorm_forward_inference_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_batchnorm_forward_inference_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-normalization-slice\\test_fb_dnn_batchnorm_forward_inference_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_batchnorm_backward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_batchnorm_backward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.031,
+      "logFile": ".\\external-test-logs\\run-normalization-slice\\test_fb_dnn_batchnorm_backward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_layernorm_backward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_layernorm_backward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\run-normalization-slice\\test_fb_dnn_layernorm_backward_basic.log"
+    }
+  ]
+}

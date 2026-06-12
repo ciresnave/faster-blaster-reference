@@ -1,8 +1,6 @@
 /* Test for slabrd_ */
 #include "../test_common.h"
-
-extern void slabrd_(int *m, int *n, int *nb, float *a, int *lda, float *d, float *e, float *tauq, float *taup, float *x,
-                    int *ldx, float *y, int *ldy);
+#include <blas_reference.h>
 
 static void test_slabrd_basic(void) {
     TEST_SUITE("slabrd_ basic");

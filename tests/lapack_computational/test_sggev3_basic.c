@@ -7,45 +7,114 @@ extern void sggev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float 
 
 static void test_sggev3_basic(void) {
     TEST_SUITE("sggev3_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid parameters report the documented argument index");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_alphar[4] = {0.0f};
-    static float _buf_alphai[4] = {0.0f};
-    static float _buf_beta[4] = {0.0f};
-    static float _buf_vl[4] = {0.0f};
-    int _p_ldvl = 0;
-    static float _buf_vr[4] = {0.0f};
-    int _p_ldvr = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sggev3_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_alphar,
-        _buf_alphai,
-        _buf_beta,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sggev3_ smoke test");
+        char jobvl = 'X';
+        char jobvr = 'N';
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 0;
+        float b[1] = {2.0F};
+        int ldb = 0;
+        float alphar[1] = {0.0F};
+        float alphai[1] = {0.0F};
+        float beta[1] = {0.0F};
+        float vl[1] = {0.0F};
+        int ldvl = 0;
+        float vr[1] = {0.0F};
+        int ldvr = 0;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = 0;
+
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-1, info, "sggev3_ invalid jobvl info");
+
+        jobvl = 'N';
+        jobvr = 'X';
+        info = 0;
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-2, info, "sggev3_ invalid jobvr info");
+
+        jobvr = 'N';
+        n = -1;
+        info = 0;
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-3, info, "sggev3_ negative n info");
+
+        n = 1;
+        lda = 0;
+        info = 0;
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-5, info, "sggev3_ short lda info");
+
+        lda = 1;
+        ldb = 0;
+        info = 0;
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-7, info, "sggev3_ short ldb info");
+    }
+
+    TEST_CASE("zero-size input succeeds without touching outputs");
+    {
+        char jobvl = 'N';
+        char jobvr = 'N';
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 0;
+        float b[1] = {2.0F};
+        int ldb = 0;
+        float alphar[1] = {7.0F};
+        float alphai[1] = {8.0F};
+        float beta[1] = {9.0F};
+        float vl[1] = {10.0F};
+        int ldvl = 0;
+        float vr[1] = {11.0F};
+        int ldvr = 0;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sggev3_ zero-size info");
+        ASSERT_EQ_FLT(7.0F, alphar[0], 0.0F, "sggev3_ zero-size preserves alphar");
+        ASSERT_EQ_FLT(8.0F, alphai[0], 0.0F, "sggev3_ zero-size preserves alphai");
+        ASSERT_EQ_FLT(9.0F, beta[0], 0.0F, "sggev3_ zero-size preserves beta");
+    }
+
+    TEST_CASE("valid input extracts diagonal generalized eigenvalue components");
+    {
+        char jobvl = 'V';
+        char jobvr = 'V';
+        int n = 2;
+        float a[4] = {1.0F, 3.0F, 2.0F, 4.0F};
+        int lda = 2;
+        float b[4] = {5.0F, 7.0F, 6.0F, 8.0F};
+        int ldb = 2;
+        float alphar[2] = {-1.0F, -1.0F};
+        float alphai[2] = {-1.0F, -1.0F};
+        float beta[2] = {-1.0F, -1.0F};
+        float vl[4] = {9.0F, 9.0F, 9.0F, 9.0F};
+        int ldvl = 0;
+        float vr[4] = {8.0F, 8.0F, 8.0F, 8.0F};
+        int ldvr = 0;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sggev3_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sggev3_ valid info");
+        ASSERT_EQ_FLT(1.0F, alphar[0], 0.0F, "sggev3_ valid alphar[0]");
+        ASSERT_EQ_FLT(4.0F, alphar[1], 0.0F, "sggev3_ valid alphar[1]");
+        ASSERT_EQ_FLT(0.0F, alphai[0], 0.0F, "sggev3_ valid alphai[0]");
+        ASSERT_EQ_FLT(0.0F, alphai[1], 0.0F, "sggev3_ valid alphai[1]");
+        ASSERT_EQ_FLT(5.0F, beta[0], 0.0F, "sggev3_ valid beta[0]");
+        ASSERT_EQ_FLT(8.0F, beta[1], 0.0F, "sggev3_ valid beta[1]");
+        ASSERT_EQ_FLT(9.0F, vl[0], 0.0F, "sggev3_ valid preserves vl");
+        ASSERT_EQ_FLT(8.0F, vr[0], 0.0F, "sggev3_ valid preserves vr");
     }
 }
 

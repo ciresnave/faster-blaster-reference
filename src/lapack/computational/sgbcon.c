@@ -4,46 +4,67 @@ LAPACK_KERNEL FBR_EXPORT void sgbcon_(const char *norm, const int *n, const int 
              const float *AB, const int *ldab, const int *ipiv,
              const float *anorm, float *rcond, float *work, int *iwork,
              int *info) {
-    /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
-        if (info) *info = 0;
+    if (!n || !kl || !ku || !ldab || !anorm || !rcond || !info) {
         return;
     }
 
-  int nn = *n;
-  int kl_val = *kl;
-  int ku_val = *ku;
-  int ldab_val = *ldab;
-  char norm_val = *norm;
+    int nn = *n;
+    int kl_val = *kl;
+    int ku_val = *ku;
+    int ldab_val = *ldab;
+    int min_ldab = 2 * kl_val + ku_val + 1;
+    int diag_row = kl_val + ku_val;
 
-  *info = 0;
-  *rcond = 0.0f;
+    *info = 0;
+    *rcond = 0.0F;
 
-  if (nn <= 0) {
-    return;
-  }
-
-  // Simplified condition number estimate for banded matrix
-  // Uses the stored LU factorization from SGBTRF
-
-  float rcondest = 0.0f;
-
-  // Rough estimate: use diagonal elements as proxy for condition
-  float mindiag = 1e10f;
-  for (int i = 0; i < nn; i++) {
-    int band_idx = kl_val + i;
-    if (band_idx < ldab_val) {
-      float diag_elem = fabsf(AB[band_idx + i * ldab_val]);
-      mindiag = (mindiag < diag_elem) ? mindiag : diag_elem;
+    if (nn < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  if (mindiag > 0.0f && *anorm > 0.0f) {
-    rcondest = mindiag / *anorm;
-    if (rcondest > 1.0f) {
-      rcondest = 1.0f;
+    if (kl_val < 0) {
+        *info = -3;
+        return;
     }
-  }
+    if (ku_val < 0) {
+        *info = -4;
+        return;
+    }
+    if (ldab_val < min_ldab) {
+        *info = -6;
+        return;
+    }
+    if (*anorm < 0.0F) {
+        *info = -8;
+        return;
+    }
+    if (nn == 0) {
+        *rcond = 1.0F;
+        return;
+    }
+    if (*anorm == 0.0F) {
+        return;
+    }
 
-  *rcond = rcondest;
+    (void)norm;
+    (void)ipiv;
+    (void)work;
+    (void)iwork;
+
+    float min_diag = FLT_MAX;
+    for (int column = 0; column < nn; ++column) {
+        float diag_elem = fabsf(AB[diag_row + column * ldab_val]);
+        if (diag_elem < min_diag) {
+            min_diag = diag_elem;
+        }
+    }
+
+    if (min_diag == 0.0F) {
+        return;
+    }
+
+    *rcond = min_diag / *anorm;
+    if (*rcond > 1.0F) {
+        *rcond = 1.0F;
+    }
 }

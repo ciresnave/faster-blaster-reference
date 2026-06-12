@@ -1,0 +1,131 @@
+.TH "SRC/dlassq.f90" 3 "Sun Jan 12 2025 15:13:30" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+SRC/dlassq.f90
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdlassq\fP (n, x, incx, scale, sumsq)"
+.br
+.RI "\fBDLASSQ\fP updates a sum of squares represented in scaled form\&. "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dlassq (integer n, real(wp), dimension(*) x, integer incx, real(wp) scale, real(wp) sumsq)"
+
+.PP
+\fBDLASSQ\fP updates a sum of squares represented in scaled form\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DLASSQ returns the values scale_out and sumsq_out such that
+
+    (scale_out**2)*sumsq_out = x( 1 )**2 +\&.\&.\&.+ x( n )**2 + (scale**2)*sumsq,
+
+ where x( i ) = X( 1 + ( i - 1 )*INCX )\&. The value of sumsq is
+ assumed to be non-negative\&.
+
+ scale and sumsq must be supplied in SCALE and SUMSQ and
+ scale_out and sumsq_out are overwritten on SCALE and SUMSQ respectively\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of elements to be used from the vector x\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is DOUBLE PRECISION array, dimension (1+(N-1)*abs(INCX))
+          The vector for which a scaled sum of squares is computed\&.
+             x( i ) = X( 1 + ( i - 1 )*INCX ), 1 <= i <= n\&.
+.fi
+.PP
+.br
+\fIINCX\fP 
+.PP
+.nf
+          INCX is INTEGER
+          The increment between successive values of the vector x\&.
+          If INCX > 0, X(1+(i-1)*INCX) = x(i) for 1 <= i <= n
+          If INCX < 0, X(1-(n-i)*INCX) = x(i) for 1 <= i <= n
+          If INCX = 0, x isn't a vector so there is no need to call
+          this subroutine\&. If you call it anyway, it will count x(1)
+          in the vector norm N times\&.
+.fi
+.PP
+.br
+\fISCALE\fP 
+.PP
+.nf
+          SCALE is DOUBLE PRECISION
+          On entry, the value scale in the equation above\&.
+          On exit, SCALE is overwritten by scale_out, the scaling factor
+          for the sum of squares\&.
+.fi
+.PP
+.br
+\fISUMSQ\fP 
+.PP
+.nf
+          SUMSQ is DOUBLE PRECISION
+          On entry, the value sumsq in the equation above\&.
+          On exit, SUMSQ is overwritten by sumsq_out, the basic sum of
+          squares from which scale_out has been factored out\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Edward Anderson, Lockheed Martin 
+.RE
+.PP
+\fBContributors:\fP
+.RS 4
+Weslley Pereira, University of Colorado Denver, USA Nick Papior, Technical University of Denmark, DK 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+  Anderson E\&. (2017)
+  Algorithm 978: Safe Scaling in the Level 1 BLAS
+  ACM Trans Math Softw 44:1--28
+  https://doi\&.org/10\&.1145/3061665
+
+  Blue, James L\&. (1978)
+  A Portable Fortran Program to Find the Euclidean Norm of a Vector
+  ACM Trans Math Softw 4:15--23
+  https://doi\&.org/10\&.1145/355769\&.355771
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB123\fP of file \fBdlassq\&.f90\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

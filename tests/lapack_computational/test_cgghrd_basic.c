@@ -1,9 +1,7 @@
 /* Deterministic tests for cgghrd_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cgghrd_(char *compq, char *compz, int *n, int *ilo, int *ihi, float _Complex *a, int *lda,
-                    float _Complex *b, int *ldb, float _Complex *q, int *ldq, float _Complex *z, int *ldz, int *info);
 
 static void test_cgghrd_basic(void) {
     TEST_SUITE("cgghrd_ basic");

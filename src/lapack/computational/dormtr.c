@@ -11,11 +11,6 @@
 
 #include <string.h>
 
-extern void dormql_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
-                    int *);
-extern void dormqr_(char *, char *, int *, int *, int *, double *, int *, double *, double *, int *, double *, int *,
-                    int *);
-
 LAPACK_KERNEL FBR_EXPORT void dormtr_(char *side, char *uplo, char *trans, int *m, int *n, double *a, int *lda, double *tau,
                            double *c, int *ldc, double *work, int *lwork, int *info) {
     *info = 0;

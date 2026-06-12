@@ -5,31 +5,65 @@
 
 LAPACK_KERNEL FBR_EXPORT void sppcon_(const char *uplo, const int *n, const float *ap,
         const float *anorm, float *rcond, float *work, int *iwork, int *info) {
-    /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
-        if (info) *info = 0;
+    if (!n || !anorm || !rcond || !info) {
+        if (info) {
+            *info = 0;
+        }
+        if (rcond) {
+            *rcond = 0.0F;
+        }
         return;
     }
 
     int nn = *n;
     *info = 0;
-    *rcond = (float)0;
-    if (nn < 0) { *info = -2; return; }
-    if (*anorm <= (float)0) return;
-    if (nn == 0) { *rcond = (float)1; return; }
-    (void)uplo; (void)ap; (void)work; (void)iwork;
+    *rcond = 0.0F;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (*anorm < 0.0F) {
+        *info = -4;
+        return;
+    }
+    if (nn == 0) {
+        *rcond = 1.0F;
+        return;
+    }
+    if (*anorm == 0.0F || !ap) {
+        return;
+    }
+    (void)work;
+    (void)iwork;
     /* Estimate rcond: for a Cholesky-factored packed matrix AP,
      * use the minimum diagonal of the factor as a lower bound */
     int is_upper = (*uplo == 'U' || *uplo == 'u');
-    float ainv_norm = (float)0;
+    float ainv_norm = 0.0F;
     for (int i = 0; i < nn; i++) {
-        int jj = is_upper ? (i * (i + 1) / 2 + i) : (i + i * (2 * nn - i - 1) / 2);
-        float aii = (float)ap[jj];
-        if (aii <= (float)0) return;
-        float inv_aii = (float)1 / aii;
-        if (inv_aii > ainv_norm) ainv_norm = inv_aii;
+        int jj;
+        if (is_upper) {
+            jj = ((i * (i + 1)) / 2) + i;
+        } else {
+            jj = i + ((i * ((2 * nn) - i - 1)) / 2);
+        }
+        float aii = ap[jj];
+        if (aii <= 0.0F) {
+            return;
+        }
+        float inv_aii = 1.0F / aii;
+        if (inv_aii > ainv_norm) {
+            ainv_norm = inv_aii;
+        }
     }
-    *rcond = (ainv_norm > (float)0) ? (float)1 / (*anorm * ainv_norm) : (float)0;
-    if (*rcond > (float)1) *rcond = (float)1;
+    if (ainv_norm > 0.0F) {
+        *rcond = 1.0F / (*anorm * ainv_norm);
+    }
+    if (*rcond > 1.0F) {
+        *rcond = 1.0F;
+    }
 }
 

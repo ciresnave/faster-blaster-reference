@@ -1,85 +1,169 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+/* Deterministic tests for cposvxx_. */
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void cposvxx_(char *fact, char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *af,
+                     int *ldaf, char *equed, float *s, float _Complex *b, int *ldb, float _Complex *x, int *ldx,
+                     float *rcond, float *rpvgrw, float *berr, int *n_err_bnds, float *err_bnds_norm,
+                     float *err_bnds_comp, int *nparams, float *params, float _Complex *work, float *rwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float _Complex make_complex_float(float real_part, float imag_part) {
+    float _Complex value = 0.0F;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef float _Complex float_complex;
+static void fill_hpd_lower(float _Complex *a) {
+    a[0] = make_complex_float(4.0F, 0.0F);
+    a[1] = make_complex_float(1.0F, 1.0F);
+    a[2] = make_complex_float(0.0F, 0.0F);
+    a[3] = make_complex_float(5.0F, 0.0F);
+}
 
-typedef double _Complex double_complex;
+static void test_cposvxx_basic(void) {
+    TEST_SUITE("cposvxx_ basic");
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Solves a 2x2 Hermitian positive definite system with expert outputs");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = -1;
+        float _Complex a[4];
+        float _Complex af[4] = {0};
+        float s[2] = {0.0F, 0.0F};
+        float _Complex b[2] = {
+            make_complex_float(5.0F, 1.0F),
+            make_complex_float(10.0F, -3.0F),
+        };
+        float _Complex x[2] = {0};
+        float rcond = 0.0F;
+        float rpvgrw = 0.0F;
+        float berr[1] = {0.0F};
+        float err_bnds_norm[1] = {0.0F};
+        float err_bnds_comp[1] = {0.0F};
+        float params[1] = {0.0F};
+        float _Complex work[8] = {0};
+        float rwork[4] = {0.0F, 0.0F, 0.0F, 0.0F};
 
-extern void cposvxx_(char *fact, char *uplo, integer *n, integer *
-	nrhs, complex *a, integer *lda, complex *af, integer *ldaf, char *
-	equed, real *s, complex *b, integer *ldb, complex *x, integer *ldx, 
-	real *rcond, real *rpvgrw, real *berr, integer *n_err_bnds__, real *
-	err_bnds_norm__, real *err_bnds_comp__, integer *nparams, real *
-	params, complex *work, real *rwork, integer *info);
+        fill_hpd_lower(a);
+        cposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
 
-int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static complex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static complex af[2001] = {0};
-    static integer ldaf[2001] = {0};
-    static char equed[2001] = {0};
-    static real s[2001] = {0};
-    static complex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static complex x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static real rcond[2001] = {0};
-    static real rpvgrw[2001] = {0};
-    static real berr[2001] = {0};
-    static integer n_err_bnds__[2001] = {0};
-    static real err_bnds_norm__[2001] = {0};
-    static real err_bnds_comp__[2001] = {0};
-    static integer nparams[2001] = {0};
-    static real params[2001] = {0};
-    static complex work[2001] = {0};
-    static real rwork[2001] = {0};
-    static integer info[2001] = {0};
-    cposvxx_(fact, uplo, n, nrhs, a, lda, af, ldaf, equed, s, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, rwork, info);
-    printf("cposvxx passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "cposvxx_ returns success");
+        ASSERT_TRUE(equed == 'N', "cposvxx_ reports no equilibration in the basic case");
+        ASSERT_EQ_FLT(__real__ x[0], 1.0F, 1.0e-5F, "cposvxx_ solves x[0].real");
+        ASSERT_EQ_FLT(__imag__ x[0], 1.0F, 1.0e-5F, "cposvxx_ solves x[0].imag");
+        ASSERT_EQ_FLT(__real__ x[1], 2.0F, 1.0e-5F, "cposvxx_ solves x[1].real");
+        ASSERT_EQ_FLT(__imag__ x[1], -1.0F, 1.0e-5F, "cposvxx_ solves x[1].imag");
+        ASSERT_EQ_FLT(__real__ b[0], 5.0F, 0.0F, "cposvxx_ leaves B[0].real unchanged");
+        ASSERT_EQ_FLT(__imag__ b[0], 1.0F, 0.0F, "cposvxx_ leaves B[0].imag unchanged");
+        ASSERT_EQ_FLT(__real__ b[1], 10.0F, 0.0F, "cposvxx_ leaves B[1].real unchanged");
+        ASSERT_EQ_FLT(__imag__ b[1], -3.0F, 0.0F, "cposvxx_ leaves B[1].imag unchanged");
+        ASSERT_TRUE(rcond > 0.0F, "cposvxx_ reports a positive reciprocal condition estimate");
+        ASSERT_TRUE(rcond <= 1.0F, "cposvxx_ bounds the reciprocal condition estimate");
+        ASSERT_TRUE(rpvgrw > 0.0F, "cposvxx_ reports positive reciprocal pivot growth");
+        ASSERT_TRUE(berr[0] >= 0.0F, "cposvxx_ reports a nonnegative backward error estimate");
+        ASSERT_TRUE(err_bnds_norm[0] >= 0.0F, "cposvxx_ keeps the normwise error bound nonnegative");
+        ASSERT_TRUE(err_bnds_comp[0] >= 0.0F, "cposvxx_ keeps the componentwise error bound nonnegative");
+    }
+
+    TEST_CASE("Reports a non-HPD factorization failure");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = -1;
+        float _Complex a[1] = {make_complex_float(0.0F, 0.0F)};
+        float _Complex af[1] = {make_complex_float(0.0F, 0.0F)};
+        float s[1] = {0.0F};
+        float _Complex b[1] = {make_complex_float(5.0F, -2.0F)};
+        float _Complex x[1] = {make_complex_float(7.0F, 4.0F)};
+        float rcond = 3.0F;
+        float rpvgrw = -1.0F;
+        float berr[1] = {2.0F};
+        float err_bnds_norm[1] = {4.0F};
+        float err_bnds_comp[1] = {6.0F};
+        float params[1] = {0.0F};
+        float _Complex work[4] = {0};
+        float rwork[2] = {0.0F, 0.0F};
+
+        cposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, 1, "cposvxx_ reports the failing first pivot");
+        ASSERT_EQ_FLT(rpvgrw, 0.0F, 0.0F, "cposvxx_ reports zero reciprocal pivot growth on factorization failure");
+        ASSERT_EQ_FLT(__real__ x[0], 7.0F, 0.0F, "cposvxx_ leaves X.real unchanged on factorization failure");
+        ASSERT_EQ_FLT(__imag__ x[0], 4.0F, 0.0F, "cposvxx_ leaves X.imag unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 1;
+        int ldx = 2;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = 0;
+        float _Complex a[4];
+        float _Complex af[4] = {0};
+        float s[2] = {0.0F, 0.0F};
+        float _Complex b[2] = {
+            make_complex_float(5.0F, 1.0F),
+            make_complex_float(10.0F, -3.0F),
+        };
+        float _Complex x[2] = {
+            make_complex_float(123.0F, -7.0F),
+            make_complex_float(5.0F, 6.0F),
+        };
+        float rcond = 0.0F;
+        float rpvgrw = 0.0F;
+        float berr[1] = {0.0F};
+        float err_bnds_norm[1] = {0.0F};
+        float err_bnds_comp[1] = {0.0F};
+        float params[1] = {0.0F};
+        float _Complex work[8] = {0};
+        float rwork[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+
+        fill_hpd_lower(a);
+        cposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, -12, "cposvxx_ reports an invalid leading dimension for B");
+        ASSERT_EQ_FLT(__real__ x[0], 123.0F, 0.0F, "cposvxx_ leaves X[0].real unchanged on error");
+        ASSERT_EQ_FLT(__imag__ x[0], -7.0F, 0.0F, "cposvxx_ leaves X[0].imag unchanged on error");
+        ASSERT_EQ_FLT(__real__ x[1], 5.0F, 0.0F, "cposvxx_ leaves X[1].real unchanged on error");
+        ASSERT_EQ_FLT(__imag__ x[1], 6.0F, 0.0F, "cposvxx_ leaves X[1].imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_cposvxx_basic();
+    print_test_summary("cposvxx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

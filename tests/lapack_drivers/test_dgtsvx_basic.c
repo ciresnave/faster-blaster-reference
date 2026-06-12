@@ -1,81 +1,89 @@
+/* Deterministic tests for dgtsvx_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs, const double *dl,
+                    const double *d, const double *du, double *dlf, double *df, double *duf, double *du2, int *ipiv,
+                    const double *b, const int *ldb, double *x, const int *ldx, double *rcond, double *ferr,
+                    double *berr, double *work, int *iwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_dgtsvx_basic(void) {
+    TEST_SUITE("dgtsvx_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Solves a 1x1 real tridiagonal system with error estimates");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 1;
+        int nrhs = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        double dl[1] = {0.0};
+        double d[1] = {4.0};
+        double du[1] = {0.0};
+        double dlf[1] = {0.0};
+        double df[1] = {0.0};
+        double duf[1] = {0.0};
+        double du2[1] = {0.0};
+        int ipiv[1] = {0};
+        double b[1] = {8.0};
+        double x[1] = {0.0};
+        double rcond = 0.0;
+        double ferr[1] = {0.0};
+        double berr[1] = {0.0};
+        double work[3] = {0.0, 0.0, 0.0};
+        int iwork[1] = {0};
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        dgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, iwork, &info);
 
-typedef float _Complex float_complex;
+        ASSERT_EQ_INT(info, 0, "dgtsvx_ returns success");
+        ASSERT_EQ_DBL(x[0], 2.0, 1.0e-12, "dgtsvx_ computes the solution");
+        ASSERT_TRUE(rcond > 0.0, "dgtsvx_ reports a positive reciprocal condition estimate");
+        ASSERT_TRUE(rcond <= 1.0, "dgtsvx_ keeps the reciprocal condition estimate bounded");
+        ASSERT_TRUE(ferr[0] >= 0.0, "dgtsvx_ reports a nonnegative forward error estimate");
+        ASSERT_TRUE(berr[0] >= 0.0, "dgtsvx_ reports a nonnegative backward error estimate");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Quick-returns when there are no equations");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 0;
+        int nrhs = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        double dl[1] = {0.0};
+        double d[1] = {0.0};
+        double du[1] = {0.0};
+        double dlf[1] = {0.0};
+        double df[1] = {0.0};
+        double duf[1] = {0.0};
+        double du2[1] = {0.0};
+        int ipiv[1] = {0};
+        double b[1] = {8.0};
+        double x[1] = {123.0};
+        double rcond = 456.0;
+        double ferr[1] = {789.0};
+        double berr[1] = {321.0};
+        double work[3] = {0.0, 0.0, 0.0};
+        int iwork[1] = {0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        dgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, iwork, &info);
 
-extern void dgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs,
-                                      const double *dl, const double *d, const double *du, double *dlf, double *df,
-                                      double *duf, double *du2, int *ipiv, const double *B, const int *ldb, double *X,
-                                      const int *ldx, double *rcond, double *ferr, double *berr, double *work,
-                                      int *iwork, int *info);
+        ASSERT_EQ_INT(info, 0, "dgtsvx_ quick-return succeeds");
+        ASSERT_EQ_DBL(x[0], 123.0, 0.0, "dgtsvx_ leaves X unchanged on quick return");
+        ASSERT_EQ_DBL(rcond, 456.0, 0.0, "dgtsvx_ leaves RCOND unchanged on quick return");
+        ASSERT_EQ_DBL(ferr[0], 789.0, 0.0, "dgtsvx_ leaves FERR unchanged on quick return");
+        ASSERT_EQ_DBL(berr[0], 321.0, 0.0, "dgtsvx_ leaves BERR unchanged on quick return");
+    }
+}
 
-int main() {
-    static const char fact[2001] = {0};
-    static const char trans[2001] = {0};
-    static const int n[2001] = {0};
-    static const int nrhs[2001] = {0};
-    static const double dl[2001] = {0};
-    static const double d[2001] = {0};
-    static const double du[2001] = {0};
-    static double dlf[2001] = {0};
-    static double df[2001] = {0};
-    static double duf[2001] = {0};
-    static double du2[2001] = {0};
-    static int ipiv[2001] = {0};
-    static const double B[2001] = {0};
-    static const int ldb[2001] = {0};
-    static double X[2001] = {0};
-    static const int ldx[2001] = {0};
-    static double rcond[2001] = {0};
-    static double ferr[2001] = {0};
-    static double berr[2001] = {0};
-    static double work[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    dgtsvx_(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv, B, ldb, X, ldx, rcond, ferr, berr, work, iwork, info);
-    printf("dgtsvx passed\n");
-    return 0;
+int main(void) {
+    srand(42);
+    test_dgtsvx_basic();
+    print_test_summary("dgtsvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

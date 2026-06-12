@@ -1,0 +1,680 @@
+.TH "launhr_col_getrfnp2" 3 "Sun Jan 12 2025 15:13:36" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+launhr_col_getrfnp2 \- la{un,or}hr_col_getrfnp2: LU factor without pivoting, level 2
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "recursive subroutine \fBclaunhr_col_getrfnp2\fP (m, n, a, lda, d, info)"
+.br
+.RI "\fBCLAUNHR_COL_GETRFNP2\fP "
+.ti -1c
+.RI "recursive subroutine \fBdlaorhr_col_getrfnp2\fP (m, n, a, lda, d, info)"
+.br
+.RI "\fBDLAORHR_COL_GETRFNP2\fP "
+.ti -1c
+.RI "recursive subroutine \fBslaorhr_col_getrfnp2\fP (m, n, a, lda, d, info)"
+.br
+.RI "\fBSLAORHR_COL_GETRFNP2\fP "
+.ti -1c
+.RI "recursive subroutine \fBzlaunhr_col_getrfnp2\fP (m, n, a, lda, d, info)"
+.br
+.RI "\fBZLAUNHR_COL_GETRFNP2\fP "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "recursive subroutine claunhr_col_getrfnp2 (integer m, integer n, complex, dimension( lda, * ) a, integer lda, complex, dimension( * ) d, integer info)"
+
+.PP
+\fBCLAUNHR_COL_GETRFNP2\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CLAUNHR_COL_GETRFNP2 computes the modified LU factorization without
+ pivoting of a complex general M-by-N matrix A\&. The factorization has
+ the form:
+
+     A - S = L * U,
+
+ where:
+    S is a m-by-n diagonal sign matrix with the diagonal D, so that
+    D(i) = S(i,i), 1 <= i <= min(M,N)\&. The diagonal D is constructed
+    as D(i)=-SIGN(A(i,i)), where A(i,i) is the value after performing
+    i-1 steps of Gaussian elimination\&. This means that the diagonal
+    element at each step of 'modified' Gaussian elimination is at
+    least one in absolute value (so that division-by-zero not
+    possible during the division by the diagonal element);
+
+    L is a M-by-N lower triangular matrix with unit diagonal elements
+    (lower trapezoidal if M > N);
+
+    and U is a M-by-N upper triangular matrix
+    (upper trapezoidal if M < N)\&.
+
+ This routine is an auxiliary routine used in the Householder
+ reconstruction routine CUNHR_COL\&. In CUNHR_COL, this routine is
+ applied to an M-by-N matrix A with orthonormal columns, where each
+ element is bounded by one in absolute value\&. With the choice of
+ the matrix S above, one can show that the diagonal element at each
+ step of Gaussian elimination is the largest (in absolute value) in
+ the column on or below the diagonal, so that no pivoting is required
+ for numerical stability [1]\&.
+
+ For more details on the Householder reconstruction algorithm,
+ including the modified LU factorization, see [1]\&.
+
+ This is the recursive version of the LU factorization algorithm\&.
+ Denote A - S by B\&. The algorithm divides the matrix B into four
+ submatrices:
+
+        [  B11 | B12  ]  where B11 is n1 by n1,
+    B = [ -----|----- ]        B21 is (m-n1) by n1,
+        [  B21 | B22  ]        B12 is n1 by n2,
+                               B22 is (m-n1) by n2,
+                               with n1 = min(m,n)/2, n2 = n-n1\&.
+
+
+ The subroutine calls itself to factor B11, solves for B21,
+ solves for B12, updates B22, then calls itself to factor B22\&.
+
+ For more details on the recursive LU algorithm, see [2]\&.
+
+ CLAUNHR_COL_GETRFNP2 is called to factorize a block by the blocked
+ routine CLAUNHR_COL_GETRFNP, which uses blocked code calling
+ Level 3 BLAS to update the submatrix\&. However, CLAUNHR_COL_GETRFNP2
+ is self-sufficient and can be used without CLAUNHR_COL_GETRFNP\&.
+
+ [1] 'Reconstructing Householder vectors from tall-skinny QR',
+     G\&. Ballard, J\&. Demmel, L\&. Grigori, M\&. Jacquelin, H\&.D\&. Nguyen,
+     E\&. Solomonik, J\&. Parallel Distrib\&. Comput\&.,
+     vol\&. 85, pp\&. 3-31, 2015\&.
+
+ [2] 'Recursion leads to automatic variable blocking for dense linear
+     algebra algorithms', F\&. Gustavson, IBM J\&. of Res\&. and Dev\&.,
+     vol\&. 41, no\&. 6, pp\&. 737-755, 1997\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix A\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX array, dimension (LDA,N)
+          On entry, the M-by-N matrix to be factored\&.
+          On exit, the factors L and U from the factorization
+          A-S=L*U; the unit diagonal elements of L are not stored\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,M)\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is COMPLEX array, dimension min(M,N)
+          The diagonal elements of the diagonal M-by-N sign matrix S,
+          D(i) = S(i,i), where 1 <= i <= min(M,N)\&. The elements can be
+          only ( +1\&.0, 0\&.0 ) or (-1\&.0, 0\&.0 )\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBContributors:\fP
+.RS 4
+
+.PP
+.nf
+ November 2019, Igor Kozachenko,
+                Computer Science Division,
+                University of California, Berkeley
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB166\fP of file \fBclaunhr_col_getrfnp2\&.f\fP\&.
+.SS "recursive subroutine dlaorhr_col_getrfnp2 (integer m, integer n, double precision, dimension( lda, * ) a, integer lda, double precision, dimension( * ) d, integer info)"
+
+.PP
+\fBDLAORHR_COL_GETRFNP2\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DLAORHR_COL_GETRFNP2 computes the modified LU factorization without
+ pivoting of a real general M-by-N matrix A\&. The factorization has
+ the form:
+
+     A - S = L * U,
+
+ where:
+    S is a m-by-n diagonal sign matrix with the diagonal D, so that
+    D(i) = S(i,i), 1 <= i <= min(M,N)\&. The diagonal D is constructed
+    as D(i)=-SIGN(A(i,i)), where A(i,i) is the value after performing
+    i-1 steps of Gaussian elimination\&. This means that the diagonal
+    element at each step of 'modified' Gaussian elimination is at
+    least one in absolute value (so that division-by-zero not
+    possible during the division by the diagonal element);
+
+    L is a M-by-N lower triangular matrix with unit diagonal elements
+    (lower trapezoidal if M > N);
+
+    and U is a M-by-N upper triangular matrix
+    (upper trapezoidal if M < N)\&.
+
+ This routine is an auxiliary routine used in the Householder
+ reconstruction routine DORHR_COL\&. In DORHR_COL, this routine is
+ applied to an M-by-N matrix A with orthonormal columns, where each
+ element is bounded by one in absolute value\&. With the choice of
+ the matrix S above, one can show that the diagonal element at each
+ step of Gaussian elimination is the largest (in absolute value) in
+ the column on or below the diagonal, so that no pivoting is required
+ for numerical stability [1]\&.
+
+ For more details on the Householder reconstruction algorithm,
+ including the modified LU factorization, see [1]\&.
+
+ This is the recursive version of the LU factorization algorithm\&.
+ Denote A - S by B\&. The algorithm divides the matrix B into four
+ submatrices:
+
+        [  B11 | B12  ]  where B11 is n1 by n1,
+    B = [ -----|----- ]        B21 is (m-n1) by n1,
+        [  B21 | B22  ]        B12 is n1 by n2,
+                               B22 is (m-n1) by n2,
+                               with n1 = min(m,n)/2, n2 = n-n1\&.
+
+
+ The subroutine calls itself to factor B11, solves for B21,
+ solves for B12, updates B22, then calls itself to factor B22\&.
+
+ For more details on the recursive LU algorithm, see [2]\&.
+
+ DLAORHR_COL_GETRFNP2 is called to factorize a block by the blocked
+ routine DLAORHR_COL_GETRFNP, which uses blocked code calling
+ Level 3 BLAS to update the submatrix\&. However, DLAORHR_COL_GETRFNP2
+ is self-sufficient and can be used without DLAORHR_COL_GETRFNP\&.
+
+ [1] 'Reconstructing Householder vectors from tall-skinny QR',
+     G\&. Ballard, J\&. Demmel, L\&. Grigori, M\&. Jacquelin, H\&.D\&. Nguyen,
+     E\&. Solomonik, J\&. Parallel Distrib\&. Comput\&.,
+     vol\&. 85, pp\&. 3-31, 2015\&.
+
+ [2] 'Recursion leads to automatic variable blocking for dense linear
+     algebra algorithms', F\&. Gustavson, IBM J\&. of Res\&. and Dev\&.,
+     vol\&. 41, no\&. 6, pp\&. 737-755, 1997\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix A\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (LDA,N)
+          On entry, the M-by-N matrix to be factored\&.
+          On exit, the factors L and U from the factorization
+          A-S=L*U; the unit diagonal elements of L are not stored\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,M)\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, dimension min(M,N)
+          The diagonal elements of the diagonal M-by-N sign matrix S,
+          D(i) = S(i,i), where 1 <= i <= min(M,N)\&. The elements can
+          be only plus or minus one\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBContributors:\fP
+.RS 4
+
+.PP
+.nf
+ November 2019, Igor Kozachenko,
+                Computer Science Division,
+                University of California, Berkeley
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB166\fP of file \fBdlaorhr_col_getrfnp2\&.f\fP\&.
+.SS "recursive subroutine slaorhr_col_getrfnp2 (integer m, integer n, real, dimension( lda, * ) a, integer lda, real, dimension( * ) d, integer info)"
+
+.PP
+\fBSLAORHR_COL_GETRFNP2\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLAORHR_COL_GETRFNP2 computes the modified LU factorization without
+ pivoting of a real general M-by-N matrix A\&. The factorization has
+ the form:
+
+     A - S = L * U,
+
+ where:
+    S is a m-by-n diagonal sign matrix with the diagonal D, so that
+    D(i) = S(i,i), 1 <= i <= min(M,N)\&. The diagonal D is constructed
+    as D(i)=-SIGN(A(i,i)), where A(i,i) is the value after performing
+    i-1 steps of Gaussian elimination\&. This means that the diagonal
+    element at each step of 'modified' Gaussian elimination is at
+    least one in absolute value (so that division-by-zero not
+    possible during the division by the diagonal element);
+
+    L is a M-by-N lower triangular matrix with unit diagonal elements
+    (lower trapezoidal if M > N);
+
+    and U is a M-by-N upper triangular matrix
+    (upper trapezoidal if M < N)\&.
+
+ This routine is an auxiliary routine used in the Householder
+ reconstruction routine SORHR_COL\&. In SORHR_COL, this routine is
+ applied to an M-by-N matrix A with orthonormal columns, where each
+ element is bounded by one in absolute value\&. With the choice of
+ the matrix S above, one can show that the diagonal element at each
+ step of Gaussian elimination is the largest (in absolute value) in
+ the column on or below the diagonal, so that no pivoting is required
+ for numerical stability [1]\&.
+
+ For more details on the Householder reconstruction algorithm,
+ including the modified LU factorization, see [1]\&.
+
+ This is the recursive version of the LU factorization algorithm\&.
+ Denote A - S by B\&. The algorithm divides the matrix B into four
+ submatrices:
+
+        [  B11 | B12  ]  where B11 is n1 by n1,
+    B = [ -----|----- ]        B21 is (m-n1) by n1,
+        [  B21 | B22  ]        B12 is n1 by n2,
+                               B22 is (m-n1) by n2,
+                               with n1 = min(m,n)/2, n2 = n-n1\&.
+
+
+ The subroutine calls itself to factor B11, solves for B21,
+ solves for B12, updates B22, then calls itself to factor B22\&.
+
+ For more details on the recursive LU algorithm, see [2]\&.
+
+ SLAORHR_COL_GETRFNP2 is called to factorize a block by the blocked
+ routine SLAORHR_COL_GETRFNP, which uses blocked code calling
+ Level 3 BLAS to update the submatrix\&. However, SLAORHR_COL_GETRFNP2
+ is self-sufficient and can be used without SLAORHR_COL_GETRFNP\&.
+
+ [1] 'Reconstructing Householder vectors from tall-skinny QR',
+     G\&. Ballard, J\&. Demmel, L\&. Grigori, M\&. Jacquelin, H\&.D\&. Nguyen,
+     E\&. Solomonik, J\&. Parallel Distrib\&. Comput\&.,
+     vol\&. 85, pp\&. 3-31, 2015\&.
+
+ [2] 'Recursion leads to automatic variable blocking for dense linear
+     algebra algorithms', F\&. Gustavson, IBM J\&. of Res\&. and Dev\&.,
+     vol\&. 41, no\&. 6, pp\&. 737-755, 1997\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix A\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is REAL array, dimension (LDA,N)
+          On entry, the M-by-N matrix to be factored\&.
+          On exit, the factors L and U from the factorization
+          A-S=L*U; the unit diagonal elements of L are not stored\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,M)\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is REAL array, dimension min(M,N)
+          The diagonal elements of the diagonal M-by-N sign matrix S,
+          D(i) = S(i,i), where 1 <= i <= min(M,N)\&. The elements can
+          be only plus or minus one\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBContributors:\fP
+.RS 4
+
+.PP
+.nf
+ November 2019, Igor Kozachenko,
+                Computer Science Division,
+                University of California, Berkeley
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB166\fP of file \fBslaorhr_col_getrfnp2\&.f\fP\&.
+.SS "recursive subroutine zlaunhr_col_getrfnp2 (integer m, integer n, complex*16, dimension( lda, * ) a, integer lda, complex*16, dimension( * ) d, integer info)"
+
+.PP
+\fBZLAUNHR_COL_GETRFNP2\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZLAUNHR_COL_GETRFNP2 computes the modified LU factorization without
+ pivoting of a complex general M-by-N matrix A\&. The factorization has
+ the form:
+
+     A - S = L * U,
+
+ where:
+    S is a m-by-n diagonal sign matrix with the diagonal D, so that
+    D(i) = S(i,i), 1 <= i <= min(M,N)\&. The diagonal D is constructed
+    as D(i)=-SIGN(A(i,i)), where A(i,i) is the value after performing
+    i-1 steps of Gaussian elimination\&. This means that the diagonal
+    element at each step of 'modified' Gaussian elimination is at
+    least one in absolute value (so that division-by-zero not
+    possible during the division by the diagonal element);
+
+    L is a M-by-N lower triangular matrix with unit diagonal elements
+    (lower trapezoidal if M > N);
+
+    and U is a M-by-N upper triangular matrix
+    (upper trapezoidal if M < N)\&.
+
+ This routine is an auxiliary routine used in the Householder
+ reconstruction routine ZUNHR_COL\&. In ZUNHR_COL, this routine is
+ applied to an M-by-N matrix A with orthonormal columns, where each
+ element is bounded by one in absolute value\&. With the choice of
+ the matrix S above, one can show that the diagonal element at each
+ step of Gaussian elimination is the largest (in absolute value) in
+ the column on or below the diagonal, so that no pivoting is required
+ for numerical stability [1]\&.
+
+ For more details on the Householder reconstruction algorithm,
+ including the modified LU factorization, see [1]\&.
+
+ This is the recursive version of the LU factorization algorithm\&.
+ Denote A - S by B\&. The algorithm divides the matrix B into four
+ submatrices:
+
+        [  B11 | B12  ]  where B11 is n1 by n1,
+    B = [ -----|----- ]        B21 is (m-n1) by n1,
+        [  B21 | B22  ]        B12 is n1 by n2,
+                               B22 is (m-n1) by n2,
+                               with n1 = min(m,n)/2, n2 = n-n1\&.
+
+
+ The subroutine calls itself to factor B11, solves for B21,
+ solves for B12, updates B22, then calls itself to factor B22\&.
+
+ For more details on the recursive LU algorithm, see [2]\&.
+
+ ZLAUNHR_COL_GETRFNP2 is called to factorize a block by the blocked
+ routine ZLAUNHR_COL_GETRFNP, which uses blocked code calling
+ Level 3 BLAS to update the submatrix\&. However, ZLAUNHR_COL_GETRFNP2
+ is self-sufficient and can be used without ZLAUNHR_COL_GETRFNP\&.
+
+ [1] 'Reconstructing Householder vectors from tall-skinny QR',
+     G\&. Ballard, J\&. Demmel, L\&. Grigori, M\&. Jacquelin, H\&.D\&. Nguyen,
+     E\&. Solomonik, J\&. Parallel Distrib\&. Comput\&.,
+     vol\&. 85, pp\&. 3-31, 2015\&.
+
+ [2] 'Recursion leads to automatic variable blocking for dense linear
+     algebra algorithms', F\&. Gustavson, IBM J\&. of Res\&. and Dev\&.,
+     vol\&. 41, no\&. 6, pp\&. 737-755, 1997\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix A\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (LDA,N)
+          On entry, the M-by-N matrix to be factored\&.
+          On exit, the factors L and U from the factorization
+          A-S=L*U; the unit diagonal elements of L are not stored\&.
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the array A\&.  LDA >= max(1,M)\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is COMPLEX*16 array, dimension min(M,N)
+          The diagonal elements of the diagonal M-by-N sign matrix S,
+          D(i) = S(i,i), where 1 <= i <= min(M,N)\&. The elements can be
+          only ( +1\&.0, 0\&.0 ) or (-1\&.0, 0\&.0 )\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0:  successful exit
+          < 0:  if INFO = -i, the i-th argument had an illegal value
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBContributors:\fP
+.RS 4
+
+.PP
+.nf
+ November 2019, Igor Kozachenko,
+                Computer Science Division,
+                University of California, Berkeley
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB166\fP of file \fBzlaunhr_col_getrfnp2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

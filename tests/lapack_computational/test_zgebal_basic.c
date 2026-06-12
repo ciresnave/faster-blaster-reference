@@ -1,8 +1,7 @@
 /* Tests for zgebal_ - complex double-precision matrix balancing */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void zgebal_(char *job, int *n, double _Complex *a, int *lda, int *ilo, int *ihi, double *scale, int *info);
 
 static void test_zgebal_basic(void) {
     TEST_SUITE("zgebal_ basic");

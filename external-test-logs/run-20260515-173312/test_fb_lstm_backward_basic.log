@@ -1,0 +1,10 @@
+
+fb_lstm_backward basic
+  fb_lstm_backward accumulates the expected candidate-gate gradient in the zero-weight case
+  fb_lstm_backward rejects invalid arguments
+
+fb_lstm_backward basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

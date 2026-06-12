@@ -135,6 +135,52 @@ static void test_zhpgvd_basic(void) {
         ASSERT_EQ_INT(info, -9, "zhpgvd invalid ldz");
     }
 
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double _Complex ap_query[6] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(6.0, 0.0),
+                                       make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex bp_query[6] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(2.0, 0.0),
+                                       make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double w[3] = {0.0};
+        double _Complex z[9] = {0};
+        int ldz = 3;
+        double _Complex work_query[1] = {0};
+        int lwork = -1;
+        double rwork_query[1] = {0.0};
+        int lrwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        double _Complex ap[6] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(6.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex bp[6] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(2.0, 0.0),
+                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double _Complex work[193] = {0};
+        double rwork[9] = {0.0};
+        int iwork[1] = {0};
+
+        zhpgvd_(&itype, &jobz, &uplo, &n, ap_query, bp_query, w, z, &ldz, work_query, &lwork, rwork_query, &lrwork,
+                iwork_query, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhpgvd workspace query info");
+        ASSERT_EQ_DBL(__real__ work_query[0], 193.0, 0.0, "zhpgvd workspace query reports minimal work");
+        ASSERT_EQ_DBL(__imag__ work_query[0], 0.0, 0.0, "zhpgvd workspace query keeps imaginary work query zero");
+        ASSERT_EQ_DBL(rwork_query[0], 9.0, 0.0, "zhpgvd workspace query reports minimal rwork");
+        ASSERT_EQ_INT(iwork_query[0], 1, "zhpgvd workspace query reports minimal iwork");
+
+        lwork = (int)__real__ work_query[0];
+        lrwork = (int)rwork_query[0];
+        liwork = iwork_query[0];
+        zhpgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhpgvd exact-work execution info");
+        ASSERT_EQ_DBL(w[0], 2.0, 1.0E-12, "zhpgvd exact-work eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 1.0E-12, "zhpgvd exact-work eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 1.0E-12, "zhpgvd exact-work eigenvalue 2");
+    }
+
     TEST_CASE("All eigenvalues are returned in ascending order");
     {
         int itype = 1;
@@ -148,8 +194,8 @@ static void test_zhpgvd_basic(void) {
         double w[3] = {0.0};
         double _Complex z[1] = {0};
         int ldz = 1;
-        double _Complex work[16] = {0};
-        int lwork = 16;
+        double _Complex work[193] = {0};
+        int lwork = 193;
         double rwork[16] = {0.0};
         int lrwork = 16;
         int iwork[8] = {0};
@@ -182,8 +228,8 @@ static void test_zhpgvd_basic(void) {
         double w[3] = {0.0};
         double _Complex z[9] = {0};
         int ldz = 3;
-        double _Complex work[16] = {0};
-        int lwork = 16;
+        double _Complex work[193] = {0};
+        int lwork = 193;
         double rwork[16] = {0.0};
         int lrwork = 16;
         int iwork[8] = {0};

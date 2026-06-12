@@ -1,0 +1,71 @@
+{
+  "buildExitCode": 0,
+  "passed": 9,
+  "failed": 0,
+  "generatedAt": "2026-05-15T07:16:01",
+  "results": [
+    {
+      "target": "test_fb_dnn_conv3d_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv3d_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv3d_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_depthwise_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_depthwise_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv_depthwise_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_dilated_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_dilated_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv_dilated_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_backward_data_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_backward_data_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv_backward_data_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_backward_filter_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_backward_filter_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv_backward_filter_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_backward_bias_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_backward_bias_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_dnn_conv_backward_bias_basic.log"
+    },
+    {
+      "target": "test_fb_conv2d_backward_data_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv2d_backward_data_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_conv2d_backward_data_basic.log"
+    },
+    {
+      "target": "test_fb_conv2d_backward_weight_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv2d_backward_weight_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_conv2d_backward_weight_basic.log"
+    },
+    {
+      "target": "test_fb_conv2d_backward_bias_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv2d_backward_bias_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice-rerun\\test_fb_conv2d_backward_bias_basic.log"
+    }
+  ]
+}

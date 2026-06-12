@@ -1,8 +1,7 @@
 /* Tests for slarft_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void slarft_(const char *direct, const char *storev, int *n, int *k, float *v, int *ldv, float *tau, float *t, int *ldt, int *info);
 
 static void test_slarft_basic(void) {
     TEST_SUITE("slarft_ basic");

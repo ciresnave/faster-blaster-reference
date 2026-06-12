@@ -1,0 +1,74 @@
+.TH "TESTING/EIG/serrgg.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/serrgg.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBserrgg\fP (path, nunit)"
+.br
+.RI "\fBSERRGG\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine serrgg (character*3 path, integer nunit)"
+
+.PP
+\fBSERRGG\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SERRGG tests the error exits for SGGES, SGGESX, SGGEV, SGGEVX,
+ SGGES3, SGGEV3, SGGGLM, SGGHRD, SGGLSE, SGGQRF, SGGRQF,
+ SGGSVD3, SGGSVP3, SHGEQZ, SORCSD, STGEVC, STGEXC, STGSEN,
+ STGSJA, STGSNA, and STGSYL\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIPATH\fP 
+.PP
+.nf
+          PATH is CHARACTER*3
+          The LAPACK path name for the routines to be tested\&.
+.fi
+.PP
+.br
+\fINUNIT\fP 
+.PP
+.nf
+          NUNIT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB56\fP of file \fBserrgg\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

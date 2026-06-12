@@ -1,0 +1,16 @@
+
+sgetrs_ basic
+  sgetrs_: invalid trans is rejected
+  sgetrs_: negative n is rejected
+  sgetrs_: negative nrhs is rejected
+  sgetrs_: invalid lda is rejected
+  sgetrs_: invalid ldb is rejected
+  sgetrs_: n=0 quick return preserves buffers
+  sgetrs_: solves AX=B from getrf factorization
+  sgetrs_: solves adjoint system from getrf factorization
+
+sgetrs_ Results:
+  Total:  18
+  Passed: 18
+  Failed: 0
+  Success Rate: 100.0%

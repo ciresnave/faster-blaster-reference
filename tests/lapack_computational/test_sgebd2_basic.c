@@ -1,9 +1,7 @@
 /* Test for sgebd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void sgebd2_(int *m, int *n, float *a, int *lda, float *d, float *e, float *tauq, float *taup, float *work,
-                    int *info);
 
 static void test_sgebd2_basic(void) {
     TEST_SUITE("sgebd2_ basic");

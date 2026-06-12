@@ -1,0 +1,18 @@
+
+sgeqf2_ basic
+  Smoke test (n=0 or trivial)
+
+sgeqf2_ Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%
+
+dgeqf2_ basic
+  Smoke test (n=0 or trivial)
+
+dgeqf2_ Results:
+  Total:  1
+  Passed: 1
+  Failed: 0
+  Success Rate: 100.0%

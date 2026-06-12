@@ -1,9 +1,7 @@
 /* Tests for zungql_ - complex double-precision generate Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void zungql_(int *m, int *n, int *k, double _Complex *a, int *lda, const double _Complex *tau,
-                    double _Complex *work, int *lwork, int *info);
 
 static void test_zungql_basic(void) {
     TEST_SUITE("zungql_ basic");

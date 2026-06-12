@@ -1,8 +1,6 @@
 /* Test for zgebd2_ */
 #include "../test_common.h"
-
-extern void zgebd2_(int *m, int *n, double _Complex *a, int *lda, double *d, double *e, double _Complex *tauq,
-                    double _Complex *taup, double _Complex *work, int *info);
+#include <blas_reference.h>
 
 #define REALPARTD(c) (((double *)&(c))[0])
 #define IMAGPARTD(c) (((double *)&(c))[1])

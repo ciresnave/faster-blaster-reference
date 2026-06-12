@@ -1,0 +1,9 @@
+
+fb_einsum_d basic
+  fb_einsum_d computes a one-dimensional dot product
+
+fb_einsum_d basic Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

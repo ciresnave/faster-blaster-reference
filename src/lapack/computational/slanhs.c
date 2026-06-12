@@ -6,7 +6,7 @@
  * Upper Hessenberg: H(i,j) = 0 for i > j+1
  * Valid elements per column j: rows 0..min(j+1, n-1)
  */
-FBR_EXPORT float slanhs_(const char *norm, int *n, float *a, int *lda, float *work) {
+FBR_EXPORT float slanhs_(const char *norm, const int *n, const float *a, const int *lda, float *work) {
     int nn = *n;
     int ldav = *lda;
     float value = 0.0F;

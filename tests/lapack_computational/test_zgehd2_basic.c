@@ -1,9 +1,7 @@
 /* Test for zgehd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void zgehd2_(int *n, int *ilo, int *ihi, double _Complex *a, int *lda, double _Complex *tau,
-                    double _Complex *work, int *info);
 
 static void build_explicit_result(const double _Complex *input, double _Complex tau, double _Complex v2,
                                   double _Complex *result) {

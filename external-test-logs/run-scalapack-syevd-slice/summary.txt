@@ -1,0 +1,4 @@
+buildExitCode=0
+passed=0
+failed=1
+test_pssyevd_basic exit=1 durationSeconds=0.05 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyevd_basic.exe log=.\external-test-logs\run-scalapack-syevd-slice\test_pssyevd_basic.log

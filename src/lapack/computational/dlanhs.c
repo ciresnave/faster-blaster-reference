@@ -2,7 +2,7 @@
 #include <blas_reference.h>
 #include <math.h>
 
-FBR_EXPORT double dlanhs_(const char *norm, int *n, double *a, int *lda, double *work) {
+FBR_EXPORT double dlanhs_(const char *norm, const int *n, const double *a, const int *lda, double *work) {
     int nn = *n;
     int ldav = *lda;
     double value = 0.0;

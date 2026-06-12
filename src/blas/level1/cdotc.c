@@ -105,7 +105,7 @@ float _Complex cdotc_ref(int n, const float _Complex *x, int incx, const float _
     }
 
     /* Build complex result: sum_real + i*sum_imag */
-    float _Complex result = (float _Complex){sum_real, sum_imag};
+    float _Complex result = csetf(sum_real, sum_imag);
     return result;
 }
 

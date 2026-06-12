@@ -1,0 +1,13 @@
+
+pssyevx basic
+  pssyevx: all-eigenpair path matches direct call while ScaLAPACK-only outputs stay untouched
+  pssyevx: index-range eigenvalues-only path matches direct call
+  pssyevx: n=0 quick return matches direct call
+  FAIL: pssyevx n-zero info (expected 0, got -6)
+  pssyevx: value-range singleton path matches direct call
+
+pssyevx Results:
+  Total:  145
+  Passed: 144
+  Failed: 1
+  Success Rate: 99.3%

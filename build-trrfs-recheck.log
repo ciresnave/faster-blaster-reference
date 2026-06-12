@@ -1,0 +1,33 @@
+ninja: Entering directory `c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended'
+[0/2] Re-checking globbed directories...
+[1/10] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/10] Building C object tests/CMakeFiles/test_pdtrrfs_basic.dir/scalapack/test_pdtrrfs_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdtrrfs_basic.c:13:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trrfs_test_template.h:405:29: warning: no newline at end of file [-Wnewline-eof]
+  405 | #undef SCALAPACK_TRRFS_LABEL
+      |                             ^
+1 warning generated.
+[3/10] Building C object tests/CMakeFiles/test_pctrrfs_basic.dir/scalapack/test_pctrrfs_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pctrrfs_basic.c:21:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trrfs_test_template.h:405:29: warning: no newline at end of file [-Wnewline-eof]
+  405 | #undef SCALAPACK_TRRFS_LABEL
+      |                             ^
+1 warning generated.
+[4/10] Building C object tests/CMakeFiles/test_pstrrfs_basic.dir/scalapack/test_pstrrfs_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pstrrfs_basic.c:13:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trrfs_test_template.h:405:29: warning: no newline at end of file [-Wnewline-eof]
+  405 | #undef SCALAPACK_TRRFS_LABEL
+      |                             ^
+1 warning generated.
+[5/10] Building C object tests/CMakeFiles/test_pztrrfs_basic.dir/scalapack/test_pztrrfs_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pztrrfs_basic.c:21:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trrfs_test_template.h:405:29: warning: no newline at end of file [-Wnewline-eof]
+  405 | #undef SCALAPACK_TRRFS_LABEL
+      |                             ^
+1 warning generated.
+[6/10] Linking C executable tests\test_pdtrrfs_basic.exe
+[7/10] Linking C executable tests\test_pctrrfs_basic.exe
+[8/10] Linking C executable tests\test_pstrrfs_basic.exe
+[9/10] Linking C executable tests\test_pztrrfs_basic.exe

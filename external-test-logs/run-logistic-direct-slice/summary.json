@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:59:05",
+  "results": [
+    {
+      "target": "test_fb_logistic_regression_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_logistic_regression_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.015,
+      "logFile": ".\\external-test-logs\\run-logistic-direct-slice\\test_fb_logistic_regression_basic.log"
+    },
+    {
+      "target": "test_fb_logistic_regression_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_logistic_regression_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.015,
+      "logFile": ".\\external-test-logs\\run-logistic-direct-slice\\test_fb_logistic_regression_fit_basic.log"
+    },
+    {
+      "target": "test_fb_logistic_regression_predict_proba_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_logistic_regression_predict_proba_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.015,
+      "logFile": ".\\external-test-logs\\run-logistic-direct-slice\\test_fb_logistic_regression_predict_proba_basic.log"
+    },
+    {
+      "target": "test_fb_logistic_regression_predict_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_logistic_regression_predict_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.027,
+      "logFile": ".\\external-test-logs\\run-logistic-direct-slice\\test_fb_logistic_regression_predict_basic.log"
+    }
+  ]
+}

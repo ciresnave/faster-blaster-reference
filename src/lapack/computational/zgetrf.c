@@ -4,12 +4,29 @@
 /* ZGETRF - LU factorization of complex double-precision matrix with partial pivoting */
 LAPACK_KERNEL FBR_EXPORT void zgetrf_(int *m, int *n, double _Complex *a, int *lda,
     int *ipiv, int *info) {
-    int m_val = *m, n_val = *n, lda_val = *lda;
-    int minmn = (m_val < n_val) ? m_val : n_val;
+    int m_val;
+    int n_val;
+    int lda_val;
+    int minmn;
+
+    if (!m || !n || !lda || !info) {
+        return;
+    }
+
+    m_val = *m;
+    n_val = *n;
+    lda_val = *lda;
+    minmn = (m_val < n_val) ? m_val : n_val;
     *info = 0;
     if (m_val < 0) { *info = -1; return; }
     if (n_val < 0) { *info = -2; return; }
+    if (lda_val < ((m_val > 0) ? m_val : 1)) {
+        *info = -4;
+        return;
+    }
     if (m_val == 0 || n_val == 0) return;
+    if (!a || !ipiv)
+        return;
 
     for (int k = 0; k < minmn; k++) {
         int ipiv_k = k;

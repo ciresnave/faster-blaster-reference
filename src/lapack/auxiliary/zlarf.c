@@ -15,13 +15,14 @@
  */
 void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, int incv,
                double _Complex tau, double _Complex *c, int ldc) {
-    (void)trans;
+    double _Complex tau_effective =
+        (trans == 'C' || trans == 'c' || trans == 'T' || trans == 't') ? conj(tau) : tau;
 
     if (m <= 0 || n <= 0 || v == NULL || c == NULL) {
         return;
     }
 
-    double tau_re = __real__(tau), tau_im = __imag__(tau);
+    double tau_re = __real__(tau_effective), tau_im = __imag__(tau_effective);
     if (tau_re == 0.0 && tau_im == 0.0) return;
 
     if (side == 'L' || side == 'l') {
@@ -32,7 +33,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
             double wr = 0.0, wi = 0.0;
             for (int i = 0; i < m; i++) {
                 long iv = (long)i * incv;
-                long ic = (long)i * ldc + j;
+                long ic = (long)j * ldc + i;
                 double vr =  __real__(v[iv]), vim = -__imag__(v[iv]); /* conj(v) */
                 double cr = __real__(c[ic]),  cim =  __imag__(c[ic]);
                 wr += vr*cr - vim*cim;
@@ -48,7 +49,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
             double tr = tau_re*vr - tau_im*vim;
             double ti = tau_re*vim + tau_im*vr;
             for (int j = 0; j < n; j++) {
-                long ic = (long)i * ldc + j;
+                long ic = (long)j * ldc + i;
                 double wr = __real__(w[j]), wi_j = __imag__(w[j]);
                 double ur = tr*wr - ti*wi_j;
                 double ui = tr*wi_j + ti*wr;
@@ -64,7 +65,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
             double wr = 0.0, wi = 0.0;
             for (int j = 0; j < n; j++) {
                 long iv = (long)j * incv;
-                long ic = (long)i * ldc + j;
+                long ic = (long)j * ldc + i;
                 double vr = __real__(v[iv]), vim = __imag__(v[iv]); /* no conj */
                 double cr = __real__(c[ic]),  cim =  __imag__(c[ic]);
                 wr += cr*vr - cim*vim;
@@ -80,7 +81,7 @@ void zlarf_ref(char side, char trans, int m, int n, const double _Complex *v, in
             double ti = tau_re*wii + tau_im*wir;
             for (int j = 0; j < n; j++) {
                 long iv = (long)j * incv;
-                long ic = (long)i * ldc + j;
+                long ic = (long)j * ldc + i;
                 double vr =  __real__(v[iv]), vim = -__imag__(v[iv]); /* conj(v) */
                 double ur = tr*vr - ti*vim;
                 double ui = tr*vim + ti*vr;
@@ -110,3 +111,4 @@ FBR_EXPORT void zlarf_(char *side, char *trans, int *m, int *n,
 
     zlarf_ref(*side, *trans, *m, *n, v, *incv, *tau, c, *ldc);
 }
+

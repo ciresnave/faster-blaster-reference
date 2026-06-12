@@ -1,65 +1,69 @@
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
-
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+/* Deterministic tests for sgbsv_. */
+#include "../test_common.h"
 
 extern void sgbsv_(int *n, int *kl, int *ku, int *nrhs, float *ab, int *ldab, int *ipiv, float *b, int *ldb, int *info);
 
-int main() {
-    static int n[2001] = {0};
-    static int kl[2001] = {0};
-    static int ku[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float ab[2001] = {0};
-    static int ldab[2001] = {0};
-    static int ipiv[2001] = {0};
-    static float b[2001] = {0};
-    static int ldb[2001] = {0};
-    static int info[2001] = {0};
-    sgbsv_(n, kl, ku, nrhs, ab, ldab, ipiv, b, ldb, info);
-    printf("sgbsv passed\n");
-    return 0;
+static void fill_reference_band(float *ab) {
+    memset(ab, 0, 12 * sizeof(float));
+    ab[2] = 4.0F;
+    ab[3] = 2.0F;
+    ab[5] = 1.0F;
+    ab[6] = 5.0F;
+    ab[7] = 3.0F;
+    ab[9] = 1.0F;
+    ab[10] = 6.0F;
+}
+
+static void test_sgbsv_basic(void) {
+    TEST_SUITE("sgbsv_ basic");
+
+    TEST_CASE("Solves a 3x3 real banded system");
+    {
+        int n = 3;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 3;
+        int info = -1;
+        int ipiv[3] = {0, 0, 0};
+        float ab[12];
+        float b[3] = {6.0F, 15.0F, 24.0F};
+
+        fill_reference_band(ab);
+        sgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 0, "sgbsv_ returns success");
+        ASSERT_EQ_FLT(b[0], 1.0F, 1.0e-4F, "sgbsv_ solves x[0]");
+        ASSERT_EQ_FLT(b[1], 2.0F, 1.0e-4F, "sgbsv_ solves x[1]");
+        ASSERT_EQ_FLT(b[2], 3.0F, 1.0e-4F, "sgbsv_ solves x[2]");
+        ASSERT_TRUE(ipiv[0] >= 1, "sgbsv_ writes pivot data");
+    }
+
+    TEST_CASE("Quick-returns when there are no equations");
+    {
+        int n = 0;
+        int kl = 1;
+        int ku = 1;
+        int nrhs = 1;
+        int ldab = 4;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {77};
+        float ab[4] = {9.0F, 8.0F, 7.0F, 6.0F};
+        float b[1] = {123.0F};
+
+        sgbsv_(&n, &kl, &ku, &nrhs, ab, &ldab, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 0, "sgbsv_ quick-return succeeds");
+        ASSERT_EQ_FLT(b[0], 123.0F, 0.0F, "sgbsv_ leaves B unchanged on quick return");
+        ASSERT_EQ_INT(ipiv[0], 77, "sgbsv_ leaves pivot data unchanged on quick return");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sgbsv_basic();
+    print_test_summary("sgbsv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

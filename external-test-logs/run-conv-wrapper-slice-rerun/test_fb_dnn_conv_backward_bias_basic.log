@@ -1,0 +1,10 @@
+
+fb_dnn_conv_backward_bias basic
+  fb_dnn_conv_backward_bias sums the output gradient over spatial positions
+  fb_dnn_conv_backward_bias rejects invalid arguments
+
+fb_dnn_conv_backward_bias basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

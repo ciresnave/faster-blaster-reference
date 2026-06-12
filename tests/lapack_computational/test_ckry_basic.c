@@ -1,45 +1,104 @@
-/* Test for ckry_ - smoke test */
+/* Test for ckry_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void ckry_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
-
 static void test_ckry_basic(void) {
     TEST_SUITE("ckry_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("rejects negative n");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        ckry_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "ckry_ smoke test");
+        int n = -1;
+        float _Complex a[1] = {0.0f + 0.0f * _Complex_I};
+        int lda = 1;
+        float _Complex x[1] = {1.0f + 1.0f * _Complex_I};
+        int incx = 1;
+        float _Complex y[1] = {2.0f - 1.0f * _Complex_I};
+        int incy = 1;
+        int k = 0;
+        float _Complex aky[1] = {0.0f + 0.0f * _Complex_I};
+        int ldaky = 1;
+        float rcond = 0.0f;
+        float _Complex work[1] = {0.0f + 0.0f * _Complex_I};
+        int info = 99;
+
+        ckry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -1, "ckry_ negative n returns -1");
+    }
+
+    TEST_CASE("rejects lda smaller than n");
+    {
+        int n = 2;
+        float _Complex a[2] = {0.0f + 0.0f * _Complex_I, 0.0f + 0.0f * _Complex_I};
+        int lda = 1;
+        float _Complex x[2] = {1.0f + 2.0f * _Complex_I, 3.0f - 4.0f * _Complex_I};
+        int incx = 1;
+        float _Complex y[2] = {5.0f + 0.0f * _Complex_I, 6.0f + 1.0f * _Complex_I};
+        int incy = 1;
+        int k = 1;
+        float _Complex aky[2] = {0.0f + 0.0f * _Complex_I, 0.0f + 0.0f * _Complex_I};
+        int ldaky = 2;
+        float rcond = 0.0f;
+        float _Complex work[1] = {0.0f + 0.0f * _Complex_I};
+        int info = 99;
+
+        ckry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -3, "ckry_ lda check returns -3");
+    }
+
+    TEST_CASE("rejects negative k");
+    {
+        int n = 1;
+        float _Complex a[1] = {0.0f + 0.0f * _Complex_I};
+        int lda = 1;
+        float _Complex x[1] = {1.0f + 2.0f * _Complex_I};
+        int incx = 1;
+        float _Complex y[1] = {3.0f + 4.0f * _Complex_I};
+        int incy = 1;
+        int k = -1;
+        float _Complex aky[1] = {0.0f + 0.0f * _Complex_I};
+        int ldaky = 1;
+        float rcond = 0.0f;
+        float _Complex work[1] = {0.0f + 0.0f * _Complex_I};
+        int info = 99;
+
+        ckry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -7, "ckry_ negative k returns -7");
+    }
+
+    TEST_CASE("copies x into Krylov columns");
+    {
+        int n = 2;
+        float _Complex a[4] = {0.0f + 0.0f * _Complex_I, 0.0f + 0.0f * _Complex_I, 0.0f + 0.0f * _Complex_I,
+                               0.0f + 0.0f * _Complex_I};
+        int lda = 2;
+        float _Complex x[2] = {1.0f + 2.0f * _Complex_I, 3.0f - 4.0f * _Complex_I};
+        int incx = 1;
+        float _Complex y[2] = {5.0f + 0.0f * _Complex_I, 6.0f + 1.0f * _Complex_I};
+        int incy = 1;
+        int k = 3;
+        float _Complex aky[6] = {9.0f - 1.0f * _Complex_I, 9.0f - 1.0f * _Complex_I, 9.0f - 1.0f * _Complex_I,
+                                 9.0f - 1.0f * _Complex_I, 9.0f - 1.0f * _Complex_I, 9.0f - 1.0f * _Complex_I};
+        int ldaky = 2;
+        float rcond = 0.0f;
+        float _Complex work[2] = {0.0f + 0.0f * _Complex_I, 0.0f + 0.0f * _Complex_I};
+        int info = -1;
+        float _Complex sentinel = 9.0f - 1.0f * _Complex_I;
+
+        ckry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "ckry_ succeeds for valid inputs");
+        ASSERT_EQ_FLT(rcond, 1.0f, 1.0e-6f, "ckry_ sets rcond to 1");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[0], x[0], 1.0e-6f), "ckry_ stores x in first column row 0");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[1], x[1], 1.0e-6f), "ckry_ stores x in first column row 1");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[2], x[0], 1.0e-6f), "ckry_ stores x in second column row 0");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[3], x[1], 1.0e-6f), "ckry_ stores x in second column row 1");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[4], sentinel, 1.0e-6f), "ckry_ leaves extra columns untouched row 0");
+        ASSERT_TRUE(ieee_equal_complex_float(aky[5], sentinel, 1.0e-6f), "ckry_ leaves extra columns untouched row 1");
     }
 }
 

@@ -1,9 +1,8 @@
 /* Test for dtrtf2_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-extern void dtrtf2_(const char *transr, const char *uplo, const char *diag, const int *n, double *a, const int *lda, int *info);
 
 static void test_dtrtf2_basic(void) {
     TEST_SUITE("dtrtf2_ basic");

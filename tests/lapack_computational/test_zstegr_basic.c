@@ -1,12 +1,9 @@
 /* Tests for zstegr_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
 #include <stdio.h>
-
-extern void zstegr_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
-                    double *abstol, int *m, double *w, double _Complex *z, int *ldz, int *isuppz, double *work,
-                    int *lwork, int *iwork, int *liwork, int *info);
 
 static void assert_complex_column_normalized(const double _Complex *z, int n, int ldz, int column, const char *label) {
     double norm_sq = 0.0;

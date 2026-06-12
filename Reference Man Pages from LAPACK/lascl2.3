@@ -1,0 +1,356 @@
+.TH "lascl2" 3 "Sun Jan 12 2025 15:13:37" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+lascl2 \- lascl2: diagonal scale matrix, A = D A
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBclascl2\fP (m, n, d, x, ldx)"
+.br
+.RI "\fBCLASCL2\fP performs diagonal scaling on a matrix\&. "
+.ti -1c
+.RI "subroutine \fBdlascl2\fP (m, n, d, x, ldx)"
+.br
+.RI "\fBDLASCL2\fP performs diagonal scaling on a matrix\&. "
+.ti -1c
+.RI "subroutine \fBslascl2\fP (m, n, d, x, ldx)"
+.br
+.RI "\fBSLASCL2\fP performs diagonal scaling on a matrix\&. "
+.ti -1c
+.RI "subroutine \fBzlascl2\fP (m, n, d, x, ldx)"
+.br
+.RI "\fBZLASCL2\fP performs diagonal scaling on a matrix\&. "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "subroutine clascl2 (integer m, integer n, real, dimension( * ) d, complex, dimension( ldx, * ) x, integer ldx)"
+
+.PP
+\fBCLASCL2\fP performs diagonal scaling on a matrix\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CLASCL2 performs a diagonal scaling on a matrix:
+   x <-- D * x
+ where the diagonal REAL matrix D is stored as a matrix\&.
+
+ Eventually to be replaced by BLAS_cge_diag_scale in the new BLAS
+ standard\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+     The number of rows of D and X\&. M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+     The number of columns of X\&. N >= 0\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is REAL array, length M
+     Diagonal matrix D, stored as a vector of length M\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is COMPLEX array, dimension (LDX,N)
+     On entry, the matrix X to be scaled by D\&.
+     On exit, the scaled matrix\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+     The leading dimension of the matrix X\&. LDX >= M\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB90\fP of file \fBclascl2\&.f\fP\&.
+.SS "subroutine dlascl2 (integer m, integer n, double precision, dimension( * ) d, double precision, dimension( ldx, * ) x, integer ldx)"
+
+.PP
+\fBDLASCL2\fP performs diagonal scaling on a matrix\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DLASCL2 performs a diagonal scaling on a matrix:
+   x <-- D * x
+ where the diagonal matrix D is stored as a vector\&.
+
+ Eventually to be replaced by BLAS_dge_diag_scale in the new BLAS
+ standard\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+     The number of rows of D and X\&. M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+     The number of columns of X\&. N >= 0\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, length M
+     Diagonal matrix D, stored as a vector of length M\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is DOUBLE PRECISION array, dimension (LDX,N)
+     On entry, the matrix X to be scaled by D\&.
+     On exit, the scaled matrix\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+     The leading dimension of the matrix X\&. LDX >= M\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB89\fP of file \fBdlascl2\&.f\fP\&.
+.SS "subroutine slascl2 (integer m, integer n, real, dimension( * ) d, real, dimension( ldx, * ) x, integer ldx)"
+
+.PP
+\fBSLASCL2\fP performs diagonal scaling on a matrix\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLASCL2 performs a diagonal scaling on a matrix:
+   x <-- D * x
+ where the diagonal matrix D is stored as a vector\&.
+
+ Eventually to be replaced by BLAS_sge_diag_scale in the new BLAS
+ standard\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+     The number of rows of D and X\&. M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+     The number of columns of X\&. N >= 0\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is REAL array, length M
+     Diagonal matrix D, stored as a vector of length M\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is REAL array, dimension (LDX,N)
+     On entry, the matrix X to be scaled by D\&.
+     On exit, the scaled matrix\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+     The leading dimension of the matrix X\&. LDX >= M\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB89\fP of file \fBslascl2\&.f\fP\&.
+.SS "subroutine zlascl2 (integer m, integer n, double precision, dimension( * ) d, complex*16, dimension( ldx, * ) x, integer ldx)"
+
+.PP
+\fBZLASCL2\fP performs diagonal scaling on a matrix\&.  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZLASCL2 performs a diagonal scaling on a matrix:
+   x <-- D * x
+ where the DOUBLE PRECISION diagonal matrix D is stored as a vector\&.
+
+ Eventually to be replaced by BLAS_zge_diag_scale in the new BLAS
+ standard\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+     The number of rows of D and X\&. M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+     The number of columns of X\&. N >= 0\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, length M
+     Diagonal matrix D, stored as a vector of length M\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is COMPLEX*16 array, dimension (LDX,N)
+     On entry, the matrix X to be scaled by D\&.
+     On exit, the scaled matrix\&.
+.fi
+.PP
+.br
+\fILDX\fP 
+.PP
+.nf
+          LDX is INTEGER
+     The leading dimension of the matrix X\&. LDX >= M\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB90\fP of file \fBzlascl2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_fb_logistic_regression_basic exit=0 durationSeconds=0.015 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_logistic_regression_basic.exe log=.\external-test-logs\run-logistic-direct-slice\test_fb_logistic_regression_basic.log
+test_fb_logistic_regression_fit_basic exit=0 durationSeconds=0.015 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_logistic_regression_fit_basic.exe log=.\external-test-logs\run-logistic-direct-slice\test_fb_logistic_regression_fit_basic.log
+test_fb_logistic_regression_predict_proba_basic exit=0 durationSeconds=0.015 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_logistic_regression_predict_proba_basic.exe log=.\external-test-logs\run-logistic-direct-slice\test_fb_logistic_regression_predict_proba_basic.log
+test_fb_logistic_regression_predict_basic exit=0 durationSeconds=0.027 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_logistic_regression_predict_basic.exe log=.\external-test-logs\run-logistic-direct-slice\test_fb_logistic_regression_predict_basic.log

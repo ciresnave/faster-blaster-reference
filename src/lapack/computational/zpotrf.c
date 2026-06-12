@@ -4,11 +4,30 @@
 /* ZPOTRF - Cholesky factorization of complex double-precision Hermitian positive-definite matrix */
 LAPACK_KERNEL FBR_EXPORT void zpotrf_(const char *uplo, const int *n, double _Complex *A,
     const int *lda, int *info) {
-    int n_val = *n, lda_val = *lda;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    if (!n || !lda || !info) {
+        if (info) {
+            *info = 0;
+        }
+        return;
+    }
+
     *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    int n_val = *n;
+    int lda_val = *lda;
     if (n_val < 0) { *info = -2; return; }
-    if (n_val == 0) return;
+    if (lda_val < ((n_val > 1) ? n_val : 1)) {
+        *info = -4;
+        return;
+    }
+    if (n_val == 0 || !A)
+        return;
+
+    int is_lower = (*uplo == 'L' || *uplo == 'l');
 
     if (is_lower) {
         for (int j = 0; j < n_val; j++) {

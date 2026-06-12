@@ -1,0 +1,111 @@
+.TH "TESTING/EIG/sget38.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/sget38.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBsget38\fP (rmax, lmax, ninfo, knt, nin)"
+.br
+.RI "\fBSGET38\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine sget38 (real, dimension( 3 ) rmax, integer, dimension( 3 ) lmax, integer, dimension( 3 ) ninfo, integer knt, integer nin)"
+
+.PP
+\fBSGET38\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SGET38 tests STRSEN, a routine for estimating condition numbers of a
+ cluster of eigenvalues and/or its associated right invariant subspace
+
+ The test matrices are read from a file with logical unit number NIN\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIRMAX\fP 
+.PP
+.nf
+          RMAX is REAL array, dimension (3)
+          Values of the largest test ratios\&.
+          RMAX(1) = largest residuals from SHST01 or comparing
+                    different calls to STRSEN
+          RMAX(2) = largest error in reciprocal condition
+                    numbers taking their conditioning into account
+          RMAX(3) = largest error in reciprocal condition
+                    numbers not taking their conditioning into
+                    account (may be larger than RMAX(2))
+.fi
+.PP
+.br
+\fILMAX\fP 
+.PP
+.nf
+          LMAX is INTEGER array, dimension (3)
+          LMAX(i) is example number where largest test ratio
+          RMAX(i) is achieved\&. Also:
+          If SGEHRD returns INFO nonzero on example i, LMAX(1)=i
+          If SHSEQR returns INFO nonzero on example i, LMAX(2)=i
+          If STRSEN returns INFO nonzero on example i, LMAX(3)=i
+.fi
+.PP
+.br
+\fININFO\fP 
+.PP
+.nf
+          NINFO is INTEGER array, dimension (3)
+          NINFO(1) = No\&. of times SGEHRD returned INFO nonzero
+          NINFO(2) = No\&. of times SHSEQR returned INFO nonzero
+          NINFO(3) = No\&. of times STRSEN returned INFO nonzero
+.fi
+.PP
+.br
+\fIKNT\fP 
+.PP
+.nf
+          KNT is INTEGER
+          Total number of examples tested\&.
+.fi
+.PP
+.br
+\fININ\fP 
+.PP
+.nf
+          NIN is INTEGER
+          Input logical unit number\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB90\fP of file \fBsget38\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

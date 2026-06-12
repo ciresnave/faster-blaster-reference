@@ -1,0 +1,10 @@
+
+fb_dnn_flash_attention_forward basic
+  fb_dnn_flash_attention_forward reduces to V when the sequence length is one
+  fb_dnn_flash_attention_forward rejects invalid arguments
+
+fb_dnn_flash_attention_forward basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

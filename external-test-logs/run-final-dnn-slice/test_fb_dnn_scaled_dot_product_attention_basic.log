@@ -1,0 +1,10 @@
+
+fb_dnn_scaled_dot_product_attention basic
+  fb_dnn_scaled_dot_product_attention reduces to V when the sequence length is one
+  fb_dnn_scaled_dot_product_attention rejects invalid arguments
+
+fb_dnn_scaled_dot_product_attention basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,13 @@
+
+sppequ_ basic
+  Zero size quick-return
+  Invalid uplo reports argument error
+  Negative order reports argument error
+  Nonpositive lower packed diagonal reports first bad index
+  Upper packed diagonal scaling uses min and max diagonal entries
+
+sppequ_ Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

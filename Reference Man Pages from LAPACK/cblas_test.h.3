@@ -1,0 +1,1179 @@
+.TH "CBLAS/include/cblas_test.h" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/include/cblas_test.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include 'cblas\&.h'\fP
+.br
+\fC#include 'cblas_mangling\&.h'\fP
+.br
+
+.SS "Classes"
+
+.in +1c
+.ti -1c
+.RI "struct \fBCBLAS_TEST_COMPLEX\fP"
+.br
+.ti -1c
+.RI "struct \fBCBLAS_TEST_ZOMPLEX\fP"
+.br
+.in -1c
+.SS "Macros"
+
+.in +1c
+.ti -1c
+.RI "#define \fBTRUE\fP   1"
+.br
+.ti -1c
+.RI "#define \fBPASSED\fP   1"
+.br
+.ti -1c
+.RI "#define \fBTEST_ROW_MJR\fP   1"
+.br
+.ti -1c
+.RI "#define \fBFALSE\fP   0"
+.br
+.ti -1c
+.RI "#define \fBFAILED\fP   0"
+.br
+.ti -1c
+.RI "#define \fBTEST_COL_MJR\fP   0"
+.br
+.ti -1c
+.RI "#define \fBINVALID\fP   \-1"
+.br
+.ti -1c
+.RI "#define \fBUNDEFINED\fP   \-1"
+.br
+.ti -1c
+.RI "#define \fBF77_xerbla\fP   F77_GLOBAL(\fBxerbla\fP,XERBLA)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotg\fP   F77_GLOBAL(srotgtest,SROTGTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotmg\fP   F77_GLOBAL(srotmgtest,SROTMGTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_srot\fP   F77_GLOBAL(srottest,SROTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_srotm\fP   F77_GLOBAL(srotmtest,SROTMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotg\fP   F77_GLOBAL(drotgtest,DROTGTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotmg\fP   F77_GLOBAL(drotmgtest,DROTMGTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_drot\fP   F77_GLOBAL(drottest,DROTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_drotm\fP   F77_GLOBAL(drotmtest,DROTMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_sswap\fP   F77_GLOBAL(sswaptest,SSWAPTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_scopy\fP   F77_GLOBAL(scopytest,SCOPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_saxpy\fP   F77_GLOBAL(saxpytest,SAXPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_isamax\fP   F77_GLOBAL(isamaxtest,ISAMAXTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dswap\fP   F77_GLOBAL(dswaptest,DSWAPTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dcopy\fP   F77_GLOBAL(dcopytest,DCOPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_daxpy\fP   F77_GLOBAL(daxpytest,DAXPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_idamax\fP   F77_GLOBAL(idamaxtest,IDAMAXTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_cswap\fP   F77_GLOBAL(cswaptest,CSWAPTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_ccopy\fP   F77_GLOBAL(ccopytest,CCOPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_caxpy\fP   F77_GLOBAL(caxpytest,CAXPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_icamax\fP   F77_GLOBAL(icamaxtest,ICAMAXTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zswap\fP   F77_GLOBAL(zswaptest,ZSWAPTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zcopy\fP   F77_GLOBAL(zcopytest,ZCOPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zaxpy\fP   F77_GLOBAL(zaxpytest,ZAXPYTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_izamax\fP   F77_GLOBAL(izamaxtest,IZAMAXTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdot\fP   F77_GLOBAL(sdottest,SDOTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_ddot\fP   F77_GLOBAL(ddottest,DDOTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsdot\fP   F77_GLOBAL(dsdottest,DSDOTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_sscal\fP   F77_GLOBAL(sscaltest,SSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dscal\fP   F77_GLOBAL(dscaltest,DSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_cscal\fP   F77_GLOBAL(cscaltest,CSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zscal\fP   F77_GLOBAL(zscaltest,ZSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_csscal\fP   F77_GLOBAL(csscaltest,CSSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdscal\fP   F77_GLOBAL(zdscaltest,ZDSCALTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotu\fP   F77_GLOBAL(cdotutest,CDOTUTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_cdotc\fP   F77_GLOBAL(cdotctest,CDOTCTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotu\fP   F77_GLOBAL(zdotutest,ZDOTUTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_zdotc\fP   F77_GLOBAL(zdotctest,ZDOTCTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_snrm2\fP   F77_GLOBAL(snrm2test,SNRM2TEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_sasum\fP   F77_GLOBAL(sasumtest,SASUMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dnrm2\fP   F77_GLOBAL(dnrm2test,DNRM2TEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dasum\fP   F77_GLOBAL(dasumtest,DASUMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_scnrm2\fP   F77_GLOBAL(scnrm2test,SCNRM2TEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_scasum\fP   F77_GLOBAL(scasumtest,SCASUMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dznrm2\fP   F77_GLOBAL(dznrm2test,DZNRM2TEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_dzasum\fP   F77_GLOBAL(dzasumtest,DZASUMTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_sdsdot\fP   F77_GLOBAL(sdsdottest, SDSDOTTEST)"
+.br
+.ti -1c
+.RI "#define \fBF77_s2chke\fP   F77_GLOBAL(cs2chke,CS2CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_d2chke\fP   F77_GLOBAL(cd2chke,CD2CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_c2chke\fP   F77_GLOBAL(cc2chke,CC2CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_z2chke\fP   F77_GLOBAL(cz2chke,CZ2CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymv\fP   F77_GLOBAL(cssymv,CSSYMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssbmv\fP   F77_GLOBAL(cssbmv,CSSBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspmv\fP   F77_GLOBAL(csspmv,CSSPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sger\fP   F77_GLOBAL(csger,CSGER)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr\fP   F77_GLOBAL(cssyr,CSSYR)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr\fP   F77_GLOBAL(csspr,CSSPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2\fP   F77_GLOBAL(cssyr2,CSSYR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_sspr2\fP   F77_GLOBAL(csspr2,CSSPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymv\fP   F77_GLOBAL(cdsymv,CDSYMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsbmv\fP   F77_GLOBAL(cdsbmv,CDSBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspmv\fP   F77_GLOBAL(cdspmv,CDSPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dger\fP   F77_GLOBAL(cdger,CDGER)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr\fP   F77_GLOBAL(cdsyr,CDSYR)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr\fP   F77_GLOBAL(cdspr,CDSPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2\fP   F77_GLOBAL(cdsyr2,CDSYR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_dspr2\fP   F77_GLOBAL(cdspr2,CDSPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemv\fP   F77_GLOBAL(cchemv,CCHEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_chbmv\fP   F77_GLOBAL(cchbmv,CCHBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpmv\fP   F77_GLOBAL(cchpmv,CCHPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgeru\fP   F77_GLOBAL(ccgeru,CCGERU)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgerc\fP   F77_GLOBAL(ccgerc,CCGERC)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher\fP   F77_GLOBAL(ccher,CCHER)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr\fP   F77_GLOBAL(cchpr,CCHPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2\fP   F77_GLOBAL(ccher2,CCHER2)"
+.br
+.ti -1c
+.RI "#define \fBF77_chpr2\fP   F77_GLOBAL(cchpr2,CCHPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemv\fP   F77_GLOBAL(czhemv,CZHEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhbmv\fP   F77_GLOBAL(czhbmv,CZHBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpmv\fP   F77_GLOBAL(czhpmv,CZHPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgeru\fP   F77_GLOBAL(czgeru,CZGERU)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgerc\fP   F77_GLOBAL(czgerc,CZGERC)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher\fP   F77_GLOBAL(czher,CZHER)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr\fP   F77_GLOBAL(czhpr,CZHPR)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2\fP   F77_GLOBAL(czher2,CZHER2)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhpr2\fP   F77_GLOBAL(czhpr2,CZHPR2)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemv\fP   F77_GLOBAL(csgemv,CSGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgbmv\fP   F77_GLOBAL(csgbmv,CSGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmv\fP   F77_GLOBAL(cstrmv,CSTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbmv\fP   F77_GLOBAL(cstbmv,CSTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpmv\fP   F77_GLOBAL(cstpmv,CSTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsv\fP   F77_GLOBAL(cstrsv,CSTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stbsv\fP   F77_GLOBAL(cstbsv,CSTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_stpsv\fP   F77_GLOBAL(cstpsv,CSTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemv\fP   F77_GLOBAL(cdgemv,CDGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgbmv\fP   F77_GLOBAL(cdgbmv,CDGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmv\fP   F77_GLOBAL(cdtrmv,CDTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbmv\fP   F77_GLOBAL(cdtbmv,CDTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpmv\fP   F77_GLOBAL(cdtpmv,CDTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsv\fP   F77_GLOBAL(cdtrsv,CDTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtbsv\fP   F77_GLOBAL(cdtbsv,CDTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtpsv\fP   F77_GLOBAL(cdtpsv,CDTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemv\fP   F77_GLOBAL(ccgemv,CCGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgbmv\fP   F77_GLOBAL(ccgbmv,CCGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmv\fP   F77_GLOBAL(cctrmv,CCTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbmv\fP   F77_GLOBAL(cctbmv,CCTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpmv\fP   F77_GLOBAL(cctpmv,CCTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsv\fP   F77_GLOBAL(cctrsv,CCTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctbsv\fP   F77_GLOBAL(cctbsv,CCTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctpsv\fP   F77_GLOBAL(cctpsv,CCTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemv\fP   F77_GLOBAL(czgemv,CZGEMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgbmv\fP   F77_GLOBAL(czgbmv,CZGBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmv\fP   F77_GLOBAL(cztrmv,CZTRMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbmv\fP   F77_GLOBAL(cztbmv,CZTBMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpmv\fP   F77_GLOBAL(cztpmv,CZTPMV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsv\fP   F77_GLOBAL(cztrsv,CZTRSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztbsv\fP   F77_GLOBAL(cztbsv,CZTBSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztpsv\fP   F77_GLOBAL(cztpsv,CZTPSV)"
+.br
+.ti -1c
+.RI "#define \fBF77_s3chke\fP   F77_GLOBAL(cs3chke,CS3CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_d3chke\fP   F77_GLOBAL(cd3chke,CD3CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_c3chke\fP   F77_GLOBAL(cc3chke,CC3CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_z3chke\fP   F77_GLOBAL(cz3chke,CZ3CHKE)"
+.br
+.ti -1c
+.RI "#define \fBF77_chemm\fP   F77_GLOBAL(cchemm,CCHEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_cherk\fP   F77_GLOBAL(ccherk,CCHERK)"
+.br
+.ti -1c
+.RI "#define \fBF77_cher2k\fP   F77_GLOBAL(ccher2k,CCHER2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_zhemm\fP   F77_GLOBAL(czhemm,CZHEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zherk\fP   F77_GLOBAL(czherk,CZHERK)"
+.br
+.ti -1c
+.RI "#define \fBF77_zher2k\fP   F77_GLOBAL(czher2k,CZHER2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_sgemm\fP   F77_GLOBAL(csgemm,CSGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssymm\fP   F77_GLOBAL(cssymm,CSSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyrk\fP   F77_GLOBAL(cssyrk,CSSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_ssyr2k\fP   F77_GLOBAL(cssyr2k,CSSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_strmm\fP   F77_GLOBAL(cstrmm,CSTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_strsm\fP   F77_GLOBAL(cstrsm,CSTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dgemm\fP   F77_GLOBAL(cdgemm,CDGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsymm\fP   F77_GLOBAL(cdsymm,CDSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyrk\fP   F77_GLOBAL(cdsyrk,CDSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_dsyr2k\fP   F77_GLOBAL(cdsyr2k,CDSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrmm\fP   F77_GLOBAL(cdtrmm,CDTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_dtrsm\fP   F77_GLOBAL(cdtrsm,CDTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_cgemm\fP   F77_GLOBAL(ccgemm,CCGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_csymm\fP   F77_GLOBAL(ccsymm,CCSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyrk\fP   F77_GLOBAL(ccsyrk,CCSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_csyr2k\fP   F77_GLOBAL(ccsyr2k,CCSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrmm\fP   F77_GLOBAL(cctrmm,CCTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ctrsm\fP   F77_GLOBAL(cctrsm,CCTRSM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zgemm\fP   F77_GLOBAL(czgemm,CZGEMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsymm\fP   F77_GLOBAL(czsymm,CZSYMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyrk\fP   F77_GLOBAL(czsyrk,CZSYRK)"
+.br
+.ti -1c
+.RI "#define \fBF77_zsyr2k\fP   F77_GLOBAL(czsyr2k,CZSYR2K)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrmm\fP   F77_GLOBAL(cztrmm,CZTRMM)"
+.br
+.ti -1c
+.RI "#define \fBF77_ztrsm\fP   F77_GLOBAL(cztrsm, CZTRSM)"
+.br
+.in -1c
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBget_transpose_type\fP (char *type, \fBCBLAS_TRANSPOSE\fP *trans)"
+.br
+.ti -1c
+.RI "void \fBget_uplo_type\fP (char *type, \fBCBLAS_UPLO\fP *uplo)"
+.br
+.ti -1c
+.RI "void \fBget_diag_type\fP (char *type, \fBCBLAS_DIAG\fP *diag)"
+.br
+.ti -1c
+.RI "void \fBget_side_type\fP (char *type, \fBCBLAS_SIDE\fP *side)"
+.br
+.in -1c
+.SH "Macro Definition Documentation"
+.PP 
+.SS "#define F77_c2chke   F77_GLOBAL(cc2chke,CC2CHKE)"
+
+.PP
+Definition at line \fB79\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_c3chke   F77_GLOBAL(cc3chke,CC3CHKE)"
+
+.PP
+Definition at line \fB152\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_caxpy   F77_GLOBAL(caxpytest,CAXPYTEST)"
+
+.PP
+Definition at line \fB46\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ccopy   F77_GLOBAL(ccopytest,CCOPYTEST)"
+
+.PP
+Definition at line \fB45\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cdotc   F77_GLOBAL(cdotctest,CDOTCTEST)"
+
+.PP
+Definition at line \fB62\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cdotu   F77_GLOBAL(cdotutest,CDOTUTEST)"
+
+.PP
+Definition at line \fB61\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cgbmv   F77_GLOBAL(ccgbmv,CCGBMV)"
+
+.PP
+Definition at line \fB132\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cgemm   F77_GLOBAL(ccgemm,CCGEMM)"
+
+.PP
+Definition at line \fB172\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cgemv   F77_GLOBAL(ccgemv,CCGEMV)"
+
+.PP
+Definition at line \fB131\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cgerc   F77_GLOBAL(ccgerc,CCGERC)"
+
+.PP
+Definition at line \fB101\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cgeru   F77_GLOBAL(ccgeru,CCGERU)"
+
+.PP
+Definition at line \fB100\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chbmv   F77_GLOBAL(cchbmv,CCHBMV)"
+
+.PP
+Definition at line \fB98\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chemm   F77_GLOBAL(cchemm,CCHEMM)"
+
+.PP
+Definition at line \fB154\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chemv   F77_GLOBAL(cchemv,CCHEMV)"
+
+.PP
+Definition at line \fB97\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cher   F77_GLOBAL(ccher,CCHER)"
+
+.PP
+Definition at line \fB102\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cher2   F77_GLOBAL(ccher2,CCHER2)"
+
+.PP
+Definition at line \fB104\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cher2k   F77_GLOBAL(ccher2k,CCHER2K)"
+
+.PP
+Definition at line \fB156\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cherk   F77_GLOBAL(ccherk,CCHERK)"
+
+.PP
+Definition at line \fB155\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chpmv   F77_GLOBAL(cchpmv,CCHPMV)"
+
+.PP
+Definition at line \fB99\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chpr   F77_GLOBAL(cchpr,CCHPR)"
+
+.PP
+Definition at line \fB103\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_chpr2   F77_GLOBAL(cchpr2,CCHPR2)"
+
+.PP
+Definition at line \fB105\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cscal   F77_GLOBAL(cscaltest,CSCALTEST)"
+
+.PP
+Definition at line \fB57\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_csscal   F77_GLOBAL(csscaltest,CSSCALTEST)"
+
+.PP
+Definition at line \fB59\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_cswap   F77_GLOBAL(cswaptest,CSWAPTEST)"
+
+.PP
+Definition at line \fB44\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_csymm   F77_GLOBAL(ccsymm,CCSYMM)"
+
+.PP
+Definition at line \fB173\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_csyr2k   F77_GLOBAL(ccsyr2k,CCSYR2K)"
+
+.PP
+Definition at line \fB175\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_csyrk   F77_GLOBAL(ccsyrk,CCSYRK)"
+
+.PP
+Definition at line \fB174\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctbmv   F77_GLOBAL(cctbmv,CCTBMV)"
+
+.PP
+Definition at line \fB134\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctbsv   F77_GLOBAL(cctbsv,CCTBSV)"
+
+.PP
+Definition at line \fB137\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctpmv   F77_GLOBAL(cctpmv,CCTPMV)"
+
+.PP
+Definition at line \fB135\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctpsv   F77_GLOBAL(cctpsv,CCTPSV)"
+
+.PP
+Definition at line \fB138\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctrmm   F77_GLOBAL(cctrmm,CCTRMM)"
+
+.PP
+Definition at line \fB176\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctrmv   F77_GLOBAL(cctrmv,CCTRMV)"
+
+.PP
+Definition at line \fB133\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctrsm   F77_GLOBAL(cctrsm,CCTRSM)"
+
+.PP
+Definition at line \fB177\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ctrsv   F77_GLOBAL(cctrsv,CCTRSV)"
+
+.PP
+Definition at line \fB136\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_d2chke   F77_GLOBAL(cd2chke,CD2CHKE)"
+
+.PP
+Definition at line \fB78\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_d3chke   F77_GLOBAL(cd3chke,CD3CHKE)"
+
+.PP
+Definition at line \fB151\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dasum   F77_GLOBAL(dasumtest,DASUMTEST)"
+
+.PP
+Definition at line \fB68\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_daxpy   F77_GLOBAL(daxpytest,DAXPYTEST)"
+
+.PP
+Definition at line \fB42\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dcopy   F77_GLOBAL(dcopytest,DCOPYTEST)"
+
+.PP
+Definition at line \fB41\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ddot   F77_GLOBAL(ddottest,DDOTTEST)"
+
+.PP
+Definition at line \fB53\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dgbmv   F77_GLOBAL(cdgbmv,CDGBMV)"
+
+.PP
+Definition at line \fB124\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dgemm   F77_GLOBAL(cdgemm,CDGEMM)"
+
+.PP
+Definition at line \fB166\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dgemv   F77_GLOBAL(cdgemv,CDGEMV)"
+
+.PP
+Definition at line \fB123\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dger   F77_GLOBAL(cdger,CDGER)"
+
+.PP
+Definition at line \fB92\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dnrm2   F77_GLOBAL(dnrm2test,DNRM2TEST)"
+
+.PP
+Definition at line \fB67\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_drot   F77_GLOBAL(drottest,DROTTEST)"
+
+.PP
+Definition at line \fB34\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_drotg   F77_GLOBAL(drotgtest,DROTGTEST)"
+
+.PP
+Definition at line \fB32\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_drotm   F77_GLOBAL(drotmtest,DROTMTEST)"
+
+.PP
+Definition at line \fB35\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_drotmg   F77_GLOBAL(drotmgtest,DROTMGTEST)"
+
+.PP
+Definition at line \fB33\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsbmv   F77_GLOBAL(cdsbmv,CDSBMV)"
+
+.PP
+Definition at line \fB90\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dscal   F77_GLOBAL(dscaltest,DSCALTEST)"
+
+.PP
+Definition at line \fB56\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsdot   F77_GLOBAL(dsdottest,DSDOTTEST)"
+
+.PP
+Definition at line \fB54\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dspmv   F77_GLOBAL(cdspmv,CDSPMV)"
+
+.PP
+Definition at line \fB91\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dspr   F77_GLOBAL(cdspr,CDSPR)"
+
+.PP
+Definition at line \fB94\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dspr2   F77_GLOBAL(cdspr2,CDSPR2)"
+
+.PP
+Definition at line \fB96\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dswap   F77_GLOBAL(dswaptest,DSWAPTEST)"
+
+.PP
+Definition at line \fB40\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsymm   F77_GLOBAL(cdsymm,CDSYMM)"
+
+.PP
+Definition at line \fB167\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsymv   F77_GLOBAL(cdsymv,CDSYMV)"
+
+.PP
+Definition at line \fB89\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsyr   F77_GLOBAL(cdsyr,CDSYR)"
+
+.PP
+Definition at line \fB93\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsyr2   F77_GLOBAL(cdsyr2,CDSYR2)"
+
+.PP
+Definition at line \fB95\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsyr2k   F77_GLOBAL(cdsyr2k,CDSYR2K)"
+
+.PP
+Definition at line \fB169\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dsyrk   F77_GLOBAL(cdsyrk,CDSYRK)"
+
+.PP
+Definition at line \fB168\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtbmv   F77_GLOBAL(cdtbmv,CDTBMV)"
+
+.PP
+Definition at line \fB126\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtbsv   F77_GLOBAL(cdtbsv,CDTBSV)"
+
+.PP
+Definition at line \fB129\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtpmv   F77_GLOBAL(cdtpmv,CDTPMV)"
+
+.PP
+Definition at line \fB127\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtpsv   F77_GLOBAL(cdtpsv,CDTPSV)"
+
+.PP
+Definition at line \fB130\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtrmm   F77_GLOBAL(cdtrmm,CDTRMM)"
+
+.PP
+Definition at line \fB170\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtrmv   F77_GLOBAL(cdtrmv,CDTRMV)"
+
+.PP
+Definition at line \fB125\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtrsm   F77_GLOBAL(cdtrsm,CDTRSM)"
+
+.PP
+Definition at line \fB171\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dtrsv   F77_GLOBAL(cdtrsv,CDTRSV)"
+
+.PP
+Definition at line \fB128\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dzasum   F77_GLOBAL(dzasumtest,DZASUMTEST)"
+
+.PP
+Definition at line \fB72\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_dznrm2   F77_GLOBAL(dznrm2test,DZNRM2TEST)"
+
+.PP
+Definition at line \fB71\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_icamax   F77_GLOBAL(icamaxtest,ICAMAXTEST)"
+
+.PP
+Definition at line \fB47\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_idamax   F77_GLOBAL(idamaxtest,IDAMAXTEST)"
+
+.PP
+Definition at line \fB43\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_isamax   F77_GLOBAL(isamaxtest,ISAMAXTEST)"
+
+.PP
+Definition at line \fB39\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_izamax   F77_GLOBAL(izamaxtest,IZAMAXTEST)"
+
+.PP
+Definition at line \fB51\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_s2chke   F77_GLOBAL(cs2chke,CS2CHKE)"
+
+.PP
+Definition at line \fB77\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_s3chke   F77_GLOBAL(cs3chke,CS3CHKE)"
+
+.PP
+Definition at line \fB150\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sasum   F77_GLOBAL(sasumtest,SASUMTEST)"
+
+.PP
+Definition at line \fB66\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_saxpy   F77_GLOBAL(saxpytest,SAXPYTEST)"
+
+.PP
+Definition at line \fB38\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_scasum   F77_GLOBAL(scasumtest,SCASUMTEST)"
+
+.PP
+Definition at line \fB70\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_scnrm2   F77_GLOBAL(scnrm2test,SCNRM2TEST)"
+
+.PP
+Definition at line \fB69\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_scopy   F77_GLOBAL(scopytest,SCOPYTEST)"
+
+.PP
+Definition at line \fB37\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sdot   F77_GLOBAL(sdottest,SDOTTEST)"
+
+.PP
+Definition at line \fB52\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sdsdot   F77_GLOBAL(sdsdottest, SDSDOTTEST)"
+
+.PP
+Definition at line \fB73\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sgbmv   F77_GLOBAL(csgbmv,CSGBMV)"
+
+.PP
+Definition at line \fB116\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sgemm   F77_GLOBAL(csgemm,CSGEMM)"
+
+.PP
+Definition at line \fB160\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sgemv   F77_GLOBAL(csgemv,CSGEMV)"
+
+.PP
+Definition at line \fB115\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sger   F77_GLOBAL(csger,CSGER)"
+
+.PP
+Definition at line \fB84\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_snrm2   F77_GLOBAL(snrm2test,SNRM2TEST)"
+
+.PP
+Definition at line \fB65\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_srot   F77_GLOBAL(srottest,SROTTEST)"
+
+.PP
+Definition at line \fB30\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_srotg   F77_GLOBAL(srotgtest,SROTGTEST)"
+
+.PP
+Definition at line \fB28\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_srotm   F77_GLOBAL(srotmtest,SROTMTEST)"
+
+.PP
+Definition at line \fB31\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_srotmg   F77_GLOBAL(srotmgtest,SROTMGTEST)"
+
+.PP
+Definition at line \fB29\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssbmv   F77_GLOBAL(cssbmv,CSSBMV)"
+
+.PP
+Definition at line \fB82\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sscal   F77_GLOBAL(sscaltest,SSCALTEST)"
+
+.PP
+Definition at line \fB55\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sspmv   F77_GLOBAL(csspmv,CSSPMV)"
+
+.PP
+Definition at line \fB83\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sspr   F77_GLOBAL(csspr,CSSPR)"
+
+.PP
+Definition at line \fB86\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sspr2   F77_GLOBAL(csspr2,CSSPR2)"
+
+.PP
+Definition at line \fB88\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_sswap   F77_GLOBAL(sswaptest,SSWAPTEST)"
+
+.PP
+Definition at line \fB36\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssymm   F77_GLOBAL(cssymm,CSSYMM)"
+
+.PP
+Definition at line \fB161\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssymv   F77_GLOBAL(cssymv,CSSYMV)"
+
+.PP
+Definition at line \fB81\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssyr   F77_GLOBAL(cssyr,CSSYR)"
+
+.PP
+Definition at line \fB85\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssyr2   F77_GLOBAL(cssyr2,CSSYR2)"
+
+.PP
+Definition at line \fB87\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssyr2k   F77_GLOBAL(cssyr2k,CSSYR2K)"
+
+.PP
+Definition at line \fB163\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ssyrk   F77_GLOBAL(cssyrk,CSSYRK)"
+
+.PP
+Definition at line \fB162\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_stbmv   F77_GLOBAL(cstbmv,CSTBMV)"
+
+.PP
+Definition at line \fB118\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_stbsv   F77_GLOBAL(cstbsv,CSTBSV)"
+
+.PP
+Definition at line \fB121\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_stpmv   F77_GLOBAL(cstpmv,CSTPMV)"
+
+.PP
+Definition at line \fB119\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_stpsv   F77_GLOBAL(cstpsv,CSTPSV)"
+
+.PP
+Definition at line \fB122\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_strmm   F77_GLOBAL(cstrmm,CSTRMM)"
+
+.PP
+Definition at line \fB164\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_strmv   F77_GLOBAL(cstrmv,CSTRMV)"
+
+.PP
+Definition at line \fB117\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_strsm   F77_GLOBAL(cstrsm,CSTRSM)"
+
+.PP
+Definition at line \fB165\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_strsv   F77_GLOBAL(cstrsv,CSTRSV)"
+
+.PP
+Definition at line \fB120\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_xerbla   F77_GLOBAL(\fBxerbla\fP,XERBLA)"
+
+.PP
+Definition at line \fB24\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_z2chke   F77_GLOBAL(cz2chke,CZ2CHKE)"
+
+.PP
+Definition at line \fB80\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_z3chke   F77_GLOBAL(cz3chke,CZ3CHKE)"
+
+.PP
+Definition at line \fB153\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zaxpy   F77_GLOBAL(zaxpytest,ZAXPYTEST)"
+
+.PP
+Definition at line \fB50\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zcopy   F77_GLOBAL(zcopytest,ZCOPYTEST)"
+
+.PP
+Definition at line \fB49\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zdotc   F77_GLOBAL(zdotctest,ZDOTCTEST)"
+
+.PP
+Definition at line \fB64\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zdotu   F77_GLOBAL(zdotutest,ZDOTUTEST)"
+
+.PP
+Definition at line \fB63\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zdscal   F77_GLOBAL(zdscaltest,ZDSCALTEST)"
+
+.PP
+Definition at line \fB60\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zgbmv   F77_GLOBAL(czgbmv,CZGBMV)"
+
+.PP
+Definition at line \fB140\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zgemm   F77_GLOBAL(czgemm,CZGEMM)"
+
+.PP
+Definition at line \fB178\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zgemv   F77_GLOBAL(czgemv,CZGEMV)"
+
+.PP
+Definition at line \fB139\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zgerc   F77_GLOBAL(czgerc,CZGERC)"
+
+.PP
+Definition at line \fB110\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zgeru   F77_GLOBAL(czgeru,CZGERU)"
+
+.PP
+Definition at line \fB109\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhbmv   F77_GLOBAL(czhbmv,CZHBMV)"
+
+.PP
+Definition at line \fB107\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhemm   F77_GLOBAL(czhemm,CZHEMM)"
+
+.PP
+Definition at line \fB157\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhemv   F77_GLOBAL(czhemv,CZHEMV)"
+
+.PP
+Definition at line \fB106\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zher   F77_GLOBAL(czher,CZHER)"
+
+.PP
+Definition at line \fB111\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zher2   F77_GLOBAL(czher2,CZHER2)"
+
+.PP
+Definition at line \fB113\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zher2k   F77_GLOBAL(czher2k,CZHER2K)"
+
+.PP
+Definition at line \fB159\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zherk   F77_GLOBAL(czherk,CZHERK)"
+
+.PP
+Definition at line \fB158\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhpmv   F77_GLOBAL(czhpmv,CZHPMV)"
+
+.PP
+Definition at line \fB108\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhpr   F77_GLOBAL(czhpr,CZHPR)"
+
+.PP
+Definition at line \fB112\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zhpr2   F77_GLOBAL(czhpr2,CZHPR2)"
+
+.PP
+Definition at line \fB114\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zscal   F77_GLOBAL(zscaltest,ZSCALTEST)"
+
+.PP
+Definition at line \fB58\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zswap   F77_GLOBAL(zswaptest,ZSWAPTEST)"
+
+.PP
+Definition at line \fB48\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zsymm   F77_GLOBAL(czsymm,CZSYMM)"
+
+.PP
+Definition at line \fB179\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zsyr2k   F77_GLOBAL(czsyr2k,CZSYR2K)"
+
+.PP
+Definition at line \fB181\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_zsyrk   F77_GLOBAL(czsyrk,CZSYRK)"
+
+.PP
+Definition at line \fB180\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztbmv   F77_GLOBAL(cztbmv,CZTBMV)"
+
+.PP
+Definition at line \fB142\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztbsv   F77_GLOBAL(cztbsv,CZTBSV)"
+
+.PP
+Definition at line \fB145\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztpmv   F77_GLOBAL(cztpmv,CZTPMV)"
+
+.PP
+Definition at line \fB143\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztpsv   F77_GLOBAL(cztpsv,CZTPSV)"
+
+.PP
+Definition at line \fB146\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztrmm   F77_GLOBAL(cztrmm,CZTRMM)"
+
+.PP
+Definition at line \fB182\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztrmv   F77_GLOBAL(cztrmv,CZTRMV)"
+
+.PP
+Definition at line \fB141\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztrsm   F77_GLOBAL(cztrsm, CZTRSM)"
+
+.PP
+Definition at line \fB183\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define F77_ztrsv   F77_GLOBAL(cztrsv,CZTRSV)"
+
+.PP
+Definition at line \fB144\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define FAILED   0"
+
+.PP
+Definition at line \fB15\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define FALSE   0"
+
+.PP
+Definition at line \fB14\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define INVALID   \-1"
+
+.PP
+Definition at line \fB18\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define PASSED   1"
+
+.PP
+Definition at line \fB11\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define TEST_COL_MJR   0"
+
+.PP
+Definition at line \fB16\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define TEST_ROW_MJR   1"
+
+.PP
+Definition at line \fB12\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define TRUE   1"
+
+.PP
+Definition at line \fB10\fP of file \fBcblas_test\&.h\fP\&.
+.SS "#define UNDEFINED   \-1"
+
+.PP
+Definition at line \fB19\fP of file \fBcblas_test\&.h\fP\&.
+.SH "Function Documentation"
+.PP 
+.SS "void get_diag_type (char * type, \fBCBLAS_DIAG\fP * diag)"
+
+.PP
+Definition at line \fB25\fP of file \fBauxiliary\&.c\fP\&.
+.SS "void get_side_type (char * type, \fBCBLAS_SIDE\fP * side)"
+
+.PP
+Definition at line \fB32\fP of file \fBauxiliary\&.c\fP\&.
+.SS "void get_transpose_type (char * type, \fBCBLAS_TRANSPOSE\fP * trans)"
+
+.PP
+Definition at line \fB8\fP of file \fBauxiliary\&.c\fP\&.
+.SS "void get_uplo_type (char * type, \fBCBLAS_UPLO\fP * uplo)"
+
+.PP
+Definition at line \fB18\fP of file \fBauxiliary\&.c\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

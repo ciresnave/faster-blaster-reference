@@ -2,15 +2,16 @@
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT void dtoleq_(double *a, double *b, double *eps, int *result) {
-  if (!a || !b || !eps || !result)
-    return;
+    if (!a || !b || !eps || !result) {
+        return;
+    }
 
-  double diff = fabs(*a - *b);
-  double max_mag = fmax(fabs(*a), fabs(*b));
-  if (max_mag < 1.0)
-    max_mag = 1.0;
+    {
+        const double eps_abs = fabs(*eps);
+        const double diff = fabs(*a - *b);
+        const double scale = fmax(fmax(fabs(*a), fabs(*b)), 1.0);
+        const double tol = eps_abs * scale;
 
-  double tol = (*eps) * max_mag;
-
-  *result = (diff <= tol) ? 1 : 0;
+        *result = (diff <= tol) ? 1 : 0;
+    }
 }

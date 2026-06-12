@@ -1,8 +1,7 @@
 /* Test for csytrs_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void csytrs_(char * uplo, int * n, int * nrhs, float _Complex * a, int * lda, int * ipiv, float _Complex * b, int * ldb, int * info);
 
 static void test_csytrs_basic(void) {
     TEST_SUITE("csytrs_ basic");

@@ -1,23 +1,13 @@
-/* Test for dgbequ_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dgbequ_(int *m, int *n, int *kl, int *ku, double *ab, int *ldab, double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info);
-
-static void test_dgbequ_basic(void) {
-    TEST_SUITE("dgbequ_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0, n = 0, kl = 0, ku = 0, ldab = 1, info = 0; double r = 0., c = 0., rowcnd = 0., colcnd = 0., amax = 0.;
-    dgbequ_(&m, &n, &kl, &ku, NULL, &ldab, &r, &c, &rowcnd, &colcnd, &amax, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "dgbequ_ smoke test (n=0)");
-    }
+static void assert_dgbequ_near(double actual, double expected, const char *label) {
+    ASSERT_EQ_DBL(actual, expected, 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_dgbequ_basic();
-    print_test_summary("dgbequ_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBEQU_FN dgbequ_
+#define GBEQU_LABEL "dgbequ_"
+#define GBEQU_REAL_TYPE double
+#define GBEQU_ASSERT_NEAR(actual, expected, label) assert_dgbequ_near((actual), (expected), (label))
+
+#include "gbequ_real_test_template.h"

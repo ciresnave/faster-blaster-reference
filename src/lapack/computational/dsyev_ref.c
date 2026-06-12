@@ -1,145 +1,269 @@
-#include "../include/complex_math_builtins.h"
-#include <fbr_export.h>
-/**
- * DSYEV - Compute eigendecomposition of symmetric matrix (double precision)
- *
- * Computes all eigenvalues and eigenvectors of symmetric matrix A
- * Uses Jacobi's method for small to medium matrices
- *
- * Parameters:
- *  jobz  - 'E' for eigenvalues only, 'V' for eigenvalues and eigenvectors
- *  uplo  - 'L' for lower, 'U' for upper triangle
- *  n     - Order of matrix A
- *  a     - Symmetric matrix A, dimension (lda, n)
- *  lda   - Leading dimension of A
- *  w     - Eigenvalue array, dimension (n)
- *  z     - Eigenvector matrix (if jobz='V'), dimension (ldz, n)
- *  ldz   - Leading dimension of Z
- *
- * Returns:
- *  0 on success
- */
+#include <blas_reference.h>
+
+#include <stdlib.h>
+
+static int fb_dsyev_valid_jobz(char jobz) {
+    return jobz == 'N' || jobz == 'n' || jobz == 'V' || jobz == 'v';
+}
+
+static int fb_dsyev_valid_uplo(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int fb_dsyev_min_lwork(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return (3 * n) - 1;
+}
+
+static void fb_dsyev_query_optimal_workspace(const char *jobz, const char *uplo, int n, int *optimal_lwork,
+                                             int *optimal_liwork) {
+    int query_lwork = -1;
+    int query_liwork = -1;
+    int query_n = (n > 1) ? n : 1;
+    int query_lda = query_n;
+    int query_info = 0;
+    double query_a[1] = {0.0};
+    double query_w[1] = {0.0};
+    double work_query[1] = {1.0};
+    int iwork_query[1] = {1};
+
+    *optimal_lwork = fb_dsyev_min_lwork(n);
+    *optimal_liwork = 1;
+
+    if (n > 1) {
+        dsyevd_(jobz, uplo, &query_n, query_a, &query_lda, query_w, work_query, &query_lwork, iwork_query,
+                &query_liwork, &query_info);
+        if (query_info == 0) {
+            if ((int)work_query[0] > *optimal_lwork) {
+                *optimal_lwork = (int)work_query[0];
+            }
+            if (iwork_query[0] > *optimal_liwork) {
+                *optimal_liwork = iwork_query[0];
+            }
+        }
+    }
+}
+
+static void fb_dsyev_copy_symmetric_matrix(const double *src, int lda, double *dst, int n, char uplo) {
+    for (int col = 0; col < n; ++col) {
+        for (int row = 0; row < n; ++row) {
+            if (uplo == 'U' || uplo == 'u') {
+                dst[row + (col * n)] = (row <= col) ? src[row + (col * lda)] : src[col + (row * lda)];
+            } else {
+                dst[row + (col * n)] = (row >= col) ? src[row + (col * lda)] : src[col + (row * lda)];
+            }
+        }
+    }
+}
+
+static void fb_dsyev_swap_columns(double *vectors, int ldz, int left_col, int right_col, int n) {
+    for (int row = 0; row < n; ++row) {
+        const double tmp = vectors[row + (left_col * ldz)];
+        vectors[row + (left_col * ldz)] = vectors[row + (right_col * ldz)];
+        vectors[row + (right_col * ldz)] = tmp;
+    }
+}
+
+static void fb_dsyev_sort_pairs(double *w, double *vectors, int ldz, int n, int have_vectors) {
+    for (int i = 0; i < n - 1; ++i) {
+        int min_index = i;
+
+        for (int j = i + 1; j < n; ++j) {
+            if (w[j] < w[min_index]) {
+                min_index = j;
+            }
+        }
+
+        if (min_index != i) {
+            const double tmp = w[i];
+            w[i] = w[min_index];
+            w[min_index] = tmp;
+
+            if (have_vectors) {
+                fb_dsyev_swap_columns(vectors, ldz, i, min_index, n);
+            }
+        }
+    }
+}
+
 int dsyev_ref(const char *jobz, const char *uplo, int n, double *a, int lda, double *w, double *z, int ldz) {
+    const int want_vectors = (*jobz == 'V' || *jobz == 'v');
+    double *matrix = NULL;
+
+    if (!fb_dsyev_valid_jobz(*jobz)) {
+        return -1;
+    }
+    if (!fb_dsyev_valid_uplo(*uplo)) {
+        return -2;
+    }
     if (n < 0) {
         return -3;
     }
-    
-    if (lda < ((n > 1) ? n : 1)) {
+    if (lda < ((n > 0) ? n : 1)) {
         return -5;
     }
-    
-    if (ldz < ((n > 1) ? n : 1)) {
+    if (want_vectors && (z == NULL || ldz < ((n > 0) ? n : 1))) {
         return -8;
     }
-    
     if (n == 0) {
         return 0;
     }
-    
-    // Make full symmetric matrix (use upper triangle)
-    if (*uplo == 'L') {
-        for (int j = 0; j < n; j++) {
-            for (int i = j + 1; i < n; i++) {
-                a[j + (((long)i) * ((long)lda))] = a[i + (((long)j) * ((long)lda))];
-            }
+    if (a == NULL || w == NULL) {
+        return 1;
+    }
+    if (n == 1) {
+        w[0] = a[0];
+        if (want_vectors) {
+            z[0] = 1.0;
         }
-    } else {
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                a[i + (((long)j) * ((long)lda))] = a[j + (((long)i) * ((long)lda))];
+        return 0;
+    }
+
+    matrix = (double *)malloc(sizeof(double) * (size_t)n * (size_t)n);
+    if (matrix == NULL) {
+        return -100;
+    }
+
+    fb_dsyev_copy_symmetric_matrix(a, lda, matrix, n, *uplo);
+
+    if (want_vectors) {
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < n; ++row) {
+                z[row + (col * ldz)] = (row == col) ? 1.0 : 0.0;
             }
         }
     }
-    
-    // Initialize eigenvector matrix if needed
-    if (*jobz == 'V') {
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                z[i + (((long)j) * ((long)ldz))] = (i == j) ? 1.0 : 0.0;
+
+    for (int iter = 0; iter < 128; ++iter) {
+        double off_diag_norm = 0.0;
+
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < col; ++row) {
+                const double value = matrix[row + (col * n)];
+                off_diag_norm += value * value;
             }
         }
-    }
-    
-    // Jacobi iteration: rotate to diagonalize
-    const int max_iter = 100;
-    const double tol = 1e-12;
-    
-    for (int iter = 0; iter < max_iter; iter++) {
-        double off_diag = 0.0;
-        
-        // Find largest off-diagonal element
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                double aij = a[i + (((long)j) * ((long)lda))];
-                off_diag = off_diag + (aij * aij);
-            }
+
+        if (sqrt(off_diag_norm) <= 1.0E-12) {
+            break;
         }
-        
-        off_diag = sqrt(off_diag);
-        
-        if (off_diag < tol) {
-            break;  // Converged
-        }
-        
-        // Apply Jacobi rotations
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 1; j < n; j++) {
-                double aii = a[i + (((long)i) * ((long)lda))];
-                double ajj = a[j + (((long)j) * ((long)lda))];
-                double aij = a[i + (((long)j) * ((long)lda))];
-                
-                if (aij != 0.0) {
-                    // Compute rotation angle
-                    double diff = ajj - aii;
-                    double theta = 0.5 * atan(2.0 * aij / (diff + 1e-20));
-                    double c = cos(theta);
-                    double s = sin(theta);
-                    
-                    // Rotate A
-                    for (int k = 0; k < n; k++) {
-                        if (k != i && k != j) {
-                            double aik = a[i + (((long)k) * ((long)lda))];
-                            double ajk = a[j + (((long)k) * ((long)lda))];
-                            
-                            a[i + (((long)k) * ((long)lda))] = (c * aik) - (s * ajk);
-                            a[k + (((long)i) * ((long)lda))] = (c * aik) - (s * ajk);
-                            a[j + (((long)k) * ((long)lda))] = (s * aik) + (c * ajk);
-                            a[k + (((long)j) * ((long)lda))] = (s * aik) + (c * ajk);
-                        }
+
+        for (int left = 0; left < n - 1; ++left) {
+            for (int right = left + 1; right < n; ++right) {
+                const double aii = matrix[left + (left * n)];
+                const double ajj = matrix[right + (right * n)];
+                const double aij = matrix[left + (right * n)];
+
+                if (fabs(aij) <= 1.0E-15) {
+                    continue;
+                }
+
+                const double theta = 0.5 * atan2(2.0 * aij, ajj - aii);
+                const double c = cos(theta);
+                const double s = sin(theta);
+
+                for (int index = 0; index < n; ++index) {
+                    if (index == left || index == right) {
+                        continue;
                     }
-                    
-                    // Update diagonal
-                    a[i + (((long)i) * ((long)lda))] = (c * c * aii) - (2.0 * s * c * aij) + (s * s * ajj);
-                    a[j + (((long)j) * ((long)lda))] = (s * s * aii) + (2.0 * s * c * aij) + (c * c * ajj);
-                    a[i + (((long)j) * ((long)lda))] = 0.0;
-                    a[j + (((long)i) * ((long)lda))] = 0.0;
-                    
-                    // Rotate eigenvectors
-                    if (*jobz == 'V') {
-                        for (int k = 0; k < n; k++) {
-                            double zki = z[k + (((long)i) * ((long)ldz))];
-                            double zkj = z[k + (((long)j) * ((long)ldz))];
-                            
-                            z[k + (((long)i) * ((long)ldz))] = (c * zki) - (s * zkj);
-                            z[k + (((long)j) * ((long)ldz))] = (s * zki) + (c * zkj);
-                        }
+
+                    const double xil = matrix[index + (left * n)];
+                    const double xir = matrix[index + (right * n)];
+                    const double new_left = (c * xil) - (s * xir);
+                    const double new_right = (s * xil) + (c * xir);
+
+                    matrix[index + (left * n)] = new_left;
+                    matrix[left + (index * n)] = new_left;
+                    matrix[index + (right * n)] = new_right;
+                    matrix[right + (index * n)] = new_right;
+                }
+
+                matrix[left + (left * n)] = ((c * c) * aii) - ((2.0 * s * c) * aij) + ((s * s) * ajj);
+                matrix[right + (right * n)] = ((s * s) * aii) + ((2.0 * s * c) * aij) + ((c * c) * ajj);
+                matrix[left + (right * n)] = 0.0;
+                matrix[right + (left * n)] = 0.0;
+
+                if (want_vectors) {
+                    for (int row = 0; row < n; ++row) {
+                        const double z_left = z[row + (left * ldz)];
+                        const double z_right = z[row + (right * ldz)];
+                        z[row + (left * ldz)] = (c * z_left) - (s * z_right);
+                        z[row + (right * ldz)] = (s * z_left) + (c * z_right);
                     }
                 }
             }
         }
     }
-    
-    // Extract eigenvalues (diagonal elements)
-    for (int i = 0; i < n; i++) {
-        w[i] = a[i + (((long)i) * ((long)lda))];
+
+    for (int index = 0; index < n; ++index) {
+        w[index] = matrix[index + (index * n)];
     }
-    
+
+    fb_dsyev_sort_pairs(w, z, ldz, n, want_vectors);
+
+    free(matrix);
+
     return 0;
 }
 
-/* Fortran ABI export: dsyev_ delegates to dsyev_ref, using a as in-place eigenvector storage */
-FBR_EXPORT void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda,
-            double *w, double *work, int *lwork, int *info) {
-    (void)work; (void)lwork;
-    *info = dsyev_ref(jobz, uplo, *n, a, *lda, w, a, *lda);
+FBR_EXPORT void dsyev_(char *jobz, char *uplo, int *n, double *a, int *lda, double *w, double *work, int *lwork,
+                       int *info) {
+    const int nn = (n != NULL) ? *n : -1;
+    const int lda_val = (lda != NULL) ? *lda : 0;
+    const int min_lwork = fb_dsyev_min_lwork(nn);
+    int optimal_lwork = min_lwork;
+    int optimal_liwork = 1;
+
+    if (info == NULL) {
+        return;
+    }
+
+    *info = 0;
+
+    if (jobz == NULL || !fb_dsyev_valid_jobz(*jobz)) {
+        *info = -1;
+        return;
+    }
+    if (uplo == NULL || !fb_dsyev_valid_uplo(*uplo)) {
+        *info = -2;
+        return;
+    }
+    if (nn < 0) {
+        *info = -3;
+        return;
+    }
+    if (lda == NULL || lda_val < ((nn > 0) ? nn : 1)) {
+        *info = -5;
+        return;
+    }
+    if (work == NULL) {
+        *info = -7;
+        return;
+    }
+    if (lwork == NULL) {
+        *info = -8;
+        return;
+    }
+
+    fb_dsyev_query_optimal_workspace(jobz, uplo, nn, &optimal_lwork, &optimal_liwork);
+
+    work[0] = (double)optimal_lwork;
+    if (*lwork == -1) {
+        return;
+    }
+    if (*lwork < min_lwork) {
+        *info = -8;
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+    if (a == NULL || w == NULL) {
+        *info = 1;
+        return;
+    }
+
+    *info = dsyev_ref(jobz, uplo, nn, a, lda_val, w, a, lda_val);
 }

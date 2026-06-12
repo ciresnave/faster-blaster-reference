@@ -1,9 +1,7 @@
 /* Test for sormqr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void sormqr_(char *side, char *trans, int *m, int *n, int *k, const float *a, int *lda, const float *tau, float *c, int *ldc, float *work, int *lwork, int *info);
 
 static void test_sormqr_basic(void) {
     TEST_SUITE("sormqr_ basic");

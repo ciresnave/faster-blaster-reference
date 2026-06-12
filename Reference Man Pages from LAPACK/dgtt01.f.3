@@ -1,0 +1,165 @@
+.TH "TESTING/LIN/dgtt01.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/dgtt01.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdgtt01\fP (n, dl, d, du, dlf, df, duf, du2, ipiv, work, ldwork, rwork, resid)"
+.br
+.RI "\fBDGTT01\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dgtt01 (integer n, double precision, dimension( * ) dl, double precision, dimension( * ) d, double precision, dimension( * ) du, double precision, dimension( * ) dlf, double precision, dimension( * ) df, double precision, dimension( * ) duf, double precision, dimension( * ) du2, integer, dimension( * ) ipiv, double precision, dimension( ldwork, * ) work, integer ldwork, double precision, dimension( * ) rwork, double precision resid)"
+
+.PP
+\fBDGTT01\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DGTT01 reconstructs a tridiagonal matrix A from its LU factorization
+ and computes the residual
+    norm(L*U - A) / ( norm(A) * EPS ),
+ where EPS is the machine epsilon\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The order of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIDL\fP 
+.PP
+.nf
+          DL is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) sub-diagonal elements of A\&.
+.fi
+.PP
+.br
+\fID\fP 
+.PP
+.nf
+          D is DOUBLE PRECISION array, dimension (N)
+          The diagonal elements of A\&.
+.fi
+.PP
+.br
+\fIDU\fP 
+.PP
+.nf
+          DU is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) super-diagonal elements of A\&.
+.fi
+.PP
+.br
+\fIDLF\fP 
+.PP
+.nf
+          DLF is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) multipliers that define the matrix L from the
+          LU factorization of A\&.
+.fi
+.PP
+.br
+\fIDF\fP 
+.PP
+.nf
+          DF is DOUBLE PRECISION array, dimension (N)
+          The n diagonal elements of the upper triangular matrix U from
+          the LU factorization of A\&.
+.fi
+.PP
+.br
+\fIDUF\fP 
+.PP
+.nf
+          DUF is DOUBLE PRECISION array, dimension (N-1)
+          The (n-1) elements of the first super-diagonal of U\&.
+.fi
+.PP
+.br
+\fIDU2\fP 
+.PP
+.nf
+          DU2 is DOUBLE PRECISION array, dimension (N-2)
+          The (n-2) elements of the second super-diagonal of U\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          The pivot indices; for 1 <= i <= n, row i of the matrix was
+          interchanged with row IPIV(i)\&.  IPIV(i) will always be either
+          i or i+1; IPIV(i) = i indicates a row interchange was not
+          required\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is DOUBLE PRECISION array, dimension (LDWORK,N)
+.fi
+.PP
+.br
+\fILDWORK\fP 
+.PP
+.nf
+          LDWORK is INTEGER
+          The leading dimension of the array WORK\&.  LDWORK >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (N)
+.fi
+.PP
+.br
+\fIRESID\fP 
+.PP
+.nf
+          RESID is DOUBLE PRECISION
+          The scaled residual:  norm(L*U - A) / (norm(A) * EPS)
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB132\fP of file \fBdgtt01\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

@@ -1,0 +1,10 @@
+
+fb_dnn_linear_gelu basic
+  fb_dnn_linear_gelu fuses affine projection with GELU
+  fb_dnn_linear_gelu rejects invalid arguments
+
+fb_dnn_linear_gelu basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,35 +1,47 @@
 /* Test for dmlm_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dmlm_(int *m, int *n, int *k, double *a, int *lda, double *b, int *ldb, double *c, int *ldc);
 
 static void test_dmlm_basic(void) {
     TEST_SUITE("dmlm_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("computes a 2x2 matrix product in column-major order");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    int _p_k = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_b[4] = {0.0};
-    int _p_ldb = 0;
-    static double _buf_c[4] = {0.0};
-    int _p_ldc = 0;
-        dmlm_(
-        &_p_m,
-        &_p_n,
-        &_p_k,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_c,
-        &_p_ldc
-    );
-        ASSERT_TRUE(1, "dmlm_ smoke test");
+        int m = 2;
+        int n = 2;
+        int k = 2;
+        int lda = 2;
+        int ldb = 2;
+        int ldc = 2;
+        double a[4] = {1.0, 3.0, 2.0, 4.0};
+        double b[4] = {5.0, 7.0, 6.0, 8.0};
+        double c[4] = {0.0, 0.0, 0.0, 0.0};
+
+        dmlm_(&m, &n, &k, a, &lda, b, &ldb, c, &ldc);
+        ASSERT_EQ_DBL(c[0], 19.0, 1e-12, "product c(0,0)");
+        ASSERT_EQ_DBL(c[1], 43.0, 1e-12, "product c(1,0)");
+        ASSERT_EQ_DBL(c[2], 22.0, 1e-12, "product c(0,1)");
+        ASSERT_EQ_DBL(c[3], 50.0, 1e-12, "product c(1,1)");
+    }
+
+    TEST_CASE("non-positive k leaves the output unchanged");
+    {
+        int m = 2;
+        int n = 2;
+        int k = 0;
+        int lda = 2;
+        int ldb = 2;
+        int ldc = 2;
+        double a[1] = {1.0};
+        double b[1] = {1.0};
+        double c[4] = {9.0, 8.0, 7.0, 6.0};
+
+        dmlm_(&m, &n, &k, a, &lda, b, &ldb, c, &ldc);
+        ASSERT_EQ_DBL(c[0], 9.0, 0.0, "k zero preserves c[0]");
+        ASSERT_EQ_DBL(c[1], 8.0, 0.0, "k zero preserves c[1]");
+        ASSERT_EQ_DBL(c[2], 7.0, 0.0, "k zero preserves c[2]");
+        ASSERT_EQ_DBL(c[3], 6.0, 0.0, "k zero preserves c[3]");
     }
 }
 

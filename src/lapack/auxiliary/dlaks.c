@@ -7,11 +7,12 @@ LAPACK_AUX FBR_EXPORT void dlaks_(int *n, double *d, double *e, int *k, double *
     *s = 0.0;
     return;
   }
-  double rad = fabs(e[*k - 1]);
+
+  double rad = 0.0;
   if (*k > 1)
     rad += fabs(e[*k - 2]);
   if (*k < *n)
-    rad += fabs(e[*k]);
+      rad += fabs(e[*k - 1]);
   *c = d[*k - 1];
   *s = rad;
 }

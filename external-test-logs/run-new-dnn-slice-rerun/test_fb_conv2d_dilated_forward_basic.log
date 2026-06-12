@@ -1,0 +1,10 @@
+
+fb_conv2d_dilated_forward basic
+  fb_conv2d_dilated_forward uses the dilation spacing in the kernel
+  fb_conv2d_dilated_forward rejects invalid arguments
+
+fb_conv2d_dilated_forward basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

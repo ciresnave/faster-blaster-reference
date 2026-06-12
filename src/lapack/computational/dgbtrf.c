@@ -2,12 +2,45 @@
  * precision) */
 #include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
+#include <stdlib.h>
+#include <string.h>
+
+static void dgbtrf_unpack_to_dense(int m, int n, int kl, int ku, const double *ab, int ldab, double *dense) {
+  for (int col = 0; col < n; ++col) {
+    int row_start = (col > ku) ? (col - ku) : 0;
+    int row_end = ((col + kl) < m) ? (col + kl) : (m - 1);
+
+    for (int row = row_start; row <= row_end; ++row) {
+      int band_row = kl + ku + row - col;
+      dense[row + (col * m)] = ab[band_row + (col * ldab)];
+    }
+  }
+}
+
+static void dgbtrf_pack_from_dense(int m, int n, int kl, int ku, const double *dense, double *ab, int ldab) {
+  size_t total = (size_t)ldab * (size_t)n;
+
+  memset(ab, 0, total * sizeof(*ab));
+
+  for (int col = 0; col < n; ++col) {
+    int row_start = (col > (ku + kl)) ? (col - ku - kl) : 0;
+    int row_end = ((col + kl) < m) ? (col + kl) : (m - 1);
+
+    for (int row = row_start; row <= row_end; ++row) {
+      int band_row = kl + ku + row - col;
+
+      if (band_row >= 0 && band_row < ldab) {
+        ab[band_row + (col * ldab)] = dense[row + (col * m)];
+      }
+    }
+  }
+}
 
 LAPACK_KERNEL FBR_EXPORT void dgbtrf_(const int *m, const int *n, const int *kl, const int *ku,
              double *AB, const int *ldab, int *ipiv, int *info) {
   int mm = *m, nn = *n, kl_val = *kl, ku_val = *ku, ldab_val = *ldab;
-  int i, j, jp, ju, l;
-  double diag, tmp;
+  int minmn = (mm < nn) ? mm : nn;
+  double *dense = NULL;
 
   *info = 0;
 
@@ -36,69 +69,61 @@ LAPACK_KERNEL FBR_EXPORT void dgbtrf_(const int *m, const int *n, const int *kl,
   if (mm == 0 || nn == 0)
     return;
 
-  int minmn = (mm < nn) ? mm : nn;
+    dense = (double *)calloc((size_t)mm * (size_t)nn, sizeof(*dense));
+    if (dense == NULL) {
+      return;
+    }
 
-  /* Band LU factorization */
-  for (j = 0; j < nn && j < mm; j++) {
-      int j_start = (j - ku_val >= 0) ? (j - ku_val) : 0;
-      int i_end = ((j + kl_val) < mm) ? (j + kl_val) : (mm - 1);
+    dgbtrf_unpack_to_dense(mm, nn, kl_val, ku_val, AB, ldab_val, dense);
 
-      /* Find maximum element in column j (partial pivoting) */
-      int pivot_row = j;
-      double max_val = fabs(AB[(kl_val + ku_val) + j * ldab_val]);
-      for (i = j + 1; i <= i_end; i++) {
-          int brow = kl_val + ku_val + i - j;
-          double val = fabs(AB[brow + j * ldab_val]);
-          if (val > max_val) {
-              max_val = val;
-              pivot_row = i;
-          }
+    for (int col = 0; col < minmn; ++col) {
+      int pivot_row = col;
+      int row_end = ((col + kl_val) < mm) ? (col + kl_val) : (mm - 1);
+      double max_value = fabs(dense[col + (col * mm)]);
+
+      for (int row = col + 1; row <= row_end; ++row) {
+        double value = fabs(dense[row + (col * mm)]);
+
+        if (value > max_value) {
+          max_value = value;
+          pivot_row = row;
+        }
       }
 
-      ipiv[j] = pivot_row + 1;
+      ipiv[col] = pivot_row + 1;
 
-      if (max_val == 0.0) {
-          *info = j + 1;
-          return;
+      if (max_value == 0.0) {
+        if (*info == 0) {
+          *info = col + 1;
+        }
+        continue;
       }
 
-      /* Swap rows j and pivot_row across the band */
-      if (pivot_row != j) {
-          int kl_up = (j + kl_val < nn) ? (j + kl_val) : (nn - 1);
-          for (l = j_start; l <= kl_up; l++) {
-              int bj = kl_val + ku_val + j - l;
-              int bpv = kl_val + ku_val + pivot_row - l;
-              if (bj >= 0 && bpv >= 0 && l < nn) {
-                  tmp = AB[bj + l * ldab_val];
-                  AB[bj + l * ldab_val] = AB[bpv + l * ldab_val];
-                  AB[bpv + l * ldab_val] = tmp;
-              }
-          }
+      if (pivot_row != col) {
+        for (int rhs_col = 0; rhs_col < nn; ++rhs_col) {
+          double tmp = dense[col + (rhs_col * mm)];
+          dense[col + (rhs_col * mm)] = dense[pivot_row + (rhs_col * mm)];
+          dense[pivot_row + (rhs_col * mm)] = tmp;
+        }
       }
 
-      /* Diagonal pivot */
-      diag = AB[(kl_val + ku_val) + j * ldab_val];
-
-      /* Compute multipliers (store in lower band) */
-      for (i = j + 1; i <= i_end; i++) {
-          int brow = kl_val + ku_val + i - j;
-          AB[brow + j * ldab_val] /= diag;
+      for (int row = col + 1; row <= row_end; ++row) {
+        dense[row + (col * mm)] /= dense[col + (col * mm)];
       }
 
-      /* Update trailing submatrix */
-      ju = ((j + ku_val + 1) < nn) ? (j + ku_val + 1) : nn;
-      for (l = j + 1; l < ju; l++) {
-          int bjl = kl_val + ku_val + j - l;
-          if (bjl >= 0) {
-              double pivot_col = AB[bjl + l * ldab_val];
-              for (i = j + 1; i <= i_end; i++) {
-                  int bmult = kl_val + ku_val + i - j;
-                  int bil = kl_val + ku_val + i - l;
-                  if (bil >= 0) {
-                      AB[bil + l * ldab_val] -= AB[bmult + j * ldab_val] * pivot_col;
-                  }
-              }
-          }
+      for (int rhs_col = col + 1; rhs_col < nn; ++rhs_col) {
+        double upper_value = dense[col + (rhs_col * mm)];
+
+        if (upper_value == 0.0) {
+          continue;
+        }
+
+        for (int row = col + 1; row <= row_end; ++row) {
+          dense[row + (rhs_col * mm)] -= dense[row + (col * mm)] * upper_value;
+        }
       }
-  }
+    }
+
+    dgbtrf_pack_from_dense(mm, nn, kl_val, ku_val, dense, AB, ldab_val);
+    free(dense);
 }

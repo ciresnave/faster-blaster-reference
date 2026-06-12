@@ -9,6 +9,8 @@ int spotrf_ref(char uplo, int n, float *a, int lda);
 /* strsm_ref: col-major triangular solve, 11 params, returns void */
 void strsm_ref(char side, char uplo, char transa, char diag, int m, int n, float alpha, const float *a, int lda,
                float *b, int ldb);
+void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float alpha, const float *a, int lda,
+               float *b, int ldb);
 
 /* -----------------------------------------------------------------------
  * Jacobi eigenvalue algorithm for a real symmetric n×n matrix (col-major).
@@ -101,14 +103,18 @@ static int jacobi_sym_eig(int n, float *A, int lda, float *d, float *v, int ldv)
 }
 
 /* SSYGV - Generalized symmetric eigenvalue problem (single precision).
- * Solves A*z = lambda*B*z  (itype=1 only, jobz='V' or 'N', uplo='U' or 'L')
+ * Solves A*z = lambda*B*z, A*B*z = lambda*z, or B*A*z = lambda*z.
  *
- * Algorithm (itype=1):
+ * Algorithm:
  *   1. Cholesky: B = U^T*U or L*L^T  [spotrf_ref, row-major]
- *   2. Transform A to standard form C = L^{-1} A L^{-T} or U^{-T} A U^{-1}
- *      [strsm_ref, col-major — sees row-major storage as transposed]
+ *   2. Transform A to standard form:
+ *      itype=1: C = L^{-1} A L^{-T} or U^{-T} A U^{-1}
+ *      itype=2/3: C = L^T A L or U A U^T
+ *      [strsm_ref/strmm_ref, col-major — sees row-major storage as transposed]
  *   3. Symmetrize C, then solve C*y = lambda*y via Jacobi eigensolver
- *   4. Back-transform eigenvectors z = L^{-T}*y or U^{-1}*y  [strsm_ref]
+ *   4. Back-transform eigenvectors:
+ *      itype=1/2: z = L^{-T}*y or U^{-1}*y  [strsm_ref]
+ *      itype=3:   z = L*y or U^T*y         [strmm_ref]
  *
  * Work layout requirement: lwork >= n*n + 2*n  (for Jacobi V buffer + eigenvectors)
  *
@@ -128,7 +134,7 @@ int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *
     *info = 0;
 
     /* Parameter checks */
-    if (itype != 1) {
+    if (itype < 1 || itype > 3) {
         *info = -1;
         return *info;
     }
@@ -168,26 +174,26 @@ int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *
         }
     }
 
-    /* Step 2: Congruence transform A := factor^{-1} * A * factor^{-T}
-     * (or factor^{-T} * A * factor^{-1} depending on uplo).
-     * strsm_ref operates col-major. Seeing row-major uplo='U' as col-major 'L'.
-     *
-     * For strsm_uplo='L' (original uplo='U', B stored row-upper = col-lower L):
-     *   C = L^{-1} * A * L^{-T}
-     *   strsm('L','L','N','N'): A := L^{-1} * A
-     *   strsm('R','L','T','N'): A := A * L^{-T}
-     *
-     * For strsm_uplo='U' (original uplo='L', B stored row-lower = col-upper U):
-     *   C = U^{-T} * A * U^{-1}
-     *   strsm('L','U','T','N'): A := U^{-T} * A
-     *   strsm('R','U','N','N'): A := A * U^{-1}
+    /* Step 2: Reduce to a standard symmetric eigenproblem.
+     * strsm_ref/strmm_ref operate on col-major storage. With the existing
+     * row-major inputs, original uplo='U' is seen as col-major 'L' and vice versa.
      */
-    if (strsm_uplo == 'L') {
-        strsm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
-        strsm_ref('R', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+    if (itype == 1) {
+        if (strsm_uplo == 'L') {
+            strsm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            strsm_ref('R', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        } else {
+            strsm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            strsm_ref('R', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        }
     } else {
-        strsm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
-        strsm_ref('R', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        if (strsm_uplo == 'L') {
+            strmm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            strmm_ref('R', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        } else {
+            strmm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            strmm_ref('R', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        }
     }
 
     /* Step 3a: Symmetrize A (eliminate floating-point asymmetry from transforms). */
@@ -223,20 +229,20 @@ int ssygv_ref(int itype, char jobz, char uplo, int n, float *a, int lda, float *
         free(v);
     }
 
-    /* Step 4: Back-transform eigenvectors: z = L^{-T} * y (or U^{-1} * y).
-     * The congruence transform C = L^{-1} A L^{-T} means:  z = L^{-T} * y.
-     *
-     * For strsm_uplo='L' (col-major 'L'):
-     *   strsm('L','L','T','N'): A := L^{-T} * A  (transpose solve)
-     *
-     * For strsm_uplo='U' (col-major 'U'):
-     *   strsm('L','U','N','N'): A := U^{-1} * A
-     */
+    /* Step 4: Back-transform eigenvectors to the original generalized problem. */
     if (jobz == 'V' || jobz == 'v') {
-        if (strsm_uplo == 'L') {
-            strsm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        if (itype == 1 || itype == 2) {
+            if (strsm_uplo == 'L') {
+                strsm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            } else {
+                strsm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            }
         } else {
-            strsm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            if (strsm_uplo == 'L') {
+                strmm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            } else {
+                strmm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            }
         }
     }
 

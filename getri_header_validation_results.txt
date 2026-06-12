@@ -1,0 +1,60 @@
+
+sgetri basic
+  sgetri: n=0 quick return preserves buffers
+  sgetri: negative n is rejected
+  sgetri: short lda is rejected
+  sgetri: short work is rejected
+  sgetri: workspace query reports minimum size
+  sgetri: exact inverse for pivoted 2x2 factorization
+  sgetri: singular factorization reports pivot
+
+sgetri Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%
+
+dgetri basic
+  dgetri: n=0 quick return preserves buffers
+  dgetri: negative n is rejected
+  dgetri: short lda is rejected
+  dgetri: short work is rejected
+  dgetri: workspace query reports minimum size
+  dgetri: exact inverse for pivoted 2x2 factorization
+  dgetri: singular factorization reports pivot
+
+dgetri Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%
+
+cgetri basic
+  cgetri: n=0 quick return preserves buffers
+  cgetri: negative n is rejected
+  cgetri: short lda is rejected
+  cgetri: short work is rejected
+  cgetri: workspace query reports minimum size
+  cgetri: exact inverse for pivoted 2x2 factorization
+  cgetri: singular factorization reports pivot
+
+cgetri Results:
+  Total:  24
+  Passed: 24
+  Failed: 0
+  Success Rate: 100.0%
+
+zgetri basic
+  zgetri: n=0 quick return preserves buffers
+  zgetri: negative n is rejected
+  zgetri: short lda is rejected
+  zgetri: short work is rejected
+  zgetri: workspace query reports minimum size
+  zgetri: exact inverse for pivoted 2x2 factorization
+  zgetri: singular factorization reports pivot
+
+zgetri Results:
+  Total:  24
+  Passed: 24
+  Failed: 0
+  Success Rate: 100.0%

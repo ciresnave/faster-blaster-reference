@@ -1577,18 +1577,17 @@ static inline int cblas_dtrcon(char norm, char uplo, char diag, int n, double *a
     dtrcon_(&norm, &uplo, &diag, &n, a, &lda, rcond, work, iwork, info);
     return *info;
 }
-extern void ctrcon_(char *, char *, char *, int *, float _Complex *, int *, float *, float _Complex *, int *);
+extern void ctrcon_(char *, char *, char *, int *, float _Complex *, int *, float *, float _Complex *, float *, int *);
 static inline int cblas_ctrcon(char norm, char uplo, char diag, int n, float _Complex *a, int lda, float *rcond,
                                float _Complex *work, float *rwork, int *info) {
-    (void)rwork;
-    ctrcon_(&norm, &uplo, &diag, &n, a, &lda, rcond, work, info);
+    ctrcon_(&norm, &uplo, &diag, &n, a, &lda, rcond, work, rwork, info);
     return *info;
 }
-extern void ztrcon_(char *, char *, char *, int *, double _Complex *, int *, double *, double _Complex *, int *);
+extern void ztrcon_(char *, char *, char *, int *, double _Complex *, int *, double *, double _Complex *, double *,
+                    int *);
 static inline int cblas_ztrcon(char norm, char uplo, char diag, int n, double _Complex *a, int lda, double *rcond,
                                double _Complex *work, double *rwork, int *info) {
-    (void)rwork;
-    ztrcon_(&norm, &uplo, &diag, &n, a, &lda, rcond, work, info);
+    ztrcon_(&norm, &uplo, &diag, &n, a, &lda, rcond, work, rwork, info);
     return *info;
 }
 

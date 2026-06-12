@@ -1,0 +1,10 @@
+
+fb_conv3d_forward basic
+  fb_conv3d_forward applies a 1x1x1 identity filter
+  fb_conv3d_forward rejects invalid arguments
+
+fb_conv3d_forward basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

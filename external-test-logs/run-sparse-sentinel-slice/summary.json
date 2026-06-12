@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 1,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:43:00",
+  "results": [
+    {
+      "target": "test_sparse_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_sparse_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-sparse-sentinel-slice\\test_sparse_basic.log"
+    }
+  ]
+}

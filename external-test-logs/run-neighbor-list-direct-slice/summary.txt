@@ -1,0 +1,6 @@
+buildExitCode=0
+passed=3
+failed=0
+test_fb_neighbor_list_allpairs_basic exit=0 durationSeconds=0.035 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_neighbor_list_allpairs_basic.exe log=.\external-test-logs\run-neighbor-list-direct-slice\test_fb_neighbor_list_allpairs_basic.log
+test_fb_neighbor_list_celllist_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_neighbor_list_celllist_basic.exe log=.\external-test-logs\run-neighbor-list-direct-slice\test_fb_neighbor_list_celllist_basic.log
+test_fb_neighbor_list_verlet_basic exit=0 durationSeconds=0.029 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_neighbor_list_verlet_basic.exe log=.\external-test-logs\run-neighbor-list-direct-slice\test_fb_neighbor_list_verlet_basic.log

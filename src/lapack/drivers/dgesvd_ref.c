@@ -28,6 +28,10 @@ int dgesvd_ref(char jobu, char jobvt, int m, int n, double *a, int lda, double *
         return *info;
     }
 
+    if (lwork == -1) {
+        work[0] = (double)(5 * minmn + 1);
+        return 0;
+    }
     if (lwork < 5 * minmn) {
         *info = -8;
         return *info;

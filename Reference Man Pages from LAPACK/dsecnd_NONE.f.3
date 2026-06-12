@@ -1,0 +1,152 @@
+.TH "INSTALL/dsecnd_NONE.f" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+INSTALL/dsecnd_NONE.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "double precision function \fBdsecnd\fP ()"
+.br
+.RI "\fBDSECND\fP Using ETIME "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "double precision function dsecnd"
+
+.PP
+\fBDSECND\fP Using ETIME \fBDSECND\fP returns nothing
+.PP
+\fBDSECND\fP Using the INTERNAL function ETIME\&.
+.PP
+\fBDSECND\fP Using INTERNAL function CPU_TIME\&.
+.PP
+\fBDSECND\fP Using ETIME_
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+  DSECND returns the user time for a process in seconds\&.
+  This version gets the time from the EXTERNAL system function ETIME\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&.
+.RE
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+  DSECND returns the user time for a process in seconds\&.
+  This version gets the time from the system function ETIME_\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&.
+.RE
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+  DSECND returns the user time for a process in seconds\&.
+  This version gets the time from the INTERNAL function CPU_TIME\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&.
+.RE
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+  DSECND returns the user time for a process in seconds\&.
+  This version gets the time from the INTERNAL function ETIME\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&.
+.RE
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+  DSECND returns nothing instead of returning the user time for a process in seconds\&.
+  If you are using that routine, it means that neither EXTERNAL ETIME,
+  EXTERNAL ETIME_, INTERNAL ETIME, INTERNAL CPU_TIME is available  on
+  your machine\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB34\fP of file \fBdsecnd_EXT_ETIME\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

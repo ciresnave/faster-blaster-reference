@@ -1,9 +1,7 @@
 /* Deterministic tests for zunglq_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void zunglq_(int *m, int *n, int *k, double _Complex *a, int *lda, const double _Complex *tau,
-                    double _Complex *work, int *lwork, int *info);
 
 static void test_zunglq_basic(void) {
     TEST_SUITE("zunglq_ basic");

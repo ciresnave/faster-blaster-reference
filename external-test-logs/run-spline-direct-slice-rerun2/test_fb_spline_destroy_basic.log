@@ -1,0 +1,10 @@
+
+fb_spline_destroy basic
+  fb_spline_destroy releases a valid spline handle
+  fb_spline_destroy rejects invalid arguments
+
+fb_spline_destroy basic Results:
+  Total:  3
+  Passed: 3
+  Failed: 0
+  Success Rate: 100.0%

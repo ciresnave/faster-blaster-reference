@@ -1,0 +1,55 @@
+=== build-extended/tests/test_sgehrd_basic.exe :: 2026-04-30 10:08:46 ===
+
+sgehrd_ basic
+  n=0 quick return
+  n=1 trivial already Hessenberg
+  workspace query returns positive size
+  3x3 reduction succeeds and preserves trace
+  2x2 stays Hessenberg
+
+sgehrd_ Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_dgehrd_basic.exe :: 2026-04-30 10:08:46 ===
+
+dgehrd_ basic
+  n=0 quick return
+  n=1 trivial already Hessenberg
+  3x3 reduction preserves trace
+  2x2 diagonal matrix stays Hessenberg
+
+dgehrd_ Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_cgehrd_basic.exe :: 2026-04-30 10:08:46 ===
+
+cgehrd_ basic
+  n=0 quick return
+  n=1 trivial
+  3x3 reduction preserves trace
+
+cgehrd_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_zgehrd_basic.exe :: 2026-04-30 10:08:46 ===
+
+zgehrd_ basic
+  n=0 quick return
+  n=1 trivial
+  3x3 reduction preserves trace
+
+zgehrd_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+

@@ -1,0 +1,97 @@
+[0/2] Re-checking globbed directories...
+[1/18] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/18] Building C object tests/CMakeFiles/test_fb_gru_forward_basic.dir/dnn/test_fb_gru_forward_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_gru_forward_basic.dir/dnn/test_fb_gru_forward_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_gru_forward_basic.dir/dnn/test_fb_gru_forward_basic.c.obj -MF tests\CMakeFiles\test_fb_gru_forward_basic.dir\dnn\test_fb_gru_forward_basic.c.obj.d -o tests/CMakeFiles/test_fb_gru_forward_basic.dir/dnn/test_fb_gru_forward_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:14:24: error: use of undeclared identifier 'fb_gru_forward'
+   14 |     ASSERT_EQ_INT((int)fb_gru_forward(input, hidden, weights, NULL, output, new_hidden, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:14:24: error: use of undeclared identifier 'fb_gru_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:29:24: error: use of undeclared identifier 'fb_gru_forward'
+   29 |     ASSERT_EQ_INT((int)fb_gru_forward(NULL, hidden, weights, NULL, output, new_hidden, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:29:24: error: use of undeclared identifier 'fb_gru_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:31:24: error: use of undeclared identifier 'fb_gru_forward'
+   31 |     ASSERT_EQ_INT((int)fb_gru_forward(input, hidden, NULL, NULL, output, new_hidden, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:31:24: error: use of undeclared identifier 'fb_gru_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:41:2: warning: no newline at end of file [-Wnewline-eof]
+   41 | }
+      |  ^
+1 warning and 6 errors generated.
+[3/18] Linking C executable tests\test_fb_flash_attention_backward_basic.exe
+[4/18] Linking C executable tests\test_fb_gru_backward_basic.exe
+[5/18] Building C object tests/CMakeFiles/test_fb_flash_attention_forward_basic.dir/dnn/test_fb_flash_attention_forward_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_flash_attention_forward_basic.dir/dnn/test_fb_flash_attention_forward_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_flash_attention_forward_basic.dir/dnn/test_fb_flash_attention_forward_basic.c.obj -MF tests\CMakeFiles\test_fb_flash_attention_forward_basic.dir\dnn\test_fb_flash_attention_forward_basic.c.obj.d -o tests/CMakeFiles/test_fb_flash_attention_forward_basic.dir/dnn/test_fb_flash_attention_forward_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:13:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+   13 |     ASSERT_EQ_INT((int)fb_flash_attention_forward(q, k_mat, v_mat, output, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:13:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:26:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+   26 |     ASSERT_EQ_INT((int)fb_flash_attention_forward(NULL, k_mat, v_mat, output, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:26:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:28:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+   28 |     ASSERT_EQ_INT((int)fb_flash_attention_forward(q, k_mat, v_mat, NULL, 1, 1, 1, 1),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:28:24: error: use of undeclared identifier 'fb_flash_attention_forward'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+1 warning and 6 errors generated.
+[6/18] Linking C executable tests\test_fb_histogram_d_basic.exe
+[7/18] Linking C executable tests\test_fb_bspline_eval_basic.exe
+[8/18] Linking C executable tests\test_fb_gmm_fit_basic.exe
+[9/18] Building C object tests/CMakeFiles/test_fb_fused_conv_bias_relu_basic.dir/dnn/test_fb_fused_conv_bias_relu_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_fused_conv_bias_relu_basic.dir/dnn/test_fb_fused_conv_bias_relu_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_fused_conv_bias_relu_basic.dir/dnn/test_fb_fused_conv_bias_relu_basic.c.obj -MF tests\CMakeFiles\test_fb_fused_conv_bias_relu_basic.dir\dnn\test_fb_fused_conv_bias_relu_basic.c.obj.d -o tests/CMakeFiles/test_fb_fused_conv_bias_relu_basic.dir/dnn/test_fb_fused_conv_bias_relu_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:35:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+   35 |     ASSERT_EQ_INT((int)fb_fused_conv_bias_relu(input, weights, bias, output, &desc),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:35:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:50:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+   50 |     ASSERT_EQ_INT((int)fb_fused_conv_bias_relu(NULL, weights, bias, output, &desc),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:50:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:52:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+   52 |     ASSERT_EQ_INT((int)fb_fused_conv_bias_relu(input, weights, bias, NULL, &desc),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:52:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:54:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+   54 |     ASSERT_EQ_INT((int)fb_fused_conv_bias_relu(input, weights, bias, output, NULL),
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:54:24: error: use of undeclared identifier 'fb_fused_conv_bias_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:64:2: warning: no newline at end of file [-Wnewline-eof]
+   64 | }
+      |  ^
+1 warning and 8 errors generated.
+[10/18] Building C object tests/CMakeFiles/test_fb_fused_conv_batchnorm_relu_basic.dir/dnn/test_fb_fused_conv_batchnorm_relu_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_fused_conv_batchnorm_relu_basic.dir/dnn/test_fb_fused_conv_batchnorm_relu_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_fused_conv_batchnorm_relu_basic.dir/dnn/test_fb_fused_conv_batchnorm_relu_basic.c.obj -MF tests\CMakeFiles\test_fb_fused_conv_batchnorm_relu_basic.dir\dnn\test_fb_fused_conv_batchnorm_relu_basic.c.obj.d -o tests/CMakeFiles/test_fb_fused_conv_batchnorm_relu_basic.dir/dnn/test_fb_fused_conv_batchnorm_relu_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:38:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+   38 |     ASSERT_EQ_INT((int)fb_fused_conv_batchnorm_relu(input, weights, NULL, gamma, beta_norm, mean, var, output,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:38:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:57:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+   57 |     ASSERT_EQ_INT((int)fb_fused_conv_batchnorm_relu(NULL, weights, NULL, gamma, beta_norm, mean, var, output,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:57:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:60:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+   60 |     ASSERT_EQ_INT((int)fb_fused_conv_batchnorm_relu(input, weights, NULL, gamma, beta_norm, mean, var, NULL,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:60:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:63:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+   63 |     ASSERT_EQ_INT((int)fb_fused_conv_batchnorm_relu(input, weights, NULL, gamma, beta_norm, mean, var, output,
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:63:24: error: use of undeclared identifier 'fb_fused_conv_batchnorm_relu'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:74:2: warning: no newline at end of file [-Wnewline-eof]
+   74 | }
+      |  ^
+1 warning and 8 errors generated.
+[11/18] Linking C executable tests\test_fb_gradient_boosting_fit_basic.exe
+[12/18] Linking C executable tests\test_fb_hierarchical_clustering_basic.exe
+[13/18] Linking C executable tests\test_fb_einsum_d_basic.exe
+ninja: build stopped: subcommand failed.

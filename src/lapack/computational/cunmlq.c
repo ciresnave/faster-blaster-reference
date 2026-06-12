@@ -37,11 +37,11 @@ LAPACK_KERNEL FBR_EXPORT void cunmlq_(char *side, char *trans, int *m, int *n, i
         return;
     }
 
-    start = (is_left == is_notrans) ? (*k - 1) : 0;
-    stop = (is_left == is_notrans) ? -1 : *k;
-    step = (is_left == is_notrans) ? -1 : 1;
+    start = (is_left == is_notrans) ? 0 : (*k - 1);
+    stop = (is_left == is_notrans) ? *k : -1;
+    step = (is_left == is_notrans) ? 1 : -1;
     for (int l = start; l != stop; l += step) {
-        float _Complex tau_l = is_notrans ? tau[l] : conjf(tau[l]);
+        float _Complex tau_l = is_notrans ? conjf(tau[l]) : tau[l];
         if (tau_l == (0.0F + 0.0F * _Complex_I)) {
             continue;
         }
@@ -49,12 +49,12 @@ LAPACK_KERNEL FBR_EXPORT void cunmlq_(char *side, char *trans, int *m, int *n, i
             for (int j = 0; j < *n; j++) {
                 float _Complex dot = c[l + j * *ldc];
                 for (int row = l + 1; row < *m; row++) {
-                    dot += a[l + row * *lda] * c[row + j * *ldc];
+                    dot += conjf(a[l + row * *lda]) * c[row + j * *ldc];
                 }
                 dot *= tau_l;
                 c[l + j * *ldc] -= dot;
                 for (int row = l + 1; row < *m; row++) {
-                    c[row + j * *ldc] -= conjf(a[l + row * *lda]) * dot;
+                    c[row + j * *ldc] -= a[l + row * *lda] * dot;
                 }
             }
         } else {

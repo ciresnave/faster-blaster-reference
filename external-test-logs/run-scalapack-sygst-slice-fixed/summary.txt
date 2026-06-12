@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_pssygst_basic exit=0 durationSeconds=0.045 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssygst_basic.exe log=.\external-test-logs\run-scalapack-sygst-slice-fixed\test_pssygst_basic.log
+test_pdsygst_basic exit=0 durationSeconds=0.032 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsygst_basic.exe log=.\external-test-logs\run-scalapack-sygst-slice-fixed\test_pdsygst_basic.log
+test_pcsygst_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pcsygst_basic.exe log=.\external-test-logs\run-scalapack-sygst-slice-fixed\test_pcsygst_basic.log
+test_pzsygst_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pzsygst_basic.exe log=.\external-test-logs\run-scalapack-sygst-slice-fixed\test_pzsygst_basic.log

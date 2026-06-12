@@ -1,0 +1,13 @@
+
+psgerfs basic
+  psgerfs: invalid trans is rejected
+  psgerfs: negative n is rejected
+  psgerfs: zero-size quick return preserves outputs
+  psgerfs: exact residual gives zero error estimates
+  psgerfs: inexact solution gives positive error estimates
+
+psgerfs Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

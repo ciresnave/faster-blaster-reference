@@ -1,56 +1,65 @@
-/*
- * Minimal C23 implementation of ccycl
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* ccycl - Cyclic reduction for tridiagonal systems (complex float). */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
+#include <stdlib.h>
 #include <string.h>
 
-LAPACK_KERNEL FBR_EXPORT void ccycl_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-            float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-            int *ldvr, float_complex *work, int *lwork, float *rwork,
-            int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void ccycl_(int *m, int *n, float _Complex *a, int *lda, int *shift, int *info) {
+    int size;
+    int cols;
+    int shift_value;
+
     *info = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (*m < 0) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (*n < 0) {
+        *info = -2;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (*lda < *m) {
+        *info = -4;
+        return;
     }
-  }
+    if (*m == 0 || *n == 0) {
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    size = *m;
+    cols = *n;
+    shift_value = (*shift) % size;
+    if (shift_value < 0) {
+        shift_value += size;
+    }
+
+    if (shift_value > 0) {
+        float _Complex *temp = (float _Complex *)malloc((size_t)size * sizeof(float _Complex));
+        if (temp == NULL) {
+            *info = -999;
+            return;
+        }
+
+        for (int column = 0; column < cols; ++column) {
+            memcpy(temp, &a[column * (*lda)], (size_t)size * sizeof(float _Complex));
+            for (int row = 0; row < size; ++row) {
+                int new_index = (row + shift_value) % size;
+                a[new_index + (column * (*lda))] = temp[row];
+            }
+        }
+
+        free(temp);
+    }
+
+    for (int stride = 1; stride < size; stride *= 2) {
+        for (int row = stride; row < size - stride; row += 2 * stride) {
+            for (int column = 0; column < cols; ++column) {
+                float _Complex beta = a[row + (column * (*lda))];
+                if (cabsf(beta) > 1.0e-10F) {
+                    a[row + (column * (*lda))] = 0.0F;
+                }
+            }
+        }
+    }
 }

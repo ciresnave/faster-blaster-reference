@@ -1,50 +1,68 @@
-/* Test for cpmd_ - smoke test */
+/* Deterministic tests for cpmd_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-extern void cpmd_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+#include <blas_reference.h>
 
 static void test_cpmd_basic(void) {
     TEST_SUITE("cpmd_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid sizes and strides");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        cpmd_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "cpmd_ smoke test");
+        int n = -1;
+        int incx = 1;
+        int incy = 1;
+        int info = 0;
+        float _Complex x[3] = {1.0F + (0.0F * _Complex_I), 4.0F + (0.0F * _Complex_I), 2.0F + (0.0F * _Complex_I)};
+        float _Complex y[2] = {0.5F + (0.0F * _Complex_I), 0.0F + (1.0F * _Complex_I)};
+        float dist = -1.0F;
+
+        cpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -1, "cpmd_ rejects negative n");
+
+        n = 3;
+        incx = 0;
+        info = 0;
+        cpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -3, "cpmd_ rejects nonpositive incx");
+
+        incx = 1;
+        incy = 0;
+        info = 0;
+        cpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, -5, "cpmd_ rejects nonpositive incy");
+    }
+
+    TEST_CASE("Returns zero distance for empty input");
+    {
+        int n = 0;
+        int incx = 1;
+        int incy = 1;
+        int info = -1;
+        float _Complex x[1] = {0.0F};
+        float _Complex y[1] = {0.0F};
+        float dist = -1.0F;
+
+        cpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, 0, "cpmd_ accepts empty input");
+        ASSERT_EQ_FLT(dist, 0.0F, 1.0e-6F, "cpmd_ returns zero distance for empty input");
+    }
+
+    TEST_CASE("Computes the complex spread estimate from magnitudes");
+    {
+        int n = 3;
+        int incx = 1;
+        int incy = 1;
+        int info = -1;
+        float _Complex x[3] = {1.0F + (0.0F * _Complex_I), 4.0F + (0.0F * _Complex_I), 2.0F + (0.0F * _Complex_I)};
+        float _Complex y[2] = {0.5F + (0.0F * _Complex_I), 0.0F + (1.0F * _Complex_I)};
+        float dist = 0.0F;
+
+        cpmd_(&n, x, &incx, y, &incy, &dist, &info);
+        ASSERT_EQ_INT(info, 0, "cpmd_ accepts valid input");
+        ASSERT_EQ_FLT(dist, 4.5F, 1.0e-6F, "cpmd_ computes the expected spread estimate");
     }
 }
 
 int main(void) {
-    srand(42);
     test_cpmd_basic();
     print_test_summary("cpmd_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

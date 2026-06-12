@@ -1,6 +1,5 @@
-#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
-#include <string.h>
+#include <blas_reference.h>
 
 /**
  * DBDSQR - Compute singular values and optional singular vectors of bidiagonal
@@ -10,28 +9,56 @@
  * lower) bidiagonal matrix using the implicit shifted QR algorithm. The SVD is
  * written as A = U * S * V^T where S is diagonal.
  */
-#include <stddef.h>
 LAPACK_KERNEL FBR_EXPORT void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru,
              const int *ncc, double *d, double *e, double *VT, const int *ldvt,
              double *U, const int *ldu, double *C, const int *ldc, double *work,
              int *info) {
-  int i, j, k, idir, iter, ll, lll, m, maxiter, nsvd, sqre;
-  double anorm, b, c, cosl, cosr, cs, eps, f, g, h, p, q, r, s, shift, sinl,
-      sinr, sll, smax;
-  double smin, sminl, sminoa, sn, thresh, tol, tolmul, unfl;
-  const double one = 1.0, zero = 0.0, negone = -1.0;
-  int i32, i64;
+    char uplo_val;
+    int i, j, k, iter, ll, lll, maxiter;
+    double cosl, eps, f, g, h, p, q, r, shift, sinl, smax;
+    double smin, thresh, tol, tolmul;
+    const double zero = 0.0;
 
+    if (!info) {
+        return;
+    }
   *info = 0;
+  uplo_val = uplo ? *uplo : '\0';
+  if (uplo_val >= 'a' && uplo_val <= 'z') {
+      uplo_val = (char)(uplo_val - ('a' - 'A'));
+  }
 
   /* Validate inputs */
-  if (*n < 0 || *ncvt < 0 || *nru < 0 || *ncc < 0) {
-    *info = -1;
-    return;
+  if (uplo_val != 'U' && uplo_val != 'L') {
+      *info = -1;
+      return;
   }
-  if ((*ncvt > 0 && *ldvt < (*n > 1 ? *n : 1)) || (*nru > 0 && *ldu < (*n > 1 ? *n : 1)) ||
-      (*ncc > 0 && *ldc < (*n > 1 ? *n : 1))) {
-      *info = -6;
+  if (*n < 0) {
+      *info = -2;
+      return;
+  }
+  if (*ncvt < 0) {
+      *info = -3;
+      return;
+  }
+  if (*nru < 0) {
+      *info = -4;
+      return;
+  }
+  if (*ncc < 0) {
+      *info = -5;
+      return;
+  }
+  if (*ncvt > 0 && *ldvt < (*n > 0 ? *n : 1)) {
+      *info = -9;
+      return;
+  }
+  if (*nru > 0 && *ldu < (*n > 0 ? *n : 1)) {
+      *info = -11;
+      return;
+  }
+  if (*ncc > 0 && *ldc < (*n > 0 ? *n : 1)) {
+      *info = -13;
       return;
   }
 
@@ -39,15 +66,15 @@ LAPACK_KERNEL FBR_EXPORT void dbdsqr_(const char *uplo, const int *n, const int 
   if (*n == 0)
     return;
   if (*n == 1) {
-    if (*ncvt > 0 && VT != NULL)
-      VT[0] = 1.0;
-    if (*nru > 0 && U != NULL)
-      U[0] = 1.0;
-    return;
+      d[0] = fabs(d[0]);
+      if (*ncvt > 0 && VT != NULL)
+          VT[0] = 1.0;
+      if (*nru > 0 && U != NULL)
+          U[0] = 1.0;
+      return;
   }
 
   /* Machine constants */
-  unfl = 2.22507e-308; /* Minimum normal number */
   eps = 2.22045e-16;   /* Machine epsilon */
   tolmul = 10.0 * eps; /* Tolerance multiplier */
   tol = tolmul *
@@ -136,19 +163,25 @@ LAPACK_KERNEL FBR_EXPORT void dbdsqr_(const char *uplo, const int *n, const int 
   }
 
   /* Sort singular values (insertion sort for stability) */
+  for (i = 0; i < *n; i++) {
+      d[i] = fabs(d[i]);
+  }
   for (i = 0; i < *n - 1; i++) {
     smin = d[i];
     k = i;
     for (j = i + 1; j < *n; j++) {
-      if (fabs(d[j]) < fabs(smin)) {
-        smin = d[j];
-        k = j;
-      }
+        if (d[j] < smin) {
+            smin = d[j];
+            k = j;
+        }
     }
     if (k != i) {
       d[k] = d[i];
       d[i] = smin;
     }
   }
+
+  (void)C;
+  (void)work;
 }
 

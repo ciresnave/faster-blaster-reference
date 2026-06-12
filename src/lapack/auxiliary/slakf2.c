@@ -1,24 +1,48 @@
-/* slakf2 - Kronecker product form for 2x2 matrices */
+/* slakf2 - Form a Kronecker-structured block matrix */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slakf2_(int *m, int *n, float *a, int *lda, float *b,
-                           int *ldb, float *z, int *ldz) {
-  if (!m || !n || !a || !lda || !b || !ldb || !z || !ldz)
-    return;
 
-  int mm = *m, nn = *n;
-
-  // Compute Z = kron(A, B) in simplified form
-  // For 2x2: Z = [a11*B  a12*B]
-  //              [a21*B  a22*B]
-  for (int i = 0; i < mm; i++) {
-    for (int j = 0; j < nn; j++) {
-      float sum = 0.0f;
-      for (int k = 0; k < mm; k++) {
-        for (int l = 0; l < nn; l++) {
-          sum += a[i + k * (*lda)] * b[l + j * (*ldb)];
-        }
-      }
-      z[i + j * (*ldz)] = sum;
+LAPACK_AUX FBR_EXPORT void slakf2_(int *m, int *n, float *a, int *lda, float *b, float *d, float *e, float *z,
+                                   int *ldz) {
+    if (!m || !n || !a || !lda || !b || !d || !e || !z || !ldz) {
+        return;
     }
-  }
+
+    const int mm = *m;
+    const int nn = *n;
+    const int mn = mm * nn;
+    const int mn2 = 2 * mn;
+
+    if (mm < 1 || nn < 1 || *ldz < mn2) {
+        return;
+    }
+
+    for (int col = 0; col < mn2; col++) {
+        for (int row = 0; row < mn2; row++) {
+            z[row + col * (*ldz)] = 0.0F;
+        }
+    }
+
+    int ik = 0;
+    for (int l = 0; l < nn; l++) {
+        for (int i = 0; i < mm; i++) {
+            for (int j = 0; j < mm; j++) {
+                z[(ik + i) + (ik + j) * (*ldz)] = a[i + j * (*lda)];
+                z[(ik + mn + i) + (ik + j) * (*ldz)] = d[i + j * (*lda)];
+            }
+        }
+        ik += mm;
+    }
+
+    ik = 0;
+    for (int l = 0; l < nn; l++) {
+        int jk = mn;
+        for (int j = 0; j < nn; j++) {
+            for (int i = 0; i < mm; i++) {
+                z[(ik + i) + (jk + i) * (*ldz)] = -b[j + l * (*lda)];
+                z[(ik + mn + i) + (jk + i) * (*ldz)] = -e[j + l * (*lda)];
+            }
+            jk += mm;
+        }
+        ik += mm;
+    }
 }

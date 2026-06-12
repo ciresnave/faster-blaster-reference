@@ -1,50 +1,67 @@
-/* Test for zstev_order_ - smoke test */
+/* Deterministic tests for zstev_order_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include <blas_reference.h>
 
-extern void zstev_order_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+#include <math.h>
 
 static void test_zstev_order_basic(void) {
     TEST_SUITE("zstev_order_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid job selector");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_w[4] = {0};
-    static double _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static double _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static double _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static double _buf_rwork[4] = {0.0};
-    int _p_info = 0;
-        zstev_order_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zstev_order_ smoke test");
+        char jobz = 'X';
+        int n = 0;
+        int ldz = 1;
+        int info = 0;
+
+        zstev_order_(&jobz, &n, NULL, NULL, NULL, &ldz, NULL, &info);
+        ASSERT_EQ_INT(info, -1, "zstev_order_ rejects unsupported job selector");
+    }
+
+    TEST_CASE("Sorts diagonal eigenvalues without vectors");
+    {
+        char jobz = 'N';
+        int n = 2;
+        int ldz = 1;
+        int info = -1;
+        double d[2] = {3.0, 1.0};
+        double e[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+        double _Complex z_dummy[1] = {0.0};
+
+        zstev_order_(&jobz, &n, d, e, z_dummy, &ldz, work, &info);
+        ASSERT_EQ_INT(info, 0, "zstev_order_ accepts diagonal spectrum without vectors");
+        ASSERT_EQ_DBL(d[0], 1.0, 1.0E-12, "zstev_order_ sorts the lower eigenvalue first");
+        ASSERT_EQ_DBL(d[1], 3.0, 1.0E-12, "zstev_order_ sorts the higher eigenvalue last");
+    }
+
+    TEST_CASE("Sorts diagonal eigenvectors with eigenvalues");
+    {
+        char jobz = 'V';
+        int n = 2;
+        int ldz = 2;
+        int info = -1;
+        double d[2] = {3.0, 1.0};
+        double e[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+        double _Complex z[4] = {0.0, 0.0, 0.0, 0.0};
+
+        zstev_order_(&jobz, &n, d, e, z, &ldz, work, &info);
+        ASSERT_EQ_INT(info, 0, "zstev_order_ computes ordered eigenvectors");
+        ASSERT_EQ_DBL(d[0], 1.0, 1.0E-12, "zstev_order_ keeps eigenvalues ordered when vectors are requested");
+        ASSERT_EQ_DBL(d[1], 3.0, 1.0E-12, "zstev_order_ keeps eigenvalues ordered when vectors are requested");
+        ASSERT_EQ_DBL(creal(z[0]), 0.0, 1.0E-12, "zstev_order_ zeroes the first-row entry of the first vector");
+        ASSERT_EQ_DBL(cimag(z[0]), 0.0, 1.0E-12, "zstev_order_ keeps the first vector real in the first row");
+        ASSERT_TRUE(fabs(fabs(creal(z[1])) - 1.0) <= 1.0E-12, "zstev_order_ places the first eigenvector on row two");
+        ASSERT_EQ_DBL(cimag(z[1]), 0.0, 1.0E-12, "zstev_order_ keeps the first eigenvector imaginary part zero");
+        ASSERT_TRUE(fabs(fabs(creal(z[2])) - 1.0) <= 1.0E-12, "zstev_order_ places the second eigenvector on row one");
+        ASSERT_EQ_DBL(cimag(z[2]), 0.0, 1.0E-12, "zstev_order_ keeps the second eigenvector imaginary part zero");
+        ASSERT_EQ_DBL(creal(z[3]), 0.0, 1.0E-12, "zstev_order_ zeroes the second-row entry of the second vector");
+        ASSERT_EQ_DBL(cimag(z[3]), 0.0, 1.0E-12, "zstev_order_ keeps the second vector real in the second row");
     }
 }
 
 int main(void) {
-    srand(42);
     test_zstev_order_basic();
     print_test_summary("zstev_order_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

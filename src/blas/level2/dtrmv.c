@@ -28,11 +28,12 @@ void dtrmv_ref(char uplo, char trans, char diag, int n, const double *a, int lda
     int is_lower;
     int is_notrans;
     int x_start;
-    double temp[n];
 
     if (n <= 0 || incx == 0) {
         return;
     }
+
+    double temp[n];
 
     is_unit = (diag == 'U' || diag == 'u');
     is_lower = (uplo == 'L' || uplo == 'l');

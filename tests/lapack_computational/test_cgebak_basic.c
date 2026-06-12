@@ -1,9 +1,7 @@
 /* Tests for cgebak_ - complex single-precision backward balance transform */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cgebak_(char *job, char *side, int *n, int *ilo, int *ihi, float *scale, int *m, float _Complex *v,
-                    int *ldv, int *info);
 
 static void test_cgebak_basic(void) {
     TEST_SUITE("cgebak_ basic");

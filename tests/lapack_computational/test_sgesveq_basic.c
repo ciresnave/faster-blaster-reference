@@ -7,33 +7,87 @@ extern void sgesveq_(int *m, int *n, float *a, int *lda, float *b, int *ldb, flo
 
 static void test_sgesveq_basic(void) {
     TEST_SUITE("sgesveq_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid parameters report the documented argument index");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    static float _buf_x[4] = {0.0f};
-    int _p_ldx = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sgesveq_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_x,
-        &_p_ldx,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgesveq_ smoke test");
+        int m = -1;
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 1;
+        float b[1] = {2.0F};
+        int ldb = 1;
+        float x[1] = {3.0F};
+        int ldx = 1;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = 0;
+
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+        ASSERT_EQ_INT(-1, info, "sgesveq_ negative m info");
+
+        m = 0;
+        n = -1;
+        info = 0;
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+        ASSERT_EQ_INT(-2, info, "sgesveq_ negative n info");
+
+        m = 1;
+        n = 1;
+        lda = 0;
+        info = 0;
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+        ASSERT_EQ_INT(-4, info, "sgesveq_ short lda info");
+
+        lda = 1;
+        ldb = 0;
+        info = 0;
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+        ASSERT_EQ_INT(-6, info, "sgesveq_ short ldb info");
+    }
+
+    TEST_CASE("zero-size input returns success and preserves x");
+    {
+        int m = 0;
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 0;
+        float b[1] = {2.0F};
+        int ldb = 0;
+        float x[1] = {7.0F};
+        int ldx = 0;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgesveq_ zero-size info");
+        ASSERT_EQ_FLT(7.0F, x[0], 0.0F, "sgesveq_ zero-size preserves x");
+    }
+
+    TEST_CASE("valid input zeroes the active n-by-n block of x only");
+    {
+        int m = 1;
+        int n = 2;
+        float a[2] = {1.0F, 2.0F};
+        int lda = 1;
+        float b[2] = {3.0F, 4.0F};
+        int ldb = 1;
+        float x[6] = {9.0F, 8.0F, 7.0F, 6.0F, 5.0F, 4.0F};
+        int ldx = 3;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sgesveq_(&m, &n, a, &lda, b, &ldb, x, &ldx, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgesveq_ valid info");
+        ASSERT_EQ_FLT(0.0F, x[0], 0.0F, "sgesveq_ valid x[0]");
+        ASSERT_EQ_FLT(0.0F, x[1], 0.0F, "sgesveq_ valid x[1]");
+        ASSERT_EQ_FLT(7.0F, x[2], 0.0F, "sgesveq_ valid preserves padding row in column 0");
+        ASSERT_EQ_FLT(0.0F, x[3], 0.0F, "sgesveq_ valid x[3]");
+        ASSERT_EQ_FLT(0.0F, x[4], 0.0F, "sgesveq_ valid x[4]");
+        ASSERT_EQ_FLT(4.0F, x[5], 0.0F, "sgesveq_ valid preserves padding row in column 1");
     }
 }
 

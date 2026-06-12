@@ -1,10 +1,7 @@
 /* Tests for sgebak_ - single-precision backward balance transform */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void sgebak_(char *job, char *side, int *n, int *ilo, int *ihi, float *scale, int *m, float *v, int *ldv,
-                    int *info);
-extern void sgebal_(char *job, int *n, float *a, int *lda, int *ilo, int *ihi, float *scale, int *info);
 
 static void test_sgebak_basic(void) {
     TEST_SUITE("sgebak_ basic");

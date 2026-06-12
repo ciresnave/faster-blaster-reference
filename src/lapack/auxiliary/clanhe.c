@@ -2,7 +2,8 @@
 #include <blas_reference.h>
 #include <ctype.h>
 
-LAPACK_AUX FBR_EXPORT float clanhe_(char *norm, char *uplo, int *n, float_complex *a, int *lda, float *work) {
+LAPACK_AUX FBR_EXPORT float clanhe_(const char *norm, const char *uplo, const int *n, const float_complex *a,
+                                    const int *lda, float *work) {
     int nn = *n;
     int leading_dim = *lda;
     char norm_type = (char)toupper((unsigned char)norm[0]);

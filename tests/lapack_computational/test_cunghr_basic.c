@@ -1,8 +1,6 @@
 /* Test for cunghr_ */
 #include "../test_common.h"
-
-extern void cunghr_(int *n, int *ilo, int *ihi, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void build_expected_q(float tau, float _Complex v2, float _Complex *q) {
     for (int col = 0; col < 3; ++col) {

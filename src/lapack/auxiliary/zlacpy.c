@@ -10,8 +10,8 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void zlacpy_(char *uplo, int *m, int *n, double _Complex *a, int *lda,
-                        double _Complex *b, int *ldb) {
+LAPACK_AUX FBR_EXPORT void zlacpy_(const char *uplo, const int *m, const int *n, const double _Complex *a,
+                                   const int *lda, double _Complex *b, const int *ldb) {
     int mm = *m, nn = *n, ldav = *lda, ldbv = *ldb;
     char up = *uplo;
 

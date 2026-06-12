@@ -1,15 +1,8 @@
 /* dgeqfb - Blocked QR factorization (double)
  * Computes QR using blocked algorithm with explicit T factor storage */
-#include <blas_reference.h>
 #include "../../../include/blas_attributes.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void dgeqr2_(int *, int *, double *, int *, double *, double *, int *);
-extern void dlarft_(char *, char *, int *, int *, double *, int *, double *,
-                    double *, int *);
-extern void dlarfb_(char *, char *, char *, char *, int *, int *, int *,
-                    double *, int *, double *, int *, double *, int *, double *,
-                    int *);
 
 LAPACK_KERNEL FBR_EXPORT void dgeqfb_(int *m, int *n, double *a, int *lda, double *t, int *ldt,
              double *work, int *lwork, int *info) {
@@ -66,8 +59,9 @@ LAPACK_KERNEL FBR_EXPORT void dgeqfb_(int *m, int *n, double *a, int *lda, doubl
       return;
 
     /* Build triangular factor T for block reflector */
-    dlarft_(&direct, &storev, &rows, &ib, &a[i + i * (*lda)], lda, &t[i],
-            &t[i * (*ldt)], ldt);
+    dlarft_(&direct, &storev, &rows, &ib, &a[i + i * (*lda)], lda, &t[i], &t[i * (*ldt)], ldt, info);
+    if (*info != 0)
+        return;
 
     /* Apply block reflector to remaining columns */
     if (i + ib < *n) {

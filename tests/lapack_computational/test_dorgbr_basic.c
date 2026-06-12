@@ -1,7 +1,6 @@
 /* Test for dorgbr_. */
 #include "../test_common.h"
-
-extern void dorgbr_(const char *vect, const int *m, const int *n, const int *k, double *a, const int *lda, const double *tau, double *work, const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_dorgbr_basic(void) {
     TEST_SUITE("dorgbr_ basic");

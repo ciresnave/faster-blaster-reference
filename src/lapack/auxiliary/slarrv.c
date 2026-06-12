@@ -2,7 +2,198 @@
  * Computes eigenvectors of symmetric tridiagonal using relatively robust
  * representations */
 #include <blas_reference.h>
+#include <stdlib.h>
 #include <string.h>
+
+static float fb_slarrv_abs(float value) {
+    return (value < 0.0F) ? -value : value;
+}
+
+static float fb_slarrv_max(float left, float right) {
+    return (left > right) ? left : right;
+}
+
+static int fb_slarrv_max_int(int left, int right) {
+    return (left > right) ? left : right;
+}
+
+static void fb_slarrv_build_block_matrix(int block_size, const float *d, const float *l, float *matrix) {
+    memset(matrix, 0, (size_t)block_size * (size_t)block_size * sizeof(float));
+
+    for (int row = 0; row < block_size; ++row) {
+        matrix[(size_t)row * (size_t)block_size + (size_t)row] = d[row];
+        if (row > 0) {
+            matrix[(size_t)row * (size_t)block_size + (size_t)row] += l[row - 1] * l[row - 1] * d[row - 1];
+        }
+    }
+    for (int row = 0; row < block_size - 1; ++row) {
+        const float offdiag = l[row] * d[row];
+
+        matrix[(size_t)row * (size_t)block_size + (size_t)(row + 1)] = offdiag;
+        matrix[(size_t)(row + 1) * (size_t)block_size + (size_t)row] = offdiag;
+    }
+}
+
+static void fb_slarrv_swap_columns(int n, float *vectors, int left, int right) {
+    for (int row = 0; row < n; ++row) {
+        const size_t left_index = (size_t)row * (size_t)n + (size_t)left;
+        const size_t right_index = (size_t)row * (size_t)n + (size_t)right;
+        const float temp = vectors[left_index];
+
+        vectors[left_index] = vectors[right_index];
+        vectors[right_index] = temp;
+    }
+}
+
+static void fb_slarrv_sort_pairs(int n, float *eigenvalues, float *vectors) {
+    for (int left = 0; left < n - 1; ++left) {
+        int best = left;
+
+        for (int right = left + 1; right < n; ++right) {
+            if (eigenvalues[right] < eigenvalues[best]) {
+                best = right;
+            }
+        }
+        if (best != left) {
+            const float temp = eigenvalues[left];
+
+            eigenvalues[left] = eigenvalues[best];
+            eigenvalues[best] = temp;
+            fb_slarrv_swap_columns(n, vectors, left, best);
+        }
+    }
+}
+
+static void fb_slarrv_normalize_pairs(int n, float *vectors) {
+    for (int column = 0; column < n; ++column) {
+        float norm_sq = 0.0F;
+        int max_row = 0;
+        float max_abs = 0.0F;
+
+        for (int row = 0; row < n; ++row) {
+            const float value = vectors[(size_t)row * (size_t)n + (size_t)column];
+            const float value_abs = fb_slarrv_abs(value);
+
+            norm_sq += value * value;
+            if (value_abs > max_abs) {
+                max_abs = value_abs;
+                max_row = row;
+            }
+        }
+        if (norm_sq > 0.0F) {
+            const float scale = 1.0F / sqrtf(norm_sq);
+
+            for (int row = 0; row < n; ++row) {
+                vectors[(size_t)row * (size_t)n + (size_t)column] *= scale;
+            }
+        }
+        if (vectors[(size_t)max_row * (size_t)n + (size_t)column] < 0.0F) {
+            for (int row = 0; row < n; ++row) {
+                vectors[(size_t)row * (size_t)n + (size_t)column] = -vectors[(size_t)row * (size_t)n + (size_t)column];
+            }
+        }
+    }
+}
+
+static int fb_slarrv_jacobi(int n, float *matrix, float *eigenvalues, float *vectors) {
+    const float eps = 1.19209290e-07F;
+    float norm = 0.0F;
+    int max_iterations = fb_slarrv_max_int(32, 64 * n * n);
+
+    memset(vectors, 0, (size_t)n * (size_t)n * sizeof(float));
+    for (int index = 0; index < n; ++index) {
+        vectors[(size_t)index * (size_t)n + (size_t)index] = 1.0F;
+    }
+    if (n == 1) {
+        eigenvalues[0] = matrix[0];
+        return 0;
+    }
+
+    for (int row = 0; row < n; ++row) {
+        for (int column = 0; column < n; ++column) {
+            norm = fb_slarrv_max(norm, fb_slarrv_abs(matrix[(size_t)row * (size_t)n + (size_t)column]));
+        }
+    }
+    if (norm == 0.0F) {
+        for (int index = 0; index < n; ++index) {
+            eigenvalues[index] = 0.0F;
+        }
+        return 0;
+    }
+
+    for (int iter = 0; iter < max_iterations; ++iter) {
+        float max_offdiag = 0.0F;
+        int pivot_row = 0;
+        int pivot_col = 1;
+
+        for (int row = 0; row < n - 1; ++row) {
+            for (int column = row + 1; column < n; ++column) {
+                const float value = fb_slarrv_abs(matrix[(size_t)row * (size_t)n + (size_t)column]);
+
+                if (value > max_offdiag) {
+                    max_offdiag = value;
+                    pivot_row = row;
+                    pivot_col = column;
+                }
+            }
+        }
+        if (max_offdiag <= 64.0F * eps * norm) {
+            break;
+        }
+
+        {
+            const size_t pp = (size_t)pivot_row * (size_t)n + (size_t)pivot_row;
+            const size_t qq = (size_t)pivot_col * (size_t)n + (size_t)pivot_col;
+            const size_t pq = (size_t)pivot_row * (size_t)n + (size_t)pivot_col;
+            const float app = matrix[pp];
+            const float aqq = matrix[qq];
+            const float apq = matrix[pq];
+            const float tau = (aqq - app) / (2.0F * apq);
+            const float sign = (tau >= 0.0F) ? 1.0F : -1.0F;
+            const float t = sign / (fb_slarrv_abs(tau) + sqrtf(1.0F + tau * tau));
+            const float c = 1.0F / sqrtf(1.0F + t * t);
+            const float s = t * c;
+
+            for (int row = 0; row < n; ++row) {
+                if (row != pivot_row && row != pivot_col) {
+                    const size_t row_p = (size_t)row * (size_t)n + (size_t)pivot_row;
+                    const size_t row_q = (size_t)row * (size_t)n + (size_t)pivot_col;
+                    const float arp = matrix[row_p];
+                    const float arq = matrix[row_q];
+                    const float new_arp = c * arp - s * arq;
+                    const float new_arq = s * arp + c * arq;
+
+                    matrix[row_p] = new_arp;
+                    matrix[(size_t)pivot_row * (size_t)n + (size_t)row] = new_arp;
+                    matrix[row_q] = new_arq;
+                    matrix[(size_t)pivot_col * (size_t)n + (size_t)row] = new_arq;
+                }
+            }
+
+            matrix[pp] = c * c * app - 2.0F * s * c * apq + s * s * aqq;
+            matrix[qq] = s * s * app + 2.0F * s * c * apq + c * c * aqq;
+            matrix[pq] = 0.0F;
+            matrix[(size_t)pivot_col * (size_t)n + (size_t)pivot_row] = 0.0F;
+
+            for (int row = 0; row < n; ++row) {
+                const size_t row_p = (size_t)row * (size_t)n + (size_t)pivot_row;
+                const size_t row_q = (size_t)row * (size_t)n + (size_t)pivot_col;
+                const float vrp = vectors[row_p];
+                const float vrq = vectors[row_q];
+
+                vectors[row_p] = c * vrp - s * vrq;
+                vectors[row_q] = s * vrp + c * vrq;
+            }
+        }
+    }
+
+    for (int index = 0; index < n; ++index) {
+        eigenvalues[index] = matrix[(size_t)index * (size_t)n + (size_t)index];
+    }
+    fb_slarrv_sort_pairs(n, eigenvalues, vectors);
+    fb_slarrv_normalize_pairs(n, vectors);
+    return 0;
+}
 LAPACK_AUX FBR_EXPORT void slarrv_(int *n, float *vl, float *vu, float *d, float *l,
                            float *pivmin, int *isplit, int *m, int *dol,
                            int *dou, float *minrgp, float *rtol1, float *rtol2,
@@ -14,24 +205,28 @@ LAPACK_AUX FBR_EXPORT void slarrv_(int *n, float *vl, float *vu, float *d, float
   int ldz_val = *ldz;
   int do_low = *dol - 1;
   int do_high = *dou - 1;
-  float pmin = fabsf(*pivmin);
+  float pmin = fb_slarrv_abs(*pivmin);
+  int *block_starts = NULL;
+  int *block_sizes = NULL;
+  float *matrix = NULL;
+  float *eigenvectors = NULL;
+  float *eigenvalues = NULL;
+  int block_count = 0;
+  int max_block_size = 0;
 
   (void)vl;
   (void)vu;
-  (void)d;
-  (void)l;
-  (void)isplit;
+  (void)gers;
+  (void)minrgp;
   (void)rtol1;
   (void)rtol2;
-  (void)werr;
-  (void)gers;
 
   *info = 0;
   if (nn < 0) {
       *info = -1;
       return;
   }
-  if (mm < 0) {
+  if (mm < 0 || mm > nn) {
       *info = -8;
       return;
   }
@@ -54,37 +249,163 @@ LAPACK_AUX FBR_EXPORT void slarrv_(int *n, float *vl, float *vu, float *d, float
       pmin = 1.0e-6F;
   }
 
-  memset(z, 0, (size_t)ldz_val * (size_t)mm * sizeof(float));
-  if (minrgp) {
-      *minrgp = pmin;
+  if (z) {
+      memset(z, 0, (size_t)ldz_val * (size_t)fb_slarrv_max_int(mm, 1) * sizeof(float));
+  }
+  if (isuppz) {
+      memset(isuppz, 0, (size_t)(2 * fb_slarrv_max_int(mm, 1)) * sizeof(int));
   }
 
-  for (int j = do_low; j <= do_high && j < mm; j++) {
-      int idx = indexw ? (indexw[j] - 1) : j;
+  block_starts = (int *)malloc((size_t)nn * sizeof(int));
+  block_sizes = (int *)malloc((size_t)nn * sizeof(int));
+  if (block_starts == NULL || block_sizes == NULL) {
+      *info = -1;
+      goto cleanup;
+  }
 
-      if (idx < 0) {
-          idx = 0;
+  for (int start = 0; start < nn;) {
+      int end = nn - 1;
+
+      if (isplit != NULL) {
+          end = isplit[block_count] - 1;
+          if (end < start || end >= nn) {
+              end = nn - 1;
+          }
       }
-      if (idx >= nn) {
-          idx = nn - 1;
+      block_starts[block_count] = start;
+      block_sizes[block_count] = end - start + 1;
+      if (block_sizes[block_count] <= 0) {
+          *info = -1;
+          goto cleanup;
+      }
+      if (block_sizes[block_count] > max_block_size) {
+          max_block_size = block_sizes[block_count];
+      }
+      ++block_count;
+      start = end + 1;
+  }
+
+  matrix = (float *)malloc((size_t)max_block_size * (size_t)max_block_size * sizeof(float));
+  eigenvectors = (float *)malloc((size_t)max_block_size * (size_t)max_block_size * sizeof(float));
+  eigenvalues = (float *)malloc((size_t)max_block_size * sizeof(float));
+  if (matrix == NULL || eigenvectors == NULL || eigenvalues == NULL) {
+      *info = -1;
+      goto cleanup;
+  }
+
+  for (int block = 0; block < block_count; ++block) {
+      const int block_start = block_starts[block];
+      const int block_size = block_sizes[block];
+      int needs_block = 0;
+
+      for (int j = do_low; j <= do_high; ++j) {
+          int block_id = 1;
+
+          if (iblock != NULL && iblock[j] > 0 && iblock[j] <= block_count) {
+              block_id = iblock[j];
+          }
+          if (block_id == block + 1) {
+              needs_block = 1;
+              break;
+          }
+      }
+      if (!needs_block) {
+          continue;
       }
 
-      z[idx + (j * ldz_val)] = 1.0F;
-      if (isuppz) {
-          isuppz[(2 * j)] = idx + 1;
-          isuppz[(2 * j) + 1] = idx + 1;
+      fb_slarrv_build_block_matrix(block_size, &d[block_start], &l[block_start], matrix);
+      if (fb_slarrv_jacobi(block_size, matrix, eigenvalues, eigenvectors) != 0) {
+          *info = 5;
+          goto cleanup;
       }
-      if (iblock && iblock[j] == 0) {
-          iblock[j] = 1;
-      }
-      if (wgap) {
-          wgap[j] = (wgap[j] > pmin) ? wgap[j] : pmin;
-      }
-      if (work) {
-          work[j] = w ? w[j] : 0.0F;
-      }
-      if (iwork) {
-          iwork[j] = idx + 1;
+
+      for (int j = do_low; j <= do_high; ++j) {
+          int block_id = 1;
+          int local_index;
+          float max_component = 0.0F;
+          float support_tol;
+          int first_support = 0;
+          int last_support = block_size - 1;
+
+          if (iblock != NULL && iblock[j] > 0 && iblock[j] <= block_count) {
+              block_id = iblock[j];
+          }
+          if (block_id != block + 1) {
+              continue;
+          }
+
+          local_index = (indexw != NULL) ? (indexw[j] - 1) : j;
+          if (local_index < 0) {
+              local_index = 0;
+          }
+          if (local_index >= block_size) {
+              local_index = block_size - 1;
+          }
+
+          if (iblock != NULL && iblock[j] <= 0) {
+              iblock[j] = block + 1;
+          }
+          if (w != NULL) {
+              w[j] = eigenvalues[local_index];
+          }
+          if (werr != NULL) {
+              werr[j] = 0.0F;
+          }
+          for (int row = 0; row < block_size; ++row) {
+              const float value = eigenvectors[(size_t)row * (size_t)block_size + (size_t)local_index];
+
+              z[(size_t)(block_start + row) + (size_t)j * (size_t)ldz_val] = value;
+              if (fb_slarrv_abs(value) > max_component) {
+                  max_component = fb_slarrv_abs(value);
+              }
+          }
+
+          support_tol = fb_slarrv_max(1.0e-6F, 32.0F * 1.19209290e-07F * max_component);
+          for (int row = 0; row < block_size; ++row) {
+              if (fb_slarrv_abs(eigenvectors[(size_t)row * (size_t)block_size + (size_t)local_index]) > support_tol) {
+                  first_support = row;
+                  break;
+              }
+          }
+          for (int row = block_size - 1; row >= first_support; --row) {
+              if (fb_slarrv_abs(eigenvectors[(size_t)row * (size_t)block_size + (size_t)local_index]) > support_tol) {
+                  last_support = row;
+                  break;
+              }
+          }
+          if (isuppz != NULL) {
+              isuppz[2 * j] = block_start + first_support + 1;
+              isuppz[2 * j + 1] = block_start + last_support + 1;
+          }
+          if (work != NULL) {
+              work[j] = (w != NULL) ? w[j] : 0.0F;
+          }
+          if (iwork != NULL) {
+              iwork[j] = block_start + local_index + 1;
+          }
       }
   }
+
+  if (wgap != NULL) {
+      for (int j = do_low; j <= do_high; ++j) {
+          float gap = pmin;
+
+          if (j < mm - 1) {
+              gap = fb_slarrv_abs(w[j + 1] - w[j]);
+          } else if (j > 0) {
+              gap = fb_slarrv_abs(w[j] - w[j - 1]);
+          }
+          if (gap < pmin) {
+              gap = pmin;
+          }
+          wgap[j] = gap;
+      }
+  }
+
+cleanup:
+    free(eigenvalues);
+    free(eigenvectors);
+    free(matrix);
+    free(block_sizes);
+    free(block_starts);
 }

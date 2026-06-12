@@ -25,32 +25,41 @@ FBR_EXPORT float cnrm2_(const int *n_ptr, const float_complex *x, const int *inc
  * CBLAS-style wrapper for CNRM2
  */
 FBR_EXPORT float cblas_cnrm2(int n, const float_complex *x, int incx) {
-    if (n <= 0) return 0.0f;
-    if (incx <= 0) return 0.0f;
-    
-    float scale = 0.0f;
-    float ssq = 0.0f;
-    
+    if (n <= 0 || incx <= 0) {
+        return 0.0F;
+    }
+
+    float scale = 0.0F;
+    float ssq = 1.0F;
     int ix = 0;
+
     for (int i = 0; i < n; i++) {
         float absreal = fabsf(__real__(x[ix]));
-        float absimag = fabsf(__imag__(x[ix]));
-        
-        if (absreal > 0.0f || absimag > 0.0f) {
-            float absval = sqrtf(absreal * absreal + absimag * absimag);
-            
-            if (scale < absval) {
-                float ratio = scale / absval;
-                ssq = 1.0f + ssq * ratio * ratio;
-                scale = absval;
+        if (absreal > 0.0F) {
+            if (scale < absreal) {
+                float ratio = scale / absreal;
+                ssq = 1.0F + (ssq * ratio * ratio);
+                scale = absreal;
             } else {
-                float ratio = absval / scale;
+                float ratio = absreal / scale;
                 ssq += ratio * ratio;
             }
         }
-        
+
+        float absimag = fabsf(__imag__(x[ix]));
+        if (absimag > 0.0F) {
+            if (scale < absimag) {
+                float ratio = scale / absimag;
+                ssq = 1.0F + (ssq * ratio * ratio);
+                scale = absimag;
+            } else {
+                float ratio = absimag / scale;
+                ssq += ratio * ratio;
+            }
+        }
+
         ix += incx;
     }
-    
+
     return scale * sqrtf(ssq);
 }

@@ -1,0 +1,12 @@
+buildExitCode=0
+passed=9
+failed=0
+test_fb_dnn_rnn_forward_basic exit=0 durationSeconds=0.049 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_rnn_forward_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_rnn_forward_basic.log
+test_fb_dnn_lstm_forward_basic exit=0 durationSeconds=0.044 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_lstm_forward_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_lstm_forward_basic.log
+test_fb_dnn_gru_forward_basic exit=0 durationSeconds=0.047 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_gru_forward_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_gru_forward_basic.log
+test_fb_dnn_rnn_backward_data_basic exit=0 durationSeconds=0.044 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_rnn_backward_data_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_rnn_backward_data_basic.log
+test_fb_dnn_rnn_backward_weights_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_rnn_backward_weights_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_rnn_backward_weights_basic.log
+test_fb_dnn_scaled_dot_product_attention_basic exit=0 durationSeconds=0.044 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_scaled_dot_product_attention_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_scaled_dot_product_attention_basic.log
+test_fb_dnn_multi_head_attention_basic exit=0 durationSeconds=0.05 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_multi_head_attention_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_multi_head_attention_basic.log
+test_fb_dnn_flash_attention_forward_basic exit=0 durationSeconds=0.047 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_flash_attention_forward_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_flash_attention_forward_basic.log
+test_fb_dnn_flash_attention_backward_basic exit=0 durationSeconds=0.043 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_flash_attention_backward_basic.exe log=.\external-test-logs\run-final-dnn-slice\test_fb_dnn_flash_attention_backward_basic.log

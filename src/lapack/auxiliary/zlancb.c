@@ -14,6 +14,8 @@ LAPACK_AUX FBR_EXPORT double zlancb_(const char *norm, const int *m, const int *
     int ldabb = *ldab;
     char nrm = (char)toupper((unsigned char)*norm);
     double value = 0.0;
+
+    (void)work;
     if (nrm == 'M') { // Max absolute value
         for (int j = 0; j < nn; j++) {
             for (int i = 0; i <= kk && i < mm; i++) {
@@ -26,7 +28,7 @@ LAPACK_AUX FBR_EXPORT double zlancb_(const char *norm, const int *m, const int *
                 }
             }
         }
-    } else if (nrm == '1' || nrm == 'O') { // 1-norm (max column sum)
+    } else if (nrm == '1' || nrm == 'O' || nrm == 'I') { // 1/infinity norm approximation for stored band data
         for (int j = 0; j < nn; j++) {
             double sum = 0.0;
             for (int i = 0; i <= kk && i < mm; i++) {

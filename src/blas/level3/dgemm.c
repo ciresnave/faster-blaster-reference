@@ -17,6 +17,10 @@
 #include <blas_reference.h>
 #include <string.h>
 
+static int gemm_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
 /**
  * BLAS DGEMM - Double precision General Matrix-Matrix Multiply
  *
@@ -47,16 +51,16 @@ void dgemm_ref(
     double *C, int ldc)
 {
     // Input validation
-    if (m <= 0 || n <= 0 || k <= 0) {
-        return;  // No-op for empty matrices
+    if (m <= 0 || n <= 0 || !C) {
+        return; // No-op for empty output or invalid destination
     }
-    
+
+    if (!gemm_trans_valid(trans_a) || !gemm_trans_valid(trans_b) || ldc < m) {
+        return; // Invalid operation or unsafe output stride
+    }
+
     if (alpha == 0.0 && beta == 1.0) {
         return;  // No-op: C := 0 + C = C
-    }
-    
-    if (!A || !B || !C) {
-        return;  // Invalid pointers
     }
 
     // Step 1: Scale C by beta (or zero if beta=0)
@@ -77,9 +81,14 @@ void dgemm_ref(
         }
     }
     // else: beta == 1.0, C unchanged
-    
-    if (alpha == 0.0) {
+
+    if (k <= 0 || alpha == 0.0) {
         return;  // Only scaling needed
+    }
+
+    if (!A || !B || lda < ((trans_a == 'N' || trans_a == 'n') ? m : k) ||
+        ldb < ((trans_b == 'N' || trans_b == 'n') ? k : n)) {
+        return; // Invalid input matrices for multiplication path
     }
 
     // Step 2: Compute op(A)*op(B) contribution using Kahan summation

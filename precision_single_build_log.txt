@@ -1,0 +1,6 @@
+ninja: Entering directory `build-extended'
+[1/3] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/3] Building C object tests/CMakeFiles/test_fb_precision_size_basic.dir/precision/test_fb_precision_size_basic.c.obj
+[3/3] Linking C executable tests\test_fb_precision_size_basic.exe

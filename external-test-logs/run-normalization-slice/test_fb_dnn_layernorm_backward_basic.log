@@ -1,0 +1,10 @@
+
+fb_dnn_layernorm_backward basic
+  fb_dnn_layernorm_backward computes exact gradients for a two-element feature vector
+  fb_dnn_layernorm_backward rejects invalid arguments
+
+fb_dnn_layernorm_backward basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

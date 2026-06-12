@@ -1,0 +1,114 @@
+.TH "BLAS/SRC/saxpy.f" 3 "Sun Jan 12 2025 15:13:27" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+BLAS/SRC/saxpy.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBsaxpy\fP (n, sa, sx, incx, sy, incy)"
+.br
+.RI "\fBSAXPY\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine saxpy (integer n, real sa, real, dimension(*) sx, integer incx, real, dimension(*) sy, integer incy)"
+
+.PP
+\fBSAXPY\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+    SAXPY constant times a vector plus a vector\&.
+    uses unrolled loops for increments equal to one\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+         number of elements in input vector(s)
+.fi
+.PP
+.br
+\fISA\fP 
+.PP
+.nf
+          SA is REAL
+           On entry, SA specifies the scalar alpha\&.
+.fi
+.PP
+.br
+\fISX\fP 
+.PP
+.nf
+          SX is REAL array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+.fi
+.PP
+.br
+\fIINCX\fP 
+.PP
+.nf
+          INCX is INTEGER
+         storage spacing between elements of SX
+.fi
+.PP
+.br
+\fISY\fP 
+.PP
+.nf
+          SY is REAL array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+.fi
+.PP
+.br
+\fIINCY\fP 
+.PP
+.nf
+          INCY is INTEGER
+         storage spacing between elements of SY
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+     jack dongarra, linpack, 3/11/78\&.
+     modified 12/3/93, array(1) declarations changed to array(*)
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB88\fP of file \fBsaxpy\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

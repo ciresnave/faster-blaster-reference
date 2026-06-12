@@ -1,0 +1,72 @@
+========================================
+BLAS Level 1 Test Suite (Extended)
+Testing 54 operations across 4 precisions
+========================================
+
+BLAS Level 1 - Vector Scaling (SCAL)
+  SSCAL: Scale float vector by scalar
+  DSCAL: Scale double vector by scalar
+  CSCAL: Scale complex float vector by scalar
+  ZSCAL: Scale complex double vector by scalar
+
+BLAS Level 1 - Vector Copy (COPY)
+  SCOPY: Copy float vector
+  DCOPY: Copy double vector
+  CCOPY: Copy complex float vector
+  ZCOPY: Copy complex double vector
+
+BLAS Level 1 - Vector Swap (SWAP)
+  SSWAP: Swap float vectors
+  DSWAP: Swap double vectors
+  CSWAP: Swap complex float vectors
+  ZSWAP: Swap complex double vectors
+
+BLAS Level 1 - Dot Product (DOT)
+  SDOT: Single precision dot product
+  DDOT: Double precision dot product
+  CDOTU: Complex single dot product (unconjugated)
+  CDOTC: Complex single dot product (conjugated)
+  ZDOTU: Complex double dot product (unconjugated)
+  ZDOTC: Complex double dot product (conjugated)
+
+BLAS Level 1 - Norm (NORM2)
+  SNRM2: Single precision Euclidean norm
+  DNRM2: Double precision Euclidean norm
+  SCNRM2: Single precision complex norm
+  DZNRM2: Double precision complex norm
+
+BLAS Level 1 - Absolute Sum (ASUM)
+  SASUM: Single precision absolute sum
+  DASUM: Double precision absolute sum
+  SCASUM: Single precision complex absolute sum
+  DZASUM: Double precision complex absolute sum
+
+BLAS Level 1 - Max Index (AMAX)
+  ISAMAX: Index of max absolute value (float)
+  IDAMAX: Index of max absolute value (double)
+  ICAMAX: Index of max absolute value (complex single)
+  IZAMAX: Index of max absolute value (complex double)
+
+BLAS Level 1 - AXPY (Y = alpha*X + Y)
+  SAXPY: Single precision AXPY
+  DAXPY: Double precision AXPY
+  CAXPY: Single precision complex AXPY
+  ZAXPY: Double precision complex AXPY
+
+BLAS Level 1 - Rotation (ROT)
+  SROT: Single precision Givens rotation
+  DROT: Double precision Givens rotation
+  CSROT: Complex single with real Givens rotation
+  ZDROT: Complex double with real Givens rotation
+
+BLAS Level 1 - Givens Rotation (ROTG)
+  SROTG: Single precision Givens generation
+  DROTG: Double precision Givens generation
+  CROTG: Complex single Givens generation
+  ZROTG: Complex double Givens generation
+
+BLAS Level 1 (Extended - 54 Operations) Results:
+  Total:  70
+  Passed: 70
+  Failed: 0
+  Success Rate: 100.0%

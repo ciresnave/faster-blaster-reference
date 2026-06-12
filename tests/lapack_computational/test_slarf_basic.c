@@ -1,8 +1,7 @@
 /* Tests for slarf_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void slarf_(const char *side, const int *m, const int *n, const float *v, const int *incv, const float *tau, float *c, const int *ldc, float *work);
 
 static void test_slarf_basic(void) {
     TEST_SUITE("slarf_ basic");

@@ -1,0 +1,10 @@
+
+fb_dnn_rnn_backward_weights basic
+  fb_dnn_rnn_backward_weights accumulates affine gradients in a one-step case
+  fb_dnn_rnn_backward_weights rejects invalid arguments
+
+fb_dnn_rnn_backward_weights basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

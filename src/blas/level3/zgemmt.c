@@ -5,6 +5,14 @@
 
 #include <blas_reference.h>
 
+static inline int gemmt_complex_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
+static inline int gemmt_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 static inline double_complex zmt_cmul(double_complex a, double_complex b) {
     return (double_complex){__real__(a) * __real__(b) - __imag__(a) * __imag__(b),
                             __real__(a) * __imag__(b) + __imag__(a) * __real__(b)};
@@ -26,7 +34,13 @@ void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
                 double_complex alpha, const double_complex *restrict a, int lda,
                 const double_complex *restrict b, int ldb,
                 double_complex beta, double_complex *restrict c, int ldc) {
-    if (n <= 0) { return; }
+    if (n <= 0 || !c) {
+        return;
+    }
+    if (!gemmt_uplo_valid(uplo) || !gemmt_complex_trans_valid(transa) || !gemmt_complex_trans_valid(transb) ||
+        ldc < n) {
+        return;
+    }
     const int conj_a = (transa == 'C' || transa == 'c');
     const int ta     = conj_a || (transa == 'T' || transa == 't');
     const int conj_b = (transb == 'C' || transb == 'c');
@@ -47,6 +61,10 @@ void zgemmt_ref(char uplo, char transa, char transb, int n, int k,
     }
 
     if (zmt_is_zero(alpha) || k <= 0) { return; }
+
+    if (!a || !b || lda < (ta ? k : n) || ldb < (tb ? n : k)) {
+        return;
+    }
 
     for (int j = 0; j < n; j++) {
         const int istart = upper ? 0 : j;

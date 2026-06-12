@@ -134,7 +134,57 @@ static void test_chegvd_basic(void) {
         int info = 0;
 
         chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
-        ASSERT_EQ_INT(info, -9, "chegvd insufficient work");
+        ASSERT_EQ_INT(info, -11, "chegvd insufficient work");
+    }
+
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        float _Complex a_query[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                     make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                     make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        int lda = 3;
+        float _Complex b_query[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                     make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                                     make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        int ldb = 3;
+        float w[3] = {0.0F};
+        float _Complex work_query[1] = {0};
+        int lwork = -1;
+        float rwork_query[1] = {0.0F};
+        int lrwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        float _Complex a[9] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        float _Complex b[9] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F),
+                               make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        float _Complex work[193] = {0};
+        float rwork[9] = {0.0F};
+        int iwork[1] = {0};
+
+        chegvd_(&itype, &jobz, &uplo, &n, a_query, &lda, b_query, &ldb, w, work_query, &lwork, rwork_query, &lrwork,
+                iwork_query, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegvd workspace query info");
+        ASSERT_EQ_FLT(__real__ work_query[0], 193.0F, 0.0F, "chegvd workspace query reports minimal work");
+        ASSERT_EQ_FLT(__imag__ work_query[0], 0.0F, 0.0F, "chegvd workspace query keeps imaginary work query zero");
+        ASSERT_EQ_FLT(rwork_query[0], 9.0F, 0.0F, "chegvd workspace query reports minimal rwork");
+        ASSERT_EQ_INT(iwork_query[0], 1, "chegvd workspace query reports minimal iwork");
+
+        lwork = (int)__real__ work_query[0];
+        lrwork = (int)rwork_query[0];
+        liwork = iwork_query[0];
+        chegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegvd exact-work execution info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "chegvd exact-work eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chegvd exact-work eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chegvd exact-work eigenvalue 2");
     }
 
     TEST_CASE("All eigenvalues are returned in ascending order");
@@ -152,8 +202,8 @@ static void test_chegvd_basic(void) {
                                make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
         int ldb = 3;
         float w[3] = {0.0F};
-        float _Complex work[64] = {0};
-        int lwork = 64;
+        float _Complex work[193] = {0};
+        int lwork = 193;
         float rwork[32] = {0.0F};
         int lrwork = 32;
         int iwork[32] = {0};
@@ -188,8 +238,8 @@ static void test_chegvd_basic(void) {
                                make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
         int ldb = 3;
         float w[3] = {0.0F};
-        float _Complex work[64] = {0};
-        int lwork = 64;
+        float _Complex work[193] = {0};
+        int lwork = 193;
         float rwork[32] = {0.0F};
         int lrwork = 32;
         int iwork[32] = {0};

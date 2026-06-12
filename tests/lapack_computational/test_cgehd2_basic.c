@@ -1,9 +1,7 @@
 /* Test for cgehd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void cgehd2_(int *n, int *ilo, int *ihi, float _Complex *a, int *lda, float _Complex *tau, float _Complex *work,
-                    int *info);
 
 static void build_explicit_result(const float _Complex *input, float _Complex tau, float _Complex v2,
                                   float _Complex *result) {

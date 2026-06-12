@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T17:53:52",
+  "results": [
+    {
+      "target": "test_fb_nccl_reducescatter_segmented_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_nccl_reducescatter_segmented_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.055,
+      "logFile": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\external-test-logs\\run-20260515-175323\\test_fb_nccl_reducescatter_segmented_basic.log"
+    },
+    {
+      "target": "test_fb_nccl_sendrecv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_nccl_sendrecv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\external-test-logs\\run-20260515-175323\\test_fb_nccl_sendrecv_basic.log"
+    }
+  ]
+}

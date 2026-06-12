@@ -1,45 +1,86 @@
 /* Test for sgemqrt_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void sgemqrt_(char *side, char *trans, int *m, int *n, int *k, int *nb, float *v, int *ldv, float *t, int *ldt, float *c, int *ldc, float *work, int *info);
 
 static void test_sgemqrt_basic(void) {
     TEST_SUITE("sgemqrt_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid parameters report the documented argument index");
     {
-    char _p_side = 'N';
-    char _p_trans = 'N';
-    int _p_m = 0;
-    int _p_n = 0;
-    int _p_k = 0;
-    int _p_nb = 0;
-    static float _buf_v[4] = {0.0f};
-    int _p_ldv = 0;
-    static float _buf_t[4] = {0.0f};
-    int _p_ldt = 0;
-    static float _buf_c[4] = {0.0f};
-    int _p_ldc = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        sgemqrt_(
-        &_p_side,
-        &_p_trans,
-        &_p_m,
-        &_p_n,
-        &_p_k,
-        &_p_nb,
-        _buf_v,
-        &_p_ldv,
-        _buf_t,
-        &_p_ldt,
-        _buf_c,
-        &_p_ldc,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgemqrt_ smoke test");
+        char side = 'N';
+        char trans = 'N';
+        int m = 0;
+        int n = 0;
+        int k = 0;
+        int nb = 0;
+        float v[1] = {1.0F};
+        int ldv = 0;
+        float t[1] = {2.0F};
+        int ldt = 0;
+        float c[1] = {3.0F};
+        int ldc = 0;
+        float work[1] = {4.0F};
+        int info = 0;
+
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+        ASSERT_EQ_INT(-1, info, "sgemqrt_ invalid side info");
+
+        side = 'L';
+        trans = 'X';
+        info = 0;
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+        ASSERT_EQ_INT(-2, info, "sgemqrt_ invalid trans info");
+
+        trans = 'N';
+        m = -1;
+        info = 0;
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+        ASSERT_EQ_INT(-3, info, "sgemqrt_ negative m info");
+
+        m = 0;
+        n = -1;
+        info = 0;
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+        ASSERT_EQ_INT(-4, info, "sgemqrt_ negative n info");
+
+        m = 1;
+        n = 1;
+        ldc = 0;
+        info = 0;
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+        ASSERT_EQ_INT(-11, info, "sgemqrt_ short ldc info");
+    }
+
+    TEST_CASE("valid input succeeds and leaves operands unchanged despite ignored parameters");
+    {
+        char side = 'R';
+        char trans = 'T';
+        int m = 2;
+        int n = 3;
+        int k = -7;
+        int nb = -5;
+        float v[1] = {1.0F};
+        int ldv = 0;
+        float t[1] = {2.0F};
+        int ldt = 0;
+        float c[6] = {9.0F, 8.0F, 7.0F, 6.0F, 5.0F, 4.0F};
+        int ldc = 2;
+        float work[3] = {3.0F, 2.0F, 1.0F};
+        int info = -1;
+
+        sgemqrt_(&side, &trans, &m, &n, &k, &nb, v, &ldv, t, &ldt, c, &ldc, work, &info);
+
+        ASSERT_EQ_INT(0, info, "sgemqrt_ valid info");
+        ASSERT_EQ_FLT(9.0F, c[0], 0.0F, "sgemqrt_ valid preserves c[0]");
+        ASSERT_EQ_FLT(8.0F, c[1], 0.0F, "sgemqrt_ valid preserves c[1]");
+        ASSERT_EQ_FLT(7.0F, c[2], 0.0F, "sgemqrt_ valid preserves c[2]");
+        ASSERT_EQ_FLT(6.0F, c[3], 0.0F, "sgemqrt_ valid preserves c[3]");
+        ASSERT_EQ_FLT(5.0F, c[4], 0.0F, "sgemqrt_ valid preserves c[4]");
+        ASSERT_EQ_FLT(4.0F, c[5], 0.0F, "sgemqrt_ valid preserves c[5]");
+        ASSERT_EQ_FLT(3.0F, work[0], 0.0F, "sgemqrt_ valid preserves work[0]");
+        ASSERT_EQ_FLT(2.0F, work[1], 0.0F, "sgemqrt_ valid preserves work[1]");
+        ASSERT_EQ_FLT(1.0F, work[2], 0.0F, "sgemqrt_ valid preserves work[2]");
     }
 }
 

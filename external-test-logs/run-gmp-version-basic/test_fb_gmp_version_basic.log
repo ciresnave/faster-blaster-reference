@@ -1,0 +1,9 @@
+
+fb_gmp_version basic
+  fb_gmp_version populates nonnegative components
+
+fb_gmp_version Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

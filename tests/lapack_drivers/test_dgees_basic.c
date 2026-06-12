@@ -1,72 +1,171 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#define FB_DGEES dgees_
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+typedef int (*dgees_sel_t)(const double *, const double *);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static int select_positive_real_d(const double *wr, const double *wi) {
+    (void)wi;
+    return *wr > 0.0;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static int select_negative_real_d(const double *wr, const double *wi) {
+    (void)wi;
+    return *wr < 0.0;
+}
 
-typedef float _Complex float_complex;
+static void test_dgees_basic(void) {
+    TEST_SUITE("dgees_ basic");
 
-typedef double _Complex double_complex;
+    TEST_CASE("Workspace query");
+    {
+        char jobvs = 'N';
+        char sort = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = 0;
+        int lwork = -1;
+        int info = -1;
+        int bwork[1] = {0};
+        double a[1] = {2.0};
+        double wr[1] = {0.0};
+        double wi[1] = {0.0};
+        double vs[1] = {0.0};
+        double work[1] = {0.0};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        FB_DGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork, &info);
 
-extern void dgees_(char *jobvs, char *sort, int (*select)(const double *, const double *), int *n,
-                                     double *a, int *lda, int *sdim, double *wr, double *wi, double *vs, int *ldvs,
-                                     double *work, int *lwork, int *bwork, int *info);
+        ASSERT_EQ_INT(info, 0, "dgees_ workspace query succeeds");
+        ASSERT_EQ_DBL(work[0], 1.0, 1.0E-12, "dgees_ workspace query reports minimal 1x1 workspace");
+    }
 
-int main() {
-    static char jobvs[2001] = {0};
-    static char sort[2001] = {0};
-    void* select = NULL;
-    static int n[2001] = {0};
-    static double a[2001] = {0};
-    static int lda[2001] = {0};
-    static int sdim[2001] = {0};
-    static double wr[2001] = {0};
-    static double wi[2001] = {0};
-    static double vs[2001] = {0};
-    static int ldvs[2001] = {0};
-    static double work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int bwork[2001] = {0};
-    static int info[2001] = {0};
-    dgees_(jobvs, sort, select, n, a, lda, sdim, wr, wi, vs, ldvs, work, lwork, bwork, info);
-    printf("dgees passed\n");
-    return 0;
+    TEST_CASE("Quick return for n=0");
+    {
+        char jobvs = 'N';
+        char sort = 'N';
+        int n = 0;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 1;
+        int info = -1;
+        int bwork[1] = {0};
+        double a[1] = {7.0};
+        double wr[1] = {9.0};
+        double wi[1] = {5.0};
+        double vs[1] = {3.0};
+        double work[1] = {-1.0};
+
+        FB_DGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "dgees_ n=0 quick return succeeds");
+        ASSERT_EQ_INT(sdim, 0, "dgees_ n=0 quick return clears sdim");
+    }
+
+    TEST_CASE("Invalid ldvs uses dgees argument numbering");
+    {
+        char jobvs = 'V';
+        char sort = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 0;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {0};
+        double a[1] = {1.0};
+        double wr[1] = {0.0};
+        double wi[1] = {0.0};
+        double vs[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+
+        FB_DGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, -10, "dgees_ reports ldvs using dgees argument numbering");
+    }
+
+    TEST_CASE("1x1 no-sort fallback clears sdim");
+    {
+        char jobvs = 'V';
+        char sort = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {7};
+        double a[1] = {3.0};
+        double wr[1] = {0.0};
+        double wi[1] = {0.0};
+        double vs[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+
+        FB_DGEES(&jobvs, &sort, NULL, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "dgees_ 1x1 no-sort fallback succeeds");
+        ASSERT_EQ_INT(sdim, 0, "dgees_ leaves sdim zero when sorting is disabled");
+        ASSERT_EQ_DBL(wr[0], 3.0, 1.0E-12, "dgees_ returns eigenvalue real part");
+        ASSERT_EQ_DBL(wi[0], 0.0, 1.0E-12, "dgees_ returns zero imaginary part");
+        ASSERT_EQ_DBL(vs[0], 1.0, 1.0E-12, "dgees_ returns identity Schur vector for 1x1 case");
+    }
+
+    TEST_CASE("1x1 sort counts selected eigenvalue");
+    {
+        char jobvs = 'V';
+        char sort = 'S';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {0};
+        double a[1] = {3.0};
+        double wr[1] = {0.0};
+        double wi[1] = {0.0};
+        double vs[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+
+        FB_DGEES(&jobvs, &sort, select_positive_real_d, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork,
+                 &info);
+
+        ASSERT_EQ_INT(info, 0, "dgees_ selected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 1, "dgees_ counts selected eigenvalues");
+        ASSERT_EQ_INT(bwork[0], 1, "dgees_ marks the selected eigenvalue in bwork");
+    }
+
+    TEST_CASE("1x1 sort rejects eigenvalue");
+    {
+        char jobvs = 'V';
+        char sort = 'S';
+        int n = 1;
+        int lda = 1;
+        int ldvs = 1;
+        int sdim = -1;
+        int lwork = 4;
+        int info = -1;
+        int bwork[1] = {1};
+        double a[1] = {3.0};
+        double wr[1] = {0.0};
+        double wi[1] = {0.0};
+        double vs[1] = {0.0};
+        double work[4] = {0.0, 0.0, 0.0, 0.0};
+
+        FB_DGEES(&jobvs, &sort, select_negative_real_d, &n, a, &lda, &sdim, wr, wi, vs, &ldvs, work, &lwork, bwork,
+                 &info);
+
+        ASSERT_EQ_INT(info, 0, "dgees_ rejected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 0, "dgees_ reports no selected eigenvalues");
+        ASSERT_EQ_INT(bwork[0], 0, "dgees_ clears bwork for a rejected eigenvalue");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_dgees_basic();
+    print_test_summary("dgees_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

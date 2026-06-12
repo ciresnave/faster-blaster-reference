@@ -1,0 +1,92 @@
+{
+  "buildExitCode": 0,
+  "passed": 12,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:17:42",
+  "results": [
+    {
+      "target": "test_pssymm_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssymm_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.046,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssymm_basic.log"
+    },
+    {
+      "target": "test_pdsymm_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsymm_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsymm_basic.log"
+    },
+    {
+      "target": "test_pssymv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssymv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssymv_basic.log"
+    },
+    {
+      "target": "test_pdsymv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsymv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsymv_basic.log"
+    },
+    {
+      "target": "test_pssyr_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyr_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.042,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssyr_basic.log"
+    },
+    {
+      "target": "test_pdsyr_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsyr_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.043,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsyr_basic.log"
+    },
+    {
+      "target": "test_pssyr2_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyr2_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.05,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssyr2_basic.log"
+    },
+    {
+      "target": "test_pdsyr2_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsyr2_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsyr2_basic.log"
+    },
+    {
+      "target": "test_pssyrk_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyrk_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssyrk_basic.log"
+    },
+    {
+      "target": "test_pdsyrk_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsyrk_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.041,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsyrk_basic.log"
+    },
+    {
+      "target": "test_pssyr2k_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyr2k_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.04,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pssyr2k_basic.log"
+    },
+    {
+      "target": "test_pdsyr2k_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsyr2k_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-scalapack-real-symmetric-slice\\test_pdsyr2k_basic.log"
+    }
+  ]
+}

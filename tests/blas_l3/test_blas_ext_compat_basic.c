@@ -102,39 +102,43 @@ static void test_matcopy_compat(void) {
 
     float sf[4] = {1.0F, 2.0F, 3.0F, 4.0F};
     simatcopy('R', 'T', 2, 2, 2.0F, sf, 2, 2);
-    ASSERT_TRUE(compare_float_array(sf, (float[4]){2.0F, 6.0F, 4.0F, 8.0F}, 4, 1e-6F), "simatcopy");
+    ASSERT_TRUE(compare_float_array_ieee(sf, (float[4]){2.0F, 6.0F, 4.0F, 8.0F}, 4, 1e-6F), "simatcopy");
 
     double sd[4] = {1.0, 2.0, 3.0, 4.0};
     dimatcopy('R', 'T', 2, 2, 2.0, sd, 2, 2);
-    ASSERT_TRUE(compare_double_array(sd, (double[4]){2.0, 6.0, 4.0, 8.0}, 4, 1e-12), "dimatcopy");
+    ASSERT_TRUE(compare_double_array_ieee(sd, (double[4]){2.0, 6.0, 4.0, 8.0}, 4, 1e-12), "dimatcopy");
 
     float _Complex sc[4] = {fc(1.0F, 0.0F), fc(2.0F, 0.0F), fc(3.0F, 0.0F), fc(4.0F, 0.0F)};
     cimatcopy('R', 'N', 2, 2, fc(2.0F, 0.0F), sc, 2, 2);
-    ASSERT_TRUE(cabsf(sc[3] - fc(8.0F, 0.0F)) < 1e-5F, "cimatcopy");
+    ASSERT_TRUE(compare_complex_float_array_ieee(
+                    sc, (float _Complex[4]){fc(2.0F, 0.0F), fc(4.0F, 0.0F), fc(6.0F, 0.0F), fc(8.0F, 0.0F)}, 4, 1e-5F),
+                "cimatcopy");
 
     double _Complex sz[4] = {zc(1.0, 0.0), zc(2.0, 0.0), zc(3.0, 0.0), zc(4.0, 0.0)};
     zimatcopy('R', 'N', 2, 2, zc(2.0, 0.0), sz, 2, 2);
-    ASSERT_TRUE(cabs(sz[3] - zc(8.0, 0.0)) < 1e-12, "zimatcopy");
+    ASSERT_TRUE(compare_complex_double_array_ieee(
+                    sz, (double _Complex[4]){zc(2.0, 0.0), zc(4.0, 0.0), zc(6.0, 0.0), zc(8.0, 0.0)}, 4, 1e-12),
+                "zimatcopy");
 
     float som_a[4] = {1.0F, 2.0F, 3.0F, 4.0F};
     float som_b[4] = {0.0F};
     somatcopy('R', 'N', 2, 2, 1.0F, som_a, 2, som_b, 2);
-    ASSERT_TRUE(compare_float_array(som_b, som_a, 4, 1e-6F), "somatcopy");
+    ASSERT_TRUE(compare_float_array_ieee(som_b, som_a, 4, 1e-6F), "somatcopy");
 
     double dom_a[4] = {1.0, 2.0, 3.0, 4.0};
     double dom_b[4] = {0.0};
     domatcopy('R', 'N', 2, 2, 1.0, dom_a, 2, dom_b, 2);
-    ASSERT_TRUE(compare_double_array(dom_b, dom_a, 4, 1e-12), "domatcopy");
+    ASSERT_TRUE(compare_double_array_ieee(dom_b, dom_a, 4, 1e-12), "domatcopy");
 
     float _Complex com_a[4] = {fc(1.0F, 0.0F), fc(2.0F, 0.0F), fc(3.0F, 0.0F), fc(4.0F, 0.0F)};
     float _Complex com_b[4] = {0.0F};
     comatcopy('R', 'N', 2, 2, fc(1.0F, 0.0F), com_a, 2, com_b, 2);
-    ASSERT_TRUE(cabsf(com_b[3] - fc(4.0F, 0.0F)) < 1e-5F, "comatcopy");
+    ASSERT_TRUE(compare_complex_float_array_ieee(com_b, com_a, 4, 1e-5F), "comatcopy");
 
     double _Complex zom_a[4] = {zc(1.0, 0.0), zc(2.0, 0.0), zc(3.0, 0.0), zc(4.0, 0.0)};
     double _Complex zom_b[4] = {0.0};
     zomatcopy('R', 'N', 2, 2, zc(1.0, 0.0), zom_a, 2, zom_b, 2);
-    ASSERT_TRUE(cabs(zom_b[3] - zc(4.0, 0.0)) < 1e-12, "zomatcopy");
+    ASSERT_TRUE(compare_complex_double_array_ieee(zom_b, zom_a, 4, 1e-12), "zomatcopy");
 }
 
 static void test_gemm_compute_pack_ptr(void) {
@@ -253,11 +257,101 @@ static void test_gemm3m_batch_and_cblas_aliases(void) {
     ASSERT_EQ_FLT(cc2[0], 2.0F, 1e-6F, "cblas_sgemm_compute");
 }
 
+static void test_compat_quick_returns_are_no_ops(void) {
+    TEST_CASE("compat quick-return paths are no-ops");
+
+    float imat[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    float imat_expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    simatcopy('R', 'N', 0, 2, 2.0F, imat, 2, 2);
+    ASSERT_TRUE(compare_float_array_ieee(imat, imat_expected, 4, 0.0F), "simatcopy zero rows no-op");
+
+    int m = 2;
+    int n = 3;
+    int k = 0;
+    int pld = 2;
+    char id = 'A';
+    char trans = 'N';
+    float alpha = 2.0F;
+    float pack_src[4] = {1.0F, -2.0F, 0.5F, 3.0F};
+    float pack_dest[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    float pack_expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    sgemm_pack(&id, &trans, &m, &n, &k, &alpha, pack_src, &pld, pack_dest);
+    ASSERT_TRUE(compare_float_array_ieee(pack_dest, pack_expected, 4, 0.0F), "sgemm_pack zero-k no-op");
+
+    float a[4] = {1.0F, 0.0F, 0.0F, 1.0F};
+    float b[4] = {2.0F, 0.0F, 0.0F, 2.0F};
+    float c_compute[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    float c_compute_expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    cblas_sgemm_compute(101, 111, 111, 2, 0, 2, a, 2, b, 2, -0.5F, c_compute, 2);
+    ASSERT_TRUE(compare_float_array_ieee(c_compute, c_compute_expected, 4, 0.0F), "cblas_sgemm_compute n=0 no-op");
+
+    float c_batch[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    float c_batch_expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+    cblas_sgemm_batch(101, 'N', 'N', 2, 2, 2, 1.0F, a, 2, b, 2, 0.0F, c_batch, 2, 0);
+    ASSERT_TRUE(compare_float_array_ieee(c_batch, c_batch_expected, 4, 0.0F), "cblas_sgemm_batch zero-batch no-op");
+
+    double da[4] = {1.0, 0.0, 0.0, 1.0};
+    double db[4] = {2.0, 0.0, 0.0, 2.0};
+    double dc_batch[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+    double dc_batch_expected[4] = {NAN, -0.0, INFINITY, DBL_TRUE_MIN};
+    cblas_dgemm_batch(101, 'N', 'N', 2, 2, 2, 1.0, da, 2, db, 2, 0.0, dc_batch, 2, 0);
+    ASSERT_TRUE(compare_double_array_ieee(dc_batch, dc_batch_expected, 4, 0.0), "cblas_dgemm_batch zero-batch no-op");
+
+    float _Complex ca[4] = {fc(1.0F, 0.5F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(1.0F, -0.5F)};
+    float _Complex cb[4] = {fc(2.0F, -1.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(2.0F, 1.0F)};
+    float _Complex cc[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN), fc(0.0F, -0.0F)};
+    float _Complex cc_expected[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN), fc(0.0F, -0.0F)};
+    cblas_cgemm_batch(101, 'N', 'N', 2, 2, 2, fc(1.0F, 0.0F), ca, 2, cb, 2, fc(0.0F, 0.0F), cc, 2, 0);
+    ASSERT_TRUE(compare_complex_float_array_ieee(cc, cc_expected, 4, 0.0F), "cblas_cgemm_batch zero-batch no-op");
+
+    double _Complex za[4] = {zc(1.0, 0.5), zc(0.0, 0.0), zc(0.0, 0.0), zc(1.0, -0.5)};
+    double _Complex zb[4] = {zc(2.0, -1.0), zc(0.0, 0.0), zc(0.0, 0.0), zc(2.0, 1.0)};
+    double _Complex zc_batch[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(-INFINITY, NAN), zc(0.0, -0.0)};
+    double _Complex zc_batch_expected[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(-INFINITY, NAN), zc(0.0, -0.0)};
+    cblas_zgemm_batch(101, 'N', 'N', 2, 2, 2, zc(1.0, 0.0), za, 2, zb, 2, zc(0.0, 0.0), zc_batch, 2, 0);
+    ASSERT_TRUE(compare_complex_double_array_ieee(zc_batch, zc_batch_expected, 4, 0.0),
+                "cblas_zgemm_batch zero-batch no-op");
+}
+
+static void test_compat_batch_k_zero_scales_output_by_beta(void) {
+    TEST_CASE("compat batch wrappers scale output by beta when k=0");
+
+    float sa[1] = {1.0F};
+    float sb[2] = {2.0F, 3.0F};
+    float sc[4] = {NAN, -0.0F, INFINITY, -INFINITY};
+    float sc_expected[4] = {NAN, 0.0F, -INFINITY, INFINITY};
+    sgemm3m_batch('N', 'N', 2, 2, 0, 1.0F, sa, 1, sb, 1, -0.5F, sc, 2, 1);
+    ASSERT_TRUE(compare_float_array_ieee(sc, sc_expected, 4, 0.0F), "sgemm3m_batch k=0 scales by beta");
+
+    double da[1] = {1.0};
+    double db[2] = {2.0, 3.0};
+    double dc[4] = {NAN, -0.0, INFINITY, -INFINITY};
+    double dc_expected[4] = {NAN, 0.0, -INFINITY, INFINITY};
+    dgemm3m_batch('N', 'N', 2, 2, 0, 1.0, da, 1, db, 1, -0.5, dc, 2, 1);
+    ASSERT_TRUE(compare_double_array_ieee(dc, dc_expected, 4, 0.0), "dgemm3m_batch k=0 scales by beta");
+
+    float _Complex ca[1] = {fc(1.0F, 0.0F)};
+    float _Complex cb[2] = {fc(2.0F, 0.0F), fc(3.0F, 0.0F)};
+    float _Complex cc[4] = {fc(1.0F, -0.0F), fc(-2.0F, 2.0F), fc(-3.0F, -4.0F), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+    float _Complex cc_expected[4] = {fc(0.0F, 1.0F), fc(-2.0F, -2.0F), fc(4.0F, -3.0F), fc(FLT_TRUE_MIN, FLT_TRUE_MIN)};
+    cgemm3m_batch('N', 'N', 2, 2, 0, fc(1.0F, 0.0F), ca, 1, cb, 1, fc(0.0F, 1.0F), cc, 2, 1);
+    ASSERT_TRUE(compare_complex_float_array_ieee(cc, cc_expected, 4, 0.0F), "cgemm3m_batch k=0 scales by beta");
+
+    double _Complex za[1] = {zc(1.0, 0.0)};
+    double _Complex zb[2] = {zc(2.0, 0.0), zc(3.0, 0.0)};
+    double _Complex zc_vals[4] = {zc(1.0, -0.0), zc(-2.0, 2.0), zc(-3.0, -4.0), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+    double _Complex zc_expected[4] = {zc(0.0, 1.0), zc(-2.0, -2.0), zc(4.0, -3.0), zc(DBL_TRUE_MIN, DBL_TRUE_MIN)};
+    zgemm3m_batch('N', 'N', 2, 2, 0, zc(1.0, 0.0), za, 1, zb, 1, zc(0.0, 1.0), zc_vals, 2, 1);
+    ASSERT_TRUE(compare_complex_double_array_ieee(zc_vals, zc_expected, 4, 0.0), "zgemm3m_batch k=0 scales by beta");
+}
+
 int main(void) {
     TEST_SUITE("blas_ext_compat_basic");
     test_matcopy_compat();
     test_gemm_compute_pack_ptr();
     test_gemm3m_batch_and_cblas_aliases();
+    test_compat_quick_returns_are_no_ops();
+    test_compat_batch_k_zero_scales_output_by_beta();
     print_test_summary("blas_ext_compat_basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

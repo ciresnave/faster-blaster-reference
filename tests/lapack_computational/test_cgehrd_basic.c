@@ -1,9 +1,7 @@
 /* Tests for cgehrd_ - complex single-precision Hessenberg reduction */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cgehrd_(int *n, int *ilo, int *ihi, float _Complex *A, int *lda, float _Complex *tau, float _Complex *work,
-                    int *lwork, int *info);
 
 static void test_cgehrd_basic(void) {
     TEST_SUITE("cgehrd_ basic");

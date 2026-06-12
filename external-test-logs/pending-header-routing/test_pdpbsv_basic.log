@@ -1,0 +1,19 @@
+
+pdpbsv basic
+  pdpbsv: n=0 quick-return preserves guards
+  pdpbsv: invalid uplo reports argument error
+  pdpbsv: negative order reports argument error
+  pdpbsv: negative kd reports argument error
+  pdpbsv: negative nrhs reports argument error
+  pdpbsv: descriptor offsets are ignored for 1x1 solve
+  pdpbsv: non positive definite diagonal reports failure
+
+pdpbsv Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%
+** On entry to DPBSV , parameter number  1 had an illegal value
+** On entry to DPBSV , parameter number  2 had an illegal value
+** On entry to DPBSV , parameter number  3 had an illegal value
+** On entry to DPBSV , parameter number  4 had an illegal value

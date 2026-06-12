@@ -2,312 +2,452 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Build test_blas_level1_extended",
+			"label": "Validate slannb dlannb clean",
 			"type": "shell",
-			"command": "cd ${workspaceFolder}\\build && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && python3 -c \"import re; content=open('build.ninja').read(); content=re.sub(r'\\s*-Wl,--out-implib,[^\\s]+', '', content); open('build.ninja','w').write(content)\" && ninja test_blas_level1_extended",
+			"command": "C:/bin/ninja.exe -C build -t clean tests/test_slannb_basic.exe tests/test_dlannb_basic.exe; C:/bin/ninja.exe -C build tests/test_slannb_basic.exe tests/test_dlannb_basic.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_slannb_basic ==='; ./build/tests/test_slannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_dlannb_basic ==='; ./build/tests/test_dlannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; exit $LASTEXITCODE",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
 			"group": "build"
 		},
 		{
-			"label": "Clean Build BLAS Extended Tests",
+			"label": "Validate slannb dlannb clean rerun",
 			"type": "shell",
-			"command": "cd \"${workspaceFolder}\\build\" && rmdir /s /q . /y 2>nul; mkdir . & cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release > cmake.log 2>&1 & ninja test_blas_level1_extended >> cmake.log 2>&1 & if exist test_blas_level1_extended.exe (echo SUCCESS) else (echo FAILED & type cmake.log)",
+			"command": "C:/bin/ninja.exe -C build -t clean tests/test_slannb_basic.exe tests/test_dlannb_basic.exe; C:/bin/ninja.exe -C build tests/test_slannb_basic.exe tests/test_dlannb_basic.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_slannb_basic ==='; ./build/tests/test_slannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_dlannb_basic ==='; ./build/tests/test_dlannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; exit $LASTEXITCODE",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
 			"group": "build"
 		},
 		{
-			"label": "Build & Run Extended BLAS Level 1 Tests",
+			"label": "Validate slanth dlanth clean",
 			"type": "shell",
-			"command": "cd \"${workspaceFolder}\\build-extended\" && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release && ninja test_blas_level1_extended && if exist test_blas_level1_extended.exe echo ✅ BUILD SUCCESS - Running tests & .\\test_blas_level1_extended.exe",
+			"command": "C:/bin/ninja.exe -C build -t clean tests/test_slanth_basic.exe tests/test_dlanth_basic.exe; C:/bin/ninja.exe -C build tests/test_slanth_basic.exe tests/test_dlanth_basic.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_slanth_basic ==='; ./build/tests/test_slanth_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_dlanth_basic ==='; ./build/tests/test_dlanth_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; exit $LASTEXITCODE",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
 			"group": "build"
 		},
 		{
-			"label": "Build L3 Tests",
+			"label": "Validate clannb zlannb clean",
 			"type": "shell",
-			"command": "cd \"c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\" && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release > nul 2>&1 && ninja test_blas_level3_extended 2>&1 | Select-String \"test_blas_level3|error|Linking\" || echo Build complete"
-		},
-		{
-			"label": "Build Test",
-			"type": "shell",
-			"command": "cd /d \"c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\" && ninja.exe test_blas_level3_extended 2>&1 | head -40"
-		},
-		{
-			"label": "Ninja Build L3",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ;  ninja.exe test_blas_level3_extended 2>&1 | Select-Object -First 40"
-		},
-		{
-			"label": "List BUILD Exes",
-			"type": "shell",
-			"command": "Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' -Filter '*.exe' | Select-Object -ExpandProperty Name"
-		},
-		{
-			"label": "Direct Ninja Build",
-			"type": "shell",
-			"command": "pushd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; ninja.exe test_blas_level3_extended ; popd",
+			"command": "C:/bin/ninja.exe -C build -t clean tests/test_clannb_basic.exe tests/test_zlannb_basic.exe; C:/bin/ninja.exe -C build tests/test_clannb_basic.exe tests/test_zlannb_basic.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_clannb_basic ==='; ./build/tests/test_clannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_zlannb_basic ==='; ./build/tests/test_zlannb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; exit $LASTEXITCODE",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
 			"group": "build"
 		},
 		{
-			"label": "Run L3 Extended Tests",
+			"label": "Validate clancb zlancb clean",
 			"type": "shell",
-			"command": "'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\\test_blas_level3_extended.exe'"
+			"command": "C:/bin/ninja.exe -C build -t clean tests/test_clancb_basic.exe tests/test_zlancb_basic.exe; C:/bin/ninja.exe -C build tests/test_clancb_basic.exe tests/test_zlancb_basic.exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_clancb_basic ==='; ./build/tests/test_clancb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; Write-Output '=== test_zlancb_basic ==='; ./build/tests/test_zlancb_basic.exe; Write-Output \"exit=$LASTEXITCODE\"; exit $LASTEXITCODE",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
 		},
 		{
-			"label": "Run Tests to File",
+			"label": "Validate New Tensor Tests Build",
 			"type": "shell",
-			"command": "'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended\\test_blas_level3_extended.exe' > 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\test_output.txt' 2>&1 ; Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\test_output.txt' | Select-Object -ExpandProperty Length"
+			"command": "C:/bin/ninja.exe",
+			"args": [
+				"-C",
+				".",
+				"test_fb_tensor_add_basic",
+				"test_fb_tensor_copy_basic",
+				"test_fb_tensor_scale_basic",
+				"test_fb_tensor_permute_basic",
+				"test_fb_tensor_hadamard_basic",
+				"test_fb_tensor_reduce_sum_basic"
+			],
+			"isBackground": false
 		},
 		{
-			"label": "Direct Exe Run",
+			"label": "Validate New Tensor Tests Run",
 			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; ./test_blas_level3_extended.exe 2>&1"
+			"command": "$targets = @('test_fb_tensor_add_basic','test_fb_tensor_copy_basic','test_fb_tensor_scale_basic','test_fb_tensor_permute_basic','test_fb_tensor_hadamard_basic','test_fb_tensor_reduce_sum_basic'); foreach ($target in $targets) { Write-Output \"=== $target ===\"; & \".\\\\tests\\\\$target.exe\"; Write-Output \"exit=$LASTEXITCODE\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }",
+			"isBackground": false
 		},
 		{
-			"label": "Git Status",
+			"label": "Validate fb_wmma direct tests 20260516",
 			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status --short 2>&1 | Select-Object -First 30"
+			"command": "C:/bin/ninja.exe",
+			"args": [
+				"-C",
+				"build",
+				"tests/test_fb_wmma_fill_f16_basic.exe",
+				"tests/test_fb_wmma_fill_bf16_basic.exe",
+				"tests/test_fb_wmma_fill_f32_basic.exe",
+				"tests/test_fb_wmma_fill_f64_basic.exe",
+				"tests/test_fb_wmma_load_f16_basic.exe",
+				"tests/test_fb_wmma_load_bf16_basic.exe",
+				"tests/test_fb_wmma_load_f32_basic.exe",
+				"tests/test_fb_wmma_load_f64_basic.exe",
+				"tests/test_fb_wmma_store_f16_basic.exe",
+				"tests/test_fb_wmma_store_bf16_basic.exe",
+				"tests/test_fb_wmma_store_f32_basic.exe",
+				"tests/test_fb_wmma_store_f64_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f16_basic.exe",
+				"tests/test_fb_wmma_mma_sync_bf16_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f32_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f64_basic.exe",
+				";",
+				"if",
+				"($LASTEXITCODE",
+				"-ne",
+				"0)",
+				"{",
+				"exit",
+				"$LASTEXITCODE",
+				"}",
+				";",
+				"$targets",
+				"=",
+				"@('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic')",
+				";",
+				"foreach",
+				"($target",
+				"in",
+				"$targets)",
+				"{",
+				"Write-Output",
+				"\"===",
+				"$target",
+				"===\"",
+				";",
+				"&",
+				".\\build\\tests\\$target.exe",
+				";",
+				"Write-Output",
+				"\"exit=$LASTEXITCODE\"",
+				";",
+				"if",
+				"($LASTEXITCODE",
+				"-ne",
+				"0)",
+				"{",
+				"exit",
+				"$LASTEXITCODE",
+				"}",
+				"}"
+			],
+			"isBackground": false
 		},
 		{
-			"label": "Git Source Changes",
+			"label": "Regen and validate fb_wmma direct tests 20260516",
 			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status --short 2>&1 | Select-String 'src/blas'"
+			"command": "C:/bin/ninja.exe",
+			"args": [
+				"-C",
+				"build",
+				"build.ninja",
+				"tests/test_fb_wmma_fill_f16_basic.exe",
+				"tests/test_fb_wmma_fill_bf16_basic.exe",
+				"tests/test_fb_wmma_fill_f32_basic.exe",
+				"tests/test_fb_wmma_fill_f64_basic.exe",
+				"tests/test_fb_wmma_load_f16_basic.exe",
+				"tests/test_fb_wmma_load_bf16_basic.exe",
+				"tests/test_fb_wmma_load_f32_basic.exe",
+				"tests/test_fb_wmma_load_f64_basic.exe",
+				"tests/test_fb_wmma_store_f16_basic.exe",
+				"tests/test_fb_wmma_store_bf16_basic.exe",
+				"tests/test_fb_wmma_store_f32_basic.exe",
+				"tests/test_fb_wmma_store_f64_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f16_basic.exe",
+				"tests/test_fb_wmma_mma_sync_bf16_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f32_basic.exe",
+				"tests/test_fb_wmma_mma_sync_f64_basic.exe",
+				";",
+				"if",
+				"($LASTEXITCODE",
+				"-ne",
+				"0)",
+				"{",
+				"exit",
+				"$LASTEXITCODE",
+				"}",
+				";",
+				"$targets",
+				"=",
+				"@('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic')",
+				";",
+				"foreach",
+				"($target",
+				"in",
+				"$targets)",
+				"{",
+				"$exe",
+				"=",
+				"\".\\build\\tests\\$target.exe\"",
+				";",
+				"Write-Output",
+				"\"===",
+				"$target",
+				"===\"",
+				";",
+				"if",
+				"(-not",
+				"(Test-Path",
+				"$exe))",
+				"{",
+				"Write-Error",
+				"\"missing",
+				"$exe\"",
+				";",
+				"exit",
+				"1",
+				"}",
+				";",
+				"&",
+				"$exe",
+				";",
+				"$exitCode",
+				"=",
+				"$LASTEXITCODE",
+				";",
+				"Write-Output",
+				"\"exit=$exitCode\"",
+				";",
+				"if",
+				"($exitCode",
+				"-ne",
+				"0)",
+				"{",
+				"exit",
+				"$exitCode",
+				"}",
+				"}"
+			],
+			"isBackground": false
 		},
 		{
-			"label": "Git Modified Source Files",
+			"label": "Validate fb_wmma direct tests via root ninja 20260516",
 			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff --name-only 2>&1 | Select-String '.c$' | Select-Object -First 20"
-		},
-		{
-			"label": "Git Level3 Changes",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff --name-only 2>&1 | Select-String 'level3.*\\.c$'"
-		},
-		{
-			"label": "Check Chemm Cherk Diff",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git diff src/blas/level3/chemm.c src/blas/level3/cherk.c 2>&1 | head -20"
-		},
-		{
-			"label": "Git Status L3",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git status | Select-String 'level3'"
-		},
-		{
-			"label": "Git Add All Changes",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git add -A ; git diff --cached --name-only | Select-String '\\.c$|\\.md$|\\.h$' | Select-Object -First 40"
-		},
-		{
-			"label": "Git Commit L3 Work",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git commit -m 'Phase 2b: Convert 16 L3 complex BLAS operations from Fortran-style to C-style _ref implementations (CHERK, ZHERK, CHER2K, ZHER2K, CSYRK, ZSYRK, CSYR2K, ZSYR2K, CTRMM, ZTRMM, CTRSM, ZTRSM, CHEMM, ZHEMM, CSYMM, ZSYMM) - All 18 L3 extended tests passing (100%)' 2>&1 | Select-Object -First 30"
-		},
-		{
-			"label": "Git Log Last 5",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' ; git log --oneline -5"
-		},
-		{
-			"label": "Configure CMake",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release 2>&1 | Select-String 'Configuring done|error:' | Select-Object -First 5"
-		},
-		{
-			"label": "Build Core Library",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && ninja libblas_lapack_reference.a 2>&1 | Select-String 'error|warning' | Select-Object -First 20"
-		},
-		{
-			"label": "Run All BLAS Tests",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && (@('test_blas_level1_extended', 'test_blas_level2_extended', 'test_blas_level3_extended') | ForEach-Object {Write-Host \\\"Running $_...\\\"; .\\\\\\\"$_.exe\\\" 2>&1 | Select-String 'Total:|Passed:|Failed:|Success Rate' })"
-		},
-		{
-			"label": "Test L1 Results",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' ; .\\test_blas_level1_extended.exe 2>&1 | Select-String 'Total:|Passed:|Failed:|Success|--'"
-		},
-		{
-			"label": "List Test Exes",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\build-extended' && Get-ChildItem -Filter '*test*.exe' | Select-Object Name"
-		},
-		{
-			"label": "Commit Phase 2 Summary",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' && git add PHASE_2_COMPLETION_SUMMARY.md && git commit -m 'Document Phase 2 & 2b completion: All 125 BLAS operations implemented and tested with 100% pass rate' 2>&1 | Select-String 'Phase_2|1 file|commit'"
-		},
-		{
-			"label": "Commit Phase 3 Plan",
-			"type": "shell",
-			"command": "cd 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference' && git add PHASE_3_IMPLEMENTATION_PLAN.md && git commit -m 'Create Phase 3 implementation plan: LAPACK operations with strategic focus on 250 core operations' 2>&1 | Select-String 'create|commit|insertion'"
-		},
-		{
-			"label": "Check LAPACK Aux Files",
-			"type": "shell",
-			"command": "Get-ChildItem 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\src\\lapack\\auxiliary\\' -Filter 'dlas2*' | Select-Object Name"
-		},
-		{
-			"label": "Validate LACPY Standalone",
-			"type": "shell",
-			"command": "powershell",
+			"command": "pwsh",
 			"args": [
 				"-NoProfile",
 				"-Command",
-				"Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack_auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { & $clang -std=c23 -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o (Join-Path $outDir ($t.Name + '.exe')); if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & (Join-Path $outDir ($t.Name + '.exe')) }"
+				"& { Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); & 'C:/bin/ninja.exe' $targets; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; foreach ($target in $targets) { $exe = Join-Path (Get-Location) (\"tests/$target.exe\"); Write-Output \"=== $target ===\"; if (-not (Test-Path $exe)) { Write-Error \"missing $exe\"; exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output \"exit=$exitCode\"; if ($exitCode -ne 0) { exit $exitCode } } }"
 			],
-			"problemMatcher": [],
-			"group": "test"
+			"isBackground": false
 		},
 		{
-			"label": "Validate LACPY Standalone Direct",
+			"label": "Run fb_wmma validation script 20260516",
 			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe }",
-			"problemMatcher": [],
-			"group": "test"
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-File",
+				"validate_fb_wmma_direct_tests_20260516.ps1"
+			],
+			"isBackground": false
 		},
 		{
-			"label": "Validate LACPY Standalone Direct",
+			"label": "Tensor Validation Probe File",
 			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_EXPORT= -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe }",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LACPY Standalone v2",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_EXPORT= -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate' }",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LACPY Standalone v3",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slacpy_basic'; Src='tests\\lapack_auxiliary\\test_slacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_lacpy_basic'; Src='tests\\lapack_auxiliary\\test_lacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_dlacpy_basic'; Src='tests\\lapack_auxiliary\\test_dlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\lacpy.c'}, @{Name='test_clacpy_basic'; Src='tests\\lapack_auxiliary\\test_clacpy_basic.c'; Impl='src\\lapack\\auxiliary\\clacpy.c'}, @{Name='test_zlacpy_basic'; Src='tests\\lapack\\auxiliary\\test_zlacpy_basic.c'; Impl='src\\lapack\\auxiliary\\zlacpy.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate' }",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate ZLACPY Standalone",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lacpy-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $exe = Join-Path $outDir 'test_zlacpy_basic.exe'; & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests tests\\lapack_auxiliary\\test_zlacpy_basic.c src\\lapack\\auxiliary\\zlacpy.c tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe | Select-String 'Running test suite|Total:|Passed:|Failed:|Success Rate'",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Syntax Check LACPY Aggregates",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; & $clang -std=c23 -DFBR_STATIC_LIB -fsyntax-only -Iinclude -Itests tests\\test_lapack_computational.c tests\\test_missing_extensions.c",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LAGTF Family",
-			"type": "shell",
-			"command": "powershell",
+			"command": "pwsh",
 			"args": [
 				"-NoProfile",
 				"-Command",
-				"Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack\\auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE"
+				"Set-Content -Path 'C:\\Users\\cires\\AppData\\Local\\Temp\\fb_tensor_task_probe.txt' -Value 'task-probe-ok'"
 			],
-			"problemMatcher": [],
-			"group": "test"
+			"isBackground": false
 		},
 		{
-			"label": "Validate LAGTF Family Shell",
+			"label": "Tensor Validation Probe File CMD",
 			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack_auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -DLAPACK_AUX= -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LAGTF Family Shell 2",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtf-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtf_basic'; Src='tests\\lapack_auxiliary\\test_slagtf_basic.c'; Impl='src\\lapack\\auxiliary\\slagtf.c'}, @{Name='test_dlagtf_basic'; Src='tests\\lapack_auxiliary\\test_dlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtf.c'}, @{Name='test_clagtf_basic'; Src='tests\\lapack_auxiliary\\test_clagtf_basic.c'; Impl='src\\lapack\\auxiliary\\clagtf.c'}, @{Name='test_zlagtf_basic'; Src='tests\\lapack_auxiliary\\test_zlagtf_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtf.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c src\\blas_wrappers.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LAGTM Family Shell",
-			"type": "shell",
-			"command": "Set-Location 'c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference'; $clang = (Get-Command clang).Source; $outDir = 'build-extended\\lagtm-standalone'; New-Item -ItemType Directory -Force -Path $outDir | Out-Null; $tests = @(@{Name='test_slagtm_basic'; Src='tests\\lapack_auxiliary\\test_slagtm_basic.c'; Impl='src\\lapack\\auxiliary\\slagtm.c'}, @{Name='test_dlagtm_basic'; Src='tests\\lapack_auxiliary\\test_dlagtm_basic.c'; Impl='src\\lapack\\auxiliary\\dlagtm.c'}, @{Name='test_clagtm_basic'; Src='tests\\lapack_auxiliary\\test_clagtm_basic.c'; Impl='src\\lapack\\auxiliary\\clagtm.c'}, @{Name='test_zlagtm_basic'; Src='tests\\lapack_auxiliary\\test_zlagtm_basic.c'; Impl='src\\lapack\\auxiliary\\zlagtm.c'}); foreach ($t in $tests) { $exe = Join-Path $outDir ($t.Name + '.exe'); & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests $t.Src $t.Impl tests\\test_common.c src\\blas_wrappers.c -o $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $exe; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_lapack_computational.c; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Itests -fsyntax-only tests\\test_missing_extensions.c; exit $LASTEXITCODE",
-			"problemMatcher": [],
-			"group": "test"
-		},
-		{
-			"label": "Validate LAR1V Standalone",
-			"type": "shell",
-			"command": "clang",
+			"command": "cmd",
 			"args": [
-				"-std=c23",
-				"-DFBR_STATIC_LIB",
-				"-Iinclude",
-				"-Isrc",
-				"tests/lapack_auxiliary/test_slar1v_basic.c",
-				"src/lapack/auxiliary/slar1v.c",
-				"-o",
-				"build-extended/lar1v-standalone/test_slar1v_basic.exe",
-				"&&",
-				".\\build-extended\\lar1v-standalone\\test_slar1v_basic.exe",
-				"&&",
-				"clang",
-				"-std=c23",
-				"-DFBR_STATIC_LIB",
-				"-Iinclude",
-				"-Isrc",
-				"tests/lapack_auxiliary/test_dlar1v_basic.c",
-				"src/lapack/auxiliary/dlar1v.c",
-				"-o",
-				"build-extended/lar1v-standalone/test_dlar1v_basic.exe",
-				"&&",
-				".\\build-extended\\lar1v-standalone\\test_dlar1v_basic.exe"
+				"/c",
+				"echo task-probe-ok> C:\\Users\\cires\\AppData\\Local\\Temp\\fb_tensor_task_probe_cmd.txt"
 			],
 			"isBackground": false
 		},
 		{
-			"label": "Validate SLANEG Standalone",
+			"label": "Probe pwsh inline validation script visibility 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slaneg_basic.c tests/test_common.c src/lapack/auxiliary/slaneg.c -o build-extended/laneg-standalone/test_slaneg_basic.exe && .\\build-extended\\laneg-standalone\\test_slaneg_basic.exe",
+			"command": "pwsh",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Get-Location; Test-Path .\\validate_fb_wmma_direct_tests_20260516.ps1; Get-Item .\\validate_fb_wmma_direct_tests_20260516.ps1 | Select-Object Name,Length"
+			],
 			"isBackground": false
 		},
 		{
-			"label": "Validate DLANEG Standalone",
+			"label": "Validate fb_wmma direct tests shell-inline 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlaneg_basic.c tests/test_common.c src/lapack/auxiliary/dlaneg.c -o build-extended/laneg-standalone/test_dlaneg_basic.exe && .\\build-extended\\laneg-standalone\\test_dlaneg_basic.exe",
+			"command": "$targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); & 'C:/bin/ninja.exe' $targets; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; foreach ($target in $targets) { $exe = Join-Path (Get-Location) (\"tests/$target.exe\"); Write-Output \"=== $target ===\"; if (-not (Test-Path $exe)) { Write-Error \"missing $exe\"; exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output \"exit=$exitCode\"; if ($exitCode -ne 0) { exit $exitCode } }",
 			"isBackground": false
 		},
 		{
-			"label": "Validate SLARRB Standalone",
+			"label": "Validate fb_wmma direct tests shell-inline explicit targets 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic.exe",
+			"command": "& 'C:/bin/ninja.exe' test_fb_wmma_fill_f16_basic test_fb_wmma_fill_bf16_basic test_fb_wmma_fill_f32_basic test_fb_wmma_fill_f64_basic test_fb_wmma_load_f16_basic test_fb_wmma_load_bf16_basic test_fb_wmma_load_f32_basic test_fb_wmma_load_f64_basic test_fb_wmma_store_f16_basic test_fb_wmma_store_bf16_basic test_fb_wmma_store_f32_basic test_fb_wmma_store_f64_basic test_fb_wmma_mma_sync_f16_basic test_fb_wmma_mma_sync_bf16_basic test_fb_wmma_mma_sync_f32_basic test_fb_wmma_mma_sync_f64_basic; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); foreach ($target in $targets) { $exe = Join-Path (Get-Location) (\"tests/$target.exe\"); Write-Output \"=== $target ===\"; if (-not (Test-Path $exe)) { Write-Error \"missing $exe\"; exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output \"exit=$exitCode\"; if ($exitCode -ne 0) { exit $exitCode } }",
 			"isBackground": false
 		},
 		{
-			"label": "Validate DLARRB Standalone",
+			"label": "Build New Tensor Tests Ninja PATH",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic.exe",
+			"command": "ninja",
+			"args": [
+				"-C",
+				".",
+				"test_fb_tensor_add_basic",
+				"test_fb_tensor_copy_basic",
+				"test_fb_tensor_scale_basic",
+				"test_fb_tensor_permute_basic",
+				"test_fb_tensor_hadamard_basic",
+				"test_fb_tensor_reduce_sum_basic"
+			],
 			"isBackground": false
 		},
 		{
-			"label": "Revalidate SLARRB Standalone",
+			"label": "Validate fb_wmma direct tests shell-inline explicit targets v2 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic.exe",
+			"command": "& { & 'C:/bin/ninja.exe' test_fb_wmma_fill_f16_basic test_fb_wmma_fill_bf16_basic test_fb_wmma_fill_f32_basic test_fb_wmma_fill_f64_basic test_fb_wmma_load_f16_basic test_fb_wmma_load_bf16_basic test_fb_wmma_load_f32_basic test_fb_wmma_load_f64_basic test_fb_wmma_store_f16_basic test_fb_wmma_store_bf16_basic test_fb_wmma_store_f32_basic test_fb_wmma_store_f64_basic test_fb_wmma_mma_sync_f16_basic test_fb_wmma_mma_sync_bf16_basic test_fb_wmma_mma_sync_f32_basic test_fb_wmma_mma_sync_f64_basic; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); foreach ($target in $targets) { $exe = Join-Path (Get-Location) (\"tests/$target.exe\"); Write-Output \"=== $target ===\"; if (-not (Test-Path $exe)) { Write-Error \"missing $exe\"; exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output \"exit=$exitCode\"; if ($exitCode -ne 0) { exit $exitCode } } }",
 			"isBackground": false
 		},
 		{
-			"label": "Revalidate DLARRB Standalone",
+			"label": "Validate fb_wmma direct tests plain shell 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic.exe",
+			"command": "C:/bin/ninja.exe test_fb_wmma_fill_f16_basic test_fb_wmma_fill_bf16_basic test_fb_wmma_fill_f32_basic test_fb_wmma_fill_f64_basic test_fb_wmma_load_f16_basic test_fb_wmma_load_bf16_basic test_fb_wmma_load_f32_basic test_fb_wmma_load_f64_basic test_fb_wmma_store_f16_basic test_fb_wmma_store_bf16_basic test_fb_wmma_store_f32_basic test_fb_wmma_store_f64_basic test_fb_wmma_mma_sync_f16_basic test_fb_wmma_mma_sync_bf16_basic test_fb_wmma_mma_sync_f32_basic test_fb_wmma_mma_sync_f64_basic; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); foreach ($target in $targets) { $exe = \".\\\\tests\\\\$target.exe\"; Write-Output \"=== $target ===\"; if (-not (Test-Path $exe)) { Write-Error \"missing $exe\"; exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output \"exit=$exitCode\"; if ($exitCode -ne 0) { exit $exitCode } }",
 			"isBackground": false
 		},
 		{
-			"label": "Revalidate SLARRB Standalone Fresh",
+			"label": "Validate fb_wmma direct tests plain shell v2 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_slarrb_basic.c tests/test_common.c src/lapack/auxiliary/slarrb.c src/lapack/auxiliary/slaneg.c -o build-extended/larrb-standalone/test_slarrb_basic_r2.exe && .\\build-extended\\larrb-standalone\\test_slarrb_basic_r2.exe",
+			"command": "C:/bin/ninja.exe test_fb_wmma_fill_f16_basic test_fb_wmma_fill_bf16_basic test_fb_wmma_fill_f32_basic test_fb_wmma_fill_f64_basic test_fb_wmma_load_f16_basic test_fb_wmma_load_bf16_basic test_fb_wmma_load_f32_basic test_fb_wmma_load_f64_basic test_fb_wmma_store_f16_basic test_fb_wmma_store_bf16_basic test_fb_wmma_store_f32_basic test_fb_wmma_store_f64_basic test_fb_wmma_mma_sync_f16_basic test_fb_wmma_mma_sync_bf16_basic test_fb_wmma_mma_sync_f32_basic test_fb_wmma_mma_sync_f64_basic; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); foreach ($target in $targets) { $exe = Join-Path '.\\tests' ($target + '.exe'); Write-Output ('=== ' + $target + ' ==='); if (-not (Test-Path $exe)) { Write-Error ('missing ' + $exe); exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output ('exit=' + $exitCode); if ($exitCode -ne 0) { exit $exitCode } }",
 			"isBackground": false
 		},
 		{
-			"label": "Revalidate DLARRB Standalone Fresh",
+			"label": "Probe ninja plan fb_wmma fill f16 20260516",
 			"type": "shell",
-			"command": "clang -std=c23 -DFBR_STATIC_LIB -Iinclude -Isrc tests/lapack_auxiliary/test_dlarrb_basic.c tests/test_common.c src/lapack/auxiliary/dlarrb.c src/lapack/auxiliary/dlaneg.c -o build-extended/larrb-standalone/test_dlarrb_basic_r2.exe && .\\build-extended\\larrb-standalone\\test_dlarrb_basic_r2.exe",
+			"command": "C:/bin/ninja.exe -n -v test_fb_wmma_fill_f16_basic",
+			"isBackground": false
+		},
+		{
+			"label": "Check cwd and build ninja 20260516",
+			"type": "shell",
+			"command": "Get-Location; Test-Path .\\build.ninja; Get-ChildItem .\\build.ninja",
+			"isBackground": false
+		},
+		{
+			"label": "Query ninja fb_wmma fill target 20260516",
+			"type": "shell",
+			"command": "C:/bin/ninja.exe -f .\\build.ninja -t query test_fb_wmma_fill_f16_basic",
+			"isBackground": false
+		},
+		{
+			"label": "Inspect ninja executable 20260516",
+			"type": "shell",
+			"command": "Get-Command ninja; Get-Item C:/bin/ninja.exe; C:/bin/ninja.exe --version",
+			"isBackground": false
+		},
+		{
+			"label": "List ninja fb_wmma targets 20260516",
+			"type": "shell",
+			"command": "C:/bin/ninja.exe -f .\\build.ninja -t targets all | Select-String 'test_fb_wmma_fill_f16_basic|test_fb_wmma_load_f16_basic|test_fb_wmma_store_f16_basic|test_fb_wmma_mma_sync_f16_basic'",
+			"isBackground": false
+		},
+		{
+			"label": "Explain ninja fb_wmma exe 20260516",
+			"type": "shell",
+			"command": "C:/bin/ninja.exe -f .\\build.ninja -n -d explain .\\tests\\test_fb_wmma_fill_f16_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "Build one fb_wmma exe and verify path 20260516",
+			"type": "shell",
+			"command": "C:/bin/ninja.exe -f .\\build.ninja tests/test_fb_wmma_fill_f16_basic.exe; Write-Output ('ninja_exit=' + $LASTEXITCODE); Test-Path .\\tests\\test_fb_wmma_fill_f16_basic.exe; Get-ChildItem .\\tests\\test_fb_wmma_fill_f16_basic.exe -ErrorAction SilentlyContinue",
+			"isBackground": false
+		},
+		{
+			"label": "Ninja commands one fb_wmma exe 20260516",
+			"type": "shell",
+			"command": "C:/bin/ninja.exe -f .\\build.ninja -t commands tests/test_fb_wmma_fill_f16_basic.exe",
+			"isBackground": false
+		},
+		{
+			"label": "CMake build one fb_wmma exe 20260516",
+			"type": "shell",
+			"command": "cmake --build . --target test_fb_wmma_fill_f16_basic --parallel 1; Write-Output ('cmake_exit=' + $LASTEXITCODE); Test-Path .\\tests\\test_fb_wmma_fill_f16_basic.exe; Get-ChildItem .\\tests\\test_fb_wmma_fill_f16_basic.exe -ErrorAction SilentlyContinue",
+			"isBackground": false
+		},
+		{
+			"label": "Cmd build one fb_wmma exe verify 20260516",
+			"type": "shell",
+			"command": "cmd /c \"C:\\bin\\ninja.exe -f build.ninja tests\\test_fb_wmma_fill_f16_basic.exe && (if exist tests\\test_fb_wmma_fill_f16_basic.exe (echo exists) else (echo missing & exit /b 1))\"",
+			"isBackground": false
+		},
+		{
+			"label": "Cmd build one fb_wmma exe dir verify 20260516",
+			"type": "shell",
+			"command": "cmd /c \"C:\\bin\\ninja.exe -f build.ninja tests\\test_fb_wmma_fill_f16_basic.exe && dir tests\\test_fb_wmma_fill_f16_basic.exe\"",
+			"isBackground": false
+		},
+		{
+			"label": "Run fb_wmma validation helper script 20260516",
+			"type": "shell",
+			"command": "pwsh -NoLogo -NoProfile -File .\\validate_fb_wmma_direct_tests_20260516.ps1",
+			"isBackground": false
+		},
+		{
+			"label": "Run fb_wmma validation helper script logged 20260516",
+			"type": "shell",
+			"command": "pwsh -NoLogo -NoProfile -File .\\validate_fb_wmma_direct_tests_20260516.ps1",
+			"isBackground": false
+		},
+		{
+			"label": "Invoke fb_wmma validation helper as script path 20260516",
+			"type": "shell",
+			"command": ".\\validate_fb_wmma_direct_tests_20260516.ps1",
+			"isBackground": false
+		},
+		{
+			"label": "Invoke fb_wmma helper via call operator 20260516",
+			"type": "shell",
+			"command": "& '.\\validate_fb_wmma_direct_tests_20260516.ps1'",
+			"isBackground": false
+		},
+		{
+			"label": "Invoke fb_wmma validation cmd helper 20260516",
+			"type": "shell",
+			"command": ".\\validate_fb_wmma_direct_tests_20260516.cmd",
+			"isBackground": false
+		},
+		{
+			"label": "Single statement file write probe 20260516",
+			"type": "shell",
+			"command": "Set-Content -Path .\\script_probe_3.log -Value 'probe_ok'",
+			"isBackground": false
+		},
+		{
+			"label": "Post semicolon execution probe 20260516",
+			"type": "shell",
+			"command": "Write-Output bootstrap; Set-Content -Path .\\script_probe_4.log -Value 'probe_after_semicolon'; Get-Content .\\script_probe_4.log",
+			"isBackground": false
+		},
+		{
+			"label": "Validate fb_wmma direct tests final inline 20260516",
+			"type": "shell",
+			"command": "Write-Output bootstrap; & 'C:/bin/ninja.exe' test_fb_wmma_fill_f16_basic test_fb_wmma_fill_bf16_basic test_fb_wmma_fill_f32_basic test_fb_wmma_fill_f64_basic test_fb_wmma_load_f16_basic test_fb_wmma_load_bf16_basic test_fb_wmma_load_f32_basic test_fb_wmma_load_f64_basic test_fb_wmma_store_f16_basic test_fb_wmma_store_bf16_basic test_fb_wmma_store_f32_basic test_fb_wmma_store_f64_basic test_fb_wmma_mma_sync_f16_basic test_fb_wmma_mma_sync_bf16_basic test_fb_wmma_mma_sync_f32_basic test_fb_wmma_mma_sync_f64_basic; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $targets = @('test_fb_wmma_fill_f16_basic','test_fb_wmma_fill_bf16_basic','test_fb_wmma_fill_f32_basic','test_fb_wmma_fill_f64_basic','test_fb_wmma_load_f16_basic','test_fb_wmma_load_bf16_basic','test_fb_wmma_load_f32_basic','test_fb_wmma_load_f64_basic','test_fb_wmma_store_f16_basic','test_fb_wmma_store_bf16_basic','test_fb_wmma_store_f32_basic','test_fb_wmma_store_f64_basic','test_fb_wmma_mma_sync_f16_basic','test_fb_wmma_mma_sync_bf16_basic','test_fb_wmma_mma_sync_f32_basic','test_fb_wmma_mma_sync_f64_basic'); foreach ($target in $targets) { $exe = Join-Path '.\\tests' ($target + '.exe'); Write-Output ('=== ' + $target + ' ==='); if (-not (Test-Path $exe)) { Write-Error ('missing ' + $exe); exit 1 }; & $exe; $exitCode = $LASTEXITCODE; Write-Output ('exit=' + $exitCode); if ($exitCode -ne 0) { exit $exitCode } }",
+			"isBackground": false
+		},
+		{
+			"label": "Delete fb_wmma helper artifacts 20260516",
+			"type": "shell",
+			"command": "Write-Output bootstrap; Remove-Item -Force .\\validate_fb_wmma_direct_tests_20260516.ps1,.\\validate_fb_wmma_direct_tests_20260516.cmd,.\\script_probe_4.log; Test-Path .\\validate_fb_wmma_direct_tests_20260516.ps1; Test-Path .\\validate_fb_wmma_direct_tests_20260516.cmd; Test-Path .\\script_probe_4.log",
 			"isBackground": false
 		}
 	]

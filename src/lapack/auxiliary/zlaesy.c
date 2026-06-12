@@ -58,6 +58,48 @@ typedef blasint logical;
 typedef char logical1;
 typedef char integer1;
 
+static inline doublecomplex zlaesy_make_complex(doublereal real_part, doublereal imag_part) {
+    doublecomplex value = {real_part, imag_part};
+    return value;
+}
+
+static inline doublecomplex zlaesy_add(doublecomplex lhs, doublecomplex rhs) {
+    return zlaesy_make_complex(lhs.r + rhs.r, lhs.i + rhs.i);
+}
+
+static inline doublecomplex zlaesy_sub(doublecomplex lhs, doublecomplex rhs) {
+    return zlaesy_make_complex(lhs.r - rhs.r, lhs.i - rhs.i);
+}
+
+static inline doublecomplex zlaesy_scale(doublecomplex value, doublereal scale) {
+    return zlaesy_make_complex(value.r * scale, value.i * scale);
+}
+
+static inline doublecomplex zlaesy_mul(doublecomplex lhs, doublecomplex rhs) {
+    return zlaesy_make_complex(lhs.r * rhs.r - lhs.i * rhs.i, lhs.r * rhs.i + lhs.i * rhs.r);
+}
+
+static inline doublecomplex zlaesy_div(doublecomplex lhs, doublecomplex rhs) {
+    doublereal denom = rhs.r * rhs.r + rhs.i * rhs.i;
+    return zlaesy_make_complex((lhs.r * rhs.r + lhs.i * rhs.i) / denom, (lhs.i * rhs.r - lhs.r * rhs.i) / denom);
+}
+
+static inline doublereal zlaesy_abs_value(doublecomplex value) {
+    return hypot(value.r, value.i);
+}
+
+static inline doublecomplex zlaesy_sqrt_value(doublecomplex value) {
+    doublereal magnitude = hypot(value.r, value.i);
+    doublereal sqrt_real = sqrt(fmax((magnitude + value.r) * .5, 0.));
+    doublereal sqrt_imag = sqrt(fmax((magnitude - value.r) * .5, 0.));
+
+    if (value.i < 0.) {
+        sqrt_imag = -sqrt_imag;
+    }
+
+    return zlaesy_make_complex(sqrt_real, sqrt_imag);
+}
+
 #define TRUE_ (1)
 #define FALSE_ (0)
 
@@ -385,13 +427,21 @@ static inline void cdotc_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i]))._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i]))._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conjf(Cf(&x[i*incx]))._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conjf(Cf(&x[i*incx]))._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -416,13 +466,21 @@ static inline void zdotc_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i]))._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i]))._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += conj(Cd(&x[i*incx]))._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += conj(Cd(&x[i*incx]))._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br + ai * bi;
+			zdotc._Val[1] += ar * bi - ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -447,13 +505,21 @@ static inline void cdotu_(complex *z, integer *n_, complex *x, integer *incx_, c
 	_Fcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i])._Val[0] * Cf(&y[i])._Val[0];
-			zdotc._Val[1] += Cf(&x[i])._Val[1] * Cf(&y[i])._Val[1];
+			float ar = Cf(&x[i])._Val[0];
+			float ai = Cf(&x[i])._Val[1];
+			float br = Cf(&y[i])._Val[0];
+			float bi = Cf(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cf(&x[i*incx])._Val[0] * Cf(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cf(&x[i*incx])._Val[1] * Cf(&y[i*incy])._Val[1];
+			float ar = Cf(&x[i*incx])._Val[0];
+			float ai = Cf(&x[i*incx])._Val[1];
+			float br = Cf(&y[i*incy])._Val[0];
+			float bi = Cf(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCf(z) = zdotc;
@@ -478,13 +544,21 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
 	_Dcomplex zdotc = {0.0, 0.0};
 	if (incx == 1 && incy == 1) {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i])._Val[0] * Cd(&y[i])._Val[0];
-			zdotc._Val[1] += Cd(&x[i])._Val[1] * Cd(&y[i])._Val[1];
+			double ar = Cd(&x[i])._Val[0];
+			double ai = Cd(&x[i])._Val[1];
+			double br = Cd(&y[i])._Val[0];
+			double bi = Cd(&y[i])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	} else {
 		for (i=0;i<n;i++) { /* zdotc = zdotc + dconjg(x(i))* y(i) */
-			zdotc._Val[0] += Cd(&x[i*incx])._Val[0] * Cd(&y[i*incy])._Val[0];
-			zdotc._Val[1] += Cd(&x[i*incx])._Val[1] * Cd(&y[i*incy])._Val[1];
+			double ar = Cd(&x[i*incx])._Val[0];
+			double ai = Cd(&x[i*incx])._Val[1];
+			double br = Cd(&y[i*incy])._Val[0];
+			double bi = Cd(&y[i*incy])._Val[1];
+			zdotc._Val[0] += ar * br - ai * bi;
+			zdotc._Val[1] += ar * bi + ai * br;
 		}
 	}
 	pCd(z) = zdotc;
@@ -507,12 +581,6 @@ static inline void zdotu_(doublecomplex *z, integer *n_, doublecomplex *x, integ
    You must link the resulting object file with the libraries:
 	-lf2c -lm   (in that order)
 */
-
-
-/* Table of constant values */
-
-static doublecomplex c_b1 = {1.,0.};
-static integer c__2 = 2;
 
 /* > \brief \b ZLAESY computes the eigenvalues and eigenvectors of a 2-by-2 complex symmetric matrix. */
 
@@ -554,206 +622,88 @@ f"> */
 /* > */
 /* > RT1 is the eigenvalue of larger absolute value, and RT2 of */
 /* > smaller absolute value.  If the eigenvectors are computed, then */
-/* > on return ( CS1, SN1 ) is the unit eigenvector for RT1, hence */
-/* > */
-/* > [  CS1     SN1   ] . [ A  B ] . [ CS1    -SN1   ] = [ RT1  0  ] */
-/* > [ -SN1     CS1   ]   [ B  C ]   [ SN1     CS1   ]   [  0  RT2 ] */
+/* > on return ( CS1, SN1 ) is the unit eigenvector for RT1. */
 /* > \endverbatim */
-
-/*  Arguments: */
-/*  ========== */
-
-/* > \param[in] A */
-/* > \verbatim */
-/* >          A is COMPLEX*16 */
-/* >          The ( 1, 1 ) element of input matrix. */
-/* > \endverbatim */
-/* > */
-/* > \param[in] B */
-/* > \verbatim */
-/* >          B is COMPLEX*16 */
-/* >          The ( 1, 2 ) element of input matrix.  The ( 2, 1 ) element */
-/* >          is also given by B, since the 2-by-2 matrix is symmetric. */
-/* > \endverbatim */
-/* > */
-/* > \param[in] C */
-/* > \verbatim */
-/* >          C is COMPLEX*16 */
-/* >          The ( 2, 2 ) element of input matrix. */
-/* > \endverbatim */
-/* > */
-/* > \param[out] RT1 */
-/* > \verbatim */
-/* >          RT1 is COMPLEX*16 */
-/* >          The eigenvalue of larger modulus. */
-/* > \endverbatim */
-/* > */
-/* > \param[out] RT2 */
-/* > \verbatim */
-/* >          RT2 is COMPLEX*16 */
-/* >          The eigenvalue of smaller modulus. */
-/* > \endverbatim */
-/* > */
-/* > \param[out] EVSCAL */
-/* > \verbatim */
-/* >          EVSCAL is COMPLEX*16 */
-/* >          The complex value by which the eigenvector matrix was scaled */
-/* >          to make it orthonormal.  If EVSCAL is zero, the eigenvectors */
-/* >          were not computed.  This means one of two things:  the 2-by-2 */
-/* >          matrix could not be diagonalized, or the norm of the matrix */
-/* >          of eigenvectors before scaling was larger than the threshold */
-/* >          value THRESH (set below). */
-/* > \endverbatim */
-/* > */
-/* > \param[out] CS1 */
-/* > \verbatim */
-/* >          CS1 is COMPLEX*16 */
-/* > \endverbatim */
-/* > */
-/* > \param[out] SN1 */
-/* > \verbatim */
-/* >          SN1 is COMPLEX*16 */
-/* >          If EVSCAL .NE. 0,  ( CS1, SN1 ) is the unit right eigenvector */
-/* >          for RT1. */
-/* > \endverbatim */
-
-/*  Authors: */
-/*  ======== */
-
-/* > \author Univ. of Tennessee */
-/* > \author Univ. of California Berkeley */
-/* > \author Univ. of Colorado Denver */
-/* > \author NAG Ltd. */
-
-/* > \date December 2016 */
-
-/* > \ingroup complex16SYauxiliary */
 
 /*  ===================================================================== */
-FBR_EXPORT void zlaesy_(doublecomplex *a, doublecomplex *b, 
-	doublecomplex *c__, doublecomplex *rt1, doublecomplex *rt2, 
-	doublecomplex *evscal, doublecomplex *cs1, doublecomplex *sn1)
-{
-    /* System generated locals */
-    doublereal d__1, d__2;
-    doublecomplex z__1, z__2, z__3, z__4, z__5, z__6, z__7;
+FBR_EXPORT void zlaesy_(doublecomplex *a, doublecomplex *b, doublecomplex *c__, doublecomplex *rt1, doublecomplex *rt2,
+                        doublecomplex *evscal, doublecomplex *cs1, doublecomplex *sn1) {
+    doublecomplex a_val = *a;
+    doublecomplex b_val = *b;
+    doublecomplex c_val = *c__;
+    doublecomplex rt1_val;
+    doublecomplex rt2_val;
+    doublecomplex s_val;
+    doublecomplex t_val;
+    doublecomplex sn1_val;
+    doublecomplex evscal_val;
+    doublecomplex one = zlaesy_make_complex(1., 0.);
+    doublecomplex zero = zlaesy_make_complex(0., 0.);
+    doublereal scale;
+    doublereal tabs;
+    doublereal evnorm;
 
-    /* Local variables */
-    doublereal babs, tabs;
-    doublecomplex s, t;
-    doublereal z__, evnorm;
-    doublecomplex tmp;
-
-
-/*  -- LAPACK auxiliary routine (version 3.7.0) -- */
-/*  -- LAPACK is a software package provided by Univ. of Tennessee,    -- */
-/*  -- Univ. of California Berkeley, Univ. of Colorado Denver and NAG Ltd..-- */
-/*     December 2016 */
-
-
-/* ===================================================================== */
-
-
-/*     Special case:  The matrix is actually diagonal. */
-/*     To avoid divide by zero later, we treat this case separately. */
-
-    if (z_abs(b) == 0.) {
-	rt1->r = a->r, rt1->i = a->i;
-	rt2->r = c__->r, rt2->i = c__->i;
-	if (z_abs(rt1) < z_abs(rt2)) {
-	    tmp.r = rt1->r, tmp.i = rt1->i;
-	    rt1->r = rt2->r, rt1->i = rt2->i;
-	    rt2->r = tmp.r, rt2->i = tmp.i;
-	    cs1->r = 0., cs1->i = 0.;
-	    sn1->r = 1., sn1->i = 0.;
-	} else {
-	    cs1->r = 1., cs1->i = 0.;
-	    sn1->r = 0., sn1->i = 0.;
-	}
-    } else {
-
-/*        Compute the eigenvalues and eigenvectors. */
-/*        The characteristic equation is */
-/*           lambda **2 - (A+C) lambda + (A*C - B*B) */
-/*        and we solve it using the quadratic formula. */
-
-	z__2.r = a->r + c__->r, z__2.i = a->i + c__->i;
-	z__1.r = z__2.r * .5, z__1.i = z__2.i * .5;
-	s.r = z__1.r, s.i = z__1.i;
-	z__2.r = a->r - c__->r, z__2.i = a->i - c__->i;
-	z__1.r = z__2.r * .5, z__1.i = z__2.i * .5;
-	t.r = z__1.r, t.i = z__1.i;
-
-/*        Take the square root carefully to avoid over/under flow. */
-
-	babs = z_abs(b);
-	tabs = z_abs(&t);
-	z__ = f2cmax(babs,tabs);
-	if (z__ > 0.) {
-	    z__5.r = t.r / z__, z__5.i = t.i / z__;
-	    pow_zi(&z__4, &z__5, &c__2);
-	    z__7.r = b->r / z__, z__7.i = b->i / z__;
-	    pow_zi(&z__6, &z__7, &c__2);
-	    z__3.r = z__4.r + z__6.r, z__3.i = z__4.i + z__6.i;
-	    z_sqrt(&z__2, &z__3);
-	    z__1.r = z__ * z__2.r, z__1.i = z__ * z__2.i;
-	    t.r = z__1.r, t.i = z__1.i;
-	}
-
-/*        Compute the two eigenvalues.  RT1 and RT2 are exchanged */
-/*        if necessary so that RT1 will have the greater magnitude. */
-
-	z__1.r = s.r + t.r, z__1.i = s.i + t.i;
-	rt1->r = z__1.r, rt1->i = z__1.i;
-	z__1.r = s.r - t.r, z__1.i = s.i - t.i;
-	rt2->r = z__1.r, rt2->i = z__1.i;
-	if (z_abs(rt1) < z_abs(rt2)) {
-	    tmp.r = rt1->r, tmp.i = rt1->i;
-	    rt1->r = rt2->r, rt1->i = rt2->i;
-	    rt2->r = tmp.r, rt2->i = tmp.i;
-	}
-
-/*        Choose CS1 = 1 and SN1 to satisfy the first equation, then */
-/*        scale the components of this eigenvector so that the matrix */
-/*        of eigenvectors X satisfies  X * X**T = I .  (No scaling is */
-/*        done if the norm of the eigenvalue matrix is less than THRESH.) */
-
-	z__2.r = rt1->r - a->r, z__2.i = rt1->i - a->i;
-	z_div(&z__1, &z__2, b);
-	sn1->r = z__1.r, sn1->i = z__1.i;
-	tabs = z_abs(sn1);
-	if (tabs > 1.) {
-/* Computing 2nd power */
-	    d__2 = 1. / tabs;
-	    d__1 = d__2 * d__2;
-	    z__5.r = sn1->r / tabs, z__5.i = sn1->i / tabs;
-	    pow_zi(&z__4, &z__5, &c__2);
-	    z__3.r = d__1 + z__4.r, z__3.i = z__4.i;
-	    z_sqrt(&z__2, &z__3);
-	    z__1.r = tabs * z__2.r, z__1.i = tabs * z__2.i;
-	    t.r = z__1.r, t.i = z__1.i;
-	} else {
-	    z__3.r = sn1->r * sn1->r - sn1->i * sn1->i, z__3.i = sn1->r * 
-		    sn1->i + sn1->i * sn1->r;
-	    z__2.r = z__3.r + 1., z__2.i = z__3.i + 0.;
-	    z_sqrt(&z__1, &z__2);
-	    t.r = z__1.r, t.i = z__1.i;
-	}
-	evnorm = z_abs(&t);
-	if (evnorm >= .1) {
-	    z_div(&z__1, &c_b1, &t);
-	    evscal->r = z__1.r, evscal->i = z__1.i;
-	    cs1->r = evscal->r, cs1->i = evscal->i;
-	    z__1.r = sn1->r * evscal->r - sn1->i * evscal->i, z__1.i = sn1->r 
-		    * evscal->i + sn1->i * evscal->r;
-	    sn1->r = z__1.r, sn1->i = z__1.i;
-	} else {
-	    evscal->r = 0., evscal->i = 0.;
-	}
+    if (zlaesy_abs_value(b_val) == 0.) {
+        rt1_val = a_val;
+        rt2_val = c_val;
+        if (zlaesy_abs_value(rt1_val) < zlaesy_abs_value(rt2_val)) {
+            doublecomplex tmp = rt1_val;
+            rt1_val = rt2_val;
+            rt2_val = tmp;
+            *cs1 = zero;
+            *sn1 = one;
+        } else {
+            *cs1 = one;
+            *sn1 = zero;
+        }
+        *rt1 = rt1_val;
+        *rt2 = rt2_val;
+        *evscal = one;
+        return;
     }
-    return;
 
-/*     End of ZLAESY */
+    s_val = zlaesy_scale(zlaesy_add(a_val, c_val), .5);
+    t_val = zlaesy_scale(zlaesy_sub(a_val, c_val), .5);
+    scale = fmax(zlaesy_abs_value(b_val), zlaesy_abs_value(t_val));
+    if (scale > 0.) {
+        doublecomplex scaled_t = zlaesy_scale(t_val, 1. / scale);
+        doublecomplex scaled_b = zlaesy_scale(b_val, 1. / scale);
+        t_val = zlaesy_scale(
+            zlaesy_sqrt_value(zlaesy_add(zlaesy_mul(scaled_t, scaled_t), zlaesy_mul(scaled_b, scaled_b))), scale);
+    }
 
+    rt1_val = zlaesy_add(s_val, t_val);
+    rt2_val = zlaesy_sub(s_val, t_val);
+    if (zlaesy_abs_value(rt1_val) < zlaesy_abs_value(rt2_val)) {
+        doublecomplex tmp = rt1_val;
+        rt1_val = rt2_val;
+        rt2_val = tmp;
+    }
+
+    sn1_val = zlaesy_div(zlaesy_sub(rt1_val, a_val), b_val);
+    tabs = zlaesy_abs_value(sn1_val);
+    if (tabs > 1.) {
+        doublereal inv_tabs = 1. / tabs;
+        doublecomplex scaled_sn1 = zlaesy_scale(sn1_val, inv_tabs);
+        t_val = zlaesy_scale(zlaesy_sqrt_value(zlaesy_add(zlaesy_make_complex(inv_tabs * inv_tabs, 0.),
+                                                          zlaesy_mul(scaled_sn1, scaled_sn1))),
+                             tabs);
+    } else {
+        t_val = zlaesy_sqrt_value(zlaesy_add(one, zlaesy_mul(sn1_val, sn1_val)));
+    }
+
+    evnorm = zlaesy_abs_value(t_val);
+    if (evnorm >= .1) {
+        evscal_val = zlaesy_div(one, t_val);
+        *evscal = evscal_val;
+        *cs1 = evscal_val;
+        *sn1 = zlaesy_mul(sn1_val, evscal_val);
+    } else {
+        *evscal = zero;
+        *cs1 = zero;
+        *sn1 = zero;
+    }
+
+    *rt1 = rt1_val;
+    *rt2 = rt2_val;
 } /* zlaesy_ */
-

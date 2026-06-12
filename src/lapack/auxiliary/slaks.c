@@ -7,11 +7,12 @@ LAPACK_AUX FBR_EXPORT void slaks_(int *n, float *d, float *e, int *k, float *c,
     *s = 0.0f;
     return;
   }
-  float rad = fabs(e[*k - 1]);
+
+  float rad = 0.0f;
   if (*k > 1)
     rad += fabs(e[*k - 2]);
   if (*k < *n)
-    rad += fabs(e[*k]);
+      rad += fabs(e[*k - 1]);
   *c = d[*k - 1];
   *s = rad;
 }

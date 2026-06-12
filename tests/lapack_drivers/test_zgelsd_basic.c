@@ -1,73 +1,36 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+static double _Complex make_zgelsd_value(double real_part, double imag_part) {
+    double _Complex value = 0.0;
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void zgelsd_(integer *m, integer *n, integer *nrhs, 
-	doublecomplex *a, integer *lda, doublecomplex *b, integer *ldb, 
-	doublereal *s, doublereal *rcond, integer *rank, doublecomplex *work, 
-	integer *lwork, doublereal *rwork, integer *iwork, integer *info);
-
-int main() {
-    static integer m[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublereal s[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static integer rank[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer iwork[2001] = {0};
-    static integer info[2001] = {0};
-    zgelsd_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, iwork, info);
-    printf("zgelsd passed\n");
-    return 0;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
 }
+
+static double zgelsd_query_value(double _Complex value) {
+    return __real__ value;
+}
+
+static void assert_zgelsd_eq(double _Complex actual, double _Complex expected, const char *label) {
+    ASSERT_EQ_DBL(__real__ actual, __real__ expected, 1.0e-12, label);
+    ASSERT_EQ_DBL(__imag__ actual, __imag__ expected, 1.0e-12, label);
+}
+
+#define GELSD_LABEL "zgelsd"
+#define GELSD_OP_ID 260
+#define GELSD_DTYPE_ID 3
+#define GELSD_TYPE double _Complex
+#define GELSD_REAL_TYPE double
+#define GELSD_VALUE(real_part, imag_part) make_zgelsd_value((double)(real_part), (double)(imag_part))
+#define GELSD_ASSERT_EQ(actual, expected, label) assert_zgelsd_eq((actual), (expected), (label))
+#define GELSD_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0e-12, (label))
+#define GELSD_LWORK_FROM_QUERY(entry) ((int)ceil(zgelsd_query_value((entry))))
+#define GELSD_RWORK_FROM_QUERY(entry) ((int)ceil((entry)))
+#define GELSD_SVD_CALL(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, rwork, info)                 \
+    zgesvd_((jobu), (jobvt), (m), (n), (a), (lda), (s), (u), (ldu), (vt), (ldvt), (work), (lwork), (rwork), (info))
+#define GELSD_CALL(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, iwork, info)                        \
+    zgelsd_((m), (n), (nrhs), (a), (lda), (b), (ldb), (s), (rcond), (rank), (work), (lwork), (rwork), (iwork), (info))
+
+#include "gelsd_complex_test_template.h"

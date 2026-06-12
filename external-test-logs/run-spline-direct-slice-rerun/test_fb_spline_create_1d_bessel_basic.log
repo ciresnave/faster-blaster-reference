@@ -1,0 +1,10 @@
+
+fb_spline_create_1d_bessel basic
+  fb_spline_create_1d_bessel reproduces affine data exactly
+  fb_spline_create_1d_bessel rejects invalid arguments
+
+fb_spline_create_1d_bessel basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

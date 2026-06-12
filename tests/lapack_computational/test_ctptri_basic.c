@@ -1,25 +1,19 @@
-/* Test for ctptri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ctptri_(const char *uplo, const char *diag, const int *n, float _Complex *ap, int *info);
+#define TPTRI_LABEL "ctptri"
+#define TPTRI_MATRIX_TYPE float _Complex
+#define TPTRI_CALL ctptri_
+#define TPTRI_COMPLEX_ZERO (0.0F + (0.0F * _Complex_I))
+#define TPTRI_COMPLEX_HALF (0.5F - (0.0F * _Complex_I))
+#define TPTRI_COMPLEX_TWO (2.0F + (0.0F * _Complex_I))
+#define TPTRI_ASSERT_COMPLEX_EQ(actual, expected, label)                                                               \
+    ASSERT_TRUE(ieee_equal_complex_float((actual), (expected), 1.0E-6F), (label))
 
-static void test_ctptri_basic(void) {
-    TEST_SUITE("ctptri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'U';
-    char diag = 'N';
-    int n = 0;
-    int info = 0;
-        ctptri_(&uplo, &diag, &n, NULL, &info);
-    ASSERT_EQ_INT(info, 0, "ctptri_ n=0 info");
-    }
-}
+#include "tptri_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ctptri_basic();
+    TPTRI_RUN_COMPLEX_TESTS();
     print_test_summary("ctptri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

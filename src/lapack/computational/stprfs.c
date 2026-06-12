@@ -57,8 +57,9 @@ LAPACK_KERNEL FBR_EXPORT void stprfs_(const char *uplo, const char *trans, const
             } else {
                 for (int row = 0; row < nn; row++) {
                     float s = 0.0F;
-                    for (int col = row; col < nn; col++)
-                        s += ap[col * (col + 1) / 2 + row] * x[col + j * ldx_val];
+                    int jc = row * (row + 1) / 2;
+                    for (int col = 0; col <= row; col++)
+                        s += ap[jc + col] * x[col + j * ldx_val];
                     work[row] -= s;
                 }
             }
@@ -73,10 +74,9 @@ LAPACK_KERNEL FBR_EXPORT void stprfs_(const char *uplo, const char *trans, const
             } else {
                 for (int row = 0; row < nn; row++) {
                     float s = 0.0F;
-                    for (int col = 0; col <= row; col++) {
-                        int jc = col * (2 * nn - col + 1) / 2;
-                        s += ap[jc + (row - col)] * x[col + j * ldx_val];
-                    }
+                    int jc = row * (2 * nn - row + 1) / 2;
+                    for (int col = row; col < nn; col++)
+                        s += ap[jc + (col - row)] * x[col + j * ldx_val];
                     work[row] -= s;
                 }
             }
@@ -118,6 +118,10 @@ LAPACK_KERNEL FBR_EXPORT void stprfs_(const char *uplo, const char *trans, const
         char uplo_c = *uplo, trans_c = *trans, diag_c = *diag;
         int one = 1, linfo = 0;
         stptrs_(&uplo_c, &trans_c, &diag_c, &nn, &one, ap, work, &nn, &linfo);
+        if (linfo != 0) {
+            *info = linfo;
+            return;
+        }
 
         /* ferr = ||d||_inf / ||x||_inf */
         float dnorm = 0.0F, xnorm = 0.0F;

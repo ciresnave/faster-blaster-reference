@@ -1,27 +1,68 @@
 /* dgels_ - Double-precision least squares via Householder QR */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dgels_(char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *work,
-                       int *lwork, int *info) {
-    int i, j, k, ii, mm, nn, nrhs_, lda_, ldb_, minmn;
+LAPACK_AUX FBR_EXPORT void dgels_(const char *trans, int *m, int *n, int *nrhs, double *a, int *lda, double *b,
+                                  int *ldb, double *work, int *lwork, int *info) {
+    int i, j, k, ii, mm, nn, nrhs_, lda_, ldb_, lwork_, minmn, min_work;
+    char trans_value;
     double alpha, norm, dot, beta, u1, sum;
     double tau_buf[512];
     double *tau;
-    (void)trans;
-    (void)work;
-    (void)lwork;
 
     *info = 0;
+    trans_value = (trans != NULL) ? *trans : '\0';
     mm = *m;
     nn = *n;
     nrhs_ = *nrhs;
     lda_ = *lda;
     ldb_ = *ldb;
-    if (mm < 0 || nn < 0) {
+    lwork_ = *lwork;
+    minmn = (mm < nn) ? mm : nn;
+    min_work = minmn + ((minmn > nrhs_) ? minmn : nrhs_);
+    if (min_work < 1) {
+        min_work = 1;
+    }
+
+    if (trans_value != 'N' && trans_value != 'n' && trans_value != 'T' && trans_value != 't') {
+        *info = -1;
+        return;
+    }
+    if (mm < 0) {
         *info = -2;
         return;
     }
-    minmn = (mm < nn) ? mm : nn;
+    if (nn < 0) {
+        *info = -3;
+        return;
+    }
+    if (nrhs_ < 0) {
+        *info = -4;
+        return;
+    }
+    if (lda_ < ((mm > 1) ? mm : 1)) {
+        *info = -6;
+        return;
+    }
+    if (ldb_ < (((mm > nn) ? mm : nn) > 1 ? ((mm > nn) ? mm : nn) : 1)) {
+        *info = -8;
+        return;
+    }
+    if (lwork_ == -1) {
+        if (work != NULL) {
+            work[0] = (double)min_work;
+        }
+        return;
+    }
+    if (lwork_ < min_work) {
+        *info = -10;
+        return;
+    }
+    if (work != NULL && lwork_ > 0) {
+        work[0] = (double)min_work;
+    }
+    if (mm == 0 || nn == 0 || nrhs_ == 0) {
+        return;
+    }
     if (minmn > 512) {
         *info = -99;
         return;
@@ -98,4 +139,3 @@ LAPACK_AUX FBR_EXPORT void dgels_(char *trans, int *m, int *n, int *nrhs, double
         }
     }
 }
-

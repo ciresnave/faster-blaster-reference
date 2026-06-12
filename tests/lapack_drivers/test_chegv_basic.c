@@ -1,70 +1,261 @@
+/* Deterministic tests for chegv_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include <math.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void chegv_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                   float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float _Complex make_cf(float real_part, float imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static float complex_abs_sq_f(float _Complex value) {
+    const float real_part = __real__ value;
+    const float imag_part = __imag__ value;
+    return (real_part * real_part) + (imag_part * imag_part);
+}
 
-typedef float _Complex float_complex;
+static void assert_type1_vector_solution(float _Complex x, float a_value, float b_value, float eigenvalue,
+                                         const char *label) {
+    const float b_norm = complex_abs_sq_f(x) * b_value;
+    const float residual_real = (a_value * (__real__ x)) - (eigenvalue * b_value * (__real__ x));
+    const float residual_imag = (a_value * (__imag__ x)) - (eigenvalue * b_value * (__imag__ x));
+    char norm_message[128];
+    char residual_real_message[128];
+    char residual_imag_message[128];
 
-typedef double _Complex double_complex;
+    snprintf(norm_message, sizeof(norm_message), "%s B-normalized", label);
+    snprintf(residual_real_message, sizeof(residual_real_message), "%s residual real", label);
+    snprintf(residual_imag_message, sizeof(residual_imag_message), "%s residual imag", label);
+    ASSERT_EQ_FLT(b_norm, 1.0F, 2.0E-4F, norm_message);
+    ASSERT_EQ_FLT(residual_real, 0.0F, 2.0E-4F, residual_real_message);
+    ASSERT_EQ_FLT(residual_imag, 0.0F, 2.0E-4F, residual_imag_message);
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static void test_chegv_basic(void) {
+    TEST_SUITE("chegv_ basic");
 
-extern void chegv_(int *itype, const char *jobz, const char *uplo,
-    int *n, float _Complex *a, int *lda, float _Complex *b, int *ldb,
-    float *w, float _Complex *work, int *lwork, float *rwork, int *info);
+    TEST_CASE("Invalid itype returns argument error");
+    {
+        int itype = 0;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 1;
+        float _Complex a[1] = {make_cf(6.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(2.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[2] = {0};
+        int lwork = 2;
+        float rwork[3] = {0.0F};
+        int info = 0;
 
-int main() {
-    static int itype[2001] = {0};
-    static const char jobz[2001] = {0};
-    static const char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static float _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static float _Complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static float w[2001] = {0};
-    static float _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static float rwork[2001] = {0};
-    static int info[2001] = {0};
-    chegv_(itype, jobz, uplo, n, a, lda, b, ldb, w, work, lwork, rwork, info);
-    printf("chegv passed\n");
-    return 0;
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "chegv invalid itype");
+    }
+
+    TEST_CASE("Invalid jobz returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'X';
+        char uplo = 'U';
+        int n = 1;
+        float _Complex a[1] = {make_cf(6.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(2.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[2] = {0};
+        int lwork = 2;
+        float rwork[3] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -2, "chegv invalid jobz");
+    }
+
+    TEST_CASE("Invalid uplo returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'X';
+        int n = 1;
+        float _Complex a[1] = {make_cf(6.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(2.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[2] = {0};
+        int lwork = 2;
+        float rwork[3] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -3, "chegv invalid uplo");
+    }
+
+    TEST_CASE("Invalid lda and ldb are rejected");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        float _Complex a[4] = {make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(4.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[4] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(3.0F, 0.0F)};
+        int ldb = 2;
+        float w[2] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[8] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -6, "chegv invalid lda");
+
+        lda = 2;
+        ldb = 1;
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -8, "chegv invalid ldb");
+    }
+
+    TEST_CASE("Insufficient lwork returns argument error");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 2;
+        float _Complex a[4] = {make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(4.0F, 0.0F)};
+        int lda = 2;
+        float _Complex b[4] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(3.0F, 0.0F)};
+        int ldb = 2;
+        float w[2] = {0.0F};
+        float _Complex work[3] = {0};
+        int lwork = 3;
+        float rwork[8] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, -11, "chegv insufficient lwork");
+    }
+
+    TEST_CASE("Workspace query returns recommended size");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 2;
+        float _Complex a[4] = {0};
+        int lda = 2;
+        float _Complex b[4] = {0};
+        int ldb = 2;
+        float w[2] = {0.0F};
+        float _Complex work[1] = {0};
+        int lwork = -1;
+        float rwork[8] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv workspace query info");
+        ASSERT_EQ_FLT(__real__ work[0], 129.0F, 1.0E-5F, "chegv workspace query lwork");
+    }
+
+    TEST_CASE("n=0 quick return succeeds");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'U';
+        int n = 0;
+        float _Complex a[1] = {make_cf(1.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(1.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[1] = {0};
+        int lwork = 1;
+        float rwork[1] = {0.0F};
+        int info = -1;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv n=0 info");
+    }
+
+    TEST_CASE("Non positive definite B reports failure after factorization");
+    {
+        int itype = 1;
+        char jobz = 'N';
+        char uplo = 'L';
+        int n = 2;
+        float _Complex a[4] = {make_cf(6.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(4.0F, 0.0F)};
+        int lda = 2;
+        float _Complex b[4] = {make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(3.0F, 0.0F)};
+        int ldb = 2;
+        float w[2] = {0.0F};
+        float _Complex work[8] = {0};
+        int lwork = 8;
+        float rwork[8] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 3, "chegv reports non positive definite B as n plus potrf info");
+    }
+
+    TEST_CASE("Type 1 returns generalized eigenvalue and B-normalized eigenvector");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'L';
+        int n = 1;
+        float _Complex a[1] = {make_cf(6.0F, 0.0F)};
+        int lda = 1;
+        float _Complex b[1] = {make_cf(2.0F, 0.0F)};
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[4] = {0};
+        int lwork = 4;
+        float rwork[4] = {0.0F};
+        int info = 0;
+
+        chegv_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv type1 info");
+        ASSERT_EQ_FLT(w[0], 3.0F, 2.0E-4F, "chegv type1 eigenvalue");
+        assert_type1_vector_solution(a[0], 6.0F, 2.0F, w[0], "chegv type1 vector");
+    }
+
+    TEST_CASE("Type 2 and type 3 apply the definite transform instead of a solve");
+    {
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        float w[1] = {0.0F};
+        float _Complex work[4] = {0};
+        int lwork = 4;
+        float rwork[4] = {0.0F};
+        int info = 0;
+        int itype = 2;
+        char jobz = 'N';
+        char uplo = 'U';
+        float _Complex a_type2[1] = {make_cf(6.0F, 0.0F)};
+        float _Complex b_type2[1] = {make_cf(2.0F, 0.0F)};
+        float _Complex a_type3[1] = {make_cf(6.0F, 0.0F)};
+        float _Complex b_type3[1] = {make_cf(2.0F, 0.0F)};
+
+        chegv_(&itype, &jobz, &uplo, &n, a_type2, &lda, b_type2, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv type2 info");
+        ASSERT_EQ_FLT(w[0], 12.0F, 2.0E-4F, "chegv type2 eigenvalue");
+
+        itype = 3;
+        chegv_(&itype, &jobz, &uplo, &n, a_type3, &lda, b_type3, &ldb, w, work, &lwork, rwork, &info);
+        ASSERT_EQ_INT(info, 0, "chegv type3 info");
+        ASSERT_EQ_FLT(w[0], 12.0F, 2.0E-4F, "chegv type3 eigenvalue");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_chegv_basic();
+    print_test_summary("chegv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

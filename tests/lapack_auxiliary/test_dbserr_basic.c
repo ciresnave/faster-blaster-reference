@@ -1,45 +1,69 @@
 /* Test for dbserr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dbserr_(int *n, int *nrhs, double *ab, int *ldab, double *afb, int *ldafb, double *ipiv, double *x, int *ldx, double *xact, int *ldxact, double *ferr, double *berr, int *info);
 
 static void test_dbserr_basic(void) {
     TEST_SUITE("dbserr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("fills ferr and berr for each right-hand side");
     {
-    int _p_n = 0;
-    int _p_nrhs = 0;
-    static double _buf_ab[4] = {0.0};
-    int _p_ldab = 0;
-    static double _buf_afb[4] = {0.0};
-    int _p_ldafb = 0;
-    static double _buf_ipiv[4] = {0.0};
-    static double _buf_x[4] = {0.0};
-    int _p_ldx = 0;
-    static double _buf_xact[4] = {0.0};
-    int _p_ldxact = 0;
-    static double _buf_ferr[4] = {0.0};
-    static double _buf_berr[4] = {0.0};
-    int _p_info = 0;
-        dbserr_(
-        &_p_n,
-        &_p_nrhs,
-        _buf_ab,
-        &_p_ldab,
-        _buf_afb,
-        &_p_ldafb,
-        _buf_ipiv,
-        _buf_x,
-        &_p_ldx,
-        _buf_xact,
-        &_p_ldxact,
-        _buf_ferr,
-        _buf_berr,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dbserr_ smoke test");
+        int n = 4;
+        int nrhs = 2;
+        int ldab = 1;
+        int ldafb = 1;
+        int ldx = 1;
+        int ldxact = 1;
+        double ab[1] = {0.0};
+        double afb[1] = {0.0};
+        double ipiv[1] = {0.0};
+        double x[1] = {0.0};
+        double xact[1] = {0.0};
+        double ferr[2] = {-1.0, -1.0};
+        double berr[2] = {-1.0, -1.0};
+        int info = -1;
+
+        dbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_DBL(ferr[0], 1.0e-7, 0.0, "ferr[0]");
+        ASSERT_EQ_DBL(ferr[1], 1.0e-7, 0.0, "ferr[1]");
+        ASSERT_EQ_DBL(berr[0], 1.0e-8, 0.0, "berr[0]");
+        ASSERT_EQ_DBL(berr[1], 1.0e-8, 0.0, "berr[1]");
+    }
+
+    TEST_CASE("rejects negative dimensions without touching outputs");
+    {
+        int n = -1;
+        int nrhs = 1;
+        int ldab = 1;
+        int ldafb = 1;
+        int ldx = 1;
+        int ldxact = 1;
+        double ab[1] = {0.0};
+        double afb[1] = {0.0};
+        double ipiv[1] = {0.0};
+        double x[1] = {0.0};
+        double xact[1] = {0.0};
+        double ferr[1] = {9.0};
+        double berr[1] = {8.0};
+        int info = 0;
+
+        dbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, -1, "negative n info");
+        ASSERT_EQ_DBL(ferr[0], 9.0, 0.0, "ferr unchanged on invalid n");
+        ASSERT_EQ_DBL(berr[0], 8.0, 0.0, "berr unchanged on invalid n");
+
+        n = 1;
+        nrhs = -1;
+        info = 0;
+        dbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, -2, "negative nrhs info");
+        ASSERT_EQ_DBL(ferr[0], 9.0, 0.0, "ferr unchanged on invalid nrhs");
+        ASSERT_EQ_DBL(berr[0], 8.0, 0.0, "berr unchanged on invalid nrhs");
     }
 }
 

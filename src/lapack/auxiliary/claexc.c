@@ -62,8 +62,8 @@ FBR_EXPORT void claexc_(int *wantq, int *n, float _Complex *t, int *ldt, float _
     for (int i = 0; i <= j2; i++) {
         float _Complex ti_j = t[i + j * ldt_v];
         float _Complex ti_j2 = t[i + j2 * ldt_v];
-        t[i + j * ldt_v] = c * ti_j - conjf(s) * ti_j2;
-        t[i + j2 * ldt_v] = s * ti_j + c * ti_j2;
+        t[i + j * ldt_v] = c * ti_j + s * ti_j2;
+        t[i + j2 * ldt_v] = -conjf(s) * ti_j + c * ti_j2;
     }
 
     /* Apply G^H from the left to rows j and j2 of T (columns j..n-1): */

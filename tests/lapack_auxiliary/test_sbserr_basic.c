@@ -1,45 +1,69 @@
 /* Test for sbserr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void sbserr_(int *n, int *nrhs, float *ab, int *ldab, float *afb, int *ldafb, float *ipiv, float *x, int *ldx, float *xact, int *ldxact, float *ferr, float *berr, int *info);
 
 static void test_sbserr_basic(void) {
     TEST_SUITE("sbserr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("fills ferr and berr for each right-hand side");
     {
-    int _p_n = 0;
-    int _p_nrhs = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    static float _buf_afb[4] = {0.0f};
-    int _p_ldafb = 0;
-    static float _buf_ipiv[4] = {0.0f};
-    static float _buf_x[4] = {0.0f};
-    int _p_ldx = 0;
-    static float _buf_xact[4] = {0.0f};
-    int _p_ldxact = 0;
-    static float _buf_ferr[4] = {0.0f};
-    static float _buf_berr[4] = {0.0f};
-    int _p_info = 0;
-        sbserr_(
-        &_p_n,
-        &_p_nrhs,
-        _buf_ab,
-        &_p_ldab,
-        _buf_afb,
-        &_p_ldafb,
-        _buf_ipiv,
-        _buf_x,
-        &_p_ldx,
-        _buf_xact,
-        &_p_ldxact,
-        _buf_ferr,
-        _buf_berr,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sbserr_ smoke test");
+        int n = 4;
+        int nrhs = 2;
+        int ldab = 1;
+        int ldafb = 1;
+        int ldx = 1;
+        int ldxact = 1;
+        float ab[1] = {0.0F};
+        float afb[1] = {0.0F};
+        float ipiv[1] = {0.0F};
+        float x[1] = {0.0F};
+        float xact[1] = {0.0F};
+        float ferr[2] = {-1.0F, -1.0F};
+        float berr[2] = {-1.0F, -1.0F};
+        int info = -1;
+
+        sbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_FLT(ferr[0], 1.0e-7F, 0.0F, "ferr[0]");
+        ASSERT_EQ_FLT(ferr[1], 1.0e-7F, 0.0F, "ferr[1]");
+        ASSERT_EQ_FLT(berr[0], 1.0e-8F, 0.0F, "berr[0]");
+        ASSERT_EQ_FLT(berr[1], 1.0e-8F, 0.0F, "berr[1]");
+    }
+
+    TEST_CASE("rejects negative dimensions without touching outputs");
+    {
+        int n = -1;
+        int nrhs = 1;
+        int ldab = 1;
+        int ldafb = 1;
+        int ldx = 1;
+        int ldxact = 1;
+        float ab[1] = {0.0F};
+        float afb[1] = {0.0F};
+        float ipiv[1] = {0.0F};
+        float x[1] = {0.0F};
+        float xact[1] = {0.0F};
+        float ferr[1] = {9.0F};
+        float berr[1] = {8.0F};
+        int info = 0;
+
+        sbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, -1, "negative n info");
+        ASSERT_EQ_FLT(ferr[0], 9.0F, 0.0F, "ferr unchanged on invalid n");
+        ASSERT_EQ_FLT(berr[0], 8.0F, 0.0F, "berr unchanged on invalid n");
+
+        n = 1;
+        nrhs = -1;
+        info = 0;
+        sbserr_(&n, &nrhs, ab, &ldab, afb, &ldafb, ipiv, x, &ldx, xact, &ldxact, ferr, berr, &info);
+
+        ASSERT_EQ_INT(info, -2, "negative nrhs info");
+        ASSERT_EQ_FLT(ferr[0], 9.0F, 0.0F, "ferr unchanged on invalid nrhs");
+        ASSERT_EQ_FLT(berr[0], 8.0F, 0.0F, "berr unchanged on invalid nrhs");
     }
 }
 

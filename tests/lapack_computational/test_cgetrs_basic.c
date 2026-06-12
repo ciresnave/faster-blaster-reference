@@ -1,22 +1,19 @@
-/* Test for cgetrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void cgetrs_(const char *trans, int *n, int *nrhs, const float _Complex *a, int *lda, const int *ipiv, float _Complex *b, int *ldb, int *info);
-
-static void test_cgetrs_basic(void) {
-    TEST_SUITE("cgetrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char tr='N'; int n0=0,nrhs0=0,lda0=1,ldb0=1; int ipiv0[1]={0}; int info0=0;
-    cgetrs_(&tr,&n0,&nrhs0,NULL,&lda0,ipiv0,NULL,&ldb0,&info0);;
-    ASSERT_TRUE(info0 == 0, "cgetrs_ smoke test (n=0)");
-    }
+static void assert_cgetrs_eq(float _Complex actual, float _Complex expected, const char *label) {
+    ASSERT_EQ_FLT(crealf(actual), crealf(expected), 1.0e-5F, label);
+    ASSERT_EQ_FLT(cimagf(actual), cimagf(expected), 1.0e-5F, label);
 }
 
-int main(void) {
-    srand(42);
-    test_cgetrs_basic();
-    print_test_summary("cgetrs_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GETRS_LABEL "cgetrs_"
+#define GETRS_TYPE float _Complex
+#define GETRS_MAKE(real_part, imag_part) csetf((float)(real_part), (float)(imag_part))
+#define GETRS_ASSERT_EQ(actual, expected, label) assert_cgetrs_eq((actual), (expected), (label))
+#define GETRS_ADJOINT(value) conjf(value)
+#define GETRS_ADJOINT_TRANS 'C'
+#define GETRF_CALL(m, n, a, lda, ipiv, info) cgetrf_((m), (n), (a), (lda), (ipiv), (info))
+#define GETRS_CALL(trans, n, nrhs, a, lda, ipiv, b, ldb, info)                                                         \
+    cgetrs_((trans), (n), (nrhs), (a), (lda), (ipiv), (b), (ldb), (info))
+
+#include "getrs_test_template.h"

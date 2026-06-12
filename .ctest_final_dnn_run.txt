@@ -1,0 +1,26 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+    Start 523: test_fb_dnn_flash_attention_backward_basic
+1/9 Test #523: test_fb_dnn_flash_attention_backward_basic .......   Passed    0.03 sec
+    Start 524: test_fb_dnn_flash_attention_forward_basic
+2/9 Test #524: test_fb_dnn_flash_attention_forward_basic ........   Passed    0.03 sec
+    Start 529: test_fb_dnn_gru_forward_basic
+3/9 Test #529: test_fb_dnn_gru_forward_basic ....................   Passed    0.03 sec
+    Start 538: test_fb_dnn_lstm_forward_basic
+4/9 Test #538: test_fb_dnn_lstm_forward_basic ...................   Passed    0.03 sec
+    Start 543: test_fb_dnn_multi_head_attention_basic
+5/9 Test #543: test_fb_dnn_multi_head_attention_basic ...........   Passed    0.03 sec
+    Start 547: test_fb_dnn_rnn_backward_data_basic
+6/9 Test #547: test_fb_dnn_rnn_backward_data_basic ..............   Passed    0.03 sec
+    Start 548: test_fb_dnn_rnn_backward_weights_basic
+7/9 Test #548: test_fb_dnn_rnn_backward_weights_basic ...........   Passed    0.03 sec
+    Start 549: test_fb_dnn_rnn_forward_basic
+8/9 Test #549: test_fb_dnn_rnn_forward_basic ....................   Passed    0.03 sec
+    Start 550: test_fb_dnn_scaled_dot_product_attention_basic
+9/9 Test #550: test_fb_dnn_scaled_dot_product_attention_basic ...   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Label Time Summary:
+dnn    =   0.28 sec*proc (9 tests)
+
+Total Test time (real) =   0.59 sec

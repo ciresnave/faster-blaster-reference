@@ -100,12 +100,61 @@ static void test_ssyr2_zero_alpha_noop(void) {
     }
 }
 
+static void test_ssyr2_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_ssyr2: zero dimension quick return leaves matrix unchanged");
+    {
+        float a[4] = {NAN, 80.0F, -0.0F, INFINITY};
+        float original[4] = {NAN, 80.0F, -0.0F, INFINITY};
+        float x[2] = {NAN, INFINITY};
+        float y[2] = {-INFINITY, NAN};
+
+        cblas_ssyr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 0.75F, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_float_array_ieee(a, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_ssyr2_offset_vectors_update_only_target_triangle(void) {
+    TEST_CASE("cblas_ssyr2: offset vectors and embedded matrix window update only target triangle");
+    {
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        float alpha = -1.0F;
+        float x_storage[5] = {-9.0F, 3.0F, 8.0F, -2.0F, 7.0F};
+        float y_storage[5] = {-7.0F, -0.5F, 5.0F, 2.25F, 4.0F};
+        float a_storage[12] = {50.0F, 0.0F, 1.0F, 51.0F, 52.0F, 2.0F, 3.0F, 53.0F, 54.0F, 60.0F, 4.0F, 55.0F};
+        float expected_storage[12];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_syr2_expected_f('L', n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_ssyr2(CBLAS_COL_MAJOR, CBLAS_LOWER, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1],
+                    lda);
+
+        assert_stored_triangle_close_f(&a_storage[1], &expected_storage[1], n, lda, 1, 1.0e-6F, "offset window");
+        ASSERT_EQ_FLT(a_storage[0], 50.0F, 1.0e-6F, "a guard 0");
+        ASSERT_EQ_FLT(a_storage[3], 51.0F, 1.0e-6F, "a guard 3");
+        ASSERT_EQ_FLT(a_storage[4], 52.0F, 1.0e-6F, "a guard 4");
+        ASSERT_EQ_FLT(a_storage[7], 53.0F, 1.0e-6F, "a guard 7");
+        ASSERT_EQ_FLT(a_storage[8], 54.0F, 1.0e-6F, "a guard 8");
+        ASSERT_EQ_FLT(a_storage[9], 60.0F, 1.0e-6F, "a untouched upper entry");
+        ASSERT_EQ_FLT(a_storage[11], 55.0F, 1.0e-6F, "a guard 11");
+        ASSERT_EQ_FLT(x_storage[0], -9.0F, 1.0e-6F, "x guard before");
+        ASSERT_EQ_FLT(x_storage[4], 7.0F, 1.0e-6F, "x guard after");
+        ASSERT_EQ_FLT(y_storage[0], -7.0F, 1.0e-6F, "y guard before");
+        ASSERT_EQ_FLT(y_storage[4], 4.0F, 1.0e-6F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ssyr2_upper_updates_stored_triangle();
     test_ssyr2_lower_negative_strides();
     test_ssyr2_row_major_flips_uplo();
     test_ssyr2_zero_alpha_noop();
+    test_ssyr2_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_ssyr2_offset_vectors_update_only_target_triangle();
     print_test_summary("ssyr2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

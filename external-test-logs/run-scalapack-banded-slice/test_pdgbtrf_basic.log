@@ -1,0 +1,11 @@
+
+pdgbtrf basic
+  pdgbtrf: invalid n sets info=-1
+  pdgbtrf: n=0 quick return leaves buffers unchanged
+  pdgbtrf: exact 1x1 band LU factorization
+
+pdgbtrf Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,8 +1,7 @@
 /* Tests for dlarf_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dlarf_(const char *side, const int *m, const int *n, const double *v, const int *incv, const double *tau, double *C, const int *ldc, double *work);
 
 static void test_dlarf_basic(void) {
     TEST_SUITE("dlarf_ basic");

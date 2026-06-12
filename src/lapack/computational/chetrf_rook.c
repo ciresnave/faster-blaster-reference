@@ -1,56 +1,31 @@
-/*
- * Minimal C23 implementation of chetrf_rook
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
+/**
+ * @file chetrf_rook.c
+ * @brief Minimal reference implementation of CHETRF_ROOK with canonical LAPACK signature
  */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+extern void chetrf_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *lwork,
+                    int *info);
 
-LAPACK_KERNEL FBR_EXPORT void chetrf_rook_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-                  float_complex *w, float_complex *vl, int *ldvl,
-                  float_complex *vr, int *ldvr, float_complex *work, int *lwork,
-                  float *rwork, int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void chetrf_rook_(const char *uplo, const int *n, float _Complex *a, const int *lda, int *ipiv,
+                                           float _Complex *work, const int *lwork, int *info) {
+    char uplo_local;
+    int n_local;
+    int lda_local;
+    int lwork_local;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (!info) {
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (!uplo || !n || !lda || !lwork) {
+        *info = (!uplo) ? -1 : (!n ? -2 : (!lda ? -4 : -7));
+        return;
     }
-  }
 
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
+    uplo_local = *uplo;
+    n_local = *n;
+    lda_local = *lda;
+    lwork_local = *lwork;
+    chetrf_(&uplo_local, &n_local, a, &lda_local, ipiv, work, &lwork_local, info);
 }

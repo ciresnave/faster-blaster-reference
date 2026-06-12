@@ -1,23 +1,19 @@
-/* Test for stptrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void stptrs_(char *uplo, char *trans, char *diag, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
+#define TPTRS_LABEL "stptrs"
+#define TPTRS_SCALAR_TYPE float
+#define TPTRS_CALL stptrs_
+#define TPTRS_ZERO 0.0F
+#define TPTRS_ONE 1.0F
+#define TPTRS_TWO 2.0F
+#define TPTRS_FOUR 4.0F
+#define TPTRS_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-5F, (label))
 
-static void test_stptrs_basic(void) {
-    TEST_SUITE("stptrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, nrhs = 0, ldb = 1, info = 0;
-    stptrs_(&uplo, &trans, &diag, &n, &nrhs, NULL, NULL, &ldb, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "stptrs_ smoke test (n=0)");
-    }
-}
+#include "tptrs_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_stptrs_basic();
+    TPTRS_RUN_REAL_TESTS();
     print_test_summary("stptrs_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

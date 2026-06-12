@@ -1,24 +1,41 @@
-/* Test for csrscl_ - smoke test (n=0 quick-return) */
+/* Deterministic tests for csrscl_. */
 #include "../test_common.h"
-#include <stdio.h>
 
-extern void csrscl_(int *n, float *x, int *incx, float *y, int *incy, float *c, float *s, int *incc);
+extern void csrscl_(int *n, float *alpha, float _Complex *x, int *incx);
 
 static void test_csrscl_basic(void) {
     TEST_SUITE("csrscl_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+
+    TEST_CASE("Rescales a contiguous complex float vector");
     {
-    int n = 0;
-    float x[1] = {0.0f};
-    int incx = 0;
-    float y[1] = {0.0f};
-    int incy = 0;
-    float c[1] = {0.0f};
-    float s[1] = {0.0f};
-    int incc = 0;
-        csrscl_(&n, x, &incx, y, &incy, c, s, &incc);
-    /* BLAS op, verify no crash */
-    ASSERT_TRUE(1, "csrscl_ smoke test (n=0)");
+        int n = 2;
+        float alpha = 2.0F;
+        float _Complex x[2] = {csetf(2.0F, -4.0F), csetf(6.0F, 8.0F)};
+        int incx = 1;
+
+        csrscl_(&n, &alpha, x, &incx);
+
+        ASSERT_EQ_FLT(crealf(x[0]), 1.0F, 1.0e-5F, "csrscl_ scales real part of x(1)");
+        ASSERT_EQ_FLT(cimagf(x[0]), -2.0F, 1.0e-5F, "csrscl_ scales imag part of x(1)");
+        ASSERT_EQ_FLT(crealf(x[1]), 3.0F, 1.0e-5F, "csrscl_ scales real part of x(2)");
+        ASSERT_EQ_FLT(cimagf(x[1]), 4.0F, 1.0e-5F, "csrscl_ scales imag part of x(2)");
+    }
+
+    TEST_CASE("Rescales a strided complex float vector without overflow");
+    {
+        int n = 2;
+        float alpha = 1.0e-30F;
+        float _Complex x[3] = {csetf(1.0e-30F, -2.0e-30F), csetf(7.0F, 9.0F), csetf(3.0e-30F, 4.0e-30F)};
+        int incx = 2;
+
+        csrscl_(&n, &alpha, x, &incx);
+
+        ASSERT_EQ_FLT(crealf(x[0]), 1.0F, 1.0e-4F, "csrscl_ scales strided real part of x(1)");
+        ASSERT_EQ_FLT(cimagf(x[0]), -2.0F, 1.0e-4F, "csrscl_ scales strided imag part of x(1)");
+        ASSERT_EQ_FLT(crealf(x[2]), 3.0F, 1.0e-4F, "csrscl_ scales strided real part of x(2)");
+        ASSERT_EQ_FLT(cimagf(x[2]), 4.0F, 1.0e-4F, "csrscl_ scales strided imag part of x(2)");
+        ASSERT_EQ_FLT(crealf(x[1]), 7.0F, 0.0F, "csrscl_ leaves padding real part untouched");
+        ASSERT_EQ_FLT(cimagf(x[1]), 9.0F, 0.0F, "csrscl_ leaves padding imag part untouched");
     }
 }
 

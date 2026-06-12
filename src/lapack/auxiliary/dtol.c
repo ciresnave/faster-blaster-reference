@@ -1,12 +1,15 @@
 /* dtol - Compute relative tolerance (double) */
+#include <math.h>
+
 #include <blas_reference.h>
 
 LAPACK_AUX FBR_EXPORT void dtol_(double *a, double *eps, double *tol) {
-  if (!a || !eps || !tol)
-    return;
+    if (a == NULL || eps == NULL || tol == NULL) {
+        return;
+    }
 
-  *tol = fabs(*a) * (*eps);
+    const double epsilon = fabs(*eps);
+    const double scaled = fabs(*a) * epsilon;
 
-  if (*tol < *eps)
-    *tol = *eps;
+    *tol = (scaled > epsilon) ? scaled : epsilon;
 }

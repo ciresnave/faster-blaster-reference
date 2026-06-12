@@ -1,0 +1,45 @@
+[1/19] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/19] Building C object tests/CMakeFiles/test_fb_prim_reduce_block_basic.dir/parallel/test_fb_prim_reduce_block_basic.c.obj
+[3/19] Building C object tests/CMakeFiles/test_fb_prim_extended_ops.dir/parallel/test_fb_prim_extended_ops.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_extended_ops.c:80:33: warning: passing 'int32_t[4]' (aka 'int[4]') to parameter of type 'uint32_t *' (aka 'unsigned int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+   80 |     (void)fb_prim_radix_sort(0, _sc_buf_i32, _sc_buf_i32, 0, 0);
+      |                                 ^~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_prim.h:88:60: note: passing argument to parameter 'input' here
+   88 | FBR_EXPORT fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output, int begin_bit, int end_bit);
+      |                                                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_extended_ops.c:80:46: warning: passing 'int32_t[4]' (aka 'int[4]') to parameter of type 'uint32_t *' (aka 'unsigned int *') converts between pointers to integer types with different sign [-Wpointer-sign]
+   80 |     (void)fb_prim_radix_sort(0, _sc_buf_i32, _sc_buf_i32, 0, 0);
+      |                                              ^~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\fb_prim.h:88:77: note: passing argument to parameter 'output' here
+   88 | FBR_EXPORT fb_status_t fb_prim_radix_sort(int n, uint32_t *input, uint32_t *output, int begin_bit, int end_bit);
+      |                                                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_extended_ops.c:166:2: warning: no newline at end of file [-Wnewline-eof]
+  166 | }
+      |  ^
+3 warnings generated.
+[4/19] Building C object tests/CMakeFiles/test_fb_prim_reduce_basic.dir/parallel/test_fb_prim_reduce_basic.c.obj
+[5/19] Building C object tests/CMakeFiles/test_fb_prim_scan_exclusive_basic.dir/parallel/test_fb_prim_scan_exclusive_basic.c.obj
+[6/19] Building C object tests/CMakeFiles/test_fb_prim_reduce_warp_basic.dir/parallel/test_fb_prim_reduce_warp_basic.c.obj
+[7/19] Building C object tests/CMakeFiles/test_fb_prim_reduce_device_basic.dir/parallel/test_fb_prim_reduce_device_basic.c.obj
+[8/19] Building C object tests/CMakeFiles/test_fb_prim_scan_inclusive_basic.dir/parallel/test_fb_prim_scan_inclusive_basic.c.obj
+[9/19] Building C object tests/CMakeFiles/test_fb_prim_reduce_by_key_basic.dir/parallel/test_fb_prim_reduce_by_key_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_reduce_by_key_basic.c:33:2: warning: no newline at end of file [-Wnewline-eof]
+   33 | }
+      |  ^
+1 warning generated.
+[10/19] Building C object tests/CMakeFiles/test_fb_prim_scan_by_key_basic.dir/parallel/test_fb_prim_scan_by_key_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_scan_by_key_basic.c:28:2: warning: no newline at end of file [-Wnewline-eof]
+   28 | }
+      |  ^
+1 warning generated.
+[11/19] Linking C executable tests\test_fb_prim_reduce_block_basic.exe
+[12/19] Linking C executable tests\test_fb_prim_extended_ops.exe
+[13/19] Linking C executable tests\test_fb_prim_reduce_basic.exe
+[14/19] Linking C executable tests\test_fb_prim_scan_exclusive_basic.exe
+[15/19] Linking C executable tests\test_fb_prim_reduce_warp_basic.exe
+[16/19] Linking C executable tests\test_fb_prim_reduce_device_basic.exe
+[17/19] Linking C executable tests\test_fb_prim_scan_inclusive_basic.exe
+[18/19] Linking C executable tests\test_fb_prim_reduce_by_key_basic.exe
+[19/19] Linking C executable tests\test_fb_prim_scan_by_key_basic.exe

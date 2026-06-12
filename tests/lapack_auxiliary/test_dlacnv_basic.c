@@ -1,25 +1,32 @@
 /* Test for dlacnv_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dlacnv_(int *n, double *v, double *w, double *cond);
 
 static void test_dlacnv_basic(void) {
     TEST_SUITE("dlacnv_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes the ratio of Euclidean norms");
     {
-    int _p_n = 0;
-    static double _buf_v[4] = {0.0};
-    static double _buf_w[4] = {0.0};
-    static double _buf_cond[4] = {0.0};
-        dlacnv_(
-        &_p_n,
-        _buf_v,
-        _buf_w,
-        _buf_cond
-    );
-        ASSERT_TRUE(1, "dlacnv_ smoke test");
+        int n = 2;
+        double v[2] = {3.0, 4.0};
+        double w[2] = {6.0, 8.0};
+        double cond = 0.0;
+
+        dlacnv_(&n, v, w, &cond);
+        ASSERT_EQ_DBL(cond, 2.0, 1.0e-12, "norm ratio");
+    }
+
+    TEST_CASE("zero norm input returns one");
+    {
+        int n = 2;
+        double v[2] = {0.0, 0.0};
+        double w[2] = {6.0, 8.0};
+        double cond = 0.0;
+
+        dlacnv_(&n, v, w, &cond);
+        ASSERT_EQ_DBL(cond, 1.0, 0.0, "zero norm condition number");
     }
 }
 

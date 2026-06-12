@@ -1,0 +1,9 @@
+Canonical operations analyzed: 3054
+Test files scanned: 2606
+Certified comprehensive: 168
+Edge-rich: 836
+Moderate: 328
+Basic: 1722
+Smoke: 0
+No test: 0
+Wrote report to: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\test_strength

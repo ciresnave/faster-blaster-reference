@@ -1,0 +1,14 @@
+
+pdgebrd basic
+  pdgebrd: invalid m sets info=-1
+  pdgebrd: invalid n sets info=-2
+  pdgebrd: invalid lwork sets info=-10
+  pdgebrd: workspace query matches direct call
+  pdgebrd: m=0 quick return matches direct call
+  pdgebrd: exact 1x1 reduction matches direct call
+
+pdgebrd Results:
+  Total:  33
+  Passed: 33
+  Failed: 0
+  Success Rate: 100.0%

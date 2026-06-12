@@ -92,12 +92,49 @@ static void test_sspr_zero_alpha_noop(void) {
     }
 }
 
+static void test_sspr_zero_dimension_quick_return_leaves_packed_matrix_unchanged(void) {
+    TEST_CASE("cblas_sspr: zero dimension quick return leaves packed matrix unchanged");
+    {
+        float ap[3] = {NAN, -0.0F, INFINITY};
+        float original[3] = {NAN, -0.0F, INFINITY};
+        float x[2] = {NAN, INFINITY};
+
+        cblas_sspr(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 0.75F, x, 1, ap);
+        ASSERT_TRUE(compare_float_array_ieee(ap, original, 3, 0.0F), "zero dimension");
+    }
+}
+
+static void test_sspr_offset_vector_updates_only_target_window(void) {
+    TEST_CASE("cblas_sspr: offset vector updates only the packed target window");
+    {
+        int n = 2;
+        int incx = 2;
+        float alpha = -1.25F;
+        float x_storage[5] = {-9.0F, 3.0F, 8.0F, -2.0F, 7.0F};
+        float ap_storage[5] = {50.0F, 2.0F, 1.0F, 3.0F, 51.0F};
+        float expected_storage[5];
+
+        memcpy(expected_storage, ap_storage, sizeof(ap_storage));
+        apply_spr_expected_f('L', n, alpha, &x_storage[1], incx, &expected_storage[1]);
+
+        cblas_sspr(CBLAS_COL_MAJOR, CBLAS_LOWER, n, alpha, &x_storage[1], incx, &ap_storage[1]);
+
+        assert_packed_close_f(&ap_storage[1], &expected_storage[1], 3, 1.0e-6F, "offset window");
+        ASSERT_EQ_FLT(ap_storage[0], 50.0F, 1.0e-6F, "ap guard before");
+        ASSERT_EQ_FLT(ap_storage[4], 51.0F, 1.0e-6F, "ap guard after");
+        ASSERT_EQ_FLT(x_storage[0], -9.0F, 1.0e-6F, "x guard before");
+        ASSERT_EQ_FLT(x_storage[4], 7.0F, 1.0e-6F, "x guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_sspr_upper_packed_update();
     test_sspr_lower_negative_stride();
     test_sspr_row_major_flips_uplo();
     test_sspr_zero_alpha_noop();
+    test_sspr_zero_dimension_quick_return_leaves_packed_matrix_unchanged();
+    test_sspr_offset_vector_updates_only_target_window();
     print_test_summary("sspr basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

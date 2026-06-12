@@ -1,35 +1,52 @@
-/* Test for dlarts_ - smoke test */
+/* Tests for dlarts_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dlarts_(int *m, int *n, int *ks, double *d, double *e, double *a, int *lda, double *c, double *s);
 
 static void test_dlarts_basic(void) {
     TEST_SUITE("dlarts_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Applies the current Givens update to d and e");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    int _p_ks = 0;
-    static double _buf_d[4] = {0.0};
-    static double _buf_e[4] = {0.0};
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_c[4] = {0.0};
-    static double _buf_s[4] = {0.0};
-        dlarts_(
-        &_p_m,
-        &_p_n,
-        &_p_ks,
-        _buf_d,
-        _buf_e,
-        _buf_a,
-        &_p_lda,
-        _buf_c,
-        _buf_s
-    );
-        ASSERT_TRUE(1, "dlarts_ smoke test");
+        int m = 3;
+        int n = 3;
+        int ks = 0;
+        int lda = 1;
+        double c = 0.0;
+        double s = 1.0;
+        double d[3] = {1.0, 2.0, 5.0};
+        double e[3] = {3.0, 4.0, 6.0};
+        double a[1] = {0.0};
+
+        dlarts_(&m, &n, &ks, d, e, a, &lda, &c, &s);
+
+        ASSERT_EQ_DBL(d[0], 3.0, 0.0, "dlarts d0 rotated from e0");
+        ASSERT_EQ_DBL(d[1], 4.0, 0.0, "dlarts d1 rotated from e1");
+        ASSERT_EQ_DBL(d[2], 5.0, 0.0, "dlarts d2 unchanged");
+        ASSERT_EQ_DBL(e[0], -1.0, 0.0, "dlarts e0 rotated from d0");
+        ASSERT_EQ_DBL(e[1], -2.0, 0.0, "dlarts e1 rotated from d1");
+        ASSERT_EQ_DBL(e[2], 6.0, 0.0, "dlarts e2 unchanged");
+    }
+
+    TEST_CASE("Nonpositive dimensions leave d and e unchanged");
+    {
+        int m = 0;
+        int n = 3;
+        int ks = 0;
+        int lda = 1;
+        double c = 0.6;
+        double s = 0.8;
+        double d[2] = {7.0, 8.0};
+        double e[2] = {9.0, 10.0};
+        double a[1] = {0.0};
+
+        dlarts_(&m, &n, &ks, d, e, a, &lda, &c, &s);
+
+        ASSERT_EQ_DBL(d[0], 7.0, 0.0, "dlarts quick return d0");
+        ASSERT_EQ_DBL(d[1], 8.0, 0.0, "dlarts quick return d1");
+        ASSERT_EQ_DBL(e[0], 9.0, 0.0, "dlarts quick return e0");
+        ASSERT_EQ_DBL(e[1], 10.0, 0.0, "dlarts quick return e1");
     }
 }
 

@@ -1,0 +1,162 @@
+.TH "hesv_comp_grp" 3 "Sun Jan 12 2025 15:13:36" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+hesv_comp_grp \- LDL: computational routines (factor, cond, etc\&.)
+.SH SYNOPSIS
+.br
+.PP
+.SS "Modules"
+
+.in +1c
+.ti -1c
+.RI "\fB&mdash; full, rook v1 &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}con:     condition number estimate\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trf:     triangular factor\fP"
+.br
+.ti -1c
+.RI "\fBla{he,sy}f:     step in hetrf\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tf2:     triangular factor, level 2\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs:     triangular solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri:     triangular inverse\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}rfs:     iterative refinement\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}rfsx:    iterative refinement, expert\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}equb:    equilibration, power of 2\fP"
+.br
+.ti -1c
+.RI "\fBsyconv:         convert to/from L and D from hetrf\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}con_3:   condition number estimate\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri2:    inverse\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri2x:   inverse\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri_3:   inverse\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri_3x:  inverse\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs2:    solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs_3:   solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}swapr:         apply 2\-sided permutation\fP"
+.br
+.ti -1c
+.RI "\fBla_hercond:           Skeel condition number estimate\fP"
+.br
+.ti -1c
+.RI "\fBla_herfsx_extended:   step in herfsx\fP"
+.br
+.ti -1c
+.RI "\fBla_herpvgrw:          reciprocal pivot growth\fP"
+.br
+.ti -1c
+.RI "\fB&mdash; packed, rook v1 &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{hp,sp}con:     condition number estimate\fP"
+.br
+.ti -1c
+.RI "\fB{hp,sp}trf:     triangular factor\fP"
+.br
+.ti -1c
+.RI "\fB{hp,sp}trs:     triangular solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB{hp,sp}tri:     triangular inverse\fP"
+.br
+.ti -1c
+.RI "\fB{hp,sp}rfs:     iterative refinement\fP"
+.br
+.ti -1c
+.RI "\fB&mdash; full, rook v2 &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}con_rook:  condition number estimate\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trf_rook:  triangular factor\fP"
+.br
+.ti -1c
+.RI "\fBla{he,sy}f_rook:  triangular factor step\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tf2_rook:  triangular factor, level 2\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs_rook:  triangular solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tri_rook:  triangular inverse\fP"
+.br
+.ti -1c
+.RI "\fB&mdash; full, rook v3 &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trf_rk:  triangular factor\fP"
+.br
+.ti -1c
+.RI "\fBla{he,sy}f_rk:  triangular factor step\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}tf2_rk:  triangular factor, level 2\fP"
+.br
+.ti -1c
+.RI "\fBsyconvf:        convert to/from hetrf      to hetrf_rk format\fP"
+.br
+.ti -1c
+.RI "\fBsyconvf_rook:   convert to/from hetrf_rook to hetrf_rk format\fP"
+.br
+.ti -1c
+.RI "\fB&mdash; full, Aasen &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trf_aa:  triangular factor\fP"
+.br
+.ti -1c
+.RI "\fBla{he,sy}f_aa:  triangular factor partial factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs_aa:  triangular solve using factor\fP"
+.br
+.ti -1c
+.RI "\fB&mdash; full, Aasen, blocked 2\-stage &mdash;\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trf_aa_2stage:  triangular factor\fP"
+.br
+.ti -1c
+.RI "\fB{he,sy}trs_aa_2stage:  triangular solve using factor\fP"
+.br
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

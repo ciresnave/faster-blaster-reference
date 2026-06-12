@@ -1,8 +1,6 @@
 /* Test for clabrd_ */
 #include "../test_common.h"
-
-extern void clabrd_(int *m, int *n, int *nb, float _Complex *a, int *lda, float *d, float *e, float _Complex *tauq,
-                    float _Complex *taup, float _Complex *x, int *ldx, float _Complex *y, int *ldy);
+#include <blas_reference.h>
 
 #define REALPARTF(c) (((float *)&(c))[0])
 #define IMAGPARTF(c) (((float *)&(c))[1])

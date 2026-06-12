@@ -1,8 +1,6 @@
 /* Test for dormhr_ */
 #include "../test_common.h"
-
-extern void dormhr_(char *side, char *trans, int *m, int *n, int *ilo, int *ihi, double *a, int *lda, double *tau,
-                    double *c, int *ldc, double *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void build_expected_q(double tau, double v2, double *q) {
     for (int col = 0; col < 3; ++col) {

@@ -1,0 +1,10 @@
+
+fb_decision_tree_prune basic
+  fb_decision_tree_prune rejects null model
+  fb_decision_tree_prune accepts a pruning request for a minimal tree
+
+fb_decision_tree_prune basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

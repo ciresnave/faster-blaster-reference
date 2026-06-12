@@ -1,0 +1,13 @@
+
+dppcon_ basic
+  Zero size quick-return
+  Invalid uplo reports argument error
+  Negative order reports argument error
+  Negative anorm reports argument error
+  1x1 conservative estimate
+
+dppcon_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

@@ -146,12 +146,66 @@ static void test_zher2_row_major_flips_uplo(void) {
     }
 }
 
+static void test_zher2_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_zher2: zero-dimension quick return leaves matrix unchanged");
+    {
+        double_complex alpha = zc(1.25, -0.75);
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[2] = {zc(-INFINITY, NAN), zc(NAN, INFINITY)};
+        double_complex a[4] = {zc(NAN, -0.0), zc(3.0, 4.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex expected[4] = {zc(NAN, -0.0), zc(3.0, 4.0), zc(INFINITY, -INFINITY),
+                                      zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_zher2(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, alpha, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(a, expected, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_zher2_offset_submatrix_window_matches_expected(void) {
+    TEST_CASE("cblas_zher2: offset x/y windows and embedded submatrix match expected result");
+    {
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        double_complex alpha = zc(1.25, -0.75);
+        double_complex x_storage[5] = {zc(-9.0, 1.0), zc(2.0, -1.0), zc(8.0, -3.0), zc(-1.5, 0.5), zc(7.0, 4.0)};
+        double_complex y_storage[5] = {zc(-8.0, 2.0), zc(1.0, -3.0), zc(6.0, -4.0), zc(0.5, 2.5), zc(5.0, 3.0)};
+        double_complex a_storage[10] = {zc(50.0, 0.0), zc(3.0, -7.0), zc(41.0, 1.0), zc(42.0, 2.0), zc(43.0, 3.0),
+                                        zc(2.0, 1.5),  zc(-1.0, 8.0), zc(44.0, 4.0), zc(45.0, 5.0), zc(51.0, 0.0)};
+        double_complex expected_storage[10];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_her2_expected_d('U', n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_zher2(CBLAS_COL_MAJOR, CBLAS_UPPER, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1],
+                    lda);
+
+        assert_matrix_close_d(&a_storage[1], &expected_storage[1], n, lda, 1.0e-12, "offset window");
+        ASSERT_EQ_DBL(cimag(a_storage[1]), 0.0, 1.0e-14, "offset A(0,0) imag cleared");
+        ASSERT_EQ_DBL(cimag(a_storage[6]), 0.0, 1.0e-14, "offset A(1,1) imag cleared");
+        assert_complex_close_d(a_storage[0], zc(50.0, 0.0), 1.0e-12, "a guard before");
+        assert_complex_close_d(a_storage[2], zc(41.0, 1.0), 1.0e-12, "a pad 1");
+        assert_complex_close_d(a_storage[3], zc(42.0, 2.0), 1.0e-12, "a pad 2");
+        assert_complex_close_d(a_storage[4], zc(43.0, 3.0), 1.0e-12, "a pad 3");
+        assert_complex_close_d(a_storage[7], zc(44.0, 4.0), 1.0e-12, "a pad 4");
+        assert_complex_close_d(a_storage[8], zc(45.0, 5.0), 1.0e-12, "a pad 5");
+        assert_complex_close_d(a_storage[9], zc(51.0, 0.0), 1.0e-12, "a guard after");
+        assert_complex_close_d(x_storage[0], zc(-9.0, 1.0), 1.0e-12, "x guard before");
+        assert_complex_close_d(x_storage[4], zc(7.0, 4.0), 1.0e-12, "x guard after");
+        assert_complex_close_d(y_storage[0], zc(-8.0, 2.0), 1.0e-12, "y guard before");
+        assert_complex_close_d(y_storage[4], zc(5.0, 3.0), 1.0e-12, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zher2_upper_general_case();
     test_zher2_lower_negative_strides();
     test_zher2_zero_alpha_noop();
     test_zher2_row_major_flips_uplo();
+    test_zher2_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_zher2_offset_submatrix_window_matches_expected();
     print_test_summary("zher2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

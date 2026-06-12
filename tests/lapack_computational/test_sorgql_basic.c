@@ -1,9 +1,7 @@
 /* Tests for sorgql_ - single-precision generate Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void sorgql_(const int *m, const int *n, const int *k, float *A, const int *lda, const float *tau, float *work,
-                    const int *lwork, int *info);
 
 static void test_sorgql_basic(void) {
     TEST_SUITE("sorgql_ basic");

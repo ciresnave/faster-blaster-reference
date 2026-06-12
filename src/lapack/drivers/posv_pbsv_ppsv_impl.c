@@ -8,8 +8,9 @@
  *            xPOTRS / xPBTRS / xPPTRS (triangular solve).
  */
 
-#include <string.h>
+#include <ctype.h>
 #include <fbr_export.h>
+#include <string.h>
 
 /* ============================================================================
  * External declarations for computational routines
@@ -52,6 +53,86 @@ extern void cpptrs_(const char *, const int *, const int *, const float _Complex
 extern void zpptrf_(const char *, const int *, double _Complex *, int *);
 extern void zpptrs_(const char *, const int *, const int *, const double _Complex *, double _Complex *, const int *,
                     int *);
+extern void xerbla_(char *srname, int *info);
+
+static int fb_posv_validate_inputs(char *routine_name, char uplo, int n, int nrhs, int lda, int ldb, int *info) {
+    char upper_uplo = (char)toupper((unsigned char)uplo);
+
+    *info = 0;
+    if (upper_uplo != 'U' && upper_uplo != 'L') {
+        *info = -1;
+    } else if (n < 0) {
+        *info = -2;
+    } else if (nrhs < 0) {
+        *info = -3;
+    } else if (lda < ((n > 0) ? n : 1)) {
+        *info = -5;
+    } else if (ldb < ((n > 0) ? n : 1)) {
+        *info = -7;
+    }
+
+    if (*info != 0) {
+        int parameter_index = -*info;
+
+        xerbla_(routine_name, &parameter_index);
+        return 0;
+    }
+
+    return 1;
+}
+
+static int fb_pbsv_validate_inputs(char *routine_name, char uplo, int n, int kd, int nrhs, int ldab, int ldb,
+                                   int *info) {
+    char upper_uplo = (char)toupper((unsigned char)uplo);
+
+    *info = 0;
+    if (upper_uplo != 'U' && upper_uplo != 'L') {
+        *info = -1;
+    } else if (n < 0) {
+        *info = -2;
+    } else if (kd < 0) {
+        *info = -3;
+    } else if (nrhs < 0) {
+        *info = -4;
+    } else if (ldab < ((kd > 0) ? (kd + 1) : 1)) {
+        *info = -6;
+    } else if (ldb < ((n > 0) ? n : 1)) {
+        *info = -8;
+    }
+
+    if (*info != 0) {
+        int parameter_index = -*info;
+
+        xerbla_(routine_name, &parameter_index);
+        return 0;
+    }
+
+    return 1;
+}
+
+static int fb_ppsv_validate_inputs(char *routine_name, char uplo, int n, int nrhs, int ldb, int *info) {
+    char upper_uplo = (char)toupper((unsigned char)uplo);
+
+    *info = 0;
+    if (upper_uplo != 'U' && upper_uplo != 'L') {
+        *info = -1;
+    } else if (n < 0) {
+        *info = -2;
+    } else if (nrhs < 0) {
+        *info = -3;
+    } else if (ldb < ((n > 0) ? n : 1)) {
+        *info = -6;
+    }
+
+    if (*info != 0) {
+        int parameter_index = -*info;
+
+        xerbla_(routine_name, &parameter_index);
+        return 0;
+    }
+
+    return 1;
+}
 
 /* ============================================================================
  * SPOSV / DPOSV / CPOSV / ZPOSV  — Dense positive-definite solve
@@ -59,32 +140,70 @@ extern void zpptrs_(const char *, const int *, const int *, const double _Comple
  *   upper or lower triangular).
  * ============================================================================ */
 
-FBR_EXPORT void sposv_(char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info) {
-    spotrf_(uplo, n, a, lda, info);
+FBR_EXPORT void sposv_(const char *uplo, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, int *info) {
+    char routine_name[] = "SPOSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_posv_validate_inputs(routine_name, uplo_ch, *n, *nrhs, *lda, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    spotrf_(&uplo_ch, n, a, lda, info);
     if (*info != 0)
         return;
-    spotrs_(uplo, n, nrhs, a, lda, b, ldb, info);
+    spotrs_(&uplo_ch, n, nrhs, a, lda, b, ldb, info);
 }
 
-FBR_EXPORT void dposv_(char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info) {
-    dpotrf_(uplo, n, a, lda, info);
+FBR_EXPORT void dposv_(const char *uplo, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, int *info) {
+    char routine_name[] = "DPOSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_posv_validate_inputs(routine_name, uplo_ch, *n, *nrhs, *lda, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    dpotrf_(&uplo_ch, n, a, lda, info);
     if (*info != 0)
         return;
-    dpotrs_(uplo, n, nrhs, a, lda, b, ldb, info);
+    dpotrs_(&uplo_ch, n, nrhs, a, lda, b, ldb, info);
 }
 
-FBR_EXPORT void cposv_(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, int *info) {
-    cpotrf_(uplo, n, a, lda, info);
+FBR_EXPORT void cposv_(const char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb,
+                       int *info) {
+    char routine_name[] = "CPOSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_posv_validate_inputs(routine_name, uplo_ch, *n, *nrhs, *lda, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    cpotrf_(&uplo_ch, n, a, lda, info);
     if (*info != 0)
         return;
-    cpotrs_(uplo, n, nrhs, a, lda, b, ldb, info);
+    cpotrs_(&uplo_ch, n, nrhs, a, lda, b, ldb, info);
 }
 
-FBR_EXPORT void zposv_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
-    zpotrf_(uplo, n, a, lda, info);
+FBR_EXPORT void zposv_(const char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb,
+                       int *info) {
+    char routine_name[] = "ZPOSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_posv_validate_inputs(routine_name, uplo_ch, *n, *nrhs, *lda, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    zpotrf_(&uplo_ch, n, a, lda, info);
     if (*info != 0)
         return;
-    zpotrs_(uplo, n, nrhs, a, lda, b, ldb, info);
+    zpotrs_(&uplo_ch, n, nrhs, a, lda, b, ldb, info);
 }
 
 /* ============================================================================
@@ -93,34 +212,72 @@ FBR_EXPORT void zposv_(char *uplo, int *n, int *nrhs, double _Complex *a, int *l
  *   (stored in band storage format, kd super/sub-diagonals).
  * ============================================================================ */
 
-FBR_EXPORT void spbsv_(char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info) {
-    spbtrf_(uplo, n, kd, ab, ldab, info);
+FBR_EXPORT void spbsv_(const char *uplo, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb,
+                       int *info) {
+    char routine_name[] = "SPBSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_pbsv_validate_inputs(routine_name, uplo_ch, *n, *kd, *nrhs, *ldab, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    spbtrf_(&uplo_ch, n, kd, ab, ldab, info);
     if (*info != 0)
         return;
-    spbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+    spbtrs_(&uplo_ch, n, kd, nrhs, ab, ldab, b, ldb, info);
 }
 
-FBR_EXPORT void dpbsv_(char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb, int *info) {
-    dpbtrf_(uplo, n, kd, ab, ldab, info);
+FBR_EXPORT void dpbsv_(const char *uplo, int *n, int *kd, int *nrhs, double *ab, int *ldab, double *b, int *ldb,
+                       int *info) {
+    char routine_name[] = "DPBSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_pbsv_validate_inputs(routine_name, uplo_ch, *n, *kd, *nrhs, *ldab, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    dpbtrf_(&uplo_ch, n, kd, ab, ldab, info);
     if (*info != 0)
         return;
-    dpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+    dpbtrs_(&uplo_ch, n, kd, nrhs, ab, ldab, b, ldb, info);
 }
 
-FBR_EXPORT void cpbsv_(char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b, int *ldb,
-            int *info) {
-    cpbtrf_(uplo, n, kd, ab, ldab, info);
+FBR_EXPORT void cpbsv_(const char *uplo, int *n, int *kd, int *nrhs, float _Complex *ab, int *ldab, float _Complex *b,
+                       int *ldb, int *info) {
+    char routine_name[] = "CPBSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_pbsv_validate_inputs(routine_name, uplo_ch, *n, *kd, *nrhs, *ldab, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    cpbtrf_(&uplo_ch, n, kd, ab, ldab, info);
     if (*info != 0)
         return;
-    cpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+    cpbtrs_(&uplo_ch, n, kd, nrhs, ab, ldab, b, ldb, info);
 }
 
-FBR_EXPORT void zpbsv_(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b, int *ldb,
-            int *info) {
-    zpbtrf_(uplo, n, kd, ab, ldab, info);
+FBR_EXPORT void zpbsv_(const char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *b,
+                       int *ldb, int *info) {
+    char routine_name[] = "ZPBSV ";
+    char uplo_ch;
+
+    uplo_ch = *uplo;
+
+    if (!fb_pbsv_validate_inputs(routine_name, uplo_ch, *n, *kd, *nrhs, *ldab, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
+    zpbtrf_(&uplo_ch, n, kd, ab, ldab, info);
     if (*info != 0)
         return;
-    zpbtrs_(uplo, n, kd, nrhs, ab, ldab, b, ldb, info);
+    zpbtrs_(&uplo_ch, n, kd, nrhs, ab, ldab, b, ldb, info);
 }
 
 /* ============================================================================
@@ -130,6 +287,12 @@ FBR_EXPORT void zpbsv_(char *uplo, int *n, int *kd, int *nrhs, double _Complex *
  * ============================================================================ */
 
 FBR_EXPORT void sppsv_(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info) {
+    char routine_name[] = "SPPSV ";
+
+    if (!fb_ppsv_validate_inputs(routine_name, *uplo, *n, *nrhs, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
     spptrf_(uplo, n, ap, info);
     if (*info != 0)
         return;
@@ -137,6 +300,12 @@ FBR_EXPORT void sppsv_(char *uplo, int *n, int *nrhs, float *ap, float *b, int *
 }
 
 FBR_EXPORT void dppsv_(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info) {
+    char routine_name[] = "DPPSV ";
+
+    if (!fb_ppsv_validate_inputs(routine_name, *uplo, *n, *nrhs, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
     dpptrf_(uplo, n, ap, info);
     if (*info != 0)
         return;
@@ -144,6 +313,12 @@ FBR_EXPORT void dppsv_(char *uplo, int *n, int *nrhs, double *ap, double *b, int
 }
 
 FBR_EXPORT void cppsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info) {
+    char routine_name[] = "CPPSV ";
+
+    if (!fb_ppsv_validate_inputs(routine_name, *uplo, *n, *nrhs, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
     cpptrf_(uplo, n, ap, info);
     if (*info != 0)
         return;
@@ -151,6 +326,12 @@ FBR_EXPORT void cppsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, float 
 }
 
 FBR_EXPORT void zppsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info) {
+    char routine_name[] = "ZPPSV ";
+
+    if (!fb_ppsv_validate_inputs(routine_name, *uplo, *n, *nrhs, *ldb, info) || *n == 0 || *nrhs == 0) {
+        return;
+    }
+
     zpptrf_(uplo, n, ap, info);
     if (*info != 0)
         return;

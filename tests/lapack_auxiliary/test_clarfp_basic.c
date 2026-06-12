@@ -1,8 +1,7 @@
 /* Tests for clarfp_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void clarfp_(int *n, float _Complex *alpha, float _Complex *x, int *incx, float _Complex *tau);
 
 static void test_clarfp_basic(void) {
     TEST_SUITE("clarfp_ basic");

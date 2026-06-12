@@ -1,8 +1,7 @@
 /* Tests for cgebal_ - complex single-precision matrix balancing */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cgebal_(char *job, int *n, float _Complex *a, int *lda, int *ilo, int *ihi, float *scale, int *info);
 
 static void test_cgebal_basic(void) {
     TEST_SUITE("cgebal_ basic");

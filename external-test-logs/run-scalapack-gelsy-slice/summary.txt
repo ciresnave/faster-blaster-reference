@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_psgelsy_basic exit=0 durationSeconds=0.072 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgelsy_basic.exe log=.\external-test-logs\run-scalapack-gelsy-slice\test_psgelsy_basic.log
+test_pdgelsy_basic exit=0 durationSeconds=0.062 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgelsy_basic.exe log=.\external-test-logs\run-scalapack-gelsy-slice\test_pdgelsy_basic.log

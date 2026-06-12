@@ -268,13 +268,28 @@ extern void cgetrs_(const char *trans, int *n, int *nrhs,
 
 FBR_EXPORT void cgesv_(int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv,
             float _Complex *b, int *ldb, int *info) {
+    int min_leading_dimension;
+
     *info = 0;
     if (*n < 0)    { *info = -1; return; }
     if (*nrhs < 0) { *info = -2; return; }
-    if (*n == 0 || *nrhs == 0) return;
+    min_leading_dimension = (*n > 1) ? *n : 1;
+    if (*lda < min_leading_dimension) {
+        *info = -4;
+        return;
+    }
+    if (*ldb < min_leading_dimension) {
+        *info = -7;
+        return;
+    }
+    if (*n == 0 || *nrhs == 0) {
+        return;
+    }
 
     cgetrf_(n, n, a, lda, ipiv, info);
-    if (*info != 0) return;
+    if (*info != 0) {
+        return;
+    }
 
     const char trans = 'N';
     cgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
@@ -292,25 +307,287 @@ extern void zgetrs_(const char *trans, int *n, int *nrhs,
 
 FBR_EXPORT void zgesv_(int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv,
             double _Complex *b, int *ldb, int *info) {
+    int min_leading_dimension;
+
     *info = 0;
     if (*n < 0)    { *info = -1; return; }
     if (*nrhs < 0) { *info = -2; return; }
-    if (*n == 0 || *nrhs == 0) return;
+    min_leading_dimension = (*n > 1) ? *n : 1;
+    if (*lda < min_leading_dimension) {
+        *info = -4;
+        return;
+    }
+    if (*ldb < min_leading_dimension) {
+        *info = -7;
+        return;
+    }
+    if (*n == 0 || *nrhs == 0) {
+        return;
+    }
 
     zgetrf_(n, n, a, lda, ipiv, info);
-    if (*info != 0) return;
+    if (*info != 0) {
+        return;
+    }
 
     const char trans = 'N';
     zgetrs_(&trans, n, nrhs, a, lda, ipiv, b, ldb, info);
 }
 
+typedef struct {
+    float r;
+    float i;
+} fb_f2c_complex;
+
+typedef struct {
+    double r;
+    double i;
+} fb_f2c_doublecomplex;
+
+extern void sgesvxx_(const char *fact, const char *trans, int *n, int *nrhs, float *a, int *lda, float *af, int *ldaf,
+                     int *ipiv, char *equed, float *r, float *c, float *b, int *ldb, float *x, int *ldx, float *rcond,
+                     float *rpvgrw, float *berr, int *n_err_bnds, float *err_bnds_norm, float *err_bnds_comp,
+                     int *nparams, float *params, float *work, int *iwork, int *info);
+extern void dgesvxx_(const char *fact, const char *trans, int *n, int *nrhs, double *a, int *lda, double *af, int *ldaf,
+                     int *ipiv, char *equed, double *r, double *c, double *b, int *ldb, double *x, int *ldx,
+                     double *rcond, double *rpvgrw, double *berr, int *n_err_bnds, double *err_bnds_norm,
+                     double *err_bnds_comp, int *nparams, double *params, double *work, int *iwork, int *info);
+extern void cgesvxx_(const char *fact, const char *trans, int *n, int *nrhs, fb_f2c_complex *a, int *lda,
+                     fb_f2c_complex *af, int *ldaf, int *ipiv, char *equed, float *r, float *c, fb_f2c_complex *b,
+                     int *ldb, fb_f2c_complex *x, int *ldx, float *rcond, float *rpvgrw, float *berr, int *n_err_bnds,
+                     float *err_bnds_norm, float *err_bnds_comp, int *nparams, float *params, fb_f2c_complex *work,
+                     float *rwork, int *info);
+extern void zgesvxx_(const char *fact, const char *trans, int *n, int *nrhs, fb_f2c_doublecomplex *a, int *lda,
+                     fb_f2c_doublecomplex *af, int *ldaf, int *ipiv, char *equed, double *r, double *c,
+                     fb_f2c_doublecomplex *b, int *ldb, fb_f2c_doublecomplex *x, int *ldx, double *rcond,
+                     double *rpvgrw, double *berr, int *n_err_bnds, double *err_bnds_norm, double *err_bnds_comp,
+                     int *nparams, double *params, fb_f2c_doublecomplex *work, double *rwork, int *info);
+
 /* ========================================================================= */
 /* SGESVX - LAPACK: General Expert Solve - Phase 5b                         */
 
+/* Adapt GESVX onto the fuller GESVXX implementation to keep a single expert
+   solve path in the reference backend. */
+FBR_EXPORT void sgesvx_(const char *fact, const char *trans, int *n, int *nrhs, float *a, int *lda, float *af,
+                        int *ldaf, int *ipiv, char *equed, float *r, float *c, float *b, int *ldb, float *x, int *ldx,
+                        float *rcond, float *ferr, float *berr, float *work, int *iwork, int *info) {
+    int bound_count = (nrhs != NULL && *nrhs > 0) ? *nrhs : 1;
+    int n_err_bnds = 1;
+    int nparams = 0;
+    float params_dummy = 0.0f;
+    float rpvgrw = 0.0f;
+    float *norm_bounds = ferr;
+    float *comp_bounds = NULL;
+
+    if (info == NULL) {
+        return;
+    }
+    *info = 0;
+
+    if (n != NULL && nrhs != NULL && (*n == 0 || *nrhs == 0)) {
+        if (equed != NULL) {
+            *equed = 'N';
+        }
+        if (rcond != NULL) {
+            *rcond = 1.0f;
+        }
+        return;
+    }
+
+    comp_bounds = (float *)calloc((size_t)bound_count, sizeof(*comp_bounds));
+    if (norm_bounds == NULL) {
+        norm_bounds = (float *)calloc((size_t)bound_count, sizeof(*norm_bounds));
+    }
+    if (comp_bounds == NULL || norm_bounds == NULL) {
+        free(comp_bounds);
+        if (norm_bounds != ferr) {
+            free(norm_bounds);
+        }
+        *info = -1001;
+        return;
+    }
+
+    sgesvxx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb, x, ldx, rcond, &rpvgrw, berr,
+             &n_err_bnds, norm_bounds, comp_bounds, &nparams, &params_dummy, work, iwork, info);
+
+    if (ferr != NULL && norm_bounds != ferr) {
+        memcpy(ferr, norm_bounds, sizeof(*ferr) * (size_t)bound_count);
+    }
+
+    free(comp_bounds);
+    if (norm_bounds != ferr) {
+        free(norm_bounds);
+    }
+}
 
 /* ========================================================================= */
 /* DGESVX - LAPACK: General Expert Solve - Phase 5b                         */
 
+FBR_EXPORT void dgesvx_(const char *fact, const char *trans, int *n, int *nrhs, double *a, int *lda, double *af,
+                        int *ldaf, int *ipiv, char *equed, double *r, double *c, double *b, int *ldb, double *x,
+                        int *ldx, double *rcond, double *ferr, double *berr, double *work, int *iwork, int *info) {
+    int bound_count = (nrhs != NULL && *nrhs > 0) ? *nrhs : 1;
+    int n_err_bnds = 1;
+    int nparams = 0;
+    double params_dummy = 0.0;
+    double rpvgrw = 0.0;
+    double *norm_bounds = ferr;
+    double *comp_bounds = NULL;
+
+    if (info == NULL) {
+        return;
+    }
+    *info = 0;
+
+    if (n != NULL && nrhs != NULL && (*n == 0 || *nrhs == 0)) {
+        if (equed != NULL) {
+            *equed = 'N';
+        }
+        if (rcond != NULL) {
+            *rcond = 1.0;
+        }
+        return;
+    }
+
+    comp_bounds = (double *)calloc((size_t)bound_count, sizeof(*comp_bounds));
+    if (norm_bounds == NULL) {
+        norm_bounds = (double *)calloc((size_t)bound_count, sizeof(*norm_bounds));
+    }
+    if (comp_bounds == NULL || norm_bounds == NULL) {
+        free(comp_bounds);
+        if (norm_bounds != ferr) {
+            free(norm_bounds);
+        }
+        *info = -1001;
+        return;
+    }
+
+    dgesvxx_(fact, trans, n, nrhs, a, lda, af, ldaf, ipiv, equed, r, c, b, ldb, x, ldx, rcond, &rpvgrw, berr,
+             &n_err_bnds, norm_bounds, comp_bounds, &nparams, &params_dummy, work, iwork, info);
+
+    if (ferr != NULL && norm_bounds != ferr) {
+        memcpy(ferr, norm_bounds, sizeof(*ferr) * (size_t)bound_count);
+    }
+
+    free(comp_bounds);
+    if (norm_bounds != ferr) {
+        free(norm_bounds);
+    }
+}
+
+/* ========================================================================= */
+/* CGESVX - LAPACK: General Expert Solve - Phase 5b                         */
+
+FBR_EXPORT void cgesvx_(const char *fact, const char *trans, int *n, int *nrhs, float _Complex *a, int *lda,
+                        float _Complex *af, int *ldaf, int *ipiv, char *equed, float *r, float *c, float _Complex *b,
+                        int *ldb, float _Complex *x, int *ldx, float *rcond, float *ferr, float *berr,
+                        float _Complex *work, float *rwork, int *info) {
+    int bound_count = (nrhs != NULL && *nrhs > 0) ? *nrhs : 1;
+    int n_err_bnds = 1;
+    int nparams = 0;
+    float params_dummy = 0.0f;
+    float rpvgrw = 0.0f;
+    float *norm_bounds = ferr;
+    float *comp_bounds = NULL;
+
+    if (info == NULL) {
+        return;
+    }
+    *info = 0;
+
+    if (n != NULL && nrhs != NULL && (*n == 0 || *nrhs == 0)) {
+        if (equed != NULL) {
+            *equed = 'N';
+        }
+        if (rcond != NULL) {
+            *rcond = 1.0f;
+        }
+        return;
+    }
+
+    comp_bounds = (float *)calloc((size_t)bound_count, sizeof(*comp_bounds));
+    if (norm_bounds == NULL) {
+        norm_bounds = (float *)calloc((size_t)bound_count, sizeof(*norm_bounds));
+    }
+    if (comp_bounds == NULL || norm_bounds == NULL) {
+        free(comp_bounds);
+        if (norm_bounds != ferr) {
+            free(norm_bounds);
+        }
+        *info = -1001;
+        return;
+    }
+
+    cgesvxx_(fact, trans, n, nrhs, (fb_f2c_complex *)a, lda, (fb_f2c_complex *)af, ldaf, ipiv, equed, r, c,
+             (fb_f2c_complex *)b, ldb, (fb_f2c_complex *)x, ldx, rcond, &rpvgrw, berr, &n_err_bnds, norm_bounds,
+             comp_bounds, &nparams, &params_dummy, (fb_f2c_complex *)work, rwork, info);
+
+    if (ferr != NULL && norm_bounds != ferr) {
+        memcpy(ferr, norm_bounds, sizeof(*ferr) * (size_t)bound_count);
+    }
+
+    free(comp_bounds);
+    if (norm_bounds != ferr) {
+        free(norm_bounds);
+    }
+}
+
+/* ========================================================================= */
+/* ZGESVX - LAPACK: General Expert Solve - Phase 5b                         */
+
+FBR_EXPORT void zgesvx_(const char *fact, const char *trans, int *n, int *nrhs, double _Complex *a, int *lda,
+                        double _Complex *af, int *ldaf, int *ipiv, char *equed, double *r, double *c,
+                        double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *rcond, double *ferr,
+                        double *berr, double _Complex *work, double *rwork, int *info) {
+    int bound_count = (nrhs != NULL && *nrhs > 0) ? *nrhs : 1;
+    int n_err_bnds = 1;
+    int nparams = 0;
+    double params_dummy = 0.0;
+    double rpvgrw = 0.0;
+    double *norm_bounds = ferr;
+    double *comp_bounds = NULL;
+
+    if (info == NULL) {
+        return;
+    }
+    *info = 0;
+
+    if (n != NULL && nrhs != NULL && (*n == 0 || *nrhs == 0)) {
+        if (equed != NULL) {
+            *equed = 'N';
+        }
+        if (rcond != NULL) {
+            *rcond = 1.0;
+        }
+        return;
+    }
+
+    comp_bounds = (double *)calloc((size_t)bound_count, sizeof(*comp_bounds));
+    if (norm_bounds == NULL) {
+        norm_bounds = (double *)calloc((size_t)bound_count, sizeof(*norm_bounds));
+    }
+    if (comp_bounds == NULL || norm_bounds == NULL) {
+        free(comp_bounds);
+        if (norm_bounds != ferr) {
+            free(norm_bounds);
+        }
+        *info = -1001;
+        return;
+    }
+
+    zgesvxx_(fact, trans, n, nrhs, (fb_f2c_doublecomplex *)a, lda, (fb_f2c_doublecomplex *)af, ldaf, ipiv, equed, r, c,
+             (fb_f2c_doublecomplex *)b, ldb, (fb_f2c_doublecomplex *)x, ldx, rcond, &rpvgrw, berr, &n_err_bnds,
+             norm_bounds, comp_bounds, &nparams, &params_dummy, (fb_f2c_doublecomplex *)work, rwork, info);
+
+    if (ferr != NULL && norm_bounds != ferr) {
+        memcpy(ferr, norm_bounds, sizeof(*ferr) * (size_t)bound_count);
+    }
+
+    free(comp_bounds);
+    if (norm_bounds != ferr) {
+        free(norm_bounds);
+    }
+}
 
 /* ========================================================================= */
 /* Iterative Refinement Variants - Phase 5b                                 */

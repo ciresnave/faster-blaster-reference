@@ -1,31 +1,15 @@
-/* Test for sgeequ_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void sgeequ_(const int *m, const int *n, const float *A, const int *lda, float *r, float *c, float *rowcnd, float *colcnd, float *amax, int *info);
-
-static void test_sgeequ_basic(void) {
-    TEST_SUITE("sgeequ_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0;
-    int n = 0;
-    float A[1] = {0.0f};
-    int lda = 1;
-    float r[1] = {0.0f};
-    float c[1] = {0.0f};
-    float rowcnd[1] = {0.0f};
-    float colcnd[1] = {0.0f};
-    float amax[1] = {0.0f};
-    int info = 0;
-        sgeequ_(&m, &n, A, &lda, r, c, rowcnd, colcnd, amax, &info);
-    ASSERT_TRUE(info == 0, "sgeequ_ smoke test (n=0)");
-    }
+static void assert_sgeequ_near(float actual, float expected, const char *label) {
+    ASSERT_EQ_FLT(actual, expected, 1.0e-6F, label);
 }
 
-int main(void) {
-    srand(42);
-    test_sgeequ_basic();
-    print_test_summary("sgeequ_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GEEQU_FN sgeequ_
+#define GEEQU_LABEL "sgeequ_"
+#define GEEQU_MATRIX_TYPE float
+#define GEEQU_REAL_TYPE float
+#define GEEQU_VALUE(real_part, imag_part) ((float)(real_part))
+#define GEEQU_ASSERT_NEAR(actual, expected, label) assert_sgeequ_near((actual), (expected), (label))
+
+#include "geequ_test_template.h"

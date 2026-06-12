@@ -1,23 +1,24 @@
-/* Test for zsptri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zsptri_(char *uplo, int *n, double _Complex *ap, int *ipiv, double _Complex *work, int *info);
+#define SPTRI_LABEL "zsptri"
+#define SPTRI_SCALAR_TYPE double _Complex
+#define SPTRI_CALL zsptri_
+#define SPTRI_ZERO (0.0 + 0.0 * _Complex_I)
+#define SPTRI_ONE (1.0 + 0.0 * _Complex_I)
+#define SPTRI_TWO (2.0 + 0.0 * _Complex_I)
+#define SPTRI_HALF (0.5 + 0.0 * _Complex_I)
+#define SPTRI_SENTINEL (9.0 + 0.25 * _Complex_I)
+#define SPTRI_ASSERT_EQ(actual, expected, label)                                                                       \
+    do {                                                                                                               \
+        ASSERT_EQ_DBL(creal(actual), creal(expected), 1.0E-12, label " real");                                         \
+        ASSERT_EQ_DBL(cimag(actual), cimag(expected), 1.0E-12, label " imag");                                         \
+    } while (0)
 
-static void test_zsptri_basic(void) {
-    TEST_SUITE("zsptri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int info = 0;
-        zsptri_(NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "zsptri_ smoke test (n=0)");
-    }
-}
+#include "sptri_scalar_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_zsptri_basic();
+    SPTRI_RUN_TESTS();
     print_test_summary("zsptri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

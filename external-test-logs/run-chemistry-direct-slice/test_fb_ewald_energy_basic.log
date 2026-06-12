@@ -1,0 +1,10 @@
+
+fb_ewald_energy basic
+  fb_ewald_energy ignores off-diagonal cell terms in the wrapper
+  fb_ewald_energy rejects invalid arguments
+
+fb_ewald_energy basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

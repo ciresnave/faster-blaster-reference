@@ -3,10 +3,6 @@
 #include <stddef.h>
 #include <stdlib.h>
 
-extern void zstegr_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
-                    double *abstol, int *m, double *w, double _Complex *z, int *ldz, int *isuppz, double *work,
-                    int *lwork, int *iwork, int *liwork, int *info);
-
 static char fb_zstedc_upper(char value) {
     if (value >= 'a' && value <= 'z') {
         return (char)(value - 'a' + 'A');

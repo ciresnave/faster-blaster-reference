@@ -59,6 +59,7 @@ def collect_test_ops():
         "blas_l1":               os.path.join(ROOT, "tests", "blas_l1"),
         "blas_l2":               os.path.join(ROOT, "tests", "blas_l2"),
         "blas_l3":               os.path.join(ROOT, "tests", "blas_l3"),
+        "fft":                   os.path.join(ROOT, "tests", "fft"),
         "lapack_drivers":        os.path.join(ROOT, "tests", "lapack_drivers"),
         "lapack_computational":  os.path.join(ROOT, "tests", "lapack_computational"),
         "lapack_auxiliary":      os.path.join(ROOT, "tests", "lapack_auxiliary"),

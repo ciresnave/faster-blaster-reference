@@ -1,0 +1,10 @@
+
+fb_decision_tree_destroy basic
+  fb_decision_tree_destroy rejects null model
+  fb_decision_tree_destroy releases a fitted model
+
+fb_decision_tree_destroy basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

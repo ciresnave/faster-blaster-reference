@@ -38,6 +38,36 @@ static void test_dbatch_basic(void) {
         dbatch_(&n, &alpha, x, &incx, y, &incy, &batch_count);
         ASSERT_TRUE(compare_double_array(y, expected, 4, 1e-10), "dbatch alpha=0 should not change y");
     }
+
+    TEST_CASE("dbatch: non-unit increments preserve batch layout");
+    {
+        int n = 2;
+        int incx = 2;
+        int incy = 2;
+        int batch_count = 2;
+        double alpha = 1.5;
+        double x[8] = {1.0, 99.0, 2.0, 98.0, 3.0, 97.0, 4.0, 96.0};
+        double y[8] = {10.0, 88.0, 20.0, 87.0, 30.0, 86.0, 40.0, 85.0};
+        double expected[8] = {11.5, 88.0, 23.0, 87.0, 34.5, 86.0, 46.0, 85.0};
+
+        dbatch_(&n, &alpha, x, &incx, y, &incy, &batch_count);
+        ASSERT_TRUE(compare_double_array(y, expected, 8, 1e-10), "dbatch non-unit increments mismatch");
+    }
+
+    TEST_CASE("dbatch: zero batch leaves y unchanged");
+    {
+        int n = 2;
+        int incx = 1;
+        int incy = 1;
+        int batch_count = 0;
+        double alpha = 1.0;
+        double x[4] = {1.0, 2.0, 3.0, 4.0};
+        double y[4] = {5.0, 6.0, 7.0, 8.0};
+        double expected[4] = {5.0, 6.0, 7.0, 8.0};
+
+        dbatch_(&n, &alpha, x, &incx, y, &incy, &batch_count);
+        ASSERT_TRUE(compare_double_array(y, expected, 4, 1e-10), "dbatch zero batch should not change y");
+    }
 }
 
 int main(void) {

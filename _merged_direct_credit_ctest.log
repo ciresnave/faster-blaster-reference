@@ -1,0 +1,222 @@
+UpdateCTestConfiguration  from :C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/DartConfiguration.tcl
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 591
+      Start  591: test_fb_lstm_forward_basic
+
+591: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_fb_lstm_forward_basic.exe
+591: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+591: Test timeout computed to be: 10000000
+591: 
+591: fb_lstm_forward basic
+591:   fb_lstm_forward drives hidden and cell state to zero with zero weights
+591: 
+591: fb_lstm_forward basic Results:
+591:   Total:  4
+591:   Passed: 4
+591:   Failed: 0
+591:   Success Rate: 100.0%
+ 1/12 Test  #591: test_fb_lstm_forward_basic ...................   Passed    0.02 sec
+test 595
+      Start  595: test_fb_multi_head_attention_basic
+
+595: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_fb_multi_head_attention_basic.exe
+595: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+595: Test timeout computed to be: 10000000
+595: 
+595: fb_multi_head_attention basic
+595:   fb_multi_head_attention matches the single-head attention result when projection weights are omitted
+595: 
+595: fb_multi_head_attention basic Results:
+595:   Total:  5
+595:   Passed: 5
+595:   Failed: 0
+595:   Success Rate: 100.0%
+ 2/12 Test  #595: test_fb_multi_head_attention_basic ...........   Passed    0.02 sec
+test 598
+      Start  598: test_fb_rnn_forward_basic
+
+598: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_fb_rnn_forward_basic.exe
+598: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+598: Test timeout computed to be: 10000000
+598: 
+598: fb_rnn_forward basic
+598:   fb_rnn_forward computes a single-step tanh state update
+598: 
+598: fb_rnn_forward basic Results:
+598:   Total:  3
+598:   Passed: 3
+598:   Failed: 0
+598:   Success Rate: 100.0%
+ 3/12 Test  #598: test_fb_rnn_forward_basic ....................   Passed    0.02 sec
+test 599
+      Start  599: test_fb_scaled_dot_product_attention_basic
+
+599: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_fb_scaled_dot_product_attention_basic.exe
+599: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+599: Test timeout computed to be: 10000000
+599: 
+599: fb_scaled_dot_product_attention basic
+599:   fb_scaled_dot_product_attention produces the expected two-token weighted sum
+599: 
+599: fb_scaled_dot_product_attention basic Results:
+599:   Total:  5
+599:   Passed: 5
+599:   Failed: 0
+599:   Success Rate: 100.0%
+ 4/12 Test  #599: test_fb_scaled_dot_product_attention_basic ...   Passed    0.02 sec
+test 3065
+      Start 3065: test_pcgeqrf_basic
+
+3065: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pcgeqrf_basic.exe
+3065: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3065: Test timeout computed to be: 10000000
+3065: 
+3065: pcgeqrf basic
+3065:   pcgeqrf factors a 1x1 complex matrix and produces the expected reflector
+3065: 
+3065: pcgeqrf basic Results:
+3065:   Total:  5
+3065:   Passed: 5
+3065:   Failed: 0
+3065:   Success Rate: 100.0%
+ 5/12 Test #3065: test_pcgeqrf_basic ...........................   Passed    0.02 sec
+test 3067
+      Start 3067: test_pcgerc_basic
+
+3067: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pcgerc_basic.exe
+3067: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3067: Test timeout computed to be: 10000000
+3067: 
+3067: pcgerc basic
+3067:   pcgerc applies the expected conjugated complex outer product
+3067: 
+3067: pcgerc basic Results:
+3067:   Total:  2
+3067:   Passed: 2
+3067:   Failed: 0
+3067:   Success Rate: 100.0%
+ 6/12 Test #3067: test_pcgerc_basic ............................   Passed    0.02 sec
+test 3070
+      Start 3070: test_pcgeru_basic
+
+3070: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pcgeru_basic.exe
+3070: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3070: Test timeout computed to be: 10000000
+3070: 
+3070: pcgeru basic
+3070:   pcgeru applies the expected unconjugated complex outer product
+3070: 
+3070: pcgeru basic Results:
+3070:   Total:  2
+3070:   Passed: 2
+3070:   Failed: 0
+3070:   Success Rate: 100.0%
+ 7/12 Test #3070: test_pcgeru_basic ............................   Passed    0.02 sec
+test 3185
+      Start 3185: test_pdgeqrf_basic
+
+3185: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pdgeqrf_basic.exe
+3185: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3185: Test timeout computed to be: 10000000
+3185: 
+3185: pdgeqrf basic
+3185:   pdgeqrf factors a 1x1 real matrix without introducing Householder data
+3185: 
+3185: pdgeqrf basic Results:
+3185:   Total:  3
+3185:   Passed: 3
+3185:   Failed: 0
+3185:   Success Rate: 100.0%
+ 8/12 Test #3185: test_pdgeqrf_basic ...........................   Passed    0.02 sec
+test 3263
+      Start 3263: test_psgeqrf_basic
+
+3263: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_psgeqrf_basic.exe
+3263: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3263: Test timeout computed to be: 10000000
+3263: 
+3263: psgeqrf basic
+3263:   psgeqrf factors a 1x1 real matrix without introducing Householder data
+3263: 
+3263: psgeqrf basic Results:
+3263:   Total:  3
+3263:   Passed: 3
+3263:   Failed: 0
+3263:   Success Rate: 100.0%
+ 9/12 Test #3263: test_psgeqrf_basic ...........................   Passed    0.02 sec
+test 3344
+      Start 3344: test_pzgeqrf_basic
+
+3344: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pzgeqrf_basic.exe
+3344: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3344: Test timeout computed to be: 10000000
+3344: 
+3344: pzgeqrf basic
+3344:   pzgeqrf factors a 1x1 complex matrix and produces the expected reflector
+3344: 
+3344: pzgeqrf basic Results:
+3344:   Total:  5
+3344:   Passed: 5
+3344:   Failed: 0
+3344:   Success Rate: 100.0%
+10/12 Test #3344: test_pzgeqrf_basic ...........................   Passed    0.02 sec
+test 3346
+      Start 3346: test_pzgerc_basic
+
+3346: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pzgerc_basic.exe
+3346: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3346: Test timeout computed to be: 10000000
+3346: 
+3346: pzgerc basic
+3346:   pzgerc applies the expected conjugated complex outer product
+3346: 
+3346: pzgerc basic Results:
+3346:   Total:  2
+3346:   Passed: 2
+3346:   Failed: 0
+3346:   Success Rate: 100.0%
+11/12 Test #3346: test_pzgerc_basic ............................   Passed    0.02 sec
+test 3349
+      Start 3349: test_pzgeru_basic
+
+3349: Test command: C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build\tests\test_pzgeru_basic.exe
+3349: Working Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+3349: Test timeout computed to be: 10000000
+3349: 
+3349: pzgeru basic
+3349:   pzgeru applies the expected unconjugated complex outer product
+3349: 
+3349: pzgeru basic Results:
+3349:   Total:  2
+3349:   Passed: 2
+3349:   Failed: 0
+3349:   Success Rate: 100.0%
+12/12 Test #3349: test_pzgeru_basic ............................   Passed    0.02 sec
+
+The following tests passed:
+	test_fb_lstm_forward_basic
+	test_fb_multi_head_attention_basic
+	test_fb_rnn_forward_basic
+	test_fb_scaled_dot_product_attention_basic
+	test_pcgeqrf_basic
+	test_pcgerc_basic
+	test_pcgeru_basic
+	test_pdgeqrf_basic
+	test_psgeqrf_basic
+	test_pzgeqrf_basic
+	test_pzgerc_basic
+	test_pzgeru_basic
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+dnn          =   0.07 sec*proc (4 tests)
+scalapack    =   0.14 sec*proc (8 tests)
+
+Total Test time (real) =   0.45 sec

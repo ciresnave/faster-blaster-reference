@@ -1,24 +1,23 @@
-/* Test for ssytri2_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void ssytri2_(char *uplo, int *n, float *a, int *lda, int *ipiv, float *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_ssytri2_basic(void) {
     TEST_SUITE("ssytri2_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("1x1 factor inverse initializes identity");
     {
-    char uplo = 'N';
-    int n = 0;
-    float a[1] = {0.0f};
-    int lda = 1;
-    int ipiv = 0;
-    float work[1] = {0.0f};
-    int lwork = 1;
-    int info = 0;
-        ssytri2_(&uplo, &n, a, &lda, &ipiv, work, &lwork, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "ssytri2_ smoke test (n=0)");
+        char uplo = 'L';
+        int n = 1;
+        int lda = 1;
+        int lwork = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        float a[1] = {4.0F};
+        float work[1] = {0.0F};
+
+        ssytri2_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "ssytri2 info");
+        ASSERT_EQ_FLT(a[0], 1.0F, 1.0E-7F, "ssytri2 identity diagonal");
     }
 }
 

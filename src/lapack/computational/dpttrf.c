@@ -4,30 +4,32 @@ LAPACK_KERNEL FBR_EXPORT void dpttrf_(const int *n, double *d, double *e, int *i
   int nn = *n;
   *info = 0;
 
-  if (nn <= 0) {
-    return;
+  if (nn < 0) {
+      *info = -1;
+      return;
   }
 
-  // Factorize the tridiagonal matrix using Crout's method
-  // d[0] remains as d[0]
-  // e[i] = e[i] / d[i]  (multipliers for lower triangle)
-  // d[i+1] = d[i+1] - e[i] * d[i] * e[i]  (update diagonal)
+  if (nn == 0) {
+      return;
+  }
+
+  if (d[0] <= 0.0) {
+      *info = 1;
+      return;
+  }
 
   for (int i = 0; i < nn - 1; i++) {
-    if (d[i] == 0.0) {
-      *info = i + 1; // 1-based indexing
-      return;
-    }
+      if (d[i] <= 0.0) {
+          *info = i + 1;
+          return;
+      }
 
-    // Scale e[i] by d[i]
-    e[i] /= d[i];
+      e[i] /= d[i];
+      d[i + 1] -= e[i] * e[i] * d[i];
 
-    // Update d[i+1]
-    d[i + 1] -= e[i] * e[i] * d[i];
-  }
-
-  // Check last diagonal element
-  if (d[nn - 1] == 0.0) {
-    *info = nn;
+      if (d[i + 1] <= 0.0) {
+          *info = i + 2;
+          return;
+      }
   }
 }

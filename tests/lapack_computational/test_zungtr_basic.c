@@ -1,8 +1,6 @@
 /* Test for zungtr_ */
 #include "../test_common.h"
-
-extern void zungtr_(char *uplo, int *n, double _Complex *a, int *lda, const double _Complex *tau, double _Complex *work,
-                    int *lwork, int *info);
+#include <blas_reference.h>
 
 #define REALPARTD(c) (((double *)&(c))[0])
 #define IMAGPARTD(c) (((double *)&(c))[1])

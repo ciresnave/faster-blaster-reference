@@ -126,11 +126,54 @@ static void test_zsymv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_zsymv_zero_dimension_noop(void) {
+    TEST_CASE("cblas_zsymv: zero dimension leaves y unchanged");
+    {
+        double_complex a[4] = {zc(NAN, -INFINITY), zc(10.0, 10.0), zc(1.0, 2.0), zc(INFINITY, NAN)};
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[2] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY)};
+        double_complex original[2] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY)};
+
+        cblas_zsymv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, zc(1.5, -0.5), a, 2, x, 1, zc(-0.25, 0.75), y, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(y, original, 2, 0.0), "zero-dimension");
+    }
+}
+
+static void test_zsymv_offset_subset_windows(void) {
+    TEST_CASE("cblas_zsymv: offset subset uses only embedded x and y windows");
+    {
+        double_complex a_storage[25] = {zc(10.0, 0.0), zc(11.0, 0.0), zc(12.0, 0.0), zc(13.0, 0.0), zc(14.0, 0.0),
+                                        zc(20.0, 0.0), zc(21.0, 1.0), zc(22.0, 1.0), zc(23.0, 1.0), zc(24.0, 1.0),
+                                        zc(30.0, 0.0), zc(31.0, 2.0), zc(32.0, 2.0), zc(33.0, 2.0), zc(34.0, 2.0),
+                                        zc(40.0, 0.0), zc(41.0, 3.0), zc(42.0, 3.0), zc(43.0, 3.0), zc(44.0, 3.0),
+                                        zc(50.0, 0.0), zc(51.0, 4.0), zc(52.0, 4.0), zc(53.0, 4.0), zc(54.0, 4.0)};
+        double_complex x_storage[7] = {zc(90.0, 0.0), zc(1.0, -1.0),  zc(80.0, 0.0), zc(2.0, 0.5),
+                                       zc(70.0, 0.0), zc(-0.25, 3.0), zc(60.0, 0.0)};
+        double_complex y_storage[7] = {zc(50.0, 0.0), zc(1.0, 2.0),  zc(40.0, 0.0), zc(-2.0, 1.0),
+                                       zc(30.0, 0.0), zc(0.5, -1.5), zc(20.0, 0.0)};
+        double_complex expected_storage[7];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_symv_expected_d('U', 3, zc(1.5, -0.5), &a_storage[6], 5, &x_storage[1], 2, zc(-0.25, 0.75),
+                              &expected_storage[1], 2);
+
+        cblas_zsymv(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, zc(1.5, -0.5), &a_storage[6], 5, &x_storage[1], 2, zc(-0.25, 0.75),
+                    &y_storage[1], 2);
+        assert_vector_close_d(&y_storage[1], &expected_storage[1], 3, 2, 1.0e-12, "offset-subset");
+        assert_complex_close_d(y_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard y[0]");
+        assert_complex_close_d(y_storage[2], expected_storage[2], 1.0e-12, "offset-subset guard y[2]");
+        assert_complex_close_d(y_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard y[4]");
+        assert_complex_close_d(y_storage[6], expected_storage[6], 1.0e-12, "offset-subset guard y[6]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zsymv_upper_is_symmetric_not_hermitian();
     test_zsymv_lower_negative_strides();
     test_zsymv_row_major_flips_uplo();
+    test_zsymv_zero_dimension_noop();
+    test_zsymv_offset_subset_windows();
     print_test_summary("zsymv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

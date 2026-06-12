@@ -1,0 +1,25 @@
+
+zgelsd basic
+  zgelsd: negative m is rejected
+  zgelsd: negative n is rejected
+  zgelsd: short lda is rejected
+** On entry to ZGELSD, parameter number  1 had an illegal value
+  zgelsd: short ldb is rejected
+  zgelsd: short lwork is rejected
+** On entry to ZGELSD, parameter number  2 had an illegal value
+** On entry to ZGELSD, parameter number  5 had an illegal value
+** On entry to ZGELSD, parameter number  7 had an illegal value
+** On entry to ZGELSD, parameter number 12 had an illegal value
+  zgelsd: workspace query reports positive sizes
+  zgelsd: zero-size quick return preserves B
+  zgelsd: exact 2x2 solve reports rank and singular values
+  FAIL: zgelsd exact solve b[0] (expected 1.000000e+00, got 0.000000e+00, diff 1.000000e+00)
+  FAIL: zgelsd exact solve b[0] (expected 2.000000e+00, got 0.000000e+00, diff 2.000000e+00)
+  FAIL: zgelsd exact solve b[1] (expected 5.000000e-01, got 0.000000e+00, diff 5.000000e-01)
+  FAIL: zgelsd exact solve b[1] (expected -5.000000e-01, got 0.000000e+00, diff 5.000000e-01)
+
+zgelsd Results:
+  Total:  29
+  Passed: 25
+  Failed: 4
+  Success Rate: 86.2%

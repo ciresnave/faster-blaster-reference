@@ -1,0 +1,32 @@
+
+psgelss basic
+  psgelss: negative m is rejected
+  psgelss: negative n is rejected
+  psgelss: short lwork is rejected
+  psgelss: workspace query matches direct call
+  psgelss: zero-size quick return matches direct call
+  psgelss: exact 2x2 solve matches direct call
+
+psgelss Results:
+  Total:  30
+  Passed: 30
+  Failed: 0
+  Success Rate: 100.0%
+** On entry to SGELSD, parameter number  1 had an illegal value
+** On entry to SGELSD, parameter number  2 had an illegal value
+** On entry to SGELSD, parameter number 12 had an illegal value
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+SGELSD quickreturn rank=0
+start of SGELSD
+SGELSD quickreturn rank=0
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD

@@ -1,0 +1,53 @@
+name: windows-clang-bootstrap-smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-clang-bootstrap-smoke.yml'
+      - '.vscode/tasks.json'
+      - 'bootstrap_windows_clang_env.ps1'
+      - 'CMakeLists.txt'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/windows-clang-bootstrap-smoke.yml'
+      - '.vscode/tasks.json'
+      - 'bootstrap_windows_clang_env.ps1'
+      - 'CMakeLists.txt'
+      - 'README.md'
+      - 'CONTRIBUTING.md'
+
+jobs:
+  smoke:
+    runs-on: windows-2022
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install LLVM
+        uses: KyleMayes/install-llvm-action@v2
+        with:
+          version: '19.1.7'
+
+      - name: Configure with bootstrap script
+        shell: pwsh
+        run: |
+          .\bootstrap_windows_clang_env.ps1 -Configure -BuildDir build-ci-windows
+          cmake -P build-ci-windows/final_ninja_patch.cmake
+
+      - name: Build BLAS Level 1 smoke target
+        shell: pwsh
+        run: |
+          . .\bootstrap_windows_clang_env.ps1
+          cmake --build build-ci-windows --target test_blas_level1 --parallel
+
+      - name: Run BLAS Level 1 smoke test
+        shell: pwsh
+        run: |
+          . .\bootstrap_windows_clang_env.ps1
+          ctest --test-dir build-ci-windows -R '^test_blas_level1$' --output-on-failure

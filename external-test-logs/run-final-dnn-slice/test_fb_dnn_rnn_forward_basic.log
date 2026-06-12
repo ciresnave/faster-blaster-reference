@@ -1,0 +1,10 @@
+
+fb_dnn_rnn_forward basic
+  fb_dnn_rnn_forward applies the wrapper weight layout to a one-step tanh RNN
+  fb_dnn_rnn_forward rejects invalid arguments
+
+fb_dnn_rnn_forward basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

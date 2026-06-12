@@ -1,0 +1,10 @@
+
+fb_covariance_matrix_equivariant basic
+  fb_covariance_matrix_equivariant returns the centered covariance for two points on the x-axis
+  fb_covariance_matrix_equivariant rejects invalid arguments
+
+fb_covariance_matrix_equivariant basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

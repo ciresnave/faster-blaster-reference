@@ -1,27 +1,20 @@
-/* Test for slange_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include <blas_reference.h>
 
-extern float slange_(const char *norm, const int *m, const int *n,
-                     const float *a, const int *lda, float *work);
+#define LANGE_LABEL "slange"
+#define LANGE_REAL_TYPE float
+#define LANGE_MATRIX_TYPE float
+#define LANGE_CALL slange_
+#define LANGE_VALUE(real_part, imag_part) ((float)(real_part))
+#define LANGE_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0e-5F, (label))
+#define LANGE_EXPECTED_MAX 4.0F
+#define LANGE_EXPECTED_ONE 6.0F
+#define LANGE_EXPECTED_INF 7.0F
 
-static void test_slange_basic(void) {
-    TEST_SUITE("slange_ basic");
-    TEST_CASE("Smoke test (m=0 empty matrix → norm = 0)");
-    {
-        char norm = '1';
-        int m = 0, n = 0, lda = 1;
-        float a = 0.0f, work = 0.0f;
-        float result = slange_(&norm, &m, &n, &a, &lda, &work);
-        (void)result;
-        ASSERT_TRUE(1, "slange_ smoke test");
-    }
-}
+#include "../lange_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_slange_basic();
+    LANGE_RUN_TESTS();
     print_test_summary("slange_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

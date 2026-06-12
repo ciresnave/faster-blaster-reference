@@ -200,12 +200,54 @@ static void test_dgemv_row_major_no_transpose(void) {
     }
 }
 
+static void test_dgemv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_dgemv: zero dimension quick return leaves y unchanged");
+    {
+        double a[2] = {INFINITY, NAN};
+        double x[2] = {NAN, INFINITY};
+        double y[3] = {NAN, -0.0, INFINITY};
+        double expected[3] = {NAN, -0.0, INFINITY};
+
+        cblas_dgemv(CBLAS_COL_MAJOR, CBLAS_NO_TRANS, 0, 2, 1.25, a, 1, x, 1, -0.5, y, 1);
+        ASSERT_TRUE(compare_double_array_ieee(y, expected, 3, 0.0), "zero-dimension y unchanged");
+    }
+}
+
+static void test_dgemv_offset_subset_windows(void) {
+    TEST_CASE("cblas_dgemv: offset subset uses only embedded x and y windows");
+    {
+        int m = 2;
+        int n = 3;
+        int lda = 2;
+        int incx = 2;
+        int incy = 2;
+        double alpha = 1.25;
+        double beta = -0.5;
+        double a[6] = {1.0, 4.0, -2.0, 0.0, 5.0, -1.0};
+        double x_storage[7] = {90.0, 1.0, 80.0, 0.5, 70.0, -3.0, 60.0};
+        double y_storage[5] = {50.0, 2.0, 40.0, -1.5, 30.0};
+        double expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_gemv_expected_d('N', m, n, alpha, a, lda, &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_dgemv(CBLAS_COL_MAJOR, CBLAS_NO_TRANS, m, n, alpha, a, lda, &x_storage[1], incx, beta, &y_storage[1],
+                    incy);
+        assert_vector_close_d(&y_storage[1], &expected_storage[1], 2, incy, 1.0e-12, "offset-subset");
+        ASSERT_EQ_DBL(y_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard y[0]");
+        ASSERT_EQ_DBL(y_storage[2], expected_storage[2], 1.0e-12, "offset-subset guard y[2]");
+        ASSERT_EQ_DBL(y_storage[4], expected_storage[4], 1.0e-12, "offset-subset guard y[4]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dgemv_no_transpose_with_beta();
     test_dgemv_transpose_negative_strides();
     test_dgemv_zero_alpha_scales_y_only();
     test_dgemv_row_major_no_transpose();
+    test_dgemv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_dgemv_offset_subset_windows();
     print_test_summary("dgemv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

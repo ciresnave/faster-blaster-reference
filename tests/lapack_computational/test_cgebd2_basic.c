@@ -1,8 +1,6 @@
 /* Test for cgebd2_ */
 #include "../test_common.h"
-
-extern void cgebd2_(int *m, int *n, float _Complex *a, int *lda, float *d, float *e, float _Complex *tauq,
-                    float _Complex *taup, float _Complex *work, int *info);
+#include <blas_reference.h>
 
 #define REALPARTF(c) (((float *)&(c))[0])
 #define IMAGPARTF(c) (((float *)&(c))[1])

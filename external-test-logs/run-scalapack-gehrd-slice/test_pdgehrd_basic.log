@@ -1,0 +1,12 @@
+
+pdgehrd basic
+  pdgehrd: full reduction matches direct call while offsets and descriptors are ignored
+  pdgehrd: ilo and ihi subrange reduction matches direct call
+  pdgehrd: workspace query matches direct call
+  pdgehrd: singleton matrix matches direct call
+
+pdgehrd Results:
+  Total:  57
+  Passed: 57
+  Failed: 0
+  Success Rate: 100.0%

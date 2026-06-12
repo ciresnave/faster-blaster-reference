@@ -1,0 +1,10 @@
+
+fb_spline_create_2d_cubic basic
+  fb_spline_create_2d_cubic reproduces a planar surface on a 2x2 grid
+  fb_spline_create_2d_cubic rejects invalid arguments
+
+fb_spline_create_2d_cubic basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

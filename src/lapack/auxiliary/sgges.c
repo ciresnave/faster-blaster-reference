@@ -583,8 +583,8 @@ FBR_EXPORT void sgges_(char *jobvsl, char *jobvsr, char *sort, logical
 	    real *, integer *, integer *, integer *, real *, real *, real *, 
 	    integer *);
     logical ilascl, ilbscl;
-    extern real slamch_(char *), slange_(char *, integer *, integer *,
-	     real *, integer *, real *);
+    extern real slamch_(char *),
+        slange_(const char *, const integer *, const integer *, const real *, const integer *, real *);
     real safmin;
     extern /* Subroutine */ void sgghrd_(char *, char *, integer *, integer *, 
 	    integer *, real *, integer *, real *, integer *, real *, integer *
@@ -691,16 +691,18 @@ FBR_EXPORT void sgges_(char *jobvsl, char *jobvsr, char *sort, logical
 	*info = -2;
     } else if (! wantst && ! lsame_(sort, "N")) {
 	*info = -3;
+    } else if (wantst && selctg == NULL) {
+        *info = -4;
     } else if (*n < 0) {
-	*info = -5;
-    } else if (*lda < f2cmax(1,*n)) {
-	*info = -7;
-    } else if (*ldb < f2cmax(1,*n)) {
-	*info = -9;
+        *info = -5;
+    } else if (*lda < f2cmax(1, *n)) {
+        *info = -7;
+    } else if (*ldb < f2cmax(1, *n)) {
+        *info = -9;
     } else if (*ldvsl < 1 || ilvsl && *ldvsl < *n) {
-	*info = -15;
+        *info = -15;
     } else if (*ldvsr < 1 || ilvsr && *ldvsr < *n) {
-	*info = -17;
+        *info = -17;
     }
 
 /*     Compute workspace */

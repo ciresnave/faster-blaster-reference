@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_pssyevd_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyevd_basic.exe log=.\external-test-logs\run-scalapack-syevd-slice-fixed\test_pssyevd_basic.log
+test_pdsyevd_basic exit=0 durationSeconds=0.039 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyevd_basic.exe log=.\external-test-logs\run-scalapack-syevd-slice-fixed\test_pdsyevd_basic.log

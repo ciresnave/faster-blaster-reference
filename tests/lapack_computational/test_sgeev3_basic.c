@@ -7,39 +7,117 @@ extern void sgeev3_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float 
 
 static void test_sgeev3_basic(void) {
     TEST_SUITE("sgeev3_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid parameters report the documented argument index");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_wr[4] = {0.0f};
-    static float _buf_wi[4] = {0.0f};
-    static float _buf_vl[4] = {0.0f};
-    int _p_ldvl = 0;
-    static float _buf_vr[4] = {0.0f};
-    int _p_ldvr = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sgeev3_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_wr,
-        _buf_wi,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgeev3_ smoke test");
+        char jobvl = 'X';
+        char jobvr = 'N';
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 0;
+        float wr[1] = {0.0F};
+        float wi[1] = {0.0F};
+        float vl[1] = {0.0F};
+        int ldvl = 1;
+        float vr[1] = {0.0F};
+        int ldvr = 1;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = 0;
+
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-1, info, "sgeev3_ invalid jobvl info");
+
+        jobvl = 'N';
+        jobvr = 'X';
+        info = 0;
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-2, info, "sgeev3_ invalid jobvr info");
+
+        jobvr = 'N';
+        n = -1;
+        info = 0;
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-3, info, "sgeev3_ negative n info");
+
+        n = 1;
+        lda = 0;
+        info = 0;
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-5, info, "sgeev3_ short lda info");
+
+        lda = 1;
+        jobvl = 'V';
+        ldvl = 0;
+        info = 0;
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-9, info, "sgeev3_ short ldvl info");
+
+        jobvl = 'N';
+        ldvl = 1;
+        jobvr = 'V';
+        ldvr = 0;
+        info = 0;
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+        ASSERT_EQ_INT(-11, info, "sgeev3_ short ldvr info");
+    }
+
+    TEST_CASE("zero-size input succeeds without touching outputs");
+    {
+        char jobvl = 'N';
+        char jobvr = 'N';
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 0;
+        float wr[1] = {7.0F};
+        float wi[1] = {8.0F};
+        float vl[1] = {9.0F};
+        int ldvl = 1;
+        float vr[1] = {10.0F};
+        int ldvr = 1;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgeev3_ zero-size info");
+        ASSERT_EQ_FLT(7.0F, wr[0], 0.0F, "sgeev3_ zero-size preserves wr");
+        ASSERT_EQ_FLT(8.0F, wi[0], 0.0F, "sgeev3_ zero-size preserves wi");
+    }
+
+    TEST_CASE("valid input extracts diagonal eigenvalues and initializes requested eigenvectors");
+    {
+        char jobvl = 'V';
+        char jobvr = 'V';
+        int n = 2;
+        float a[4] = {1.0F, 3.0F, 2.0F, 4.0F};
+        int lda = 2;
+        float wr[2] = {-1.0F, -1.0F};
+        float wi[2] = {-1.0F, -1.0F};
+        float vl[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+        int ldvl = 2;
+        float vr[4] = {5.0F, 5.0F, 5.0F, 5.0F};
+        int ldvr = 2;
+        float work[1] = {0.0F};
+        int lwork = 0;
+        int info = -1;
+
+        sgeev3_(&jobvl, &jobvr, &n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgeev3_ valid info");
+        ASSERT_EQ_FLT(1.0F, wr[0], 0.0F, "sgeev3_ valid wr[0]");
+        ASSERT_EQ_FLT(4.0F, wr[1], 0.0F, "sgeev3_ valid wr[1]");
+        ASSERT_EQ_FLT(0.0F, wi[0], 0.0F, "sgeev3_ valid wi[0]");
+        ASSERT_EQ_FLT(0.0F, wi[1], 0.0F, "sgeev3_ valid wi[1]");
+        ASSERT_EQ_FLT(1.0F, vl[0], 0.0F, "sgeev3_ valid vl[0]");
+        ASSERT_EQ_FLT(0.0F, vl[1], 0.0F, "sgeev3_ valid vl[1]");
+        ASSERT_EQ_FLT(0.0F, vl[2], 0.0F, "sgeev3_ valid vl[2]");
+        ASSERT_EQ_FLT(1.0F, vl[3], 0.0F, "sgeev3_ valid vl[3]");
+        ASSERT_EQ_FLT(1.0F, vr[0], 0.0F, "sgeev3_ valid vr[0]");
+        ASSERT_EQ_FLT(0.0F, vr[1], 0.0F, "sgeev3_ valid vr[1]");
+        ASSERT_EQ_FLT(0.0F, vr[2], 0.0F, "sgeev3_ valid vr[2]");
+        ASSERT_EQ_FLT(1.0F, vr[3], 0.0F, "sgeev3_ valid vr[3]");
     }
 }
 

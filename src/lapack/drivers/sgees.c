@@ -16,7 +16,7 @@ LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(cons
                                      float *a, int *lda, int *sdim, float *wr, float *wi, float *vs, int *ldvs,
                                      float *work, int *lwork, int *bwork, int *info) {
     int i, j, iinfo;
-    int lwork_gehrd, lwork_hseqr, lwork_needed;
+    int lwork_needed;
     float *work_ptr;
 
     *info = 0;
@@ -38,26 +38,34 @@ LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(cons
 
     /* Quick return */
     if (*n == 0) {
-        if (*lwork == -1)
+        if (*lwork == -1) {
             work[0] = 1.0F;
+        }
         return;
     }
 
     if (*n == 1) {
-        if (jobvs[0] == 'V')
+        if (jobvs[0] == 'V') {
             vs[0] = 1.0F;
+        }
         wr[0] = a[0];
         wi[0] = 0.0F;
-        *sdim = 1;
-        if (*lwork == -1)
+        if (sort[0] != 'N' && select != NULL) {
+            *sdim = select(&wr[0], &wi[0]) ? 1 : 0;
+            if (bwork != NULL) {
+                bwork[0] = (*sdim == 1) ? 1 : 0;
+            }
+        } else {
+            *sdim = 0;
+        }
+        if (*lwork == -1) {
             work[0] = 1.0F;
+        }
         return;
     }
 
     /* Determine workspace needed */
-    lwork_gehrd = *n;
-    lwork_hseqr = *n;
-    lwork_needed = 2 * *n + 32 * *n; /* Approximate for both GEHRD and HSEQR */
+    lwork_needed = (2 * *n) + (32 * *n); /* Approximate for both GEHRD and HSEQR */
 
     if (*lwork == -1) {
         work[0] = (float)lwork_needed;
@@ -70,7 +78,8 @@ LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(cons
     }
 
     /* Step 1: Reduce to Hessenberg form A = Z*H*Z^T */
-    int ilo = 1, ihi = *n;
+    int ilo = 1;
+    int ihi = *n;
     float *tau = work;
     work_ptr = work + *n;
     int lwork_red = *lwork - *n;
@@ -84,8 +93,9 @@ LAPACK_KERNEL FBR_EXPORT void sgees_(char *jobvs, char *sort, int (*select)(cons
     /* Initialize vs if needed */
     if (jobvs[0] == 'V') {
         memset(vs, 0, (size_t)(*ldvs * *n) * sizeof(float));
-        for (i = 0; i < *n; i++)
-            vs[i * *ldvs + i] = 1.0F;
+        for (i = 0; i < *n; i++) {
+            vs[(i * *ldvs) + i] = 1.0F;
+        }
     }
 
     /* Step 2: Apply implicit QR iteration to upper Hessenberg matrix */

@@ -9,28 +9,19 @@
 /* Declared in rng_state.c — internal helpers */
 extern float fb_rng_next_float(fb_rng_state_t *s);
 extern double fb_rng_next_double(fb_rng_state_t *s);
-
-/* Gaussian spare storage (Box-Muller produces two variates)        */
-/* Stored inside the opaque state structure; forward declared here. */
-typedef struct {
-    double gauss_spare;
-    int gauss_spare_valid;
-} fb_rng_gauss_cache_t;
-/* We access via offsetof trick; simplify by always using double Box-Muller */
+extern double *fb_rng_internal_gauss_spare_ptr(fb_rng_state_t *state);
+extern int *fb_rng_internal_gauss_spare_valid_ptr(fb_rng_state_t *state);
 
 /* =========================================================================
  * Box-Muller transform (shared)
  * ========================================================================= */
-/* Pad position of gauss fields in the impl struct: we use standalone spare. */
-static double gauss_spare_d = 0.0;
-static int gauss_spare_set = 0;
-/* NOTE: these static spares are not thread-safe. For a reference impl this
-   is acceptable; production backends would embed spares in fb_rng_impl_t.  */
-
 static double bm_normal_d(fb_rng_state_t *state, double mu, double sigma) {
-    if (gauss_spare_set) {
-        gauss_spare_set = 0;
-        return mu + sigma * gauss_spare_d;
+    double *gauss_spare_d = fb_rng_internal_gauss_spare_ptr(state);
+    int *gauss_spare_set = fb_rng_internal_gauss_spare_valid_ptr(state);
+
+    if (*gauss_spare_set) {
+        *gauss_spare_set = 0;
+        return mu + sigma * *gauss_spare_d;
     }
     double u, v, s;
     do {
@@ -39,8 +30,8 @@ static double bm_normal_d(fb_rng_state_t *state, double mu, double sigma) {
         s = u * u + v * v;
     } while (s >= 1.0 || s == 0.0);
     double mul = sqrt(-2.0 * log(s) / s);
-    gauss_spare_d = v * mul;
-    gauss_spare_set = 1;
+    *gauss_spare_d = v * mul;
+    *gauss_spare_set = 1;
     return mu + sigma * (u * mul);
 }
 

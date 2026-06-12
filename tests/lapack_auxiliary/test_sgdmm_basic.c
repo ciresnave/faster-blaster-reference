@@ -1,33 +1,52 @@
 /* Test for sgdmm_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void sgdmm_(int *m, int *n, float *d, float *a, int *lda, float *result, int *ldresult, int *info);
 
 static void test_sgdmm_basic(void) {
     TEST_SUITE("sgdmm_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("scales each row into the output matrix");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_result[4] = {0.0f};
-    int _p_ldresult = 0;
-    int _p_info = 0;
-        sgdmm_(
-        &_p_m,
-        &_p_n,
-        _buf_d,
-        _buf_a,
-        &_p_lda,
-        _buf_result,
-        &_p_ldresult,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgdmm_ smoke test");
+        int m = 2;
+        int n = 2;
+        int lda = 3;
+        int ldresult = 3;
+        float d[2] = {10.0F, -1.0F};
+        float a[6] = {1.0F, 2.0F, 7.0F, 3.0F, 4.0F, 7.0F};
+        float result[6] = {99.0F, 99.0F, 77.0F, 99.0F, 99.0F, 77.0F};
+        int info = -1;
+
+        sgdmm_(&m, &n, d, a, &lda, result, &ldresult, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_FLT(result[0], 10.0F, 0.0F, "col 0 row 0");
+        ASSERT_EQ_FLT(result[1], -2.0F, 0.0F, "col 0 row 1");
+        ASSERT_EQ_FLT(result[3], 30.0F, 0.0F, "col 1 row 0");
+        ASSERT_EQ_FLT(result[4], -4.0F, 0.0F, "col 1 row 1");
+        ASSERT_EQ_FLT(result[2], 77.0F, 0.0F, "guard 0");
+        ASSERT_EQ_FLT(result[5], 77.0F, 0.0F, "guard 1");
+    }
+
+    TEST_CASE("reports invalid leading dimensions");
+    {
+        int m = 2;
+        int n = 1;
+        int lda = 1;
+        int ldresult = 2;
+        float d[2] = {1.0F, 1.0F};
+        float a[2] = {1.0F, 2.0F};
+        float result[2] = {8.0F, 9.0F};
+        int info = 0;
+
+        sgdmm_(&m, &n, d, a, &lda, result, &ldresult, &info);
+        ASSERT_EQ_INT(info, -5, "invalid lda");
+
+        lda = 2;
+        ldresult = 1;
+        info = 0;
+        sgdmm_(&m, &n, d, a, &lda, result, &ldresult, &info);
+        ASSERT_EQ_INT(info, -7, "invalid ldresult");
     }
 }
 

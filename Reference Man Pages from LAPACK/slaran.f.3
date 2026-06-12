@@ -1,0 +1,86 @@
+.TH "TESTING/MATGEN/slaran.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/MATGEN/slaran.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "real function \fBslaran\fP (iseed)"
+.br
+.RI "\fBSLARAN\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "real function slaran (integer, dimension( 4 ) iseed)"
+
+.PP
+\fBSLARAN\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLARAN returns a random real number from a uniform (0,1)
+ distribution\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIISEED\fP 
+.PP
+.nf
+          ISEED is INTEGER array, dimension (4)
+          On entry, the seed of the random number generator; the array
+          elements must be between 0 and 4095, and ISEED(4) must be
+          odd\&.
+          On exit, the seed is updated\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+  This routine uses a multiplicative congruential method with modulus
+  2**48 and multiplier 33952834046453 (see G\&.S\&.Fishman,
+  'Multiplicative congruential random number generators with modulus
+  2**b: an exhaustive analysis for b = 32 and a partial analysis for
+  b = 48', Math\&. Comp\&. 189, pp 331-344, 1990)\&.
+
+  48-bit integers are stored in 4 integer array elements with 12 bits
+  per element\&. Hence the routine is portable across machines with
+  integers of 32 bits or more\&.
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB66\fP of file \fBslaran\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

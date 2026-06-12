@@ -1,9 +1,7 @@
 /* Tests for dlanhs_ - norm of real upper Hessenberg matrix */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-/* NOLINTNEXTLINE(readability-identifier-naming) */
-extern double dlanhs_(const char *norm, int *n, double *a, int *lda, double *work);
 
 static void test_dlanhs_zero_size(void) {
     TEST_SUITE("dlanhs_ quick return");

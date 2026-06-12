@@ -4,18 +4,132 @@
  */
 #include <blas_reference.h>
 
+extern void spptrs_(const char *uplo, const int *n, const int *nrhs, const float *ap,
+                    float *b, const int *ldb, int *info);
+
+static float spprfs_entry(const float *ap, int n, int upper, int row, int col) {
+    if (row < 0 || row >= n || col < 0 || col >= n) {
+        return 0.0f;
+    }
+    if (upper) {
+        if (row <= col) {
+            return ap[(col * (col + 1) / 2) + row];
+        }
+        return ap[(row * (row + 1) / 2) + col];
+    }
+    if (row >= col) {
+        return ap[(col * (2 * n - col + 1) / 2) + (row - col)];
+    }
+    return ap[(row * (2 * n - row + 1) / 2) + (col - row)];
+}
+
 LAPACK_KERNEL FBR_EXPORT void spprfs_(char *uplo, int *n, int *nrhs,
     float *ap, float *afp,
     float *b, int *ldb, float *x, int *ldx,
     float *ferr, float *berr, float *work, int *iwork, int *info)
 {
-    (void)n; (void)ap; (void)afp;
-    (void)b; (void)ldb; (void)x; (void)ldx;
-    (void)work; (void)iwork;
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    int correction_info;
+    int ldb_work;
+    int nn;
+    int nrhss;
+    int one;
+    int upper;
+
+    if (!n || !nrhs || !ldb || !ldx || !info) {
+        if (info) {
+            *info = 0;
+        }
         return;
-    int nrhss = *nrhs;
+    }
+
     *info = 0;
-    for (int j = 0; j < nrhss; j++) { ferr[j] = 0.0f; berr[j] = 0.0f; }
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+    if (*n < 0) {
+        *info = -2;
+        return;
+    }
+    if (*nrhs < 0) {
+        *info = -3;
+        return;
+    }
+    if (*ldb < ((*n > 1) ? *n : 1)) {
+        *info = -7;
+        return;
+    }
+    if (*ldx < ((*n > 1) ? *n : 1)) {
+        *info = -9;
+        return;
+    }
+
+    nn = *n;
+    nrhss = *nrhs;
+    upper = (*uplo == 'U' || *uplo == 'u');
+    one = 1;
+    ldb_work = nn;
+
+    for (int j = 0; j < nrhss; j++) {
+        ferr[j] = 0.0f;
+        berr[j] = 0.0f;
+    }
+    if (nn == 0 || nrhss == 0) {
+        return;
+    }
+
+    (void)iwork;
+    for (int rhs = 0; rhs < nrhss; rhs++) {
+        float *b_rhs = b + ((ptrdiff_t)rhs * (*ldb));
+        float *x_rhs = x + ((ptrdiff_t)rhs * (*ldx));
+        float berr_val = 0.0f;
+        float correction_norm = 0.0f;
+        float solution_norm = 0.0f;
+
+        for (int row = 0; row < nn; row++) {
+            float ax = 0.0f;
+            float denom = fabsf(b_rhs[row]);
+
+            for (int col = 0; col < nn; col++) {
+                const float entry = spprfs_entry(ap, nn, upper, row, col);
+
+                ax += entry * x_rhs[col];
+                denom += fabsf(entry) * fabsf(x_rhs[col]);
+            }
+
+            work[row] = b_rhs[row] - ax;
+            if (denom > 0.0f) {
+                const float ratio = fabsf(work[row]) / denom;
+
+                if (ratio > berr_val) {
+                    berr_val = ratio;
+                }
+            } else if (fabsf(work[row]) > 0.0f) {
+                berr_val = 1.0f;
+            }
+        }
+
+        correction_info = 0;
+        spptrs_(uplo, &nn, &one, afp, work, &ldb_work, &correction_info);
+        if (correction_info != 0) {
+            *info = correction_info;
+            return;
+        }
+
+        for (int row = 0; row < nn; row++) {
+            const float correction_abs = fabsf(work[row]);
+
+            x_rhs[row] += work[row];
+            if (correction_abs > correction_norm) {
+                correction_norm = correction_abs;
+            }
+            if (fabsf(x_rhs[row]) > solution_norm) {
+                solution_norm = fabsf(x_rhs[row]);
+            }
+        }
+
+        ferr[rhs] = (solution_norm > 0.0f) ? (correction_norm / solution_norm) : correction_norm;
+        berr[rhs] = berr_val;
+    }
 }
 

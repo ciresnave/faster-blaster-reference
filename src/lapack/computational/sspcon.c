@@ -9,21 +9,32 @@ extern void ssptrs_(char *uplo, int *n, int *nrhs, float *ap, int *ipiv, float *
 
 LAPACK_KERNEL FBR_EXPORT void sspcon_(char *uplo, int *n, const float *ap, const int *ipiv,
     float *anorm, float *rcond, float *work, int *iwork, int *info) {
-    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l'))
+    if (!uplo || !n || !anorm || !rcond || !work || !info) {
         return;
-    int nn = *n;
+    }
+
     *info = 0;
     *rcond = 0.0F;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+
+    int nn = *n;
     (void)iwork;
     if (nn < 0) {
         *info = -2;
+        return;
+    }
+    if (*anorm < 0.0F) {
+        *info = -5;
         return;
     }
     if (nn == 0) {
         *rcond = 1.0F;
         return;
     }
-    if (*anorm <= 0.0F)
+    if (*anorm == 0.0F)
         return;
 
     /* Estimate ||A^{-1}||_1 by solving A*x = e_1 */

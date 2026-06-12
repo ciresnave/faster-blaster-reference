@@ -1,23 +1,20 @@
-/* Test for ctpcon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ctpcon_(char * norm, char * uplo, char * diag, int * n, float _Complex * ap, float * rcond, float _Complex * work, float * rwork, int * info);
+#define TPCON_LABEL "ctpcon"
+#define TPCON_MATRIX_TYPE float _Complex
+#define TPCON_REAL_TYPE float
+#define TPCON_CALL ctpcon_
+#define TPCON_COMPLEX_ZERO 0.0F
+#define TPCON_COMPLEX_FOUR 4.0F
+#define TPCON_REAL_ZERO 0.0F
+#define TPCON_REAL_ONE 1.0F
+#define TPCON_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-5F, (label))
 
-static void test_ctpcon_basic(void) {
-    TEST_SUITE("ctpcon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int info = 0;
-        ctpcon_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "ctpcon_ smoke test (n=0)");
-    }
-}
+#include "tpcon_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ctpcon_basic();
+    TPCON_RUN_COMPLEX_TESTS();
     print_test_summary("ctpcon_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

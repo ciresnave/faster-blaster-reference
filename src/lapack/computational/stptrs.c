@@ -8,7 +8,32 @@ LAPACK_KERNEL FBR_EXPORT void stptrs_(char *uplo, char *trans, char *diag,
     int *n, int *nrhs, float *ap, float *b, int *ldb, int *info) {
     int nn = *n, nrhs_val = *nrhs, ldb_val = *ldb;
     *info = 0;
-    if (nn <= 0 || nrhs_val <= 0) return;
+    if (!(*uplo == 'U' || *uplo == 'u' || *uplo == 'L' || *uplo == 'l')) {
+        *info = -1;
+        return;
+    }
+    if (!(*trans == 'N' || *trans == 'n' || *trans == 'T' || *trans == 't' || *trans == 'C' || *trans == 'c')) {
+        *info = -2;
+        return;
+    }
+    if (!(*diag == 'U' || *diag == 'u' || *diag == 'N' || *diag == 'n')) {
+        *info = -3;
+        return;
+    }
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (nrhs_val < 0) {
+        *info = -5;
+        return;
+    }
+    if (ldb_val < ((nn > 1) ? nn : 1)) {
+        *info = -8;
+        return;
+    }
+    if (nn == 0 || nrhs_val == 0)
+        return;
 
     int is_upper  = (*uplo == 'U' || *uplo == 'u');
     int is_notrans = (*trans == 'N' || *trans == 'n');
@@ -74,20 +99,21 @@ LAPACK_KERNEL FBR_EXPORT void stptrs_(char *uplo, char *trans, char *diag,
                 }
             } else {
                 /* Lower, trans: back substitution */
-                int jc = nn * (nn + 1) / 2 - 1; /* last element */
                 for (int i = nn - 1; i >= 0; i--) {
                     /* jc = i*(2n-i+1)/2 current column start */
-                    jc = i * (2 * nn - i + 1) / 2;
+                    int jc = i * (2 * nn - i + 1) / 2;
+                    float sum = bj[i];
+                    for (int k = i + 1; k < nn; k++) {
+                        float aval = ap[jc + (k - i)];
+
+                        sum -= aval * bj[k];
+                    }
                     if (!is_unit) {
                         float dval = ap[jc];
                         if (dval == 0) { *info = i + 1; return; }
-                        bj[i] /= dval;
+                        sum /= dval;
                     }
-                    for (int k = i + 1; k < nn; k++) {
-                        float aval = ap[jc + (k - i)];
-                                /* real: no conjugation needed */
-                        bj[k] -= aval * bj[i];
-                    }
+                    bj[i] = sum;
                 }
             }
         }

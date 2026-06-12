@@ -1,56 +1,17 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void shetd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+#define HETD2_LABEL "shetd2"
+#define HETD2_REAL_TYPE float
+#define HETD2_CALL shetd2_
+#define HETD2_ASSERT_REAL_EQ ASSERT_EQ_FLT
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+#include "hetd2_real_test_template.h"
 
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void shetd2_();
-
-int main() {
-
-    shetd2_();
-    printf("shetd2 passed\n");
-    return 0;
+int main(void) {
+    HETD2_RUN_REAL_TESTS();
+    print_test_summary("shetd2_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

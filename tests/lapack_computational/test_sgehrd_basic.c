@@ -1,9 +1,7 @@
 /* Tests for sgehrd_ - single-precision Hessenberg reduction */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void sgehrd_(const int *n, const int *ilo, const int *ihi, float *A, const int *lda, float *tau, float *work,
-                    const int *lwork, int *info);
 
 static void test_sgehrd_basic(void) {
     TEST_SUITE("sgehrd_ basic");

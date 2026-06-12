@@ -1,0 +1,136 @@
+.TH "CBLAS/testing/c_sblat3.f" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/testing/c_sblat3.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "program \fBsblat3\fP"
+.br
+.ti -1c
+.RI "subroutine \fBschk1\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, nbet, bet, nmax, a, aa, as, b, bb, bs, c, cc, cs, ct, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBsprcn1\fP (nout, nc, sname, iorder, transa, transb, m, n, k, alpha, lda, ldb, beta, ldc)"
+.br
+.ti -1c
+.RI "subroutine \fBschk2\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, nbet, bet, nmax, a, aa, as, b, bb, bs, c, cc, cs, ct, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBsprcn2\fP (nout, nc, sname, iorder, side, uplo, m, n, alpha, lda, ldb, beta, ldc)"
+.br
+.ti -1c
+.RI "subroutine \fBschk3\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, nmax, a, aa, as, b, bb, bs, ct, g, c, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBsprcn3\fP (nout, nc, sname, iorder, side, uplo, transa, diag, m, n, alpha, lda, ldb)"
+.br
+.ti -1c
+.RI "subroutine \fBschk4\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, nbet, bet, nmax, a, aa, as, b, bb, bs, c, cc, cs, ct, g, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBsprcn4\fP (nout, nc, sname, iorder, uplo, transa, n, k, alpha, lda, beta, ldc)"
+.br
+.ti -1c
+.RI "subroutine \fBschk5\fP (sname, eps, thresh, nout, ntra, trace, rewi, fatal, nidim, idim, nalf, alf, nbet, bet, nmax, ab, aa, as, bb, bs, c, cc, cs, ct, g, w, iorder)"
+.br
+.ti -1c
+.RI "subroutine \fBsprcn5\fP (nout, nc, sname, iorder, uplo, transa, n, k, alpha, lda, ldb, beta, ldc)"
+.br
+.ti -1c
+.RI "subroutine \fBsmake\fP (type, uplo, diag, m, n, a, nmax, aa, lda, reset, transl)"
+.br
+.ti -1c
+.RI "subroutine \fBsmmch\fP (transa, transb, m, n, kk, alpha, a, lda, b, ldb, beta, c, ldc, ct, g, cc, ldcc, eps, err, fatal, nout, mv)"
+.br
+.ti -1c
+.RI "logical function \fBlse\fP (ri, rj, lr)"
+.br
+.ti -1c
+.RI "logical function \fBlseres\fP (type, uplo, m, n, aa, as, lda)"
+.br
+.ti -1c
+.RI "real function \fBsbeg\fP (reset)"
+.br
+.ti -1c
+.RI "real function \fBsdiff\fP (x, y)"
+.br
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "logical function lse (real, dimension( * ) ri, real, dimension( * ) rj, integer lr)"
+
+.PP
+Definition at line \fB2322\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "logical function lseres (character*2 type, character*1 uplo, integer m, integer n, real, dimension( lda, * ) aa, real, dimension( lda, * ) as, integer lda)"
+
+.PP
+Definition at line \fB2354\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "real function sbeg (logical reset)"
+
+.PP
+Definition at line \fB2416\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "program sblat3"
+
+.PP
+Definition at line \fB1\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine schk1 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, real, dimension( nalf ) alf, integer nbet, real, dimension( nbet ) bet, integer nmax, real, dimension( nmax, nmax ) a, real, dimension( nmax*nmax ) aa, real, dimension( nmax*nmax ) as, real, dimension( nmax, nmax ) b, real, dimension( nmax*nmax ) bb, real, dimension( nmax*nmax ) bs, real, dimension( nmax, nmax ) c, real, dimension( nmax*nmax ) cc, real, dimension( nmax*nmax ) cs, real, dimension( nmax ) ct, real, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB416\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine schk2 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, real, dimension( nalf ) alf, integer nbet, real, dimension( nbet ) bet, integer nmax, real, dimension( nmax, nmax ) a, real, dimension( nmax*nmax ) aa, real, dimension( nmax*nmax ) as, real, dimension( nmax, nmax ) b, real, dimension( nmax*nmax ) bb, real, dimension( nmax*nmax ) bs, real, dimension( nmax, nmax ) c, real, dimension( nmax*nmax ) cc, real, dimension( nmax*nmax ) cs, real, dimension( nmax ) ct, real, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB744\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine schk3 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, real, dimension( nalf ) alf, integer nmax, real, dimension( nmax, nmax ) a, real, dimension( nmax*nmax ) aa, real, dimension( nmax*nmax ) as, real, dimension( nmax, nmax ) b, real, dimension( nmax*nmax ) bb, real, dimension( nmax*nmax ) bs, real, dimension( nmax ) ct, real, dimension( nmax ) g, real, dimension( nmax, nmax ) c, integer iorder)"
+
+.PP
+Definition at line \fB1055\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine schk4 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, real, dimension( nalf ) alf, integer nbet, real, dimension( nbet ) bet, integer nmax, real, dimension( nmax, nmax ) a, real, dimension( nmax*nmax ) aa, real, dimension( nmax*nmax ) as, real, dimension( nmax, nmax ) b, real, dimension( nmax*nmax ) bb, real, dimension( nmax*nmax ) bs, real, dimension( nmax, nmax ) c, real, dimension( nmax*nmax ) cc, real, dimension( nmax*nmax ) cs, real, dimension( nmax ) ct, real, dimension( nmax ) g, integer iorder)"
+
+.PP
+Definition at line \fB1414\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine schk5 (character*12 sname, real eps, real thresh, integer nout, integer ntra, logical trace, logical rewi, logical fatal, integer nidim, integer, dimension( nidim ) idim, integer nalf, real, dimension( nalf ) alf, integer nbet, real, dimension( nbet ) bet, integer nmax, real, dimension( 2*nmax*nmax ) ab, real, dimension( nmax*nmax ) aa, real, dimension( nmax*nmax ) as, real, dimension( nmax*nmax ) bb, real, dimension( nmax*nmax ) bs, real, dimension( nmax, nmax ) c, real, dimension( nmax*nmax ) cc, real, dimension( nmax*nmax ) cs, real, dimension( nmax ) ct, real, dimension( nmax ) g, real, dimension( 2*nmax ) w, integer iorder)"
+
+.PP
+Definition at line \fB1731\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "real function sdiff (real x, real y)"
+
+.PP
+Definition at line \fB2462\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine smake (character*2 type, character*1 uplo, character*1 diag, integer m, integer n, real, dimension( nmax, * ) a, integer nmax, real, dimension( * ) aa, integer lda, logical reset, real transl)"
+
+.PP
+Definition at line \fB2087\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine smmch (character*1 transa, character*1 transb, integer m, integer n, integer kk, real alpha, real, dimension( lda, * ) a, integer lda, real, dimension( ldb, * ) b, integer ldb, real beta, real, dimension( ldc, * ) c, integer ldc, real, dimension( * ) ct, real, dimension( * ) g, real, dimension( ldcc, * ) cc, integer ldcc, real eps, real err, logical fatal, integer nout, logical mv)"
+
+.PP
+Definition at line \fB2200\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine sprcn1 (integer nout, integer nc, character*12 sname, integer iorder, character*1 transa, character*1 transb, integer m, integer n, integer k, real alpha, integer lda, integer ldb, real beta, integer ldc)"
+
+.PP
+Definition at line \fB709\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine sprcn2 (integer nout, integer nc, character*12 sname, integer iorder, character*1 side, character*1 uplo, integer m, integer n, real alpha, integer lda, integer ldb, real beta, integer ldc)"
+
+.PP
+Definition at line \fB1024\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine sprcn3 (integer nout, integer nc, character*12 sname, integer iorder, character*1 side, character*1 uplo, character*1 transa, character*1 diag, integer m, integer n, real alpha, integer lda, integer ldb)"
+
+.PP
+Definition at line \fB1371\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine sprcn4 (integer nout, integer nc, character*12 sname, integer iorder, character*1 uplo, character*1 transa, integer n, integer k, real alpha, integer lda, real beta, integer ldc)"
+
+.PP
+Definition at line \fB1698\fP of file \fBc_sblat3\&.f\fP\&.
+.SS "subroutine sprcn5 (integer nout, integer nc, character*12 sname, integer iorder, character*1 uplo, character*1 transa, integer n, integer k, real alpha, integer lda, integer ldb, real beta, integer ldc)"
+
+.PP
+Definition at line \fB2054\fP of file \fBc_sblat3\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

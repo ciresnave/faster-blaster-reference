@@ -2,7 +2,8 @@
 #include "blas_complex.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void clacpy_(char *uplo, int *m, int *n, float_complex *a, int *lda, float_complex *b, int *ldb) {
+LAPACK_AUX FBR_EXPORT void clacpy_(const char *uplo, const int *m, const int *n, const float_complex *a, const int *lda,
+                                   float_complex *b, const int *ldb) {
     int mm = *m;
     int nn = *n;
     int ldav = *lda;

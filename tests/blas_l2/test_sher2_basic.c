@@ -91,11 +91,49 @@ static void test_sher2_zero_alpha_noop(void) {
     }
 }
 
+static void test_sher2_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_sher2: zero dimension quick return leaves matrix unchanged");
+    {
+        float x[2] = {NAN, INFINITY};
+        float y[2] = {-INFINITY, NAN};
+        float a[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+        float expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+
+        cblas_sher2('U', 0, 1.25F, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_float_array_ieee(a, expected, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_sher2_offset_subset_windows(void) {
+    TEST_CASE("cblas_sher2: offset subset uses only embedded x/y windows and submatrix");
+    {
+        float alpha = 1.25F;
+        float x_storage[7] = {90.0F, 1.0F, 80.0F, -2.0F, 70.0F, 0.5F, 60.0F};
+        float y_storage[7] = {95.0F, -0.5F, 85.0F, 3.0F, 75.0F, 1.25F, 65.0F};
+        float a_storage[25] = {10.0F, 11.0F, 12.0F, 13.0F, 14.0F, 20.0F, 21.0F, 22.0F, 23.0F,
+                               24.0F, 30.0F, 31.0F, 32.0F, 33.0F, 34.0F, 40.0F, 41.0F, 42.0F,
+                               43.0F, 44.0F, 50.0F, 51.0F, 52.0F, 53.0F, 54.0F};
+        float expected_storage[25];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_her2_expected_f('U', 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &expected_storage[6], 5);
+
+        cblas_sher2('U', 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &a_storage[6], 5);
+        assert_matrix_close_f(&a_storage[6], &expected_storage[6], 3, 5, 1.0e-6F, "offset-subset");
+        ASSERT_EQ_FLT(a_storage[0], expected_storage[0], 1.0e-6F, "offset-subset guard A(0,0)");
+        ASSERT_EQ_FLT(a_storage[4], expected_storage[4], 1.0e-6F, "offset-subset guard A(4,0)");
+        ASSERT_EQ_FLT(a_storage[20], expected_storage[20], 1.0e-6F, "offset-subset guard A(0,4)");
+        ASSERT_EQ_FLT(a_storage[24], expected_storage[24], 1.0e-6F, "offset-subset guard A(4,4)");
+    }
+}
+
 int main(void) {
     srand(42);
     test_sher2_upper_general_case();
     test_sher2_lower_negative_strides();
     test_sher2_zero_alpha_noop();
+    test_sher2_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_sher2_offset_subset_windows();
     print_test_summary("sher2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

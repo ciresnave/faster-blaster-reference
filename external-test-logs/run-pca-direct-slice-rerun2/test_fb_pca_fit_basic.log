@@ -1,0 +1,10 @@
+
+fb_pca_fit basic
+  fb_pca_fit builds a usable one-dimensional PCA model
+  fb_pca_fit rejects invalid arguments
+
+fb_pca_fit basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,212 @@
+.TH "TESTING/LIN/zchkhe.f" 3 "Sun Jan 12 2025 15:13:35" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/zchkhe.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBzchkhe\fP (dotype, nn, nval, nnb, nbval, nns, nsval, thresh, tsterr, nmax, a, afac, ainv, b, x, xact, work, rwork, iwork, nout)"
+.br
+.RI "\fBZCHKHE\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine zchkhe (logical, dimension( * ) dotype, integer nn, integer, dimension( * ) nval, integer nnb, integer, dimension( * ) nbval, integer nns, integer, dimension( * ) nsval, double precision thresh, logical tsterr, integer nmax, complex*16, dimension( * ) a, complex*16, dimension( * ) afac, complex*16, dimension( * ) ainv, complex*16, dimension( * ) b, complex*16, dimension( * ) x, complex*16, dimension( * ) xact, complex*16, dimension( * ) work, double precision, dimension( * ) rwork, integer, dimension( * ) iwork, integer nout)"
+
+.PP
+\fBZCHKHE\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZCHKHE tests ZHETRF, -TRI2, -TRS, -TRS2, -RFS, and -CON\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIDOTYPE\fP 
+.PP
+.nf
+          DOTYPE is LOGICAL array, dimension (NTYPES)
+          The matrix types to be used for testing\&.  Matrices of type j
+          (for 1 <= j <= NTYPES) are used for testing if DOTYPE(j) =
+          \&.TRUE\&.; if DOTYPE(j) = \&.FALSE\&., then type j is not used\&.
+.fi
+.PP
+.br
+\fINN\fP 
+.PP
+.nf
+          NN is INTEGER
+          The number of values of N contained in the vector NVAL\&.
+.fi
+.PP
+.br
+\fINVAL\fP 
+.PP
+.nf
+          NVAL is INTEGER array, dimension (NN)
+          The values of the matrix dimension N\&.
+.fi
+.PP
+.br
+\fINNB\fP 
+.PP
+.nf
+          NNB is INTEGER
+          The number of values of NB contained in the vector NBVAL\&.
+.fi
+.PP
+.br
+\fINBVAL\fP 
+.PP
+.nf
+          NBVAL is INTEGER array, dimension (NNB)
+          The values of the blocksize NB\&.
+.fi
+.PP
+.br
+\fINNS\fP 
+.PP
+.nf
+          NNS is INTEGER
+          The number of values of NRHS contained in the vector NSVAL\&.
+.fi
+.PP
+.br
+\fINSVAL\fP 
+.PP
+.nf
+          NSVAL is INTEGER array, dimension (NNS)
+          The values of the number of right hand sides NRHS\&.
+.fi
+.PP
+.br
+\fITHRESH\fP 
+.PP
+.nf
+          THRESH is DOUBLE PRECISION
+          The threshold value for the test ratios\&.  A result is
+          included in the output file if RESULT >= THRESH\&.  To have
+          every test ratio printed, use THRESH = 0\&.
+.fi
+.PP
+.br
+\fITSTERR\fP 
+.PP
+.nf
+          TSTERR is LOGICAL
+          Flag that indicates whether error exits are to be tested\&.
+.fi
+.PP
+.br
+\fINMAX\fP 
+.PP
+.nf
+          NMAX is INTEGER
+          The maximum value permitted for N, used in dimensioning the
+          work arrays\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is COMPLEX*16 array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAFAC\fP 
+.PP
+.nf
+          AFAC is COMPLEX*16 array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAINV\fP 
+.PP
+.nf
+          AINV is COMPLEX*16 array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is COMPLEX*16 array, dimension (NMAX*NSMAX)
+          where NSMAX is the largest entry in NSVAL\&.
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is COMPLEX*16 array, dimension (NMAX*NSMAX)
+.fi
+.PP
+.br
+\fIXACT\fP 
+.PP
+.nf
+          XACT is COMPLEX*16 array, dimension (NMAX*NSMAX)
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is COMPLEX*16 array, dimension (NMAX*max(3,NSMAX))
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (max(NMAX,2*NSMAX))
+.fi
+.PP
+.br
+\fIIWORK\fP 
+.PP
+.nf
+          IWORK is INTEGER array, dimension (NMAX)
+.fi
+.PP
+.br
+\fINOUT\fP 
+.PP
+.nf
+          NOUT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB168\fP of file \fBzchkhe\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

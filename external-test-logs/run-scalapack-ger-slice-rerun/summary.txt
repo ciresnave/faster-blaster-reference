@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_psger_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psger_basic.exe log=.\external-test-logs\run-scalapack-ger-slice-rerun\test_psger_basic.log
+test_pdger_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdger_basic.exe log=.\external-test-logs\run-scalapack-ger-slice-rerun\test_pdger_basic.log
+test_psgerfs_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgerfs_basic.exe log=.\external-test-logs\run-scalapack-ger-slice-rerun\test_psgerfs_basic.log
+test_pdgerfs_basic exit=0 durationSeconds=0.045 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgerfs_basic.exe log=.\external-test-logs\run-scalapack-ger-slice-rerun\test_pdgerfs_basic.log

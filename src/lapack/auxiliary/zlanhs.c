@@ -6,7 +6,8 @@
  * Upper Hessenberg: H(i,j) = 0 for i > j+1
  * Valid elements per column j: rows 0..min(j+1, n-1)
  */
-LAPACK_AUX FBR_EXPORT double zlanhs_(char *norm, int *n, double _Complex *a, int *lda, double *work) {
+LAPACK_AUX FBR_EXPORT double zlanhs_(const char *norm, const int *n, const double _Complex *a, const int *lda,
+                                     double *work) {
     int nn = *n;
     int ldav = *lda;
     double value = 0.0;

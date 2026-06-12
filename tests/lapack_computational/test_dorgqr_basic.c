@@ -1,27 +1,19 @@
-/* Test for dorgqr_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dorgqr_(const int *m, const int *n, const int *k, double *A, const int *lda, const double *tau, double *work, const int *lwork, int *info);
+#define ORGQR_LABEL "dorgqr"
+#define ORGQR_SCALAR_TYPE double
+#define ORGQR_CALL dorgqr_
+#define GEQRF_CALL dgeqrf_
+#define ORGQR_ZERO 0.0
+#define ORGQR_ONE 1.0
+#define ORGQR_SENTINEL 7.5
+#define ORGQR_ASSERT_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0e-12, (label))
 
-static void test_dorgqr_basic(void) {
-    TEST_SUITE("dorgqr_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    dorgqr_(&_iv0, &_iv1, &_iv2, NULL, &_iv3, NULL, NULL, &_iv4, &_iv5);
-    ASSERT_TRUE(1, "dorgqr_ smoke test");
-    }
-}
+#include "orgqr_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_dorgqr_basic();
+    ORGQR_RUN_REAL_TESTS();
     print_test_summary("dorgqr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

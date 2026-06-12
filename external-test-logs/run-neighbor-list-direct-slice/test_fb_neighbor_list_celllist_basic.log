@@ -1,0 +1,10 @@
+
+fb_neighbor_list_celllist basic
+  fb_neighbor_list_celllist rejects the same invalid arguments as allpairs
+  fb_neighbor_list_celllist matches allpairs and ignores the cell parameter
+
+fb_neighbor_list_celllist Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%

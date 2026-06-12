@@ -1,26 +1,38 @@
-/* Test for clatrs_ - smoke test (n=0 quick-return) */
+/* Deterministic tests for clatrs_. */
 #include "../test_common.h"
-#include <stdio.h>
 
-extern void clatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *a, int *lda, float _Complex *x, float _Complex *scale, float _Complex *cnorm, int *info);
+extern void clatrs_(char *uplo, char *trans, char *diag, char *normin, int *n, float _Complex *a, int *lda,
+                    float _Complex *x, float *scale, float *cnorm, int *info);
+
+static void assert_clatrs_close(float _Complex actual, float _Complex expected, float tolerance, const char *message) {
+    ASSERT_TRUE(cabsf(actual - expected) <= tolerance, message);
+}
 
 static void test_clatrs_basic(void) {
     TEST_SUITE("clatrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+
+    TEST_CASE("Solves a lower complex triangular system");
     {
-    char uplo = 'N';
-    char trans = 'N';
-    char diag = 'N';
-    char normin = 'N';
-    int n = 0;
-    float _Complex a[1] = {0.0f};
-    int lda = 1;
-    float _Complex x[1] = {0.0f};
-    float _Complex scale[1] = {0.0f};
-    float _Complex cnorm[1] = {0.0f};
-    int info = 0;
-        clatrs_(&uplo, &trans, &diag, &normin, &n, a, &lda, x, scale, cnorm, &info);
-    ASSERT_TRUE(info == 0, "clatrs_ smoke test (n=0)");
+        char uplo = 'L';
+        char trans = 'N';
+        char diag = 'N';
+        char normin = 'N';
+        int n = 2;
+        int lda = 2;
+        float _Complex a[4] = {csetf(2.0F, 0.0F), csetf(1.0F, 1.0F), csetf(0.0F, 0.0F), csetf(3.0F, -1.0F)};
+        float _Complex x[2] = {csetf(2.0F, -2.0F), csetf(9.0F, 1.0F)};
+        float scale = 0.0F;
+        float cnorm[2] = {0.0F, 0.0F};
+        int info = 0;
+
+        clatrs_(&uplo, &trans, &diag, &normin, &n, a, &lda, x, &scale, cnorm, &info);
+
+        ASSERT_EQ_INT(0, info, "clatrs_ succeeds for a lower complex solve");
+        ASSERT_EQ_FLT(scale, 1.0F, 0.0F, "clatrs_ leaves the complex solve scale unchanged");
+        assert_clatrs_close(x[0], csetf(1.0F, -1.0F), 1.0e-5F, "clatrs_ computes x(1)");
+        assert_clatrs_close(x[1], csetf(2.0F, 1.0F), 1.0e-5F, "clatrs_ computes x(2)");
+        ASSERT_EQ_FLT(cnorm[0], 2.0F, 0.0F, "clatrs_ computes complex cnorm(1) with abs1");
+        ASSERT_EQ_FLT(cnorm[1], 0.0F, 0.0F, "clatrs_ computes complex cnorm(2)");
     }
 }
 

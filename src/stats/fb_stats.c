@@ -5,6 +5,7 @@
  */
 
 #include "../include/fb_stats.h"
+#include "../include/fb_unified.h"
 #include "complex_math_builtins.h"
 #include <stdint.h>
 #include <stdlib.h>
@@ -1383,44 +1384,73 @@ static fb_status_t kfold_ref(int n, int k, int fold,
  * normalize_unified — referenced from fb_dnn.h and fb_stats.h
  * ========================================================================= */
 
-static fb_status_t normalize_unified_ref(const float *input, float *output, int n,
-                                   int norm_type, float eps) {
-    if(!input||!output||n<=0) return FB_STATUS_INVALID_ARG;
-    switch(norm_type) {
-        case 0: /* L1 */ {
-            float s = 0.0f;
-            for(int i = 0; i < n; i++) s += fabsf(input[i]);
-            s = (s < eps) ? 1.0f : s;
-            for(int i = 0; i < n; i++) output[i] = input[i] / s;
-            break;
-        }
-        case 1: /* L2 */ {
-            double s2 = 0.0;
-            for(int i = 0; i < n; i++) s2 += (double)input[i]*input[i];
-            float s = (float)sqrt(s2);
-            s = (s < eps) ? 1.0f : s;
-            for(int i = 0; i < n; i++) output[i] = input[i] / s;
-            break;
-        }
-        case 2: /* L∞ */ {
-            float mx = 0.0f;
-            for(int i = 0; i < n; i++) { float v = fabsf(input[i]); if(v>mx) mx=v; }
-            mx = (mx < eps) ? 1.0f : mx;
-            for(int i = 0; i < n; i++) output[i] = input[i] / mx;
-            break;
-        }
-        case 3: /* z-score */ {
-            float mu, sigma;
-            fb_stats_mean(input, n, &mu);
-            stats_std_ddof(input, n, &sigma, 1);
-            sigma = (sigma < eps) ? 1.0f : sigma;
-            for(int i = 0; i < n; i++) output[i] = (input[i] - mu) / sigma;
-            break;
-        }
-        default:
-            return FB_STATUS_INVALID_ARG;
+static int normalize_legacy_norm_type(int norm_type, fb_norm_type_t *mapped_type) {
+    if (!mapped_type) {
+        return 0;
     }
-    return FB_STATUS_SUCCESS;
+
+    switch (norm_type) {
+    case 1:
+        *mapped_type = FB_NORM_L1;
+        return 1;
+    case 2:
+        *mapped_type = FB_NORM_L2;
+        return 1;
+    case 3:
+        *mapped_type = FB_NORM_MAX;
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+static fb_status_t normalize_unified_ref(const float *input, float *output, int n, fb_norm_type_t norm_type, int mode,
+                                         float eps, const float *gamma, const float *beta_norm, int num_groups) {
+    size_t rows = 1;
+    size_t cols = (size_t)n;
+    size_t groups = 1;
+    fb_norm_type_t effective_type = norm_type;
+
+    if (!input || !output || n <= 0) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    if (mode != 0 && mode != 1) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    switch (norm_type) {
+    case FB_NORM_BATCH:
+        /* A flat vector is treated as n scalar batch elements for this wrapper. */
+        rows = (size_t)n;
+        cols = 1;
+        break;
+    case FB_NORM_LAYER:
+        break;
+    case FB_NORM_INSTANCE:
+        /* The flat wrapper has no explicit channel/spatial split, so a single instance
+         * reduces to layer-normalizing the entire vector. */
+        effective_type = FB_NORM_LAYER;
+        break;
+    case FB_NORM_GROUP:
+        if (num_groups <= 0) {
+            return FB_STATUS_INVALID_ARG;
+        }
+        groups = (size_t)num_groups;
+        break;
+    case FB_NORM_RMS:
+    case FB_NORM_L1:
+    case FB_NORM_L2:
+    case FB_NORM_MAX:
+    case FB_NORM_MINMAX:
+    case FB_NORM_ZSCORE:
+        break;
+    default:
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    (void)mode;
+    return fb_norm_unified(effective_type, FB_PREC_FP32, input, output, rows, cols, groups, eps, gamma, beta_norm, NULL,
+                           NULL);
 }
 
 /* =========================================================================
@@ -1642,6 +1672,8 @@ FBR_EXPORT fb_status_t fb_stats_variance(const float *data, int n, float mean,
 }
 
 FBR_EXPORT fb_status_t fb_stats_std(const float *data, int n, float mean, float *result) {
+    if (!result)
+        return FB_STATUS_INVALID_ARG;
     float var;
     fb_status_t s = fb_stats_variance(data, n, mean, &var);
     if (s != FB_STATUS_SUCCESS) return s;
@@ -1990,32 +2022,7 @@ FBR_EXPORT fb_status_t fb_normalize_unified(int n, const float *input, float *ou
                                   int norm_type, int mode, float eps,
                                   const float *gamma, const float *beta_norm,
                                   int num_groups) {
-    (void)mode; (void)gamma; (void)beta_norm; (void)num_groups;
-    if (!input || !output || n <= 0) return FB_STATUS_INVALID_ARG;
-    switch (norm_type) {
-        case 1: { /* L1 */
-            double s = 0.0;
-            for (int i = 0; i < n; i++) s += fabsf(input[i]);
-            float inv = ((float)s > eps) ? 1.0f / (float)s : 1.0f;
-            for (int i = 0; i < n; i++) output[i] = input[i] * inv;
-            break;
-        }
-        case 3: { /* Max */
-            float mx = 0.0f;
-            for (int i = 0; i < n; i++) if (fabsf(input[i]) > mx) mx = fabsf(input[i]);
-            float inv = (mx > eps) ? 1.0f / mx : 1.0f;
-            for (int i = 0; i < n; i++) output[i] = input[i] * inv;
-            break;
-        }
-        default: { /* L2 */
-            double s = 0.0;
-            for (int i = 0; i < n; i++) s += (double)input[i] * input[i];
-            float inv = ((float)s > (double)(eps * eps)) ? 1.0f / sqrtf((float)s) : 1.0f;
-            for (int i = 0; i < n; i++) output[i] = input[i] * inv;
-            break;
-        }
-    }
-    return FB_STATUS_SUCCESS;
+    return normalize_unified_ref(input, output, n, (fb_norm_type_t)norm_type, mode, eps, gamma, beta_norm, num_groups);
 }
 
 /* =========================================================================
@@ -2478,7 +2485,20 @@ FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, in
 }
 
 FBR_EXPORT fb_status_t fb_normalize(const float *data, int n, int norm_type, float *output) {
-    return fb_normalize_unified(n, data, output, norm_type, 0, 1e-12f, NULL, NULL, 1);
+    fb_norm_type_t mapped_type;
+
+    if (normalize_legacy_norm_type(norm_type, &mapped_type)) {
+        return fb_normalize_unified(n, data, output, (int)mapped_type, 0, 1e-12f, NULL, NULL, 1);
+    }
+
+    switch ((fb_norm_type_t)norm_type) {
+    case FB_NORM_L1:
+    case FB_NORM_L2:
+    case FB_NORM_MAX:
+        return fb_normalize_unified(n, data, output, norm_type, 0, 1e-12f, NULL, NULL, 1);
+    default:
+        return FB_STATUS_INVALID_ARG;
+    }
 }
 
 

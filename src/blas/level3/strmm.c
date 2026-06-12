@@ -9,6 +9,22 @@
 
 #include <stdlib.h>
 
+static int trmm_side_valid(char side) {
+    return side == 'L' || side == 'l' || side == 'R' || side == 'r';
+}
+
+static int trmm_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
+static int trmm_real_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
+static int trmm_diag_valid(char diag) {
+    return diag == 'U' || diag == 'u' || diag == 'N' || diag == 'n';
+}
+
 static float triangular_dense_entry_f(const float *a, int lda, int upper, int unit_diag, int row, int col) {
     if (row == col) {
         return unit_diag ? 1.0F : a[row + (col * lda)];
@@ -53,13 +69,32 @@ void strmm_ref(char side, char uplo, char trans, char diag, int m, int n, float 
     int unit_diag;
     float *out;
 
-    if (!A || !B || m <= 0 || n <= 0) {
+    if (!B || m <= 0 || n <= 0) {
+        return;
+    }
+
+    if (!trmm_side_valid(side) || !trmm_uplo_valid(uplo) || !trmm_real_trans_valid(trans) || !trmm_diag_valid(diag) ||
+        ldb < m) {
         return;
     }
 
     left = (side == 'L' || side == 'l');
     upper = (uplo == 'U' || uplo == 'u');
     unit_diag = (diag == 'U' || diag == 'u');
+
+    if (alpha == 0.0F) {
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < m; ++row) {
+                B[row + (col * ldb)] = 0.0F;
+            }
+        }
+        return;
+    }
+
+    if (!A || lda < (left ? m : n)) {
+        return;
+    }
+
     out = (float *)malloc((size_t)m * (size_t)n * sizeof(*out));
 
     if (!out) {

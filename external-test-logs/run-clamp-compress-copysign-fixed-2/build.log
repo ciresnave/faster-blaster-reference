@@ -1,0 +1,10 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_fb_copysign_basic.dir/math_ext/test_fb_copysign_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/math_ext/test_fb_copysign_basic.c:17:2: warning: no newline at end of file [-Wnewline-eof]
+   17 | }
+      |  ^
+1 warning generated.
+[3/4] Linking C executable tests\test_fb_copysign_basic.exe

@@ -1,0 +1,10 @@
+
+fb_dnn_conv2d_forward basic
+  fb_dnn_conv2d_forward applies a 1x1 identity filter
+  fb_dnn_conv2d_forward rejects invalid arguments
+
+fb_dnn_conv2d_forward basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

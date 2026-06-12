@@ -1,7 +1,6 @@
 /* Deterministic tests for zungrq_. */
 #include "../test_common.h"
-
-extern void zungrq_(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * lwork, int * info);
+#include <blas_reference.h>
 
 static void test_zungrq_basic(void) {
     TEST_SUITE("zungrq_ basic");

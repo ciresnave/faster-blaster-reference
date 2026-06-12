@@ -1,0 +1,48 @@
+=== build-extended/tests/test_sgeqpf_basic.exe :: 2026-04-30 10:56:10 ===
+
+sgeqpf_ basic
+  n=0 quick return succeeds
+  1x2 factorization pivots larger column first
+
+sgeqpf_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_dgeqpf_basic.exe :: 2026-04-30 10:56:10 ===
+
+dgeqpf_ basic
+  n=0 quick return succeeds
+  1x2 factorization pivots larger column first
+
+dgeqpf_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_cgeqpf_basic.exe :: 2026-04-30 10:56:10 ===
+
+cgeqpf_ basic
+  n=0 quick return succeeds
+  1x2 factorization pivots larger column first
+
+cgeqpf_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_zgeqpf_basic.exe :: 2026-04-30 10:56:10 ===
+
+zgeqpf_ basic
+  n=0 quick return succeeds
+  1x2 factorization pivots larger column first
+
+zgeqpf_ Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%
+

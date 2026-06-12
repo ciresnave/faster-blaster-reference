@@ -1,0 +1,40 @@
+[0/2] Re-checking globbed directories...
+[1/14] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/14] Building C object tests/CMakeFiles/test_fb_dnn_logsoftmax_backward_basic.dir/dnn/test_fb_dnn_logsoftmax_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_logsoftmax_backward_basic.c:45:2: warning: no newline at end of file [-Wnewline-eof]
+   45 | }
+      |  ^
+1 warning generated.
+[3/14] Building C object tests/CMakeFiles/test_fb_dnn_logsoftmax_forward_basic.dir/dnn/test_fb_dnn_logsoftmax_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_logsoftmax_forward_basic.c:43:2: warning: no newline at end of file [-Wnewline-eof]
+   43 | }
+      |  ^
+1 warning generated.
+[4/14] Building C object tests/CMakeFiles/test_fb_dnn_softmax_backward_basic.dir/dnn/test_fb_dnn_softmax_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_softmax_backward_basic.c:45:2: warning: no newline at end of file [-Wnewline-eof]
+   45 | }
+      |  ^
+1 warning generated.
+[5/14] Building C object tests/CMakeFiles/test_fb_dnn_softmax_forward_basic.dir/dnn/test_fb_dnn_softmax_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_softmax_forward_basic.c:43:2: warning: no newline at end of file [-Wnewline-eof]
+   43 | }
+      |  ^
+1 warning generated.
+[6/14] Building C object tests/CMakeFiles/test_fb_dnn_dropout_forward_basic.dir/dnn/test_fb_dnn_dropout_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_dropout_forward_basic.c:72:2: warning: no newline at end of file [-Wnewline-eof]
+   72 | }
+      |  ^
+1 warning generated.
+[7/14] Building C object tests/CMakeFiles/test_fb_dnn_dropout_backward_basic.dir/dnn/test_fb_dnn_dropout_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_dropout_backward_basic.c:47:2: warning: no newline at end of file [-Wnewline-eof]
+   47 | }
+      |  ^
+1 warning generated.
+[8/14] Linking C executable tests\test_fb_dnn_logsoftmax_backward_basic.exe
+[9/14] Linking C executable tests\test_fb_dnn_logsoftmax_forward_basic.exe
+[10/14] Linking C executable tests\test_fb_dnn_softmax_backward_basic.exe
+[11/14] Linking C executable tests\test_fb_dnn_softmax_forward_basic.exe
+[12/14] Linking C executable tests\test_fb_dnn_dropout_forward_basic.exe
+[13/14] Linking C executable tests\test_fb_dnn_dropout_backward_basic.exe

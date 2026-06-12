@@ -21,6 +21,15 @@ static void check_unitary(float cs, float _Complex sn, const char *name) {
     ASSERT_EQ_FLT(norm, 1.0f, TOL, name);
 }
 
+static void assert_parallel_rows(float _Complex left0, float _Complex left1, float _Complex right0,
+                                 float _Complex right1, const char *label) {
+    float determinant = cabsf(left0 * right1 - left1 * right0);
+    char msg[128];
+
+    snprintf(msg, sizeof(msg), "%s: rows stay parallel", label);
+    ASSERT_EQ_FLT(determinant, 0.0f, TOL, msg);
+}
+
 /*
  * For upper triangular:
  *   A = [a1  a2]     B = [b1  b2]
@@ -39,36 +48,56 @@ static void check_unitary(float cs, float _Complex sn, const char *name) {
 static void verify_upper(float a1, float _Complex a2, float a3, float b1, float _Complex b2, float b3, float csu,
                          float _Complex snu, float csv, float _Complex snv, float csq, float _Complex snq,
                          const char *label) {
+    float _Complex snu_conj = conjf(snu);
+    float _Complex snv_conj = conjf(snv);
+    float _Complex snq_conj = conjf(snq);
     /* (U^H*A*Q)(0,1): U^H row 0 = [csu, -snu] */
     float _Complex ua00 = csu * a1;
     float _Complex ua01 = csu * a2 - snu * a3;
     float _Complex r01 = ua00 * snq + ua01 * csq;
+    float _Complex ua10 = snu_conj * a1;
+    float _Complex ua11 = snu_conj * a2 + csu * a3;
+    float _Complex r10 = ua10 * csq - ua11 * snq_conj;
+    float _Complex r11 = ua10 * snq + ua11 * csq;
 
     /* (V^H*B*Q)(0,1): V^H row 0 = [csv, -snv] */
     float _Complex vb00 = csv * b1;
     float _Complex vb01 = csv * b2 - snv * b3;
     float _Complex s01 = vb00 * snq + vb01 * csq;
+    float _Complex vb10 = snv_conj * b1;
+    float _Complex vb11 = snv_conj * b2 + csv * b3;
+    float _Complex s10 = vb10 * csq - vb11 * snq_conj;
+    float _Complex s11 = vb10 * snq + vb11 * csq;
 
     char msg[128];
     snprintf(msg, sizeof(msg), "%s: |(U^H*A*Q)(0,1)| ~ 0", label);
     ASSERT_EQ_FLT(cabsf(r01), 0.0f, TOL, msg);
     snprintf(msg, sizeof(msg), "%s: |(V^H*B*Q)(0,1)| ~ 0", label);
     ASSERT_EQ_FLT(cabsf(s01), 0.0f, TOL, msg);
+    assert_parallel_rows(r10, r11, s10, s11, label);
 }
 
 static void verify_lower(float a1, float _Complex a2, float a3, float b1, float _Complex b2, float b3, float csu,
                          float _Complex snu, float csv, float _Complex snv, float csq, float _Complex snq,
                          const char *label) {
+    float _Complex ua00 = csu * a1 - snu * a2;
+    float _Complex ua01 = -snu * a3;
     float _Complex snq_conj = conjf(snq);
 
     /* (U^H*A*Q)(1,0): U^H row 1 = [conj(snu), csu] */
     float _Complex ua10 = conjf(snu) * a1 + csu * a2;
     float _Complex ua11 = csu * a3;
+    float _Complex r00 = ua00 * csq - ua01 * snq_conj;
+    float _Complex r01 = ua00 * snq + ua01 * csq;
     float _Complex r10 = ua10 * csq - ua11 * snq_conj;
 
     /* (V^H*B*Q)(1,0) */
+    float _Complex vb00 = csv * b1 - snv * b2;
+    float _Complex vb01 = -snv * b3;
     float _Complex vb10 = conjf(snv) * b1 + csv * b2;
     float _Complex vb11 = csv * b3;
+    float _Complex s00 = vb00 * csq - vb01 * snq_conj;
+    float _Complex s01 = vb00 * snq + vb01 * csq;
     float _Complex s10 = vb10 * csq - vb11 * snq_conj;
 
     char msg[128];
@@ -76,6 +105,33 @@ static void verify_lower(float a1, float _Complex a2, float a3, float b1, float 
     ASSERT_EQ_FLT(cabsf(r10), 0.0f, TOL, msg);
     snprintf(msg, sizeof(msg), "%s: |(V^H*B*Q)(1,0)| ~ 0", label);
     ASSERT_EQ_FLT(cabsf(s10), 0.0f, TOL, msg);
+    assert_parallel_rows(r00, r01, s00, s01, label);
+}
+
+static void test_transposed_layout_pair(void) {
+    TEST_CASE("Transposed layout: upper and lower forms of the same complex pencil");
+    int upper = 1;
+    int lower = 0;
+    float a1 = -1.5f, a3 = 2.5f;
+    float _Complex a2 = make_cmplx(0.75f, -0.5f);
+    float b1 = 0.5f, b3 = 3.0f;
+    float _Complex b2 = make_cmplx(-1.25f, 0.25f);
+    float csu, csv, csq;
+    float _Complex snu, snv, snq;
+    float t_csu, t_csv, t_csq;
+    float _Complex t_snu, t_snv, t_snq;
+
+    clags2_(&upper, &a1, &a2, &a3, &b1, &b2, &b3, &csu, &snu, &csv, &snv, &csq, &snq);
+    check_unitary(csu, snu, "U unitary (upper transposed layout)");
+    check_unitary(csv, snv, "V unitary (upper transposed layout)");
+    check_unitary(csq, snq, "Q unitary (upper transposed layout)");
+    verify_upper(a1, a2, a3, b1, b2, b3, csu, snu, csv, snv, csq, snq, "upper transposed layout");
+
+    clags2_(&lower, &a1, &a2, &a3, &b1, &b2, &b3, &t_csu, &t_snu, &t_csv, &t_snv, &t_csq, &t_snq);
+    check_unitary(t_csu, t_snu, "U unitary (lower transposed layout)");
+    check_unitary(t_csv, t_snv, "V unitary (lower transposed layout)");
+    check_unitary(t_csq, t_snq, "Q unitary (lower transposed layout)");
+    verify_lower(a1, a2, a3, b1, b2, b3, t_csu, t_snu, t_csv, t_snv, t_csq, t_snq, "lower transposed layout");
 }
 
 static void test_upper_identity(void) {
@@ -251,6 +307,7 @@ int main(void) {
     test_lower_complex_offdiag();
     test_upper_negative_diag();
     test_lower_asymmetric();
+    test_transposed_layout_pair();
     print_test_summary("clags2_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

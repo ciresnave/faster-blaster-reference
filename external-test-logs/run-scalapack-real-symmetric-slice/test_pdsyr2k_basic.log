@@ -1,0 +1,12 @@
+
+pdsyr2k basic
+  pdsyr2k: upper no-trans ignores offsets and descriptors
+  pdsyr2k: lower trans uses k-based leading dimensions
+  pdsyr2k: k = 0 scales stored triangle by beta
+  pdsyr2k: n = 0 quick return leaves C unchanged
+
+pdsyr2k Results:
+  Total:  22
+  Passed: 22
+  Failed: 0
+  Success Rate: 100.0%

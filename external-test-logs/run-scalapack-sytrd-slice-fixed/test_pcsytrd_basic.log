@@ -1,0 +1,13 @@
+
+pcsytrd basic
+  pcsytrd: negative n is rejected
+  pcsytrd: workspace query matches direct call
+  pcsytrd: n=0 quick return matches direct call
+  pcsytrd: upper 2x2 reduction matches direct call
+  pcsytrd: lower 2x2 reduction matches direct call
+
+pcsytrd Results:
+  Total:  68
+  Passed: 68
+  Failed: 0
+  Success Rate: 100.0%

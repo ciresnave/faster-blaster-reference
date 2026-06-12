@@ -3,12 +3,48 @@
 /* SPPTRS_ - Solve using spptrf_ factorization (symmetric positive-definite packed) */
 LAPACK_KERNEL FBR_EXPORT void spptrs_(const char *uplo, const int *n, const int *nrhs,
     const float *ap, float *b, const int *ldb, int *info) {
-    int n_val = *n, nrhs_val = *nrhs, ldb_val = *ldb;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    if (!n || !nrhs || !ldb || !info) {
+        if (info) {
+            *info = 0;
+        }
+        return;
+    }
+
     *info = 0;
-    if (n_val < 0) { *info = -2; return; }
-    if (nrhs_val < 0) { *info = -3; return; }
-    if (n_val == 0 || nrhs_val == 0) return;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    int n_val = *n;
+    int nrhs_val = *nrhs;
+    int ldb_val = *ldb;
+    if (n_val < 0) {
+        *info = -2;
+        return;
+    }
+    if (nrhs_val < 0) {
+        *info = -3;
+        return;
+    }
+    if (ldb_val < ((n_val > 1) ? n_val : 1)) {
+        *info = -6;
+        return;
+    }
+    if (n_val == 0 || nrhs_val == 0 || !ap || !b) {
+        return;
+    }
+
+    int is_lower = (*uplo == 'L' || *uplo == 'l');
+
+    for (int k = 0; k < n_val; ++k) {
+        const int diag_index = is_lower ? (k * (2 * n_val - k + 1) / 2) : (k * (k + 1) / 2 + k);
+
+        if (ap[diag_index] == 0.0F) {
+            *info = k + 1;
+            return;
+        }
+    }
 
     if (!is_lower) {
         /* AP[j*(j+1)/2 + i] = U[i,j] for i<=j */

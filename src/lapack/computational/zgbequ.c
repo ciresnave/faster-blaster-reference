@@ -8,8 +8,34 @@
 LAPACK_KERNEL FBR_EXPORT void zgbequ_(int *m, int *n, int *kl, int *ku,
     double _Complex *ab, int *ldab, double *r, double *c, double *rowcnd, double *colcnd, double *amax, int *info) {
     int mm = *m, nn = *n, kl_v = *kl, ku_v = *ku, ldab_v = *ldab;
+    int min_ldab = kl_v + ku_v + 1;
     *info = 0;
-    if (mm <= 0 || nn <= 0) { *info = -1; return; }
+    if (mm < 0) {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (kl_v < 0) {
+        *info = -3;
+        return;
+    }
+    if (ku_v < 0) {
+        *info = -4;
+        return;
+    }
+    if (ldab_v < min_ldab) {
+        *info = -6;
+        return;
+    }
+    if (mm == 0 || nn == 0) {
+        *rowcnd = 1.0;
+        *colcnd = 1.0;
+        *amax = 0.0;
+        return;
+    }
     *amax = 0;
     for (int i = 0; i < mm; i++) r[i] = 0;
     for (int j = 0; j < nn; j++) {

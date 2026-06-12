@@ -1,0 +1,12 @@
+
+fb_spline_eval_derivative basic
+  fb_spline_eval_derivative returns the affine slope and zero curvature
+  FAIL: fb_spline_eval_derivative first-order output[0] (expected 2.000000e+00, got 2.002716e+00, diff 2.716064e-03)
+  FAIL: fb_spline_eval_derivative first-order output[1] (expected 2.000000e+00, got 2.002716e+00, diff 2.716064e-03)
+  fb_spline_eval_derivative rejects invalid arguments
+
+fb_spline_eval_derivative basic Results:
+  Total:  10
+  Passed: 8
+  Failed: 2
+  Success Rate: 80.0%

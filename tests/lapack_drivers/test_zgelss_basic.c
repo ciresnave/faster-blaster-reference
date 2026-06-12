@@ -1,71 +1,37 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+static double _Complex make_zgelss_value(double real_part, double imag_part) {
+    double _Complex value = 0.0;
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double zgelss_query_value(double _Complex value) {
+    return __real__ value;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void assert_zgelss_eq(double _Complex actual, double _Complex expected, double tolerance) {
+    ASSERT_EQ_DBL(__real__ actual, __real__ expected, tolerance, "zgelss real component mismatch");
+    ASSERT_EQ_DBL(__imag__ actual, __imag__ expected, tolerance, "zgelss imaginary component mismatch");
+}
 
-typedef float _Complex float_complex;
+#define GELSS_LABEL "zgelss"
+#define GELSS_TYPE double _Complex
+#define GELSS_REAL_TYPE double
+#define GELSS_CALL zgelss_
+#define GELSS_VALUE(real_part, imag_part) make_zgelss_value((real_part), (imag_part))
+#define GELSS_QUERY_VALUE(buffer) zgelss_query_value((buffer)[0])
+#define GELSS_ASSERT_REAL_EQ(actual, expected, tolerance)                                                              \
+    ASSERT_EQ_DBL((actual), (expected), (tolerance), GELSS_LABEL " real result mismatch")
+#define GELSS_ASSERT_VALUE_EQ(actual, expected, tolerance) assert_zgelss_eq((actual), (expected), (double)(tolerance))
 
-typedef double _Complex double_complex;
+#include "gelss_complex_test_template.h"
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void zgelss_(int *m, int *n, int *nrhs, double_complex *a, int *lda,
-             double_complex *b, int *ldb, double *s, double *rcond, int *rank,
-             double_complex *work, int *lwork, double *rwork, int *info);
-
-int main() {
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double_complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double_complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static double s[2001] = {0};
-    static double rcond[2001] = {0};
-    static int rank[2001] = {0};
-    static double_complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static double rwork[2001] = {0};
-    static int info[2001] = {0};
-    zgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, rwork, info);
-    printf("zgelss passed\n");
-    return 0;
+int main(void) {
+    GELSS_RUN_COMPLEX_TESTS();
+    print_test_summary("zgelss");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

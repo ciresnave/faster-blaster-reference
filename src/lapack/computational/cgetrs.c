@@ -5,14 +5,43 @@
 LAPACK_KERNEL FBR_EXPORT void cgetrs_(const char *trans, int *n, int *nrhs,
     const float _Complex *a, int *lda, const int *ipiv,
     float _Complex *b, int *ldb, int *info) {
-    int n_val = *n, nrhs_val = *nrhs, lda_val = *lda, ldb_val = *ldb;
+    int n_val;
+    int nrhs_val;
+    int lda_val;
+    int ldb_val;
+    int notrans;
+    int transpose;
+    int conjugate;
+
+    if (!trans || !n || !nrhs || !lda || !ldb || !info) {
+        return;
+    }
+
+    n_val = *n;
+    nrhs_val = *nrhs;
+    lda_val = *lda;
+    ldb_val = *ldb;
     *info = 0;
+    notrans = (trans[0] == 'N' || trans[0] == 'n');
+    transpose = (trans[0] == 'T' || trans[0] == 't');
+    conjugate = (trans[0] == 'C' || trans[0] == 'c');
+    if (!(notrans || transpose || conjugate)) {
+        *info = -1;
+        return;
+    }
     if (n_val < 0) { *info = -2; return; }
     if (nrhs_val < 0) { *info = -3; return; }
+    if (lda_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -5;
+        return;
+    }
+    if (ldb_val < ((n_val > 0) ? n_val : 1)) {
+        *info = -8;
+        return;
+    }
     if (n_val == 0 || nrhs_val == 0) return;
-
-    int notrans = (trans[0] == 'N' || trans[0] == 'n');
-    int conjugate = (trans[0] == 'C' || trans[0] == 'c');
+    if (!a || !ipiv || !b)
+        return;
 
     if (notrans) {
         /* Apply row permutations P*B */

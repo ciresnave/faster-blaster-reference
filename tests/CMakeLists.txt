@@ -96,7 +96,7 @@ endif()
 ## Auto-discover granular generated tests under tests/blas_l1, tests/blas_l2, tests/blas_l3,
 ## tests/lapack_tier1, tests/lapack_drivers, tests/lapack_computational, tests/lapack_auxiliary
 message(STATUS "[DEBUG-GLOB] CMAKE_CURRENT_SOURCE_DIR = ${CMAKE_CURRENT_SOURCE_DIR}")
-file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
+file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES CONFIGURE_DEPENDS RELATIVE ${CMAKE_SOURCE_DIR}/tests
     "blas_l1/test_*.c"
     "blas_l2/test_*.c"
     "blas_l3/test_*.c"
@@ -106,6 +106,7 @@ file(GLOB_RECURSE FB_EXTRA_TEST_C_FILES RELATIVE ${CMAKE_SOURCE_DIR}/tests
     "lapack_auxiliary/test_*.c"
     # Phase 2: Extended operations
     "math_ext/test_*.c"
+    "precision/test_*.c"
     "rng/test_*.c"
     "unified/test_*.c"
     "sparse/test_*.c"
@@ -124,10 +125,20 @@ message(STATUS "[DEBUG-GLOB] Found ${FB_EXTRA_TEST_C_FILES}")
 list(LENGTH FB_EXTRA_TEST_C_FILES _n_extra)
 message(STATUS "[DEBUG-GLOB] Total extra test files: ${_n_extra}")
 
+set(FB_SEEN_TEST_TARGETS "")
+
 foreach(_c ${FB_EXTRA_TEST_C_FILES})
     # _c is path relative to tests/ (e.g. blas_l2/test_sgemv_basic.c)
     get_filename_component(_name_we ${_c} NAME_WE)
     set(_target ${_name_we})
+    list(FIND FB_SEEN_TEST_TARGETS "${_target}" _target_seen_idx)
+    if(_target_seen_idx GREATER -1)
+        get_filename_component(_target_dir ${_c} DIRECTORY)
+        string(REPLACE "/" "_" _target_dir_suffix "${_target_dir}")
+        set(_target "${_target}_${_target_dir_suffix}")
+    else()
+        list(APPEND FB_SEEN_TEST_TARGETS "${_target}")
+    endif()
     add_executable(${_target} ${CMAKE_SOURCE_DIR}/tests/${_c})
     set_property(TARGET ${_target} PROPERTY ENABLE_EXPORTS OFF)
     target_include_directories(${_target} PRIVATE ${CMAKE_SOURCE_DIR}/tests)
@@ -140,10 +151,7 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
     else()
         target_link_libraries(${_target} PRIVATE test_common)
     endif()
-    # On Windows with Clang, complex arithmetic needs clang_rt.builtins for __mulsc3 etc.
-    if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-        target_link_libraries(${_target} PRIVATE clang_rt.builtins-x86_64)
-    endif()
+    # test_common already propagates the resolved compiler-rt builtins path.
     add_test(NAME ${_target} COMMAND ${_target})
     if(_c MATCHES "^blas_l1/")
         set_tests_properties(${_target} PROPERTIES LABELS "blas_level1")
@@ -161,6 +169,8 @@ foreach(_c ${FB_EXTRA_TEST_C_FILES})
         set_tests_properties(${_target} PROPERTIES LABELS "lapack_auxiliary")
     elseif(_c MATCHES "^math_ext/")
         set_tests_properties(${_target} PROPERTIES LABELS "math_ext")
+    elseif(_c MATCHES "^precision/")
+        set_tests_properties(${_target} PROPERTIES LABELS "precision")
     elseif(_c MATCHES "^rng/")
         set_tests_properties(${_target} PROPERTIES LABELS "rng")
     elseif(_c MATCHES "^unified/")

@@ -1,5 +1,6 @@
 #include <blas_reference.h>
 #include <math.h>
+#include <stdlib.h>
 
 /*
  * ZUNMTR - Apply the unitary matrix Q produced by ZHETRD to a matrix C.
@@ -8,32 +9,86 @@
  * This reference implementation builds Q explicitly from the Householder
  * reflectors stored in the triangular part of A (output of ZHETRD).
  */
-LAPACK_KERNEL FBR_EXPORT void zunmtr_(char *side, char *uplo, char *trans,
-                                       int *m, int *n, double _Complex *a,
-                                       int *lda, double _Complex *tau,
-                                       double _Complex *c, int *ldc,
-                                       double _Complex *work, int *lwork,
-                                       int *info) {
-    const int mv    = *m;
-    const int nv    = *n;
-    const int ldcv  = *ldc;
-    const int ldav  = *lda;
-    const int left  = (side[0] == 'L' || side[0] == 'l');
+LAPACK_KERNEL FBR_EXPORT void zunmtr_(char *side, char *uplo, char *trans, int *m, int *n, double _Complex *a, int *lda,
+                                      const double _Complex *tau, double _Complex *c, int *ldc, double _Complex *work,
+                                      int *lwork, int *info) {
+    const int mv = *m;
+    const int nv = *n;
+    const int ldcv = *ldc;
+    const int ldav = *lda;
+    const int left = (side[0] == 'L' || side[0] == 'l');
+    const int right = (side[0] == 'R' || side[0] == 'r');
     const int upper = (uplo[0] == 'U' || uplo[0] == 'u');
+    const int lower = (uplo[0] == 'L' || uplo[0] == 'l');
     const int notrans = (trans[0] == 'N' || trans[0] == 'n');
-    const int nq    = left ? mv : nv;
+    const int conjtrans = (trans[0] == 'C' || trans[0] == 'c');
+    int nq = left ? mv : nv;
+    int nw = left ? nv : mv;
+    int min_work = 1;
+
     *info = 0;
 
-    if (*lwork == -1) {
-        work[0] = (double _Complex)((size_t)nq * (size_t)nq + (size_t)mv * (size_t)nv);
+    if (!left && !right) {
+        *info = -1;
+        return;
+    }
+    if (!upper && !lower) {
+        *info = -2;
+        return;
+    }
+    if (!notrans && !conjtrans) {
+        *info = -3;
+        return;
+    }
+    if (mv < 0) {
+        *info = -4;
+        return;
+    }
+    if (nv < 0) {
+        *info = -5;
         return;
     }
 
-    if (mv == 0 || nv == 0) return;
+    nq = left ? mv : nv;
+    nw = left ? nv : mv;
+    min_work = nw > 1 ? nw : 1;
 
-    /* Build Q in work[0 .. nq*nq-1] */
-    double _Complex *q     = work;
-    double _Complex *work2 = work + (size_t)nq * (size_t)nq;
+    if (ldav < (nq > 1 ? nq : 1)) {
+        *info = -7;
+        return;
+    }
+    if (ldcv < (mv > 1 ? mv : 1)) {
+        *info = -10;
+        return;
+    }
+    if (*lwork != -1 && *lwork < min_work) {
+        *info = -12;
+        return;
+    }
+
+    work[0] = (double)min_work + 0.0 * _Complex_I;
+
+    if (*lwork == -1) {
+        return;
+    }
+
+    if (mv == 0 || nv == 0 || nq == 1) {
+        return;
+    }
+
+    /* Build Q and the temporary result buffer internally so the routine
+       honors the LAPACK workspace contract instead of requiring nq*nq+m*n. */
+    const size_t q_size = (size_t)nq * (size_t)nq;
+    const size_t temp_size = (size_t)mv * (size_t)nv;
+    double _Complex *q = (double _Complex *)malloc(q_size * sizeof(*q));
+    double _Complex *work2 = (double _Complex *)malloc(temp_size * sizeof(*work2));
+
+    if (q == NULL || work2 == NULL) {
+        free(q);
+        free(work2);
+        *info = -101;
+        return;
+    }
 
     /* Initialize Q to identity */
     for (int j = 0; j < nq; j++) {
@@ -93,9 +148,8 @@ LAPACK_KERNEL FBR_EXPORT void zunmtr_(char *side, char *uplo, char *trans,
             for (int i = 0; i < mv; i++) {
                 double _Complex sum = 0.0 + 0.0 * _Complex_I;
                 for (int l = 0; l < mv; l++) {
-                    double _Complex qel = notrans ?
-                        q[(size_t)i * (size_t)nq + (size_t)l] :
-                        conj(q[(size_t)l * (size_t)nq + (size_t)i]);
+                    double _Complex qel =
+                        notrans ? q[(size_t)i + (size_t)l * (size_t)nq] : conj(q[(size_t)l + (size_t)i * (size_t)nq]);
                     sum += qel * c[(size_t)j * (size_t)ldcv + (size_t)l];
                 }
                 work2[(size_t)j * (size_t)mv + (size_t)i] = sum;
@@ -112,9 +166,8 @@ LAPACK_KERNEL FBR_EXPORT void zunmtr_(char *side, char *uplo, char *trans,
             for (int j = 0; j < nv; j++) {
                 double _Complex sum = 0.0 + 0.0 * _Complex_I;
                 for (int l = 0; l < nv; l++) {
-                    double _Complex qel = notrans ?
-                        q[(size_t)l * (size_t)nq + (size_t)j] :
-                        conj(q[(size_t)j * (size_t)nq + (size_t)l]);
+                    double _Complex qel =
+                        notrans ? q[(size_t)l + (size_t)j * (size_t)nq] : conj(q[(size_t)j + (size_t)l * (size_t)nq]);
                     sum += c[(size_t)l * (size_t)ldcv + (size_t)i] * qel;
                 }
                 work2[(size_t)j * (size_t)mv + (size_t)i] = sum;
@@ -127,5 +180,7 @@ LAPACK_KERNEL FBR_EXPORT void zunmtr_(char *side, char *uplo, char *trans,
             }
         }
     }
-    (void)lwork;
+
+    free(q);
+    free(work2);
 }

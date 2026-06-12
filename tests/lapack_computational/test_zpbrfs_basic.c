@@ -1,31 +1,95 @@
-/* Test for zpbrfs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zpbrfs_(char *uplo, int *n, int *kd, int *nrhs, double _Complex *ab, int *ldab, double _Complex *afb, int *ldafb, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double _Complex *ferr, double _Complex *berr, double _Complex *work, int *iwork, int *info);
+#define PBRFS_LABEL "zpbrfs"
+#define PBRFS_COMPLEX_TYPE double _Complex
+#define PBRFS_REAL_TYPE double
+#define PBRFS_CALL zpbrfs_
+#define PBRFS_COMPLEX_FOUR 4.0
+#define PBRFS_COMPLEX_EIGHT 8.0
+#define PBRFS_COMPLEX_TWO 2.0
+#define PBRFS_COMPLEX_ZERO 0.0
+#define PBRFS_REAL_ZERO 0.0
+#define PBRFS_REAL_NEG_ONE -1.0
+#define PBRFS_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-12, (label))
 
-static void test_zpbrfs_basic(void) {
-    TEST_SUITE("zpbrfs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+#include "pbrfs_complex_test_template.h"
+
+static double make_zpbrfs_expected_berr(void) {
+    return 1.0 / (sqrt(26.0) + 3.0 + sqrt(2.0));
+}
+
+static void test_zpbrfs_refinement_cases(void) {
+    TEST_CASE("zpbrfs: 2x2 lower band refinement corrects the solution");
     {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    int _iv7 = 0;
-    int _iv8 = 0;
-    zpbrfs_(&_cv0, &_iv0, &_iv1, &_iv2, NULL, &_iv3, NULL, &_iv4, NULL, &_iv5, NULL, &_iv6, NULL, NULL, NULL, &_iv7, &_iv8);
-    ASSERT_TRUE(1, "zpbrfs_ smoke test (n=0)");
+        char uplo = 'L';
+        int n = 2;
+        int kd = 1;
+        int nrhs = 1;
+        int ldab = 2;
+        int ldafb = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int fact_info = -1;
+        int info = -1;
+        double _Complex ab[4] = {4.0, 1.0 - (1.0 * _Complex_I), 3.0, 0.0};
+        double _Complex afb[4] = {4.0, 1.0 - (1.0 * _Complex_I), 3.0, 0.0};
+        double _Complex b[2] = {5.0 + (1.0 * _Complex_I), 4.0 - (1.0 * _Complex_I)};
+        double _Complex x[2] = {0.75, 1.0};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[2] = {0.0, 0.0};
+        double rwork[2] = {0.0, 0.0};
+
+        zpbtrf_(&uplo, &n, &kd, afb, &ldafb, &fact_info);
+        ASSERT_EQ_INT(0, fact_info, "zpbrfs lower factorization info");
+
+        zpbrfs_(&uplo, &n, &kd, &nrhs, ab, &ldab, afb, &ldafb, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zpbrfs lower refinement info");
+        ASSERT_EQ_DBL(creal(x[0]), 1.0, 1.0E-12, "zpbrfs lower x0 real");
+        ASSERT_EQ_DBL(creal(x[1]), 1.0, 1.0E-12, "zpbrfs lower x1 real");
+        ASSERT_EQ_DBL(ferr[0], 0.25, 1.0E-12, "zpbrfs lower ferr");
+        ASSERT_EQ_DBL(berr[0], make_zpbrfs_expected_berr(), 1.0E-12, "zpbrfs lower berr");
+    }
+
+    TEST_CASE("zpbrfs: 2x2 upper band refinement corrects the solution");
+    {
+        char uplo = 'U';
+        int n = 2;
+        int kd = 1;
+        int nrhs = 1;
+        int ldab = 2;
+        int ldafb = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int fact_info = -1;
+        int info = -1;
+        double _Complex ab[4] = {0.0, 4.0, 1.0 + (1.0 * _Complex_I), 3.0};
+        double _Complex afb[4] = {0.0, 4.0, 1.0 + (1.0 * _Complex_I), 3.0};
+        double _Complex b[2] = {5.0 + (1.0 * _Complex_I), 4.0 - (1.0 * _Complex_I)};
+        double _Complex x[2] = {0.75, 1.0};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[2] = {0.0, 0.0};
+        double rwork[2] = {0.0, 0.0};
+
+        zpbtrf_(&uplo, &n, &kd, afb, &ldafb, &fact_info);
+        ASSERT_EQ_INT(0, fact_info, "zpbrfs upper factorization info");
+
+        zpbrfs_(&uplo, &n, &kd, &nrhs, ab, &ldab, afb, &ldafb, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zpbrfs upper refinement info");
+        ASSERT_EQ_DBL(creal(x[0]), 1.0, 1.0E-12, "zpbrfs upper x0 real");
+        ASSERT_EQ_DBL(creal(x[1]), 1.0, 1.0E-12, "zpbrfs upper x1 real");
+        ASSERT_EQ_DBL(ferr[0], 0.25, 1.0E-12, "zpbrfs upper ferr");
+        ASSERT_EQ_DBL(berr[0], make_zpbrfs_expected_berr(), 1.0E-12, "zpbrfs upper berr");
     }
 }
 
 int main(void) {
-    srand(42);
-    test_zpbrfs_basic();
+    PBRFS_RUN_COMPLEX_TESTS();
+    test_zpbrfs_refinement_cases();
     print_test_summary("zpbrfs_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

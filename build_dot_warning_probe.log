@@ -1,0 +1,17 @@
+[0/2] Re-checking globbed directories...
+[1/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zdotc.c.obj
+[2/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/cdotu.c.obj
+[3/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zdotu.c.obj
+[4/15] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/cdotc.c.obj
+[5/15] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[6/15] Building C object tests/CMakeFiles/test_cdotc_basic.dir/blas_l1/test_cdotc_basic.c.obj
+[7/15] Building C object tests/CMakeFiles/test_cdotu_basic.dir/blas_l1/test_cdotu_basic.c.obj
+[8/15] Building C object tests/CMakeFiles/test_zdotc_basic.dir/blas_l1/test_zdotc_basic.c.obj
+[9/15] Building C object tests/CMakeFiles/test_zdotu_basic.dir/blas_l1/test_zdotu_basic.c.obj
+[10/15] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[11/15] Linking C executable tests\test_cdotu_basic.exe
+[12/15] Linking C executable tests\test_zdotc_basic.exe
+[13/15] Linking C executable tests\test_cdotc_basic.exe
+[14/15] Linking C executable tests\test_zdotu_basic.exe

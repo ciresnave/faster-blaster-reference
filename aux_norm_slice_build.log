@@ -1,0 +1,49 @@
+[0/2] Re-checking globbed directories...
+[1/12] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/12] Building C object tests/CMakeFiles/test_clanhs_basic.dir/lapack_auxiliary/test_clanhs_basic.c.obj
+[3/12] Building C object tests/CMakeFiles/test_clange_basic.dir/lapack_auxiliary/test_clange_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/lapack_auxiliary/test_clange_basic.c:14:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/lapack_auxiliary\../lange_test_template.h:144:2: warning: no newline at end of file [-Wnewline-eof]
+  144 | }
+      |  ^
+1 warning generated.
+[4/12] Building C object tests/CMakeFiles/test_zlanhs_basic.dir/lapack_auxiliary/test_zlanhs_basic.c.obj
+[5/12] Building C object tests/CMakeFiles/test_zlange_basic.dir/lapack_auxiliary/test_zlange_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/lapack_auxiliary/test_zlange_basic.c:14:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/lapack_auxiliary\../lange_test_template.h:144:2: warning: no newline at end of file [-Wnewline-eof]
+  144 | }
+      |  ^
+1 warning generated.
+[6/12] Building C object CMakeFiles/faster_blaster_reference.dir/src/utils/blas_fortran_bridge.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:480:19: warning: redeclaration of 'slange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  480 | FBR_EXPORT float  slange_(const char *norm, const int *m, const int *n, const float *a, const int *lda, float *work)
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:443:7: note: previous declaration is here
+  443 | float slange_(const char *norm, const int *m, const int *n, const float *a, const int *lda, float *work);
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:483:19: warning: redeclaration of 'dlange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  483 | FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *a, const int *lda, double *work)
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:444:8: note: previous declaration is here
+  444 | double dlange_(const char *norm, const int *m, const int *n, const double *a, const int *lda, double *work);
+      |        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:486:19: warning: redeclaration of 'clange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  486 | FBR_EXPORT float  clange_(const char *norm, const int *m, const int *n, const float_complex *a, const int *lda, float *work)
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:449:7: note: previous declaration is here
+  449 | float clange_(const char *norm, const int *m, const int *n, const float _Complex *a, const int *lda, float *work);
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:489:19: warning: redeclaration of 'zlange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  489 | FBR_EXPORT double zlange_(const char *norm, const int *m, const int *n, const double_complex *a, const int *lda, double *work)
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:450:8: note: previous declaration is here
+  450 | double zlange_(const char *norm, const int *m, const int *n, const double _Complex *a, const int *lda, double *work);
+      |        ^
+4 warnings generated.
+[7/12] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[8/12] Linking C executable tests\test_clange_basic.exe
+[9/12] Linking C executable tests\test_zlanhs_basic.exe
+[10/12] Linking C executable tests\test_clanhs_basic.exe
+[11/12] Linking C executable tests\test_zlange_basic.exe

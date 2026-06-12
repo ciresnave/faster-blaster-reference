@@ -1,0 +1,16 @@
+
+psgeevx basic
+  psgeevx: all vectors and condition numbers match direct expert driver while offsets and descriptors are ignored
+  psgeevx: left-vectors-only path matches direct expert driver
+  psgeevx: right-vectors-only path matches direct expert driver
+  psgeevx: n=0 quick return matches direct expert driver
+  FAIL: psgeevx n-zero info (expected 0, got -7)
+
+  FAIL: psgeevx n-zero ilo (expected 1, got -1)
+psgeevx Results:
+  Total:  63
+  Passed: 59
+  Failed: 4
+  FAIL: psgeevx n-zero ihi (expected 0, got -1)
+  FAIL: psgeevx n-zero abnrm (expected 0.000000e+00, got -6.000000e+00, diff 6.000000e+00)
+  Success Rate: 93.7%

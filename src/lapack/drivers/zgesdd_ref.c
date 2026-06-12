@@ -20,9 +20,16 @@ int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, 
     minmn = (m < n) ? m : n;
     wantq = (jobz == 'A' || jobz == 'a') ? 1 : ((jobz == 'S' || jobz == 's') ? 2 : 0);
 
-    if ((jobz != 'A' && jobz != 'a' && jobz != 'S' && jobz != 's' && jobz != 'N' && jobz != 'n') ||
-        (lwork < 5 * minmn)) {
+    if (jobz != 'A' && jobz != 'a' && jobz != 'S' && jobz != 's' && jobz != 'N' && jobz != 'n') {
         *info = -1;
+        return *info;
+    }
+    if (lwork == -1) {
+        work[0] = (double _Complex)(5 * minmn + 1);
+        return 0;
+    }
+    if (lwork < 5 * minmn) {
+        *info = -11;
         return *info;
     }
 
@@ -37,6 +44,18 @@ int zgesdd_ref(char jobz, int m, int n, double _Complex *a, int lda, double *s, 
     if (status != 0) {
         *info = status;
         return *info;
+    }
+
+    /* Match LAPACK's descending singular value convention.
+     * The bidiagonal kernel may leave the values in ascending order. */
+    for (int p = 1; p < minmn; p++) {
+        double key = s[p];
+        int q = p - 1;
+        while (q >= 0 && s[q] < key) {
+            s[q + 1] = s[q];
+            q--;
+        }
+        s[q + 1] = key;
     }
 
     if (wantq == 2) {

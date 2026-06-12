@@ -1,10 +1,7 @@
 /* Tests for zlarfb_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void zlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double _Complex *v,
-                    int *ldv, double _Complex *t, int *ldt, double _Complex *c, int *ldc, double _Complex *work,
-                    int *ldwork);
 
 static void test_zlarfb_basic(void) {
     TEST_SUITE("zlarfb_ basic");

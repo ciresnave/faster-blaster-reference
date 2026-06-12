@@ -1,92 +1,128 @@
 #include <blas_reference.h>
+
+extern void xerbla_(char *srname, int *info);
+extern void slarrd_(const char *range, const char *order, const int *n, const float *vl, const float *vu, const int *il,
+                    const int *iu, float *gers, const float *reltol, const float *d, const float *e, const float *e2,
+                    const float *pivmin, int *nsplit, int *isplit, int *m, float *w, float *werr, float *wl, float *wu,
+                    int *iblock, int *indexw, float *work, int *iwork, int *info);
+
+static char fb_slarre_lower(char value) {
+    if (value >= 'A' && value <= 'Z') {
+        return (char)(value - 'A' + 'a');
+    }
+    return value;
+}
+
+static float fb_slarre_abs(float value) {
+    return (value < 0.0F) ? -value : value;
+}
+
+static int fb_slarre_detect_splits(int n, float *e, float *e2, float spltol, int *isplit) {
+    const float threshold = fb_slarre_abs(spltol);
+    int split_count = 0;
+
+    for (int index = 0; index < n - 1; ++index) {
+        if (fb_slarre_abs(e[index]) <= threshold) {
+            e[index] = 0.0F;
+            if (e2 != NULL) {
+                e2[index] = 0.0F;
+            }
+            if (isplit != NULL) {
+                isplit[split_count] = index + 1;
+            }
+            ++split_count;
+        }
+    }
+
+    if (isplit != NULL) {
+        isplit[split_count] = n;
+    }
+    if (e != NULL) {
+        e[n - 1] = 0.0F;
+    }
+    if (e2 != NULL) {
+        e2[n - 1] = 0.0F;
+    }
+    return split_count + 1;
+}
+
+static void fb_slarre_fill_wgap(int count, const float *w, const int *iblock, const float *werr, float *wgap) {
+    for (int index = 0; index < count; ++index) {
+        if (index + 1 < count && iblock[index + 1] == iblock[index]) {
+            wgap[index] = w[index + 1] - w[index];
+        } else if (index > 0 && iblock[index - 1] == iblock[index]) {
+            wgap[index] = w[index] - w[index - 1];
+        } else {
+            wgap[index] = werr[index];
+        }
+    }
+}
+
 LAPACK_AUX FBR_EXPORT void slarre_(char *range, int *n, float *vl, float *vu, int *il, int *iu, float *d, float *e,
                                    float *e2, float *rtol1, float *rtol2, float *spltol, int *nsplit, int *isplit,
                                    int *m, float *w, float *werr, float *wgap, int *iblock, int *indexw, float *gers,
                                    float *pivmin, float *work, int *iwork, int *info) {
-    int nn = *n;
-    char mode = (*range >= 'a' && *range <= 'z') ? (char)(*range - 32) : *range;
-    int count = 0;
+    char srname[] = "SLARRE";
+    const char mode = fb_slarre_lower(*range);
+    char order = 'B';
+    float lower = *vl;
+    float upper = *vu;
+    float selected_lower = 0.0F;
+    float selected_upper = 0.0F;
+    float local_pivmin = 0.0F;
+    int larrd_info = 0;
 
-    (void)e2;
     (void)rtol1;
-    (void)rtol2;
-    (void)spltol;
 
     *info = 0;
-    if (nn < 0) {
+    if (*n < 0) {
         *info = -2;
-        return;
-    }
-    if (mode != 'A' && mode != 'V' && mode != 'I') {
+    } else if (mode != 'a' && mode != 'v' && mode != 'i') {
         *info = -1;
-        return;
-    }
-    if (mode == 'V' && *vl > *vu) {
+    } else if (mode == 'v' && *vl >= *vu) {
         *info = -4;
-        return;
-    }
-    if (mode == 'I' && (*il < 1 || *iu < *il || *iu > nn)) {
+    } else if (mode == 'i' && (*il < 1 || *il > *n)) {
+        *info = -5;
+    } else if (mode == 'i' && (*iu < *il || *iu > *n)) {
         *info = -6;
+    }
+
+    if (*info != 0) {
+        int parameter = -*info;
+        xerbla_(srname, &parameter);
         return;
     }
-    if (nn == 0) {
+
+    if (*n == 0) {
         *m = 0;
         *nsplit = 0;
         *pivmin = 0.0F;
         return;
     }
 
-    *nsplit = 1;
-    if (isplit) {
-        isplit[0] = nn;
-    }
-
-    for (int i = 0; i < nn; i++) {
-        float radius = 0.0F;
-        int selected = 0;
-
-        if (i > 0) {
-            radius += fabsf(e[i - 1]);
-        }
-        if (i < nn - 1) {
-            radius += fabsf(e[i]);
-        }
-        if (gers) {
-            gers[(2 * i)] = d[i] - radius;
-            gers[(2 * i) + 1] = d[i] + radius;
-        }
-
-        if (mode == 'A') {
-            selected = 1;
-        } else if (mode == 'V') {
-            selected = (d[i] >= *vl && d[i] <= *vu);
-        } else {
-            int ordinal = i + 1;
-            selected = (ordinal >= *il && ordinal <= *iu);
-        }
-
-        if (selected) {
-            w[count] = d[i];
-            werr[count] = radius;
-            wgap[count] = (count == 0) ? radius : fabsf(d[i] - w[count - 1]);
-            iblock[count] = 1;
-            indexw[count] = i + 1;
-            count++;
+    *nsplit = fb_slarre_detect_splits(*n, e, e2, *spltol, isplit);
+    for (int index = 0; index < *n - 1; ++index) {
+        const float offdiag = fb_slarre_abs(e[index]);
+        if (offdiag > 0.0F && (local_pivmin == 0.0F || offdiag < local_pivmin)) {
+            local_pivmin = offdiag;
         }
     }
+    *pivmin = local_pivmin;
 
-    *m = count;
-    *pivmin = 0.0F;
-    for (int i = 0; i < nn - 1; i++) {
-        float off_diag = fabsf(e[i]);
-        if (i == 0 || off_diag < *pivmin) {
-            *pivmin = off_diag;
-        }
+    slarrd_(range, &order, n, &lower, &upper, il, iu, gers, rtol2, d, e, e2, pivmin, nsplit, isplit, m, w, werr,
+            &selected_lower, &selected_upper, iblock, indexw, work, iwork, &larrd_info);
+    if (larrd_info != 0) {
+        *info = -1;
+        return;
     }
-    if (work) {
-        work[0] = (count > 0) ? w[0] : 0.0F;
+
+    fb_slarre_fill_wgap(*m, w, iblock, werr, wgap);
+    *vl = selected_lower;
+    *vu = selected_upper;
+    if (work != NULL) {
+        work[0] = selected_lower;
     }
-    if (iwork) {
-        iwork[0] = count;
+    if (iwork != NULL) {
+        iwork[0] = *m;
     }
 }

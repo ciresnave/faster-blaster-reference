@@ -1,0 +1,22 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 2535: test_fb_sort_basic
+1/7 Test #2535: test_fb_sort_basic ...............   Passed    0.06 sec
+    Start 2536: test_fb_sort_by_key_d_basic
+2/7 Test #2536: test_fb_sort_by_key_d_basic ......   Passed    0.05 sec
+    Start 2537: test_fb_sort_by_key_i32_basic
+3/7 Test #2537: test_fb_sort_by_key_i32_basic ....   Passed    0.06 sec
+    Start 2538: test_fb_sort_by_key_s_basic
+4/7 Test #2538: test_fb_sort_by_key_s_basic ......   Passed    0.05 sec
+    Start 2539: test_fb_sort_by_key_u32_basic
+5/7 Test #2539: test_fb_sort_by_key_u32_basic ....   Passed    0.06 sec
+    Start 2540: test_fb_sort_u32_basic
+6/7 Test #2540: test_fb_sort_u32_basic ...........   Passed    0.06 sec
+    Start 2541: test_fb_sort_u64_basic
+7/7 Test #2541: test_fb_sort_u64_basic ...........   Passed    0.07 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Label Time Summary:
+parallel    =   0.41 sec*proc (7 tests)
+
+Total Test time (real) =   0.90 sec

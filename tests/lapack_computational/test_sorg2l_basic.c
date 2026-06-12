@@ -1,23 +1,19 @@
-/* Test for sorg2l_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void sorg2l_(int * m, int * n, int * k, float * a, int * lda, const float * tau, float * work, int * info);
+#define ORG2L_LABEL "sorg2l"
+#define ORG2L_SCALAR_TYPE float
+#define ORG2L_CALL sorg2l_
+#define GEQL2_CALL sgeql2_
+#define ORG2L_ZERO 0.0F
+#define ORG2L_ONE 1.0F
+#define ORG2L_SENTINEL 7.5F
+#define ORG2L_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0e-5F, (label))
 
-static void test_sorg2l_basic(void) {
-    TEST_SUITE("sorg2l_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int info = 0;
-        sorg2l_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "sorg2l_ smoke test (n=0)");
-    }
-}
+#include "org2l_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_sorg2l_basic();
+    ORG2L_RUN_REAL_TESTS();
     print_test_summary("sorg2l_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

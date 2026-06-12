@@ -1,27 +1,41 @@
 /* Test for slacul_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slacul_(int *m, int *n, float *a, int *lda, float *r);
 
 static void test_slacul_basic(void) {
     TEST_SUITE("slacul_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("scales each row by the absolute value of its factor");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_r[4] = {0.0f};
-        slacul_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_r
-    );
-        ASSERT_TRUE(1, "slacul_ smoke test");
+        int m = 2;
+        int n = 2;
+        int lda = 3;
+        float a[6] = {1.0F, 2.0F, 7.0F, 3.0F, 4.0F, 7.0F};
+        float r[2] = {10.0F, -1.0F};
+
+        slacul_(&m, &n, a, &lda, r);
+
+        ASSERT_EQ_FLT(a[0], 10.0F, 0.0F, "row 0 col 0");
+        ASSERT_EQ_FLT(a[1], 2.0F, 0.0F, "row 1 col 0");
+        ASSERT_EQ_FLT(a[3], 30.0F, 0.0F, "row 0 col 1");
+        ASSERT_EQ_FLT(a[4], 4.0F, 0.0F, "row 1 col 1");
+        ASSERT_EQ_FLT(a[2], 7.0F, 0.0F, "guard 0");
+        ASSERT_EQ_FLT(a[5], 7.0F, 0.0F, "guard 1");
+    }
+
+    TEST_CASE("zero scale leaves the target row unchanged");
+    {
+        int m = 1;
+        int n = 2;
+        int lda = 1;
+        float a[2] = {8.0F, 9.0F};
+        float r[1] = {0.0F};
+
+        slacul_(&m, &n, a, &lda, r);
+        ASSERT_EQ_FLT(a[0], 8.0F, 0.0F, "zero scale col 0");
+        ASSERT_EQ_FLT(a[1], 9.0F, 0.0F, "zero scale col 1");
     }
 }
 

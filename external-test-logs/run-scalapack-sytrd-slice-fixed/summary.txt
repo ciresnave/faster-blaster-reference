@@ -1,0 +1,7 @@
+buildExitCode=0
+passed=4
+failed=0
+test_pssytrd_basic exit=0 durationSeconds=0.043 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssytrd_basic.exe log=.\external-test-logs\run-scalapack-sytrd-slice-fixed\test_pssytrd_basic.log
+test_pdsytrd_basic exit=0 durationSeconds=0.037 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsytrd_basic.exe log=.\external-test-logs\run-scalapack-sytrd-slice-fixed\test_pdsytrd_basic.log
+test_pcsytrd_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pcsytrd_basic.exe log=.\external-test-logs\run-scalapack-sytrd-slice-fixed\test_pcsytrd_basic.log
+test_pzsytrd_basic exit=0 durationSeconds=0.039 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pzsytrd_basic.exe log=.\external-test-logs\run-scalapack-sytrd-slice-fixed\test_pzsytrd_basic.log

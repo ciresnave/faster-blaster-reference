@@ -1,0 +1,64 @@
+{
+  "buildExitCode": 0,
+  "passed": 8,
+  "failed": 0,
+  "generatedAt": "2026-05-15T07:00:41",
+  "results": [
+    {
+      "target": "test_fb_dnn_conv2d_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv2d_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_dnn_conv2d_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_grouped_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_grouped_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_dnn_conv_grouped_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_transposed_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_transposed_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_dnn_conv_transposed_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_globalpool_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_globalpool_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_dnn_globalpool_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_adaptivepool_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_adaptivepool_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_dnn_adaptivepool_basic.log"
+    },
+    {
+      "target": "test_fb_conv3d_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv3d_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_conv3d_forward_basic.log"
+    },
+    {
+      "target": "test_fb_conv2d_depthwise_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv2d_depthwise_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_conv2d_depthwise_forward_basic.log"
+    },
+    {
+      "target": "test_fb_conv2d_dilated_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_conv2d_dilated_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-new-dnn-slice-rerun\\test_fb_conv2d_dilated_forward_basic.log"
+    }
+  ]
+}

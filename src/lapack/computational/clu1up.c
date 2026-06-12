@@ -1,56 +1,59 @@
-/*
- * Minimal C23 implementation of clu1up
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* clu1up - Rank-1 update of LU factorization (complex single precision) */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include <float.h>
 
-LAPACK_KERNEL FBR_EXPORT void clu1up_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
+static float fb_clu1up_abs_sq(float _Complex value) {
+    const float real_part = __real__ value;
+    const float imag_part = __imag__ value;
+    return (real_part * real_part) + (imag_part * imag_part);
+}
+
+LAPACK_KERNEL FBR_EXPORT void clu1up_(int *m, int *n, float _Complex *lu, int *ldu, float _Complex *y, int *k,
+                                      int *info) {
+    int mm;
+    int nn;
+    int ldu_val;
+    int kk;
+    int minmn;
+
+    if (info == NULL) {
+        return;
+    }
+    if (m == NULL || n == NULL || lu == NULL || ldu == NULL || y == NULL || k == NULL) {
+        *info = -1;
+        return;
+    }
+
     *info = 0;
+    mm = *m;
+    nn = *n;
+    ldu_val = *ldu;
+    kk = *k;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (mm <= 0 || nn <= 0 || kk < 0 || kk >= nn || ldu_val < 1) {
+        *info = -1;
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    minmn = (mm < nn) ? mm : nn;
+
+    for (int i = 0; i < minmn && i < kk; ++i) {
+        const float _Complex pivot = lu[i + (i * ldu_val)];
+        if (fb_clu1up_abs_sq(pivot) > (FLT_EPSILON * FLT_EPSILON)) {
+            const float _Complex factor = y[i] / pivot;
+            for (int row = i + 1; row < mm; ++row) {
+                y[row] += factor * lu[row + (i * ldu_val)];
+            }
+        }
     }
-  }
 
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    for (int j = kk; j < nn; ++j) {
+        if (j < minmn) {
+            const float _Complex pivot = lu[j + (j * ldu_val)];
+            if (fb_clu1up_abs_sq(pivot) > (FLT_EPSILON * FLT_EPSILON)) {
+                lu[kk + (j * ldu_val)] += y[j] / pivot;
+            }
+        }
     }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }

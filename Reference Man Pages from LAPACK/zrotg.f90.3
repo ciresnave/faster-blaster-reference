@@ -1,0 +1,126 @@
+.TH "BLAS/SRC/zrotg.f90" 3 "Sun Jan 12 2025 15:13:27" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+BLAS/SRC/zrotg.f90
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBzrotg\fP (a, b, c, s)"
+.br
+.RI "\fBZROTG\fP generates a Givens rotation with real cosine and complex sine\&. "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine zrotg (complex(wp) a, complex(wp) b, real(wp) c, complex(wp) s)"
+
+.PP
+\fBZROTG\fP generates a Givens rotation with real cosine and complex sine\&. 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ ZROTG constructs a plane rotation
+    [  c         s ] [ a ] = [ r ]
+    [ -conjg(s)  c ] [ b ]   [ 0 ]
+ where c is real, s is complex, and c**2 + conjg(s)*s = 1\&.
+
+ The computation uses the formulas
+    |x| = sqrt( Re(x)**2 + Im(x)**2 )
+    sgn(x) = x / |x|  if x /= 0
+           = 1        if x  = 0
+    c = |a| / sqrt(|a|**2 + |b|**2)
+    s = sgn(a) * conjg(b) / sqrt(|a|**2 + |b|**2)
+    r = sgn(a)*sqrt(|a|**2 + |b|**2)
+ When a and b are real and r /= 0, the formulas simplify to
+    c = a / r
+    s = b / r
+ the same as in DROTG when |a| > |b|\&.  When |b| >= |a|, the
+ sign of c and s will be different from those computed by DROTG
+ if the signs of a and b are not the same\&.
+.fi
+.PP
+.RE
+.PP
+\fBSee also\fP
+.RS 4
+\fBlartg:          generate plane rotation, more accurate than BLAS rot\fP, 
+.PP
+\fBlartgp:         generate plane rotation, more accurate than BLAS rot\fP 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE COMPLEX
+          On entry, the scalar a\&.
+          On exit, the scalar r\&.
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is DOUBLE COMPLEX
+          The scalar b\&.
+.fi
+.PP
+.br
+\fIC\fP 
+.PP
+.nf
+          C is DOUBLE PRECISION
+          The scalar c\&.
+.fi
+.PP
+.br
+\fIS\fP 
+.PP
+.nf
+          S is DOUBLE COMPLEX
+          The scalar s\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Weslley Pereira, University of Colorado Denver, USA 
+.RE
+.PP
+\fBDate\fP
+.RS 4
+December 2021 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+ Based on the algorithm from
+
+  Anderson E\&. (2017)
+  Algorithm 978: Safe Scaling in the Level 1 BLAS
+  ACM Trans Math Softw 44:1--28
+  https://doi\&.org/10\&.1145/3061665
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB88\fP of file \fBzrotg\&.f90\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

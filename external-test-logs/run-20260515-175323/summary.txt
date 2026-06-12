@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_fb_nccl_reducescatter_segmented_basic exit=0 durationSeconds=0.055 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_nccl_reducescatter_segmented_basic.exe log=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\external-test-logs\run-20260515-175323\test_fb_nccl_reducescatter_segmented_basic.log
+test_fb_nccl_sendrecv_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_nccl_sendrecv_basic.exe log=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\external-test-logs\run-20260515-175323\test_fb_nccl_sendrecv_basic.log

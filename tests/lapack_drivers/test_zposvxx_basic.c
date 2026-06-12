@@ -1,86 +1,170 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+/* Deterministic tests for zposvxx_. */
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zposvxx_(char *fact, char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af,
+                     int *ldaf, char *equed, double *s, double _Complex *b, int *ldb, double _Complex *x, int *ldx,
+                     double *rcond, double *rpvgrw, double *berr, int *n_err_bnds, double *err_bnds_norm,
+                     double *err_bnds_comp, int *nparams, double *params, double _Complex *work, double *rwork,
+                     int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double _Complex make_complex_double(double real_part, double imag_part) {
+    double _Complex value = 0.0;
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef float _Complex float_complex;
+static void fill_hpd_lower(double _Complex *a) {
+    a[0] = make_complex_double(4.0, 0.0);
+    a[1] = make_complex_double(1.0, 1.0);
+    a[2] = make_complex_double(0.0, 0.0);
+    a[3] = make_complex_double(5.0, 0.0);
+}
 
-typedef double _Complex double_complex;
+static void test_zposvxx_basic(void) {
+    TEST_SUITE("zposvxx_ basic");
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Solves a 2x2 Hermitian positive definite system with expert outputs");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = -1;
+        double _Complex a[4];
+        double _Complex af[4] = {0};
+        double s[2] = {0.0, 0.0};
+        double _Complex b[2] = {
+            make_complex_double(5.0, 1.0),
+            make_complex_double(10.0, -3.0),
+        };
+        double _Complex x[2] = {0};
+        double rcond = 0.0;
+        double rpvgrw = 0.0;
+        double berr[1] = {0.0};
+        double err_bnds_norm[1] = {0.0};
+        double err_bnds_comp[1] = {0.0};
+        double params[1] = {0.0};
+        double _Complex work[8] = {0};
+        double rwork[4] = {0.0, 0.0, 0.0, 0.0};
 
-extern void zposvxx_(char *fact, char *uplo, integer *n, integer *
-	nrhs, doublecomplex *a, integer *lda, doublecomplex *af, integer *
-	ldaf, char *equed, doublereal *s, doublecomplex *b, integer *ldb, 
-	doublecomplex *x, integer *ldx, doublereal *rcond, doublereal *rpvgrw,
-	 doublereal *berr, integer *n_err_bnds__, doublereal *err_bnds_norm__,
-	 doublereal *err_bnds_comp__, integer *nparams, doublereal *params, 
-	doublecomplex *work, doublereal *rwork, integer *info);
+        fill_hpd_lower(a);
+        zposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
 
-int main() {
-    static char fact[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex af[2001] = {0};
-    static integer ldaf[2001] = {0};
-    static char equed[2001] = {0};
-    static doublereal s[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublecomplex x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static doublereal rpvgrw[2001] = {0};
-    static doublereal berr[2001] = {0};
-    static integer n_err_bnds__[2001] = {0};
-    static doublereal err_bnds_norm__[2001] = {0};
-    static doublereal err_bnds_comp__[2001] = {0};
-    static integer nparams[2001] = {0};
-    static doublereal params[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer info[2001] = {0};
-    zposvxx_(fact, uplo, n, nrhs, a, lda, af, ldaf, equed, s, b, ldb, x, ldx, rcond, rpvgrw, berr, n_err_bnds__, err_bnds_norm__, err_bnds_comp__, nparams, params, work, rwork, info);
-    printf("zposvxx passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "zposvxx_ returns success");
+        ASSERT_TRUE(equed == 'N', "zposvxx_ reports no equilibration in the basic case");
+        ASSERT_EQ_DBL(__real__ x[0], 1.0, 1.0e-12, "zposvxx_ solves x[0].real");
+        ASSERT_EQ_DBL(__imag__ x[0], 1.0, 1.0e-12, "zposvxx_ solves x[0].imag");
+        ASSERT_EQ_DBL(__real__ x[1], 2.0, 1.0e-12, "zposvxx_ solves x[1].real");
+        ASSERT_EQ_DBL(__imag__ x[1], -1.0, 1.0e-12, "zposvxx_ solves x[1].imag");
+        ASSERT_EQ_DBL(__real__ b[0], 5.0, 0.0, "zposvxx_ leaves B[0].real unchanged");
+        ASSERT_EQ_DBL(__imag__ b[0], 1.0, 0.0, "zposvxx_ leaves B[0].imag unchanged");
+        ASSERT_EQ_DBL(__real__ b[1], 10.0, 0.0, "zposvxx_ leaves B[1].real unchanged");
+        ASSERT_EQ_DBL(__imag__ b[1], -3.0, 0.0, "zposvxx_ leaves B[1].imag unchanged");
+        ASSERT_TRUE(rcond > 0.0, "zposvxx_ reports a positive reciprocal condition estimate");
+        ASSERT_TRUE(rcond <= 1.0, "zposvxx_ bounds the reciprocal condition estimate");
+        ASSERT_TRUE(rpvgrw > 0.0, "zposvxx_ reports positive reciprocal pivot growth");
+        ASSERT_TRUE(berr[0] >= 0.0, "zposvxx_ reports a nonnegative backward error estimate");
+        ASSERT_TRUE(err_bnds_norm[0] >= 0.0, "zposvxx_ keeps the normwise error bound nonnegative");
+        ASSERT_TRUE(err_bnds_comp[0] >= 0.0, "zposvxx_ keeps the componentwise error bound nonnegative");
+    }
+
+    TEST_CASE("Reports a non-HPD factorization failure");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = -1;
+        double _Complex a[1] = {make_complex_double(0.0, 0.0)};
+        double _Complex af[1] = {make_complex_double(0.0, 0.0)};
+        double s[1] = {0.0};
+        double _Complex b[1] = {make_complex_double(5.0, -2.0)};
+        double _Complex x[1] = {make_complex_double(7.0, 4.0)};
+        double rcond = 3.0;
+        double rpvgrw = -1.0;
+        double berr[1] = {2.0};
+        double err_bnds_norm[1] = {4.0};
+        double err_bnds_comp[1] = {6.0};
+        double params[1] = {0.0};
+        double _Complex work[4] = {0};
+        double rwork[2] = {0.0, 0.0};
+
+        zposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, 1, "zposvxx_ reports the failing first pivot");
+        ASSERT_EQ_DBL(rpvgrw, 0.0, 0.0, "zposvxx_ reports zero reciprocal pivot growth on factorization failure");
+        ASSERT_EQ_DBL(__real__ x[0], 7.0, 0.0, "zposvxx_ leaves X.real unchanged on factorization failure");
+        ASSERT_EQ_DBL(__imag__ x[0], 4.0, 0.0, "zposvxx_ leaves X.imag unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short solution leading dimension");
+    {
+        char fact = 'N';
+        char uplo = 'L';
+        char equed = '?';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 2;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 1;
+        int n_err_bnds = 1;
+        int nparams = 0;
+        int info = 0;
+        double _Complex a[4];
+        double _Complex af[4] = {0};
+        double s[2] = {0.0, 0.0};
+        double _Complex b[2] = {
+            make_complex_double(5.0, 1.0),
+            make_complex_double(10.0, -3.0),
+        };
+        double _Complex x[2] = {
+            make_complex_double(123.0, -7.0),
+            make_complex_double(5.0, 6.0),
+        };
+        double rcond = 0.0;
+        double rpvgrw = 0.0;
+        double berr[1] = {0.0};
+        double err_bnds_norm[1] = {0.0};
+        double err_bnds_comp[1] = {0.0};
+        double params[1] = {0.0};
+        double _Complex work[8] = {0};
+        double rwork[4] = {0.0, 0.0, 0.0, 0.0};
+
+        fill_hpd_lower(a);
+        zposvxx_(&fact, &uplo, &n, &nrhs, a, &lda, af, &ldaf, &equed, s, b, &ldb, x, &ldx, &rcond, &rpvgrw, berr,
+                 &n_err_bnds, err_bnds_norm, err_bnds_comp, &nparams, params, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, -14, "zposvxx_ reports an invalid leading dimension for X");
+        ASSERT_EQ_DBL(__real__ x[0], 123.0, 0.0, "zposvxx_ leaves X[0].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ x[0], -7.0, 0.0, "zposvxx_ leaves X[0].imag unchanged on error");
+        ASSERT_EQ_DBL(__real__ x[1], 5.0, 0.0, "zposvxx_ leaves X[1].real unchanged on error");
+        ASSERT_EQ_DBL(__imag__ x[1], 6.0, 0.0, "zposvxx_ leaves X[1].imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zposvxx_basic();
+    print_test_summary("zposvxx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

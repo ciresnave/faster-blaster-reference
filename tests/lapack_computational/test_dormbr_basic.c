@@ -1,8 +1,7 @@
 /* Test for dormbr_. */
 #include "../test_common.h"
-
-extern void dormbr_(char *vect, char *side, char *trans, int *m, int *n, int *k, double *a, int *lda, double *tau,
-                    double *c, int *ldc, double *work, int *lwork, int *info);
+#include <blas_reference.h>
+#include <string.h>
 
 static void test_dormbr_basic(void) {
     TEST_SUITE("dormbr_ basic");
@@ -75,6 +74,64 @@ static void test_dormbr_basic(void) {
         ASSERT_EQ_DBL(c[1], 2.0, 1e-12, "dormbr_: C[1,0] unchanged");
         ASSERT_EQ_DBL(c[2], 3.0, 1e-12, "dormbr_: C[0,1] unchanged");
         ASSERT_EQ_DBL(c[3], 4.0, 1e-12, "dormbr_: C[1,1] unchanged");
+    }
+
+    TEST_CASE("P from DGEBRD uses the reduced left-side LQ application path");
+    {
+        char vect = 'P';
+        char side = 'L';
+        char trans = 'N';
+        char expected_trans = 'T';
+        int n = 4;
+        int nrhs = 2;
+        int lda = 4;
+        int ldc = 4;
+        int info = 0;
+        int mi = n - 1;
+        int ni = nrhs;
+        int reflector_count = n - 1;
+        double a[16] = {
+            4.0, 1.0, -2.0, 0.5,
+            -1.0, 3.5, 0.75, 2.0,
+            0.5, -1.5, 2.5, 1.25,
+            2.0, 0.25, -0.5, 4.5,
+        };
+        double a_gebrd[16];
+        double d[4];
+        double e[3];
+        double tauq[4];
+        double taup[4];
+        double gebrd_work[64];
+        int gebrd_lwork = 64;
+        double c_actual[8] = {
+            1.0, -2.0, 0.5, 3.0,
+            -1.5, 0.75, 2.25, -0.25,
+        };
+        double c_expected[8];
+        double dormbr_work[64];
+        double dormlq_work[64];
+        int dormbr_lwork = 64;
+        int dormlq_lwork = 64;
+
+        memcpy(a_gebrd, a, sizeof(a));
+        memcpy(c_expected, c_actual, sizeof(c_actual));
+
+        dgebrd_(&n, &n, a_gebrd, &lda, d, e, tauq, taup, gebrd_work, &gebrd_lwork, &info);
+        ASSERT_EQ_INT(info, 0, "dormbr_: DGEBRD setup returns info=0");
+
+        dormbr_(&vect, &side, &trans, &n, &nrhs, &n, a_gebrd, &lda, taup, c_actual, &ldc, dormbr_work, &dormbr_lwork,
+                &info);
+        ASSERT_EQ_INT(info, 0, "dormbr_: P reflector application returns info=0");
+
+        dormlq_(&side, &expected_trans, &mi, &ni, &reflector_count, a_gebrd + lda, &lda, taup, c_expected + 1, &ldc,
+                dormlq_work, &dormlq_lwork, &info);
+        ASSERT_EQ_INT(info, 0, "dormbr_: expected reduced DORMLQ path returns info=0");
+
+        for (int index = 0; index < 8; ++index) {
+            char message[96];
+            snprintf(message, sizeof(message), "dormbr_: DGEBRD P-path entry %d matches expected", index);
+            ASSERT_EQ_DBL(c_actual[index], c_expected[index], 1e-12, message);
+        }
     }
 }
 

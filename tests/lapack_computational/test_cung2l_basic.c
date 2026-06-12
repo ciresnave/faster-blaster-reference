@@ -1,23 +1,21 @@
-/* Test for cung2l_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void cung2l_(int * m, int * n, int * k, float _Complex * a, int * lda, const float _Complex * tau, float _Complex * work, int * info);
+#define UNG2L_LABEL "cung2l"
+#define UNG2L_MATRIX_TYPE float _Complex
+#define UNG2L_CALL cung2l_
+#define UNG2L_ZERO (0.0F + (0.0F * _Complex_I))
+#define UNG2L_ONE (1.0F + (0.0F * _Complex_I))
+#define UNG2L_I (0.0F + (1.0F * _Complex_I))
+#define UNG2L_NEG_I (0.0F - (1.0F * _Complex_I))
+#define UNG2L_SENTINEL (99.0F + (0.0F * _Complex_I))
+#define UNG2L_ASSERT_EQ(actual, expected, label)                                                                       \
+    ASSERT_TRUE(ieee_equal_complex_float((actual), (expected), 1.0E-6F), (label))
 
-static void test_cung2l_basic(void) {
-    TEST_SUITE("cung2l_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int info = 0;
-        cung2l_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "cung2l_ smoke test (n=0)");
-    }
-}
+#include "ung2l_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_cung2l_basic();
+    UNG2L_RUN_COMPLEX_TESTS();
     print_test_summary("cung2l_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

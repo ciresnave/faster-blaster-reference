@@ -39,11 +39,12 @@ void strmv_ref(char uplo, char trans, char diag, int n, const float *a, int lda,
     int is_lower;
     int is_notrans;
     int x_start;
-    float temp[n];
 
     if (n <= 0 || incx == 0) {
         return;
     }
+
+    float temp[n];
 
     is_unit = (diag == 'U' || diag == 'u');
     is_lower = (uplo == 'L' || uplo == 'l');

@@ -5,10 +5,30 @@
 LAPACK_KERNEL FBR_EXPORT void zhetrd_(const char *uplo, int *n, double _Complex *a, int *lda,
     double *d, double *e, double _Complex *tau, double _Complex *work, int *lwork, int *info)
 {
-    int nn = *n, ld = *lda;
+    int ld;
+    int min_lwork;
+    int nn = *n;
+
     *info = 0;
+    if (!uplo || (uplo[0] != 'U' && uplo[0] != 'u' && uplo[0] != 'L' && uplo[0] != 'l')) {
+        *info = -1;
+        return;
+    }
     if (nn < 0) { *info = -2; return; }
-    if (*lwork == -1) { work[0] = (double _Complex)(nn * 32); return; }
+    ld = *lda;
+    if (ld < ((nn > 0) ? nn : 1)) {
+        *info = -4;
+        return;
+    }
+    if (*lwork == -1) {
+        work[0] = (double _Complex)(((nn > 0) ? (nn * 32) : 1));
+        return;
+    }
+    min_lwork = (nn > 1) ? nn : 1;
+    if (*lwork < min_lwork) {
+        *info = -9;
+        return;
+    }
     if (nn <= 0) return;
 
     int is_upper = (uplo[0] == 'U' || uplo[0] == 'u');
@@ -94,5 +114,5 @@ LAPACK_KERNEL FBR_EXPORT void zhetrd_(const char *uplo, int *n, double _Complex 
         d[nn-1] = creal(a[(nn-1) + (nn-1)*ld]);
     }
 
-    (void)work; (void)lwork;
+    (void)work;
 }

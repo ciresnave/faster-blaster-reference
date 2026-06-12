@@ -134,7 +134,57 @@ static void test_zhegvd_basic(void) {
         int info = 0;
 
         zhegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
-        ASSERT_EQ_INT(info, -9, "zhegvd insufficient work");
+        ASSERT_EQ_INT(info, -11, "zhegvd insufficient work");
+    }
+
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double _Complex a_query[9] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                      make_cd(0.0, 0.0), make_cd(6.0, 0.0), make_cd(0.0, 0.0),
+                                      make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        int lda = 3;
+        double _Complex b_query[9] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                      make_cd(0.0, 0.0), make_cd(2.0, 0.0), make_cd(0.0, 0.0),
+                                      make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        int ldb = 3;
+        double w[3] = {0.0};
+        double _Complex work_query[1] = {0};
+        int lwork = -1;
+        double rwork_query[1] = {0.0};
+        int lrwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        double _Complex a[9] = {make_cd(2.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                make_cd(0.0, 0.0), make_cd(6.0, 0.0), make_cd(0.0, 0.0),
+                                make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(5.0, 0.0)};
+        double _Complex b[9] = {make_cd(1.0, 0.0), make_cd(0.0, 0.0), make_cd(0.0, 0.0),
+                                make_cd(0.0, 0.0), make_cd(2.0, 0.0), make_cd(0.0, 0.0),
+                                make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
+        double _Complex work[193] = {0};
+        double rwork[9] = {0.0};
+        int iwork[1] = {0};
+
+        zhegvd_(&itype, &jobz, &uplo, &n, a_query, &lda, b_query, &ldb, w, work_query, &lwork, rwork_query, &lrwork,
+                iwork_query, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegvd workspace query info");
+        ASSERT_EQ_DBL(__real__ work_query[0], 193.0, 0.0, "zhegvd workspace query reports minimal work");
+        ASSERT_EQ_DBL(__imag__ work_query[0], 0.0, 0.0, "zhegvd workspace query keeps imaginary work query zero");
+        ASSERT_EQ_DBL(rwork_query[0], 9.0, 0.0, "zhegvd workspace query reports minimal rwork");
+        ASSERT_EQ_INT(iwork_query[0], 1, "zhegvd workspace query reports minimal iwork");
+
+        lwork = (int)__real__ work_query[0];
+        lrwork = (int)rwork_query[0];
+        liwork = iwork_query[0];
+        zhegvd_(&itype, &jobz, &uplo, &n, a, &lda, b, &ldb, w, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "zhegvd exact-work execution info");
+        ASSERT_EQ_DBL(w[0], 2.0, 4.0E-10, "zhegvd exact-work eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 4.0E-10, "zhegvd exact-work eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 4.0E-10, "zhegvd exact-work eigenvalue 2");
     }
 
     TEST_CASE("All eigenvalues are returned in ascending order");
@@ -152,8 +202,8 @@ static void test_zhegvd_basic(void) {
                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
         int ldb = 3;
         double w[3] = {0.0};
-        double _Complex work[64] = {0};
-        int lwork = 64;
+        double _Complex work[193] = {0};
+        int lwork = 193;
         double rwork[32] = {0.0};
         int lrwork = 32;
         int iwork[32] = {0};
@@ -188,8 +238,8 @@ static void test_zhegvd_basic(void) {
                                 make_cd(0.0, 0.0), make_cd(0.0, 0.0), make_cd(1.0, 0.0)};
         int ldb = 3;
         double w[3] = {0.0};
-        double _Complex work[64] = {0};
-        int lwork = 64;
+        double _Complex work[193] = {0};
+        int lwork = 193;
         double rwork[32] = {0.0};
         int lrwork = 32;
         int iwork[32] = {0};

@@ -14,18 +14,23 @@
 LAPACK_KERNEL FBR_EXPORT void dstedc_(const char *compz, const int *n, double *d, double *e, double *z,
              const int *ldz, double *work, const int *lwork, int *iwork,
              const int *liwork, int *info) {
-  int i, j, k, m, start, end, iinfo;
-  int lwork_needed, liwork_needed;
-  double dmin, dmax, pivot, c, s, tmp;
-  double *work_ptr;
+    int i, j, k, iinfo;
+    int lwork_needed;
+    int liwork_needed;
+    int recommended_lwork;
+    int recommended_liwork;
+    int n_local;
+    int ldz_local;
+    char compz_local;
+    double tmp;
 
-  *info = 0;
+    *info = 0;
 
-  /* Parameter validation */
-  if (compz[0] != 'N' && compz[0] != 'I' && compz[0] != 'V') {
-    *info = -1;
-    return;
-  }
+    /* Parameter validation */
+    if (compz[0] != 'N' && compz[0] != 'I' && compz[0] != 'V') {
+        *info = -1;
+        return;
+    }
   if (*n < 0) {
     *info = -2;
     return;
@@ -43,39 +48,51 @@ LAPACK_KERNEL FBR_EXPORT void dstedc_(const char *compz, const int *n, double *d
     return;
   }
 
+  if (*n <= 1 || compz[0] == 'N') {
+      recommended_lwork = 1;
+      recommended_liwork = 1;
+  } else {
+      /* Preserve the larger LAPACK-style query contract even though the
+       * execution path delegates to DSTEQR with a smaller minimum workspace. */
+      recommended_lwork = 6 * (*n) * (*n);
+      recommended_liwork = (6 * (*n)) + 6;
+  }
+
+  if (work != NULL) {
+      work[0] = (double)recommended_lwork;
+  }
+  if (iwork != NULL) {
+      iwork[0] = recommended_liwork;
+  }
+
   /* Quick return */
   if (*n == 0) {
-    if (*lwork == -1)
-      work[0] = 1.0;
-    if (*liwork == -1)
-      iwork[0] = 1;
-    return;
+      return;
   }
 
   if (*n == 1) {
-    if (compz[0] == 'I')
-      z[0] = 1.0;
-    if (*lwork == -1)
-      work[0] = 1.0;
-    if (*liwork == -1)
-      iwork[0] = 1;
+      if (compz[0] == 'I') {
+          z[0] = 1.0;
+      }
     return;
   }
 
-  /* Compute workspace needed */
-  lwork_needed = (*n > 1) ? 6 * (*n) * (*n) : 1;
-  liwork_needed = 6 * (*n) + 6;
+  if (*n <= 1 || compz[0] == 'N') {
+      lwork_needed = 1;
+      liwork_needed = 1;
+  } else {
+      /* This implementation delegates to DSTEQR, so it only needs the
+       * tridiagonal QR workspace rather than divide-and-conquer storage. */
+      lwork_needed = 2 * (*n) - 2;
+      liwork_needed = 1;
+  }
 
   if (*lwork == -1) {
-    work[0] = (double)lwork_needed;
-    if (*liwork == -1)
-      iwork[0] = liwork_needed;
-    return;
+      return;
   }
 
   if (*liwork == -1) {
-    iwork[0] = liwork_needed;
-    return;
+      return;
   }
 
   if (*lwork < lwork_needed) {
@@ -92,7 +109,7 @@ LAPACK_KERNEL FBR_EXPORT void dstedc_(const char *compz, const int *n, double *d
     /* Initialize to identity matrix */
     for (j = 0; j < *n; j++) {
       for (i = 0; i < *n; i++) {
-        z[i + j * (*ldz)] = (i == j) ? 1.0 : 0.0;
+          z[i + (j * (*ldz))] = (i == j) ? 1.0 : 0.0;
       }
     }
   }
@@ -102,7 +119,10 @@ LAPACK_KERNEL FBR_EXPORT void dstedc_(const char *compz, const int *n, double *d
   /* This is faster for small matrices and simpler to implement */
 
   /* Call DSTEQR to compute eigenvalues and eigenvectors */
-  dsteqr_(compz, n, d, e, z, ldz, work, &iinfo);
+  compz_local = compz[0];
+  n_local = *n;
+  ldz_local = *ldz;
+  dsteqr_(&compz_local, &n_local, d, e, z, &ldz_local, work, &iinfo);
 
   if (iinfo != 0) {
     *info = iinfo;
@@ -127,9 +147,9 @@ LAPACK_KERNEL FBR_EXPORT void dstedc_(const char *compz, const int *n, double *d
       /* Swap corresponding eigenvector columns */
       if (compz[0] != 'N') {
         for (j = 0; j < *n; j++) {
-          tmp = z[j + i * (*ldz)];
-          z[j + i * (*ldz)] = z[j + k * (*ldz)];
-          z[j + k * (*ldz)] = tmp;
+            tmp = z[j + (i * (*ldz))];
+            z[j + (i * (*ldz))] = z[j + (k * (*ldz))];
+            z[j + (k * (*ldz))] = tmp;
         }
       }
     }

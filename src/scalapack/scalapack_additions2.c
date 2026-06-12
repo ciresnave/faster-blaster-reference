@@ -74,8 +74,10 @@ extern void zlascl_(const char *type, const int *kl, const int *ku, const double
 /* Householder reflectors */
 extern void slarf_ (const char *side, const int *m, const int *n, const float  *v, const int *incv, const float  *tau, float  *c, const int *ldc, float  *work);
 extern void dlarf_ (const char *side, const int *m, const int *n, const double *v, const int *incv, const double *tau, double *c, const int *ldc, double *work);
-extern void clarf_ (const char *side, const int *m, const int *n, const float  _Complex *v, const int *incv, const float  _Complex *tau, float  _Complex *c, const int *ldc, float  _Complex *work);
-extern void zlarf_ (const char *side, const int *m, const int *n, const double _Complex *v, const int *incv, const double _Complex *tau, double _Complex *c, const int *ldc, double _Complex *work);
+extern void clarf_(char *side, char *trans, int *m, int *n, float _Complex *v, int *incv, float _Complex *tau,
+                   float _Complex *c, int *ldc);
+extern void zlarf_(char *side, char *trans, int *m, int *n, double _Complex *v, int *incv, double _Complex *tau,
+                   double _Complex *c, int *ldc);
 
 extern void slarfb_(const char *side, const char *trans, const char *direct, const char *storev,
                     const int *m, const int *n, const int *k,
@@ -105,41 +107,35 @@ extern void clartg_(const float  _Complex *f, const float  _Complex *g, float  *
 extern void zlartg_(const double _Complex *f, const double _Complex *g, double *c, double _Complex *s, double _Complex *r);
 
 /* Generalized symmetric/Hermitian eigenvalue (divide-and-conquer) */
-extern void chegvd_(const int *itype, const char *jobz, const char *uplo, const int *n,
-                    float  _Complex *a, const int *lda, float  _Complex *b, const int *ldb, float  *w,
-                    float  _Complex *work, const int *lwork, float  *rwork, const int *lrwork,
-                    int *iwork, const int *liwork, int *info);
-extern void zhegvd_(const int *itype, const char *jobz, const char *uplo, const int *n,
-                    double _Complex *a, const int *lda, double _Complex *b, const int *ldb, double *w,
-                    double _Complex *work, const int *lwork, double *rwork, const int *lrwork,
-                    int *iwork, const int *liwork, int *info);
-extern void csygvd_(const int *itype, const char *jobz, const char *uplo, const int *n, float _Complex *a,
-                    const int *lda, float _Complex *b, const int *ldb, float *w, float _Complex *work, const int *lwork,
-                    float *rwork, const int *lrwork, int *iwork, const int *liwork, int *info);
-extern void zsygvd_(const int *itype, const char *jobz, const char *uplo, const int *n, double _Complex *a,
-                    const int *lda, double _Complex *b, const int *ldb, double *w, double _Complex *work,
-                    const int *lwork, double *rwork, const int *lrwork, int *iwork, const int *liwork, int *info);
+extern void chegvd_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                    float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                    int *iwork, int *liwork, int *info);
+extern void zhegvd_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda,
+                    double _Complex *b, int *ldb, double *w, double _Complex *work, int *lwork, double *rwork,
+                    int *lrwork, int *iwork, int *liwork, int *info);
+extern void csygvd_(int *itype, const char *jobz, const char *uplo, int *n, float _Complex *a, int *lda,
+                    float _Complex *b, int *ldb, float *w, float _Complex *work, int *lwork, float *rwork, int *lrwork,
+                    int *iwork, int *liwork, int *info);
+extern void zsygvd_(int *itype, const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda,
+                    double _Complex *b, int *ldb, double *w, double _Complex *work, int *lwork, double *rwork,
+                    int *lrwork, int *iwork, int *liwork, int *info);
 
 /* Generalized symmetric/Hermitian eigenvalue (expert, selected range) */
-extern void chegvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    float  _Complex *a, const int *lda, float  _Complex *b, const int *ldb,
-                    const float  *vl, const float  *vu, const int *il, const int *iu, const float  *abstol,
-                    int *m, float  *w, float  _Complex *z, const int *ldz,
-                    float  _Complex *work, const int *lwork, float  *rwork, int *iwork, int *ifail, int *info);
-extern void zhegvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    double _Complex *a, const int *lda, double _Complex *b, const int *ldb,
-                    const double *vl, const double *vu, const int *il, const int *iu, const double *abstol,
-                    int *m, double *w, double _Complex *z, const int *ldz,
-                    double _Complex *work, const int *lwork, double *rwork, int *iwork, int *ifail, int *info);
-extern void csygvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    float _Complex *a, const int *lda, float _Complex *b, const int *ldb, const float *vl,
-                    const float *vu, const int *il, const int *iu, const float *abstol, int *m, float *w,
-                    float _Complex *z, const int *ldz, float _Complex *work, const int *lwork, float *rwork, int *iwork,
-                    int *ifail, int *info);
-extern void zsygvx_(const int *itype, const char *jobz, const char *range, const char *uplo, const int *n,
-                    double _Complex *a, const int *lda, double _Complex *b, const int *ldb, const double *vl,
-                    const double *vu, const int *il, const int *iu, const double *abstol, int *m, double *w,
-                    double _Complex *z, const int *ldz, double _Complex *work, const int *lwork, double *rwork,
+extern void chegvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float _Complex *a,
+                    int *lda, float _Complex *b, int *ldb, float *vl, float *vu, int *il, int *iu, float *abstol,
+                    int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork, float *rwork,
+                    int *iwork, int *ifail, int *info);
+extern void zhegvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double _Complex *a,
+                    int *lda, double _Complex *b, int *ldb, double *vl, double *vu, int *il, int *iu, double *abstol,
+                    int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork, double *rwork,
+                    int *iwork, int *ifail, int *info);
+extern void csygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, float _Complex *a,
+                    int *lda, float _Complex *b, int *ldb, float *vl, float *vu, int *il, int *iu, float *abstol,
+                    int *m, float *w, float _Complex *z, int *ldz, float _Complex *work, int *lwork, float *rwork,
+                    int *iwork, int *ifail, int *info);
+extern void zsygvx_(int *itype, const char *jobz, const char *range, const char *uplo, int *n, double _Complex *a,
+                    int *lda, double _Complex *b, int *ldb, double *vl, double *vu, int *il, int *iu, double *abstol,
+                    int *m, double *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork, double *rwork,
                     int *iwork, int *ifail, int *info);
 
 /* General nonsymmetric eigenvalue */
@@ -181,6 +177,12 @@ FBR_EXPORT double pzlange_(const char *norm, int *m, int *n, const double _Compl
     int lda = *m;
     return zlange_(norm, m, n, a, &lda, rwork);
 }
+FBR_EXPORT float pslange(const char *norm, int *m, int *n, const float *a, int *ia, int *ja, int *desca, float *work) {
+    return pslange_(norm, m, n, a, ia, ja, desca, work);
+}
+FBR_EXPORT double pdlange(const char *norm, int *m, int *n, const double *a, int *ia, int *ja, int *desca, double *work) {
+    return pdlange_(norm, m, n, a, ia, ja, desca, work);
+}
 
 /* p?langb: banded matrix norm */
 FBR_EXPORT float  pslangb_(const char *norm, int *n, int *kl, int *ku, const float  *ab, int *jab, int *descab, float  *work) {
@@ -202,6 +204,12 @@ FBR_EXPORT double pzlangb_(const char *norm, int *n, int *kl, int *ku, const dou
     (void)jab; (void)descab;
     int ldab = *kl + *ku + 1;
     return zlangb_(norm, n, kl, ku, ab, &ldab, rwork);
+}
+FBR_EXPORT float pslangb(const char *norm, int *n, int *kl, int *ku, const float *ab, int *jab, int *descab, float *work) {
+    return pslangb_(norm, n, kl, ku, ab, jab, descab, work);
+}
+FBR_EXPORT double pdlangb(const char *norm, int *n, int *kl, int *ku, const double *ab, int *jab, int *descab, double *work) {
+    return pdlangb_(norm, n, kl, ku, ab, jab, descab, work);
 }
 
 /* p?lanhs: Hessenberg matrix norm */
@@ -225,6 +233,12 @@ FBR_EXPORT double pzlanhs_(const char *norm, int *n, const double _Complex *a, i
     int lda = *n;
     return zlanhs_(norm, n, a, &lda, rwork);
 }
+FBR_EXPORT float pslanhs(const char *norm, int *n, const float *a, int *ia, int *ja, int *desca, float *work) {
+    return pslanhs_(norm, n, a, ia, ja, desca, work);
+}
+FBR_EXPORT double pdlanhs(const char *norm, int *n, const double *a, int *ia, int *ja, int *desca, double *work) {
+    return pdlanhs_(norm, n, a, ia, ja, desca, work);
+}
 
 /* p?lansy: symmetric matrix norm */
 FBR_EXPORT float  pslansy_(const char *norm, const char *uplo, int *n, const float  *a, int *ia, int *ja, int *desca, float  *work) {
@@ -246,6 +260,12 @@ FBR_EXPORT double pzlansy_(const char *norm, const char *uplo, int *n, const dou
     (void)ia; (void)ja; (void)desca;
     int lda = *n;
     return zlansy_(norm, uplo, n, a, &lda, rwork);
+}
+FBR_EXPORT float pslansy(const char *norm, const char *uplo, int *n, const float *a, int *ia, int *ja, int *desca, float *work) {
+    return pslansy_(norm, uplo, n, a, ia, ja, desca, work);
+}
+FBR_EXPORT double pdlansy(const char *norm, const char *uplo, int *n, const double *a, int *ia, int *ja, int *desca, double *work) {
+    return pdlansy_(norm, uplo, n, a, ia, ja, desca, work);
 }
 
 /* p?lanhe: Hermitian matrix norm (complex only) */
@@ -281,6 +301,12 @@ FBR_EXPORT double pzlantr_(const char *norm, const char *uplo, const char *diag,
     int lda = *m;
     return zlantr_(norm, uplo, diag, m, n, a, &lda, rwork);
 }
+FBR_EXPORT float pslantr(const char *norm, const char *uplo, const char *diag, int *m, int *n, const float *a, int *ia, int *ja, int *desca, float *work) {
+    return pslantr_(norm, uplo, diag, m, n, a, ia, ja, desca, work);
+}
+FBR_EXPORT double pdlantr(const char *norm, const char *uplo, const char *diag, int *m, int *n, const double *a, int *ia, int *ja, int *desca, double *work) {
+    return pdlantr_(norm, uplo, diag, m, n, a, ia, ja, desca, work);
+}
 
 /* p?lantb: triangular banded matrix norm */
 FBR_EXPORT float  pslantb_(const char *norm, const char *uplo, const char *diag, int *n, int *k, const float  *ab, int *jab, int *descab, float  *work) {
@@ -302,6 +328,12 @@ FBR_EXPORT double pzlantb_(const char *norm, const char *uplo, const char *diag,
     (void)jab; (void)descab;
     int ldab = *k + 1;
     return zlantb_(norm, uplo, diag, n, k, ab, &ldab, rwork);
+}
+FBR_EXPORT float pslantb(const char *norm, const char *uplo, const char *diag, int *n, int *k, const float *ab, int *jab, int *descab, float *work) {
+    return pslantb_(norm, uplo, diag, n, k, ab, jab, descab, work);
+}
+FBR_EXPORT double pdlantb(const char *norm, const char *uplo, const char *diag, int *n, int *k, const double *ab, int *jab, int *descab, double *work) {
+    return pdlantb_(norm, uplo, diag, n, k, ab, jab, descab, work);
 }
 
 /* p?lanhb: Hermitian banded matrix norm (complex only) */
@@ -341,6 +373,18 @@ FBR_EXPORT void pzlaset_(const char *uplo, int *m, int *n, double _Complex *alph
     int lda = *m;
     zlaset_(uplo, m, n, alpha, beta, a, &lda);
 }
+FBR_EXPORT void pslaset(const char *uplo, int *m, int *n, float *alpha, float *beta, float *a, int *ia, int *ja, int *desca) {
+    pslaset_(uplo, m, n, alpha, beta, a, ia, ja, desca);
+}
+FBR_EXPORT void pdlaset(const char *uplo, int *m, int *n, double *alpha, double *beta, double *a, int *ia, int *ja, int *desca) {
+    pdlaset_(uplo, m, n, alpha, beta, a, ia, ja, desca);
+}
+FBR_EXPORT void pclaset(const char *uplo, int *m, int *n, float _Complex *alpha, float _Complex *beta, float _Complex *a, int *ia, int *ja, int *desca) {
+    pclaset_(uplo, m, n, alpha, beta, a, ia, ja, desca);
+}
+FBR_EXPORT void pzlaset(const char *uplo, int *m, int *n, double _Complex *alpha, double _Complex *beta, double _Complex *a, int *ia, int *ja, int *desca) {
+    pzlaset_(uplo, m, n, alpha, beta, a, ia, ja, desca);
+}
 
 /* p?lacpy: copy matrix */
 FBR_EXPORT void pslacpy_(const char *uplo, int *m, int *n, const float  *a, int *ia, int *ja, int *desca,
@@ -367,31 +411,47 @@ FBR_EXPORT void pzlacpy_(const char *uplo, int *m, int *n, const double _Complex
     int lda = *m, ldb = *m;
     zlacpy_(uplo, m, n, a, &lda, b, &ldb);
 }
+FBR_EXPORT void pslacpy(const char *uplo, int *m, int *n, const float *a, int *ia, int *ja, int *desca,
+                         float *b, int *ib, int *jb, int *descb) {
+    pslacpy_(uplo, m, n, a, ia, ja, desca, b, ib, jb, descb);
+}
+FBR_EXPORT void pdlacpy(const char *uplo, int *m, int *n, const double *a, int *ia, int *ja, int *desca,
+                         double *b, int *ib, int *jb, int *descb) {
+    pdlacpy_(uplo, m, n, a, ia, ja, desca, b, ib, jb, descb);
+}
 
 /* p?lascl: scale matrix elements */
 FBR_EXPORT void pslascl_(const char *type, int *kl, int *ku, float  *cfrom, float  *cto,
                           int *m, int *n, float  *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
-    int lda = *m;
+    int lda = (*m > 0) ? *m : 1;
     slascl_(type, kl, ku, cfrom, cto, m, n, a, &lda, info);
 }
 FBR_EXPORT void pdlascl_(const char *type, int *kl, int *ku, double *cfrom, double *cto,
                           int *m, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
-    int lda = *m;
+    int lda = (*m > 0) ? *m : 1;
     dlascl_(type, kl, ku, cfrom, cto, m, n, a, &lda, info);
 }
 FBR_EXPORT void pclascl_(const char *type, int *kl, int *ku, float  *cfrom, float  *cto,
                           int *m, int *n, float  _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
-    int lda = *m;
+    int lda = (*m > 0) ? *m : 1;
     clascl_(type, kl, ku, cfrom, cto, m, n, a, &lda, info);
 }
 FBR_EXPORT void pzlascl_(const char *type, int *kl, int *ku, double *cfrom, double *cto,
                           int *m, int *n, double _Complex *a, int *ia, int *ja, int *desca, int *info) {
     (void)ia; (void)ja; (void)desca;
-    int lda = *m;
+    int lda = (*m > 0) ? *m : 1;
     zlascl_(type, kl, ku, cfrom, cto, m, n, a, &lda, info);
+}
+FBR_EXPORT void pslascl(const char *type, int *kl, int *ku, float *cfrom, float *cto,
+                         int *m, int *n, float *a, int *ia, int *ja, int *desca, int *info) {
+    pslascl_(type, kl, ku, cfrom, cto, m, n, a, ia, ja, desca, info);
+}
+FBR_EXPORT void pdlascl(const char *type, int *kl, int *ku, double *cfrom, double *cto,
+                         int *m, int *n, double *a, int *ia, int *ja, int *desca, int *info) {
+    pdlascl_(type, kl, ku, cfrom, cto, m, n, a, ia, ja, desca, info);
 }
 
 /* p?lapiv: apply column permutation (pivot) */
@@ -415,6 +475,12 @@ FBR_EXPORT void pzlapiv_(int *forwrd, int *m, int *n, double _Complex *x, int *i
     int ldx = *m;
     zlapmt_(forwrd, m, n, x, &ldx, ipiv);
 }
+FBR_EXPORT void pslapiv(int *forwrd, int *m, int *n, float *x, int *ix, int *jx, int *descx, int *ipiv, int *descipiv) {
+    pslapiv_(forwrd, m, n, x, ix, jx, descx, ipiv, descipiv);
+}
+FBR_EXPORT void pdlapiv(int *forwrd, int *m, int *n, double *x, int *ix, int *jx, int *descx, int *ipiv, int *descipiv) {
+    pdlapiv_(forwrd, m, n, x, ix, jx, descx, ipiv, descipiv);
+}
 
 /* p?lap2d: copy from local to distributed format (single-node: no-op copy) */
 FBR_EXPORT void pslap2d_(int *m, int *n, const float  *a, int *lda,
@@ -426,6 +492,14 @@ FBR_EXPORT void pdlap2d_(int *m, int *n, const double *a, int *lda,
                           double *b, int *ib, int *jb, int *descb) {
     (void)ib; (void)jb; (void)descb;
     dlacpy_("A", m, n, a, lda, b, lda);
+}
+FBR_EXPORT void pslap2d(int *m, int *n, const float *a, int *lda,
+                         float *b, int *ib, int *jb, int *descb) {
+    pslap2d_(m, n, a, lda, b, ib, jb, descb);
+}
+FBR_EXPORT void pdlap2d(int *m, int *n, const double *a, int *lda,
+                         double *b, int *ib, int *jb, int *descb) {
+    pdlap2d_(m, n, a, lda, b, ib, jb, descb);
 }
 
 /* =====================================================================
@@ -454,16 +528,45 @@ FBR_EXPORT void pclarf_(const char *side, int *m, int *n,
                          const float  _Complex *tau,
                          float  _Complex *c, int *ic, int *jc, int *descc, float  _Complex *work) {
     (void)iv; (void)jv; (void)descv; (void)ic; (void)jc; (void)descc;
+    (void)work;
+    char side_local = *side;
+    char trans_local = 'N';
     int ldc = *m;
-    clarf_(side, m, n, v, incv, tau, c, &ldc, work);
+    clarf_(&side_local, &trans_local, m, n, (float _Complex *)v, incv, (float _Complex *)tau, c, &ldc);
 }
 FBR_EXPORT void pzlarf_(const char *side, int *m, int *n,
                          const double _Complex *v, int *iv, int *jv, int *descv, int *incv,
                          const double _Complex *tau,
                          double _Complex *c, int *ic, int *jc, int *descc, double _Complex *work) {
     (void)iv; (void)jv; (void)descv; (void)ic; (void)jc; (void)descc;
+    (void)work;
+    char side_local = *side;
+    char trans_local = 'N';
     int ldc = *m;
-    zlarf_(side, m, n, v, incv, tau, c, &ldc, work);
+    zlarf_(&side_local, &trans_local, m, n, (double _Complex *)v, incv, (double _Complex *)tau, c, &ldc);
+}
+FBR_EXPORT void pslarf(const char *side, int *m, int *n,
+                        const float *v, int *iv, int *jv, int *descv, int *incv,
+                        const float *tau,
+                        float *c, int *ic, int *jc, int *descc, float *work) {
+    pslarf_(side, m, n, v, iv, jv, descv, incv, tau, c, ic, jc, descc, work);
+}
+FBR_EXPORT void pdlarf(const char *side, int *m, int *n,
+                        const double *v, int *iv, int *jv, int *descv, int *incv,
+                        const double *tau,
+                        double *c, int *ic, int *jc, int *descc, double *work) {
+    pdlarf_(side, m, n, v, iv, jv, descv, incv, tau, c, ic, jc, descc, work);
+}
+
+static int fb_plarfb_ldv(const char *side, const char *storev, int m, int n, int k) {
+    int left = (*side == 'L' || *side == 'l');
+    int columnwise = (*storev == 'C' || *storev == 'c');
+
+    if (columnwise) {
+        return left ? m : n;
+    }
+
+    return k;
 }
 
 /* p?larfb: apply block Householder reflector */
@@ -473,7 +576,7 @@ FBR_EXPORT void pslarfb_(const char *side, const char *trans, const char *direct
                           const float  *t, int *it, int *jt, int *desct,
                           float  *c, int *ic, int *jc, int *descc, float  *work, int *ldwork) {
     (void)iv; (void)jv; (void)descv; (void)it; (void)jt; (void)desct; (void)ic; (void)jc; (void)descc;
-    int ldv = *m, ldt = *k, ldc = *m;
+    int ldv = fb_plarfb_ldv(side, storev, *m, *n, *k), ldt = *k, ldc = *m;
     slarfb_(side, trans, direct, storev, m, n, k, v, &ldv, t, &ldt, c, &ldc, work, ldwork);
 }
 FBR_EXPORT void pdlarfb_(const char *side, const char *trans, const char *direct, const char *storev,
@@ -482,7 +585,7 @@ FBR_EXPORT void pdlarfb_(const char *side, const char *trans, const char *direct
                           const double *t, int *it, int *jt, int *desct,
                           double *c, int *ic, int *jc, int *descc, double *work, int *ldwork) {
     (void)iv; (void)jv; (void)descv; (void)it; (void)jt; (void)desct; (void)ic; (void)jc; (void)descc;
-    int ldv = *m, ldt = *k, ldc = *m;
+    int ldv = fb_plarfb_ldv(side, storev, *m, *n, *k), ldt = *k, ldc = *m;
     dlarfb_(side, trans, direct, storev, m, n, k, v, &ldv, t, &ldt, c, &ldc, work, ldwork);
 }
 FBR_EXPORT void pclarfb_(const char *side, const char *trans, const char *direct, const char *storev,
@@ -491,7 +594,7 @@ FBR_EXPORT void pclarfb_(const char *side, const char *trans, const char *direct
                           const float  _Complex *t, int *it, int *jt, int *desct,
                           float  _Complex *c, int *ic, int *jc, int *descc, float  _Complex *work, int *ldwork) {
     (void)iv; (void)jv; (void)descv; (void)it; (void)jt; (void)desct; (void)ic; (void)jc; (void)descc;
-    int ldv = *m, ldt = *k, ldc = *m;
+    int ldv = fb_plarfb_ldv(side, storev, *m, *n, *k), ldt = *k, ldc = *m;
     clarfb_(side, trans, direct, storev, m, n, k, v, &ldv, t, &ldt, c, &ldc, work, ldwork);
 }
 FBR_EXPORT void pzlarfb_(const char *side, const char *trans, const char *direct, const char *storev,
@@ -500,8 +603,22 @@ FBR_EXPORT void pzlarfb_(const char *side, const char *trans, const char *direct
                           const double _Complex *t, int *it, int *jt, int *desct,
                           double _Complex *c, int *ic, int *jc, int *descc, double _Complex *work, int *ldwork) {
     (void)iv; (void)jv; (void)descv; (void)it; (void)jt; (void)desct; (void)ic; (void)jc; (void)descc;
-    int ldv = *m, ldt = *k, ldc = *m;
+    int ldv = fb_plarfb_ldv(side, storev, *m, *n, *k), ldt = *k, ldc = *m;
     zlarfb_(side, trans, direct, storev, m, n, k, v, &ldv, t, &ldt, c, &ldc, work, ldwork);
+}
+FBR_EXPORT void pslarfb(const char *side, const char *trans, const char *direct, const char *storev,
+                         int *m, int *n, int *k,
+                         const float *v, int *iv, int *jv, int *descv,
+                         const float *t, int *it, int *jt, int *desct,
+                         float *c, int *ic, int *jc, int *descc, float *work, int *ldwork) {
+    pslarfb_(side, trans, direct, storev, m, n, k, v, iv, jv, descv, t, it, jt, desct, c, ic, jc, descc, work, ldwork);
+}
+FBR_EXPORT void pdlarfb(const char *side, const char *trans, const char *direct, const char *storev,
+                         int *m, int *n, int *k,
+                         const double *v, int *iv, int *jv, int *descv,
+                         const double *t, int *it, int *jt, int *desct,
+                         double *c, int *ic, int *jc, int *descc, double *work, int *ldwork) {
+    pdlarfb_(side, trans, direct, storev, m, n, k, v, iv, jv, descv, t, it, jt, desct, c, ic, jc, descc, work, ldwork);
 }
 
 /* p?larft: form T factor for block Householder reflector */
@@ -535,6 +652,16 @@ FBR_EXPORT void pzlarft_(const char *direct, const char *storev, int *n, int *k,
     int ldv = *n, ldt = *k;
     zlarft_(direct, storev, n, k, v, &ldv, tau, t, &ldt);
 }
+FBR_EXPORT void pslarft(const char *direct, const char *storev, int *n, int *k,
+                         const float *v, int *iv, int *jv, int *descv,
+                         const float *tau, float *t, int *it, int *jt, int *desct) {
+    pslarft_(direct, storev, n, k, v, iv, jv, descv, tau, t, it, jt, desct);
+}
+FBR_EXPORT void pdlarft(const char *direct, const char *storev, int *n, int *k,
+                         const double *v, int *iv, int *jv, int *descv,
+                         const double *tau, double *t, int *it, int *jt, int *desct) {
+    pdlarft_(direct, storev, n, k, v, iv, jv, descv, tau, t, it, jt, desct);
+}
 
 /* p?larfg: generate Householder reflector */
 FBR_EXPORT void pslarfg_(int *n, float  *alpha, int *iax, int *jax,
@@ -556,6 +683,14 @@ FBR_EXPORT void pzlarfg_(int *n, double _Complex *alpha, int *iax, int *jax,
                           double _Complex *x, int *ix, int *jx, int *descx, int *incx, double _Complex *tau) {
     (void)iax; (void)jax; (void)ix; (void)jx; (void)descx;
     zlarfg_(n, alpha, x, incx, tau);
+}
+FBR_EXPORT void pslarfg(int *n, float *alpha, int *iax, int *jax,
+                         float *x, int *ix, int *jx, int *descx, int *incx, float *tau) {
+    pslarfg_(n, alpha, iax, jax, x, ix, jx, descx, incx, tau);
+}
+FBR_EXPORT void pdlarfg(int *n, double *alpha, int *iax, int *jax,
+                         double *x, int *ix, int *jx, int *descx, int *incx, double *tau) {
+    pdlarfg_(n, alpha, iax, jax, x, ix, jx, descx, incx, tau);
 }
 
 /* p?lartg: generate Givens rotation */
@@ -732,6 +867,15 @@ FBR_EXPORT void psgeev_(const char *jobvl, const char *jobvr, int *n,
     int lda = *n, ldvl = *n, ldvr = *n;
     sgeev_(jobvl, jobvr, n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, lwork, info);
 }
+FBR_EXPORT void psgeev(const char *jobvl, const char *jobvr, int *n,
+                        float *a, int *ia, int *ja, int *desca,
+                        float *wr, float *wi,
+                        float *vl, int *ivl, int *jvl, int *descvl,
+                        float *vr, int *ivr, int *jvr, int *descvr,
+                        float *work, int *lwork, int *info) {
+    psgeev_(jobvl, jobvr, n, a, ia, ja, desca, wr, wi,
+            vl, ivl, jvl, descvl, vr, ivr, jvr, descvr, work, lwork, info);
+}
 FBR_EXPORT void pdgeev_(const char *jobvl, const char *jobvr, int *n,
                          double *a, int *ia, int *ja, int *desca,
                          double *wr, double *wi,
@@ -742,6 +886,15 @@ FBR_EXPORT void pdgeev_(const char *jobvl, const char *jobvr, int *n,
     (void)ivl; (void)jvl; (void)descvl; (void)ivr; (void)jvr; (void)descvr;
     int lda = *n, ldvl = *n, ldvr = *n;
     dgeev_(jobvl, jobvr, n, a, &lda, wr, wi, vl, &ldvl, vr, &ldvr, work, lwork, info);
+}
+FBR_EXPORT void pdgeev(const char *jobvl, const char *jobvr, int *n,
+                        double *a, int *ia, int *ja, int *desca,
+                        double *wr, double *wi,
+                        double *vl, int *ivl, int *jvl, int *descvl,
+                        double *vr, int *ivr, int *jvr, int *descvr,
+                        double *work, int *lwork, int *info) {
+    pdgeev_(jobvl, jobvr, n, a, ia, ja, desca, wr, wi,
+            vl, ivl, jvl, descvl, vr, ivr, jvr, descvr, work, lwork, info);
 }
 FBR_EXPORT void pcgeev_(const char *jobvl, const char *jobvr, int *n,
                          float  _Complex *a, int *ia, int *ja, int *desca,

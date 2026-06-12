@@ -1,0 +1,9 @@
+
+fb_clamp_d basic
+  fb_clamp_d clamps values into range
+
+fb_clamp_d basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

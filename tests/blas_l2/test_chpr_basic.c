@@ -117,11 +117,47 @@ static void test_chpr_row_major_flip(void) {
     }
 }
 
+static void test_chpr_zero_dimension_noop(void) {
+    TEST_CASE("cblas_chpr: zero dimension quick return leaves packed matrix unchanged");
+    {
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex ap[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_chpr(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 2.0f, x, 1, ap);
+        ASSERT_TRUE(compare_complex_float_array_ieee(ap, original, 3, 0.0F), "zero-dimension");
+    }
+}
+
+static void test_chpr_offset_subset_windows(void) {
+    TEST_CASE("cblas_chpr: offset subset uses only embedded x window and packed window");
+    {
+        float_complex ap_storage[8] = {fc(90.0f, 0.0f), fc(3.0f, 7.0f),  fc(1.0f, -2.0f), fc(4.0f, -1.0f),
+                                       fc(2.0f, 0.25f), fc(-3.0f, 2.0f), fc(5.0f, -4.0f), fc(80.0f, 0.0f)};
+        float_complex expected_storage[8];
+        float_complex x_storage[7] = {fc(95.0f, 0.0f), fc(1.0f, 2.0f),  fc(85.0f, 0.0f), fc(-0.5f, 1.5f),
+                                      fc(75.0f, 0.0f), fc(2.0f, -1.0f), fc(65.0f, 0.0f)};
+
+        memcpy(expected_storage, ap_storage, sizeof(ap_storage));
+        apply_hpr_expected_f('U', 3, 1.5f, &x_storage[1], 2, &expected_storage[1]);
+
+        cblas_chpr(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, 1.5f, &x_storage[1], 2, &ap_storage[1]);
+        assert_packed_close_f(&ap_storage[1], &expected_storage[1], 6, 1.0e-5f, "offset-subset");
+        ASSERT_EQ_FLT(cimagf(ap_storage[1]), 0.0f, 1.0e-6f, "offset-subset diag 0 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap_storage[3]), 0.0f, 1.0e-6f, "offset-subset diag 1 imag cleared");
+        ASSERT_EQ_FLT(cimagf(ap_storage[6]), 0.0f, 1.0e-6f, "offset-subset diag 2 imag cleared");
+        assert_complex_close_f(ap_storage[0], expected_storage[0], 1.0e-6f, "offset-subset guard ap[0]");
+        assert_complex_close_f(ap_storage[7], expected_storage[7], 1.0e-6f, "offset-subset guard ap[7]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_chpr_upper_real_diagonal();
     test_chpr_lower_negative_stride();
     test_chpr_row_major_flip();
+    test_chpr_zero_dimension_noop();
+    test_chpr_offset_subset_windows();
     print_test_summary("chpr basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

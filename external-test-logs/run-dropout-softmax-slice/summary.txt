@@ -1,0 +1,9 @@
+buildExitCode=0
+passed=6
+failed=0
+test_fb_dnn_dropout_forward_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_dropout_forward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_dropout_forward_basic.log
+test_fb_dnn_dropout_backward_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_dropout_backward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_dropout_backward_basic.log
+test_fb_dnn_softmax_forward_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_softmax_forward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_softmax_forward_basic.log
+test_fb_dnn_logsoftmax_forward_basic exit=0 durationSeconds=0.029 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_logsoftmax_forward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_logsoftmax_forward_basic.log
+test_fb_dnn_softmax_backward_basic exit=0 durationSeconds=0.032 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_softmax_backward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_softmax_backward_basic.log
+test_fb_dnn_logsoftmax_backward_basic exit=0 durationSeconds=0.032 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_dnn_logsoftmax_backward_basic.exe log=.\external-test-logs\run-dropout-softmax-slice\test_fb_dnn_logsoftmax_backward_basic.log

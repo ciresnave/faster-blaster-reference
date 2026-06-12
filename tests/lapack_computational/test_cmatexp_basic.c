@@ -1,45 +1,77 @@
-/* Test for cmatexp_ - smoke test */
+/* Test for cmatexp_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void cmatexp_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
-
 static void test_cmatexp_basic(void) {
     TEST_SUITE("cmatexp_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("rejects negative n");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        cmatexp_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "cmatexp_ smoke test");
+        int n = -1;
+        float _Complex a[1] = {(0.0F + (0.0F * _Complex_I))};
+        int lda = 1;
+        float _Complex expa[1] = {(9.0F + (1.0F * _Complex_I))};
+        int ldexpa = 1;
+        int info = 99;
+
+        cmatexp_(&n, a, &lda, expa, &ldexpa, &info);
+
+        ASSERT_EQ_INT(info, -1, "cmatexp_ negative n returns -1");
+    }
+
+    TEST_CASE("rejects lda smaller than n");
+    {
+        int n = 2;
+        float _Complex a[2] = {(0.0F + (0.0F * _Complex_I)), (0.0F + (0.0F * _Complex_I))};
+        int lda = 1;
+        float _Complex expa[4] = {(9.0F + (1.0F * _Complex_I)), (9.0F + (1.0F * _Complex_I)),
+                                  (9.0F + (1.0F * _Complex_I)), (9.0F + (1.0F * _Complex_I))};
+        int ldexpa = 2;
+        int info = 99;
+
+        cmatexp_(&n, a, &lda, expa, &ldexpa, &info);
+
+        ASSERT_EQ_INT(info, -3, "cmatexp_ lda check returns -3");
+    }
+
+    TEST_CASE("rejects ldexpa smaller than n");
+    {
+        int n = 2;
+        float _Complex a[4] = {0};
+        int lda = 2;
+        float _Complex expa[2] = {(9.0F + (1.0F * _Complex_I)), (9.0F + (1.0F * _Complex_I))};
+        int ldexpa = 1;
+        int info = 99;
+
+        cmatexp_(&n, a, &lda, expa, &ldexpa, &info);
+
+        ASSERT_EQ_INT(info, -5, "cmatexp_ ldexpa check returns -5");
+    }
+
+    TEST_CASE("writes identity result for valid inputs");
+    {
+        int n = 2;
+        float _Complex a[4] = {(1.0F + (1.0F * _Complex_I)), (3.0F + (0.0F * _Complex_I)), (2.0F + (0.0F * _Complex_I)),
+                               (4.0F + (0.0F * _Complex_I))};
+        int lda = 2;
+        float _Complex expa[4] = {(9.0F + (1.0F * _Complex_I)), (9.0F + (1.0F * _Complex_I)),
+                                  (9.0F + (1.0F * _Complex_I)), (9.0F + (1.0F * _Complex_I))};
+        int ldexpa = 2;
+        int info = -1;
+
+        cmatexp_(&n, a, &lda, expa, &ldexpa, &info);
+
+        ASSERT_EQ_INT(info, 0, "cmatexp_ succeeds for valid inputs");
+        ASSERT_TRUE(ieee_equal_complex_float(expa[0], (1.0F + (0.0F * _Complex_I)), 1.0e-6F),
+                    "cmatexp_ writes identity at (0,0)");
+        ASSERT_TRUE(ieee_equal_complex_float(expa[1], (0.0F + (0.0F * _Complex_I)), 1.0e-6F),
+                    "cmatexp_ writes zero at (1,0)");
+        ASSERT_TRUE(ieee_equal_complex_float(expa[2], (0.0F + (0.0F * _Complex_I)), 1.0e-6F),
+                    "cmatexp_ writes zero at (0,1)");
+        ASSERT_TRUE(ieee_equal_complex_float(expa[3], (1.0F + (0.0F * _Complex_I)), 1.0e-6F),
+                    "cmatexp_ writes identity at (1,1)");
     }
 }
 

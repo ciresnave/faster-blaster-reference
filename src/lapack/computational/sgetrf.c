@@ -7,9 +7,35 @@
 
 LAPACK_KERNEL FBR_EXPORT void sgetrf_(int *m, int *n, float *A, int *lda,
     int *ipiv, int *info) {
-    int mm = *m, nn = *n, lda_v = *lda;
+    int mm;
+    int nn;
+    int lda_v;
+
+    if (!m || !n || !lda || !info) {
+        return;
+    }
+
+    mm = *m;
+    nn = *n;
+    lda_v = *lda;
     *info = 0;
+    if (mm < 0) {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_v < ((mm > 0) ? mm : 1)) {
+        *info = -4;
+        return;
+    }
     if (mm <= 0 || nn <= 0) return;
+    if (!A || !ipiv) {
+        return;
+    }
+
     int minmn = mm < nn ? mm : nn;
     for (int k = 0; k < minmn; k++) {
         /* Find pivot */

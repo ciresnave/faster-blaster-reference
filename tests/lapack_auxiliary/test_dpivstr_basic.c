@@ -1,25 +1,36 @@
 /* Test for dpivstr_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dpivstr_(int *n, int *ipiv, int *perm, int *num_swaps);
 
 static void test_dpivstr_basic(void) {
     TEST_SUITE("dpivstr_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("builds the permutation and counts successive swaps");
     {
-    int _p_n = 0;
-    int _p_ipiv = 0;
-    int _p_perm = 0;
-    int _p_num_swaps = 0;
-        dpivstr_(
-        &_p_n,
-        &_p_ipiv,
-        &_p_perm,
-        &_p_num_swaps
-    );
-        ASSERT_TRUE(1, "dpivstr_ smoke test");
+        int n = 3;
+        int ipiv[3] = {2, 1, 3};
+        int perm[3] = {0, 0, 0};
+        int num_swaps = -1;
+
+        dpivstr_(&n, ipiv, perm, &num_swaps);
+        ASSERT_EQ_INT(perm[0], 1, "perm[0]");
+        ASSERT_EQ_INT(perm[1], 2, "perm[1]");
+        ASSERT_EQ_INT(perm[2], 3, "perm[2]");
+        ASSERT_EQ_INT(num_swaps, 2, "swap count");
+    }
+
+    TEST_CASE("non-positive n leaves outputs unchanged");
+    {
+        int n = -1;
+        int ipiv[1] = {1};
+        int perm[1] = {9};
+        int num_swaps = 7;
+
+        dpivstr_(&n, ipiv, perm, &num_swaps);
+        ASSERT_EQ_INT(perm[0], 9, "perm unchanged");
+        ASSERT_EQ_INT(num_swaps, 7, "swap count unchanged");
     }
 }
 

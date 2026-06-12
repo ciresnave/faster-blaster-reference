@@ -1,0 +1,14 @@
+
+dpptrs_ basic
+  n=0 quick-return preserves guards
+  invalid uplo reports argument error
+  negative order reports argument error
+  negative nrhs reports argument error
+  short leading dimension reports argument error
+  1x1 lower-factor solve returns expected solution
+
+dpptrs_ Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

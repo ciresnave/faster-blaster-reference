@@ -7,27 +7,58 @@ extern void dlant_(const char *norm, const char *uplo, const char *diag, int *n,
 
 static void test_dlant_basic(void) {
     TEST_SUITE("dlant_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n=0 returns a zero norm and leaves work untouched");
     {
-    char _p_norm = 'N';
-    char _p_uplo = 'N';
-    char _p_diag = 'N';
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_work[4] = {0.0};
-    static double _buf_result[4] = {0.0};
-        dlant_(
-        &_p_norm,
-        &_p_uplo,
-        &_p_diag,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_work,
-        _buf_result
-    );
-        ASSERT_TRUE(1, "dlant_ smoke test");
+        char norm = 'M';
+        char uplo = 'U';
+        char diag = 'U';
+        int n = 0;
+        int lda = 3;
+        double a[3] = {1.0, -2.0, 7.0};
+        double work[2] = {12.0, 13.0};
+        double result = -1.0;
+
+        dlant_(&norm, &uplo, &diag, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_DBL(result, 0.0, 0.0, "dlant_ zero-size norm");
+        ASSERT_EQ_DBL(work[0], 12.0, 0.0, "dlant_ preserves work[0]");
+        ASSERT_EQ_DBL(work[1], 13.0, 0.0, "dlant_ preserves work[1]");
+    }
+
+    TEST_CASE("uppercase F computes a Frobenius norm over the full stored square block");
+    {
+        char norm = 'F';
+        char uplo = 'L';
+        char diag = 'N';
+        int n = 2;
+        int lda = 3;
+        double a[6] = {1.0, -2.0, 91.0, 3.0, 4.0, 92.0};
+        double work[2] = {21.0, 22.0};
+        double result = -1.0;
+
+        dlant_(&norm, &uplo, &diag, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_DBL(result, 5.477225575051661, 1.0E-12, "dlant_ Frobenius norm over active square entries");
+        ASSERT_EQ_DBL(work[0], 21.0, 0.0, "dlant_ Frobenius path preserves work[0]");
+        ASSERT_EQ_DBL(work[1], 22.0, 0.0, "dlant_ Frobenius path preserves work[1]");
+    }
+
+    TEST_CASE("non-F norms use the maximum absolute active entry");
+    {
+        char norm = 'M';
+        char uplo = 'U';
+        char diag = 'U';
+        int n = 2;
+        int lda = 3;
+        double a[6] = {-1.0, 2.0, 51.0, 3.0, -4.0, 52.0};
+        double work[1] = {31.0};
+        double result = -1.0;
+
+        dlant_(&norm, &uplo, &diag, &n, a, &lda, work, &result);
+
+        ASSERT_EQ_DBL(result, 4.0, 0.0, "dlant_ maximum absolute active entry");
+        ASSERT_EQ_DBL(work[0], 31.0, 0.0, "dlant_ max path preserves work");
     }
 }
 

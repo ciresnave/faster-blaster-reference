@@ -1,74 +1,120 @@
-
-#include <stdio.h>
+#include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static void test_sggev_basic(void) {
+    TEST_SUITE("sggev_ basic");
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    TEST_CASE("Workspace query");
+    {
+        char jobvl = 'N';
+        char jobvr = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int lwork = -1;
+        int info = -1;
+        float a[1] = {2.0F};
+        float b[1] = {1.0F};
+        float alphar[1] = {0.0F};
+        float alphai[1] = {0.0F};
+        float beta[1] = {0.0F};
+        float vl[1] = {0.0F};
+        float vr[1] = {0.0F};
+        float work[1] = {0.0F};
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+        sggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
 
-typedef float _Complex float_complex;
+        ASSERT_EQ_INT(info, 0, "sggev_ workspace query succeeds");
+        ASSERT_TRUE(work[0] >= 8.0F, "sggev_ reports workspace");
+    }
 
-typedef double _Complex double_complex;
+    TEST_CASE("Invalid left eigenvector job is rejected");
+    {
+        char jobvl = 'X';
+        char jobvr = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int lwork = 8;
+        int info = -1;
+        float a[1] = {2.0F};
+        float b[1] = {1.0F};
+        float alphar[1] = {0.0F};
+        float alphai[1] = {0.0F};
+        float beta[1] = {0.0F};
+        float vl[1] = {0.0F};
+        float vr[1] = {0.0F};
+        float work[8] = {0.0F};
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        sggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
 
-extern void sggev_(char *jobvl, char *jobvr, int *n, float *a, int *lda, float *b, int *ldb,
-                                     float *alphar, float *alphai, float *beta, float *vl, int *ldvl, float *vr,
-                                     int *ldvr, float *work, int *lwork, int *info);
+        ASSERT_EQ_INT(info, -1, "sggev_ rejects invalid jobvl");
+    }
 
-int main() {
-    static char jobvl[2001] = {0};
-    static char jobvr[2001] = {0};
-    static int n[2001] = {0};
-    static float a[2001] = {0};
-    static int lda[2001] = {0};
-    static float b[2001] = {0};
-    static int ldb[2001] = {0};
-    static float alphar[2001] = {0};
-    static float alphai[2001] = {0};
-    static float beta[2001] = {0};
-    static float vl[2001] = {0};
-    static int ldvl[2001] = {0};
-    static float vr[2001] = {0};
-    static int ldvr[2001] = {0};
-    static float work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    sggev_(jobvl, jobvr, n, a, lda, b, ldb, alphar, alphai, beta, vl, ldvl, vr, ldvr, work, lwork, info);
-    printf("sggev passed\n");
-    return 0;
+    TEST_CASE("Singular B reports factorization failure");
+    {
+        char jobvl = 'N';
+        char jobvr = 'N';
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int lwork = 8;
+        int info = -1;
+        float a[1] = {6.0F};
+        float b[1] = {0.0F};
+        float alphar[1] = {0.0F};
+        float alphai[1] = {0.0F};
+        float beta[1] = {0.0F};
+        float vl[1] = {0.0F};
+        float vr[1] = {0.0F};
+        float work[8] = {0.0F};
+
+        sggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(info, 1, "sggev_ reports singular B through LU factorization");
+    }
+
+    TEST_CASE("1x1 generalized eigen fallback");
+    {
+        char jobvl = 'V';
+        char jobvr = 'V';
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int ldvl = 1;
+        int ldvr = 1;
+        int lwork = 8;
+        int info = -1;
+        float a[1] = {6.0F};
+        float b[1] = {2.0F};
+        float alphar[1] = {0.0F};
+        float alphai[1] = {0.0F};
+        float beta[1] = {0.0F};
+        float vl[1] = {0.0F};
+        float vr[1] = {0.0F};
+        float work[8] = {0.0F};
+
+        sggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alphar, alphai, beta, vl, &ldvl, vr, &ldvr, work, &lwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "sggev_ 1x1 fallback succeeds");
+        ASSERT_EQ_FLT(alphar[0], 3.0F, 1.0E-6F, "sggev_ returns reduced alpha real part");
+        ASSERT_EQ_FLT(alphai[0], 0.0F, 1.0E-6F, "sggev_ returns zero imaginary part");
+        ASSERT_EQ_FLT(beta[0], 1.0F, 1.0E-6F, "sggev_ returns unit beta for reduced problem");
+        ASSERT_EQ_FLT(vl[0], 1.0F, 1.0E-6F, "sggev_ returns left identity eigenvector");
+        ASSERT_EQ_FLT(vr[0], 1.0F, 1.0E-6F, "sggev_ returns right identity eigenvector");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sggev_basic();
+    print_test_summary("sggev_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

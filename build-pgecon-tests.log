@@ -1,0 +1,62 @@
+ninja: Entering directory `build-extended'
+[0/2] Re-checking globbed directories...
+[1/13] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/13] Building C object tests/CMakeFiles/test_pcgecon_basic.dir/scalapack/test_pcgecon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pcgecon_basic.c:25:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:67:13: warning: unused variable 'laux' [-Wunused-variable]
+   67 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:96:13: warning: unused variable 'laux' [-Wunused-variable]
+   96 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:122:13: warning: unused variable 'laux' [-Wunused-variable]
+  122 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:148:13: warning: unused variable 'laux' [-Wunused-variable]
+  148 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:174:13: warning: unused variable 'laux' [-Wunused-variable]
+  174 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:223:13: warning: unused variable 'laux' [-Wunused-variable]
+  223 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:253:2: warning: no newline at end of file [-Wnewline-eof]
+  253 | }
+      |  ^
+7 warnings generated.
+[3/13] Building C object tests/CMakeFiles/test_pzgecon_basic.dir/scalapack/test_pzgecon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pzgecon_basic.c:25:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:67:13: warning: unused variable 'laux' [-Wunused-variable]
+   67 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:96:13: warning: unused variable 'laux' [-Wunused-variable]
+   96 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:122:13: warning: unused variable 'laux' [-Wunused-variable]
+  122 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:148:13: warning: unused variable 'laux' [-Wunused-variable]
+  148 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:174:13: warning: unused variable 'laux' [-Wunused-variable]
+  174 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:223:13: warning: unused variable 'laux' [-Wunused-variable]
+  223 |         int laux = 4;
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_pgecon_test_template.h:253:2: warning: no newline at end of file [-Wnewline-eof]
+  253 | }
+      |  ^
+7 warnings generated.
+[4/13] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[5/13] Linking C executable tests\test_cgecon_basic.exe
+[6/13] Linking C executable tests\test_sgecon_basic.exe
+[7/13] Linking C executable tests\test_dgecon_basic.exe
+[8/13] Linking C executable tests\test_zgecon_basic.exe
+[9/13] Linking C executable tests\test_pcgecon_basic.exe
+[10/13] Linking C executable tests\test_pdgecon_basic.exe
+[11/13] Linking C executable tests\test_psgecon_basic.exe
+[12/13] Linking C executable tests\test_pzgecon_basic.exe

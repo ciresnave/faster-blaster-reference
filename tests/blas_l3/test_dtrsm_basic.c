@@ -73,14 +73,13 @@ static void apply_trsm_operator_d(char side, char uplo, char transa, char diag, 
 
 static void test_dtrsm_alpha_zero_zeros_output(void) {
     TEST_SUITE("DTRSM basic");
-    TEST_CASE("cblas_dtrsm: alpha zero clears the output matrix");
+    TEST_CASE("cblas_dtrsm: alpha zero clears the output matrix without requiring A");
     {
-        double a[4] = {7.0, 0.0, -1.0, 3.0};
-        double b[4] = {1.0, 3.0, -2.0, 4.0};
+        double b[4] = {NAN, -0.0, INFINITY, -INFINITY};
         double expected[4] = {0.0, 0.0, 0.0, 0.0};
 
-        cblas_dtrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 0.0, a, 2, b, 2);
-        assert_matrix_close_d(b, expected, 2, 2, 2, 1.0e-12, "alpha zero");
+        cblas_dtrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 0.0, NULL, 0, b, 2);
+        ASSERT_TRUE(compare_double_array_ieee(b, expected, 4, 0.0), "alpha zero");
     }
 }
 
@@ -154,6 +153,70 @@ static void test_dtrsm_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_dtrsm_zero_dimension_quick_return_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_dtrsm: zero dimension quick return leaves B unchanged");
+    {
+        double a[4] = {7.0, 0.0, -1.0, 3.0};
+        double b[4] = {NAN, -0.0, INFINITY, -INFINITY};
+        double original[4] = {NAN, -0.0, INFINITY, -INFINITY};
+
+        cblas_dtrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 2, 1.5, a, 2, b, 2);
+        ASSERT_TRUE(compare_double_array_ieee(b, original, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_dtrsm_invalid_ldb_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_dtrsm: invalid ldb leaves B unchanged");
+    {
+        double a[4] = {7.0, 0.0, -1.0, 3.0};
+        double b[4] = {NAN, -0.0, INFINITY, -INFINITY};
+        double original[4] = {NAN, -0.0, INFINITY, -INFINITY};
+
+        cblas_dtrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, 1.5, a, 2, b, 0);
+        ASSERT_TRUE(compare_double_array_ieee(b, original, 4, 0.0), "invalid ldb");
+    }
+}
+
+static void test_dtrsm_offset_submatrices_reconstruct_scaled_rhs(void) {
+    TEST_CASE("cblas_dtrsm: offset submatrices with non-unit leading dimensions reconstruct scaled rhs");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int ldb = 4;
+        double alpha = 1.25;
+        double a_storage[10] = {50.0, 2.0, 51.0, 52.0, 53.0, -1.0, 3.0, 54.0, 55.0, 56.0};
+        double b_storage[10] = {60.0, 1.0, -2.0, 61.0, 62.0, 0.75, -1.5, 63.0, 64.0, 65.0};
+        double a_expected[10];
+        double b_expected[10];
+        double expected[4];
+        double reconstructed[4];
+        double original_storage[10];
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(original_storage, b_storage, sizeof(b_storage));
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < m; ++row) {
+                expected[row + (col * m)] = alpha * original_storage[1 + row + (col * ldb)];
+            }
+        }
+
+        cblas_dtrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, m, n, alpha,
+                    &a_storage[1], lda, &b_storage[1], ldb);
+        apply_trsm_operator_d('L', 'U', 'N', 'N', m, n, &a_storage[1], lda, &b_storage[1], ldb, reconstructed);
+        b_expected[1] = b_storage[1];
+        b_expected[2] = b_storage[2];
+        b_expected[5] = b_storage[5];
+        b_expected[6] = b_storage[6];
+
+        assert_matrix_close_d(reconstructed, expected, m, n, m, 1.0e-12, "offset reconstruct");
+        ASSERT_TRUE(compare_double_array_ieee(a_storage, a_expected, 10, 0.0), "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_double_array_ieee(b_storage, b_expected, 10, 0.0),
+                    "offset submatrix outer B storage preserved");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dtrsm_alpha_zero_zeros_output();
@@ -161,6 +224,9 @@ int main(void) {
     test_dtrsm_left_upper_transpose();
     test_dtrsm_right_lower_nonunit();
     test_dtrsm_row_major_flip_matches_col_major();
+    test_dtrsm_zero_dimension_quick_return_leaves_b_unchanged();
+    test_dtrsm_invalid_ldb_leaves_b_unchanged();
+    test_dtrsm_offset_submatrices_reconstruct_scaled_rhs();
     print_test_summary("dtrsm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

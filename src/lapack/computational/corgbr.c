@@ -1,13 +1,8 @@
 /* Generate unitary matrix from bidiagonal reduction. */
 #include <blas_reference.h>
 
-extern void cungqr_(int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau, float _Complex *work,
-                    int *lwork, int *info);
-extern void cunglq_(int *m, int *n, int *k, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
-
 LAPACK_KERNEL FBR_EXPORT void cungbr_(char *vect, int *m, int *n, int *k, float _Complex *a, int *lda,
-                                      float _Complex *tau, float _Complex *work, int *lwork, int *info) {
+                                      const float _Complex *tau, float _Complex *work, int *lwork, int *info) {
     int m_val = *m;
     int n_val = *n;
     int k_val = *k;

@@ -1,0 +1,24 @@
+[1/18] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/18] Linking C executable tests\test_fb_prim_extended_ops.exe
+[3/18] Building C object tests/CMakeFiles/test_fb_prim_radix_sort_basic.dir/parallel/test_fb_prim_radix_sort_basic.c.obj
+[4/18] Building C object tests/CMakeFiles/test_fb_prim_partial_sort_basic.dir/parallel/test_fb_prim_partial_sort_basic.c.obj
+[5/18] Building C object tests/CMakeFiles/test_fb_prim_nth_element_basic.dir/parallel/test_fb_prim_nth_element_basic.c.obj
+[6/18] Building C object tests/CMakeFiles/test_fb_prim_sort_keys_basic.dir/parallel/test_fb_prim_sort_keys_basic.c.obj
+[7/18] Building C object tests/CMakeFiles/test_fb_prim_merge_sort_basic.dir/parallel/test_fb_prim_merge_sort_basic.c.obj
+[8/18] Building C object tests/CMakeFiles/test_fb_prim_merge_basic.dir/parallel/test_fb_prim_merge_basic.c.obj
+[9/18] Building C object tests/CMakeFiles/test_fb_prim_sort_pairs_basic.dir/parallel/test_fb_prim_sort_pairs_basic.c.obj
+[10/18] Building C object tests/CMakeFiles/test_fb_prim_merge_by_key_basic.dir/parallel/test_fb_prim_merge_by_key_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_by_key_basic.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+1 warning generated.
+[11/18] Linking C executable tests\test_fb_prim_radix_sort_basic.exe
+[12/18] Linking C executable tests\test_fb_prim_partial_sort_basic.exe
+[13/18] Linking C executable tests\test_fb_prim_nth_element_basic.exe
+[14/18] Linking C executable tests\test_fb_prim_sort_keys_basic.exe
+[15/18] Linking C executable tests\test_fb_prim_merge_sort_basic.exe
+[16/18] Linking C executable tests\test_fb_prim_merge_basic.exe
+[17/18] Linking C executable tests\test_fb_prim_sort_pairs_basic.exe
+[18/18] Linking C executable tests\test_fb_prim_merge_by_key_basic.exe

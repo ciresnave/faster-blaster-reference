@@ -108,20 +108,26 @@ static void test_csyr2k_k_zero_scales_triangle_by_beta(void) {
     {
         float_complex a[1] = {fc(123.0F, -456.0F)};
         float_complex b[1] = {fc(-42.0F, 17.0F)};
-        float_complex c[9] = {fc(1.0F, -2.0F), fc(9.0F, 9.0F),  fc(8.0F, -1.0F), fc(0.5F, 3.0F), fc(-1.5F, 0.25F),
-                              fc(7.0F, 2.0F),  fc(-6.0F, 4.0F), fc(3.5F, -0.5F), fc(2.0F, -0.5F)};
+        float_complex c[9] = {fc(NAN, -0.0F),          fc(9.0F, 9.0F),     fc(8.0F, -1.0F),
+                              fc(INFINITY, -INFINITY), fc(-INFINITY, NAN), fc(7.0F, 2.0F),
+                              fc(0.0F, -0.0F),         fc(1.0F, NAN),      fc(-INFINITY, INFINITY)};
+        float_complex c_in[9];
         float_complex expected[9] = {0};
+        float_complex expected_storage[9];
 
-        expected[0] = fc(1.0F, -2.0F) * fc(-0.5F, 0.75F);
-        expected[1 + (1 * 3)] = fc(-1.5F, 0.25F) * fc(-0.5F, 0.75F);
-        expected[2 + (2 * 3)] = fc(2.0F, -0.5F) * fc(-0.5F, 0.75F);
-        expected[0 + (1 * 3)] = fc(0.5F, 3.0F) * fc(-0.5F, 0.75F);
-        expected[0 + (2 * 3)] = fc(-6.0F, 4.0F) * fc(-0.5F, 0.75F);
-        expected[1 + (2 * 3)] = fc(3.5F, -0.5F) * fc(-0.5F, 0.75F);
+        memcpy(c_in, c, sizeof(c));
+        expected_syr2k_f('U', 'N', 3, 0, fc(2.0F, -1.0F), a, 3, b, 3, fc(-0.5F, 0.75F), c_in, 3, expected);
+        memcpy(expected_storage, c_in, sizeof(c_in));
+        expected_storage[0] = expected[0];
+        expected_storage[3] = expected[3];
+        expected_storage[4] = expected[4];
+        expected_storage[6] = expected[6];
+        expected_storage[7] = expected[7];
+        expected_storage[8] = expected[8];
 
         cblas_csyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 3, 0, fc(2.0F, -1.0F), a, 3, b, 3, fc(-0.5F, 0.75F),
                      c, 3);
-        assert_triangle_close_f(c, expected, 3, 3, 'U', 1.0e-5F, "k zero beta scale");
+        ASSERT_TRUE(compare_complex_float_array_ieee(c, expected_storage, 9, 0.0F), "k zero beta scale");
     }
 }
 
@@ -234,6 +240,79 @@ static void test_csyr2k_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_csyr2k_zero_dimension_quick_return_leaves_triangle_unchanged(void) {
+    TEST_CASE("cblas_csyr2k: zero dimension quick return leaves stored triangle unchanged");
+    {
+        float_complex a[1] = {fc(123.0F, -456.0F)};
+        float_complex b[1] = {fc(-42.0F, 17.0F)};
+        float_complex c[4] = {fc(NAN, -0.0F), fc(9.0F, 9.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[4] = {fc(NAN, -0.0F), fc(9.0F, 9.0F), fc(INFINITY, -INFINITY),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_csyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 0, 2, fc(2.0F, -1.0F), a, 2, b, 2, fc(-0.5F, 0.75F),
+                     c, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(c, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_csyr2k_invalid_ldc_leaves_triangle_unchanged(void) {
+    TEST_CASE("cblas_csyr2k: invalid ldc leaves stored triangle unchanged");
+    {
+        float_complex a[4] = {fc(1.0F, 2.0F), fc(-1.5F, 0.5F), fc(0.25F, -0.75F), fc(2.5F, -1.0F)};
+        float_complex b[4] = {fc(-0.25F, 1.5F), fc(0.75F, -1.25F), fc(2.0F, 0.5F), fc(1.0F, -2.0F)};
+        float_complex c[4] = {fc(NAN, -0.0F), fc(9.0F, 9.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[4] = {fc(NAN, -0.0F), fc(9.0F, 9.0F), fc(INFINITY, -INFINITY),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_csyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, 2, 2, fc(1.25F, -0.5F), a, 2, b, 2, fc(-0.5F, 0.75F),
+                     c, 0);
+        ASSERT_TRUE(compare_complex_float_array_ieee(c, original, 4, 0.0F), "invalid ldc");
+    }
+}
+
+static void test_csyr2k_offset_submatrices_match_expected(void) {
+    TEST_CASE("cblas_csyr2k: offset submatrices with non-unit leading dimensions match expected");
+    {
+        int n = 2;
+        int k = 2;
+        int lda = 4;
+        int ldb = 4;
+        int ldc = 4;
+        float_complex a_storage[10] = {fc(50.0F, 0.0F), fc(1.0F, 2.0F),  fc(-1.5F, 0.5F), fc(51.0F, 0.0F),
+                                       fc(52.0F, 0.0F), fc(2.5F, -1.0F), fc(-0.5F, 3.0F), fc(53.0F, 0.0F),
+                                       fc(54.0F, 0.0F), fc(55.0F, 0.0F)};
+        float_complex b_storage[10] = {fc(60.0F, 0.0F), fc(-0.25F, 1.5F), fc(0.75F, -1.25F), fc(61.0F, 0.0F),
+                                       fc(62.0F, 0.0F), fc(2.0F, 0.5F),   fc(1.0F, -2.0F),   fc(63.0F, 0.0F),
+                                       fc(64.0F, 0.0F), fc(65.0F, 0.0F)};
+        float_complex c_storage[10] = {fc(70.0F, 0.0F), fc(0.5F, -0.5F),   fc(71.0F, 0.0F), fc(72.0F, 0.0F),
+                                       fc(73.0F, 0.0F), fc(0.75F, -1.25F), fc(-1.0F, 2.0F), fc(74.0F, 0.0F),
+                                       fc(75.0F, 0.0F), fc(76.0F, 0.0F)};
+        float_complex a_expected[10];
+        float_complex b_expected[10];
+        float_complex c_expected[10];
+        float_complex expected[4] = {0};
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(c_expected, c_storage, sizeof(c_storage));
+        expected_syr2k_f('U', 'N', n, k, fc(1.25F, -0.5F), &a_storage[1], lda, &b_storage[1], ldb, fc(-0.5F, 0.75F),
+                         &c_storage[1], ldc, expected);
+        c_expected[1] = expected[0];
+        c_expected[5] = expected[2];
+        c_expected[6] = expected[3];
+
+        cblas_csyr2k(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, n, k, fc(1.25F, -0.5F), &a_storage[1], lda,
+                     &b_storage[1], ldb, fc(-0.5F, 0.75F), &c_storage[1], ldc);
+
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_storage, a_expected, 10, 0.0F),
+                    "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_storage, b_expected, 10, 0.0F),
+                    "offset submatrix B storage preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(c_storage, c_expected, 10, 1.0e-5F),
+                    "offset submatrix C storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_csyr2k_k_zero_scales_triangle_by_beta();
@@ -242,6 +321,9 @@ int main(void) {
     test_csyr2k_diagonal_imaginary_is_preserved();
     test_csyr2k_upper_and_lower_storage_agree();
     test_csyr2k_row_major_flip_matches_col_major();
+    test_csyr2k_zero_dimension_quick_return_leaves_triangle_unchanged();
+    test_csyr2k_invalid_ldc_leaves_triangle_unchanged();
+    test_csyr2k_offset_submatrices_match_expected();
     print_test_summary("csyr2k basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

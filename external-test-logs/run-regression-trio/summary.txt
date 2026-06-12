@@ -1,0 +1,6 @@
+buildExitCode=0
+passed=3
+failed=0
+test_fb_ridge_regression_basic exit=0 durationSeconds=0.046 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_ridge_regression_basic.exe log=.\external-test-logs\run-regression-trio\test_fb_ridge_regression_basic.log
+test_fb_lasso_regression_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_lasso_regression_basic.exe log=.\external-test-logs\run-regression-trio\test_fb_lasso_regression_basic.log
+test_fb_elastic_net_regression_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_elastic_net_regression_basic.exe log=.\external-test-logs\run-regression-trio\test_fb_elastic_net_regression_basic.log

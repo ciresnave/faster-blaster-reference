@@ -1,0 +1,10 @@
+
+fb_spline_get_breakpoints basic
+  fb_spline_get_breakpoints returns the spline knot locations
+  fb_spline_get_breakpoints rejects invalid arguments
+
+fb_spline_get_breakpoints basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

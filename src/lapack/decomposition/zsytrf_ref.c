@@ -8,24 +8,24 @@ typedef double _Complex dc;
 
 static int zsytrf_lower(int n, dc *a, int lda, int *ipiv) {
     for (int j = 0; j < n; j++) {
-        dc d = a[j * lda + j];
+        dc d = a[j + (j * lda)];
         for (int k = 0; k < j; k++) {
-            dc ljk = a[j * lda + k];
-            dc dk = a[k * lda + k];
+            dc ljk = a[j + (k * lda)];
+            dc dk = a[k + (k * lda)];
             d -= ljk * ljk * dk;
         }
         if (d == 0) {
             return j + 1;
         }
-        a[j * lda + j] = d;
+        a[j + (j * lda)] = d;
         ipiv[j] = j + 1;
 
         for (int i = j + 1; i < n; i++) {
-            dc lij = a[i * lda + j];
+            dc lij = a[i + (j * lda)];
             for (int k = 0; k < j; k++) {
-                lij -= a[i * lda + k] * a[k * lda + k] * a[j * lda + k];
+                lij -= a[i + (k * lda)] * a[k + (k * lda)] * a[j + (k * lda)];
             }
-            a[i * lda + j] = lij / d;
+            a[i + (j * lda)] = lij / d;
         }
     }
     return 0;
@@ -33,24 +33,24 @@ static int zsytrf_lower(int n, dc *a, int lda, int *ipiv) {
 
 static int zsytrf_upper(int n, dc *a, int lda, int *ipiv) {
     for (int j = n - 1; j >= 0; j--) {
-        dc d = a[j * lda + j];
+        dc d = a[j + (j * lda)];
         for (int k = j + 1; k < n; k++) {
-            dc ujk = a[j * lda + k];
-            dc dk = a[k * lda + k];
+            dc ujk = a[j + (k * lda)];
+            dc dk = a[k + (k * lda)];
             d -= ujk * ujk * dk;
         }
         if (d == 0) {
             return j + 1;
         }
-        a[j * lda + j] = d;
+        a[j + (j * lda)] = d;
         ipiv[j] = j + 1;
 
         for (int i = 0; i < j; i++) {
-            dc uij = a[i * lda + j];
+            dc uij = a[i + (j * lda)];
             for (int k = j + 1; k < n; k++) {
-                uij -= a[i * lda + k] * a[k * lda + k] * a[j * lda + k];
+                uij -= a[i + (k * lda)] * a[k + (k * lda)] * a[j + (k * lda)];
             }
-            a[i * lda + j] = uij / d;
+            a[i + (j * lda)] = uij / d;
         }
     }
     return 0;

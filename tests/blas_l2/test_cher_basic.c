@@ -131,12 +131,61 @@ static void test_cher_row_major_flips_uplo(void) {
     }
 }
 
+static void test_cher_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_cher: zero-dimension quick return leaves matrix unchanged");
+    {
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex a[4] = {fc(NAN, -0.0F), fc(3.0F, 4.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex expected[4] = {fc(NAN, -0.0F), fc(3.0F, 4.0F), fc(INFINITY, -INFINITY),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_cher(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 1.25F, x, 1, a, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a, expected, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_cher_offset_submatrix_window_matches_expected(void) {
+    TEST_CASE("cblas_cher: offset x window and embedded submatrix match expected result");
+    {
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        float alpha = 1.75F;
+        float_complex x_storage[5] = {fc(-9.0F, 1.0F), fc(2.0F, -1.0F), fc(8.0F, -3.0F), fc(-1.5F, 0.5F),
+                                      fc(7.0F, 4.0F)};
+        float_complex a_storage[10] = {fc(50.0F, 0.0F), fc(3.0F, -7.0F), fc(41.0F, 1.0F), fc(42.0F, 2.0F),
+                                       fc(43.0F, 3.0F), fc(2.0F, 1.5F),  fc(-1.0F, 8.0F), fc(44.0F, 4.0F),
+                                       fc(45.0F, 5.0F), fc(51.0F, 0.0F)};
+        float_complex expected_storage[10];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_her_expected_f('U', n, alpha, &x_storage[1], incx, &expected_storage[1], lda);
+
+        cblas_cher(CBLAS_COL_MAJOR, CBLAS_UPPER, n, alpha, &x_storage[1], incx, &a_storage[1], lda);
+
+        assert_matrix_close_f(&a_storage[1], &expected_storage[1], n, lda, 1.0e-5F, "offset window");
+        ASSERT_EQ_FLT(cimagf(a_storage[1]), 0.0F, 1.0e-6F, "offset A(0,0) imag cleared");
+        ASSERT_EQ_FLT(cimagf(a_storage[6]), 0.0F, 1.0e-6F, "offset A(1,1) imag cleared");
+        assert_complex_close_f(a_storage[0], fc(50.0F, 0.0F), 1.0e-6F, "a guard before");
+        assert_complex_close_f(a_storage[2], fc(41.0F, 1.0F), 1.0e-6F, "a pad 1");
+        assert_complex_close_f(a_storage[3], fc(42.0F, 2.0F), 1.0e-6F, "a pad 2");
+        assert_complex_close_f(a_storage[4], fc(43.0F, 3.0F), 1.0e-6F, "a pad 3");
+        assert_complex_close_f(a_storage[7], fc(44.0F, 4.0F), 1.0e-6F, "a pad 4");
+        assert_complex_close_f(a_storage[8], fc(45.0F, 5.0F), 1.0e-6F, "a pad 5");
+        assert_complex_close_f(a_storage[9], fc(51.0F, 0.0F), 1.0e-6F, "a guard after");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-6F, "x guard before");
+        assert_complex_close_f(x_storage[4], fc(7.0F, 4.0F), 1.0e-6F, "x guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_cher_upper_enforces_real_diagonal();
     test_cher_lower_negative_stride();
     test_cher_zero_alpha_noop();
     test_cher_row_major_flips_uplo();
+    test_cher_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_cher_offset_submatrix_window_matches_expected();
     print_test_summary("cher basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

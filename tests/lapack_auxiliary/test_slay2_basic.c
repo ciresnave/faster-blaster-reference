@@ -1,21 +1,35 @@
 /* Test for slay2_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slay2_(float *a, float *b, float *c, float *rt1, float *rt2);
 
 static void test_slay2_basic(void) {
     TEST_SUITE("slay2_ basic");
-    TEST_CASE("Computes distinct eigenvalues for non-trivial input (fails if stub)");
+    TEST_CASE("computes exact roots for a non-trivial symmetric matrix");
     {
-        /* 2x2 matrix [[2,1],[1,2]]: eigenvalues are 1 and 3 */
-        /* Stub sets rt1=a=2, rt2=c=2 => |rt1-rt2|=0, test fails */
-        float a = 2.0f, b = 1.0f, c = 2.0f;
-        float rt1 = 0.0f, rt2 = 0.0f;
+        float a = 2.0F;
+        float b = 1.0F;
+        float c = 2.0F;
+        float rt1 = 0.0F;
+        float rt2 = 0.0F;
+
         slay2_(&a, &b, &c, &rt1, &rt2);
-        float diff = rt1 > rt2 ? rt1 - rt2 : rt2 - rt1;
-        ASSERT_TRUE(diff > 0.5f, "slay2_ computes distinct eigenvalues (fails if stub)");
+        ASSERT_EQ_FLT(rt1, 3.0F, 1e-6F, "non-trivial rt1");
+        ASSERT_EQ_FLT(rt2, 1.0F, 1e-6F, "non-trivial rt2");
+    }
+
+    TEST_CASE("zero off-diagonal returns a repeated diagonal root");
+    {
+        float a = 2.5F;
+        float b = 0.0F;
+        float c = 2.5F;
+        float rt1 = 0.0F;
+        float rt2 = 0.0F;
+
+        slay2_(&a, &b, &c, &rt1, &rt2);
+        ASSERT_EQ_FLT(rt1, 2.5F, 1e-6F, "repeated root rt1");
+        ASSERT_EQ_FLT(rt2, 2.5F, 1e-6F, "repeated root rt2");
     }
 }
 

@@ -1,11 +1,10 @@
 #include <blas_reference.h>
 #include <stdlib.h>
 
-extern void zpotrf_(char *uplo, int *n, double _Complex *a, int *lda, int *info);
 extern void ztrsm_(char *side, char *uplo, char *trans, char *diag, int *m, int *n, double _Complex *alpha,
                    const double _Complex *a, int *lda, double _Complex *b, int *ldb);
-extern void zheevd_(char *jobz, char *uplo, int *n, double _Complex *a, int *lda, double *w, double _Complex *work,
-                    int *lwork, double *rwork, int *lrwork, int *iwork, int *liwork, int *info);
+extern void zheevd_(const char *jobz, const char *uplo, int *n, double _Complex *a, int *lda, double *w,
+                    double _Complex *work, int *lwork, double *rwork, int *lrwork, int *iwork, int *liwork, int *info);
 
 static int fb_zhbgvd_wants_vectors(char jobz) {
     return jobz == 'V' || jobz == 'v';

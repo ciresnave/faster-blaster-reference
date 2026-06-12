@@ -1,0 +1,72 @@
+.TH "TESTING/EIG/cslect.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/cslect.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "logical function \fBcslect\fP (z)"
+.br
+.RI "\fBCSLECT\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "logical function cslect (complex z)"
+
+.PP
+\fBCSLECT\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CSLECT returns \&.TRUE\&. if the eigenvalue Z is to be selected,
+ otherwise it returns \&.FALSE\&.
+ It is used by CCHK41 to test if CGEES successfully sorts eigenvalues,
+ and by CCHK43 to test if CGEESX successfully sorts eigenvalues\&.
+
+ The common block /SSLCT/ controls how eigenvalues are selected\&.
+ If SELOPT = 0, then CSLECT return \&.TRUE\&. when real(Z) is less than
+ zero, and \&.FALSE\&. otherwise\&.
+ If SELOPT is at least 1, CSLECT returns SELVAL(SELOPT) and adds 1
+ to SELOPT, cycling back to 1 at SELMAX\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIZ\fP 
+.PP
+.nf
+          Z is COMPLEX
+          The eigenvalue Z\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB55\fP of file \fBcslect\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

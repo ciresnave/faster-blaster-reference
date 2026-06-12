@@ -1,10 +1,8 @@
 /* Tests for cstedc_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <stdio.h>
-
-extern void cstedc_(char *compz, int *n, float *d, float *e, float _Complex *z, int *ldz, float _Complex *work,
-                    int *lwork, float *rwork, int *lrwork, int *iwork, int *liwork, int *info);
 
 static void assert_complex_column_normalized(const float _Complex *z, int n, int ldz, int column, const char *label) {
     float norm_sq = 0.0F;

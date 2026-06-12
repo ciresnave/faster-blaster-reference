@@ -1,31 +1,48 @@
 /* Test for slactx_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slactx_(int *n, float *a, int *lda, float *d, float *b, int *ldb, int *info);
 
 static void test_slactx_basic(void) {
     TEST_SUITE("slactx_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("applies symmetric scaling from d into b");
     {
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_b[4] = {0.0f};
-    int _p_ldb = 0;
-    int _p_info = 0;
-        slactx_(
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_d,
-        _buf_b,
-        &_p_ldb,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slactx_ smoke test");
+        int n = 2;
+        int lda = 2;
+        int ldb = 2;
+        float a[4] = {1.0F, 2.0F, 3.0F, 4.0F};
+        float d[2] = {2.0F, 4.0F};
+        float b[4] = {0.0F, 0.0F, 0.0F, 0.0F};
+        int info = -1;
+
+        slactx_(&n, a, &lda, d, b, &ldb, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_FLT(b[0], 1.0F, 1.0e-6F, "b(0,0)");
+        ASSERT_EQ_FLT(b[1], 4.0F, 1.0e-6F, "b(1,0)");
+        ASSERT_EQ_FLT(b[2], 1.5F, 1.0e-6F, "b(0,1)");
+        ASSERT_EQ_FLT(b[3], 4.0F, 1.0e-6F, "b(1,1)");
+    }
+
+    TEST_CASE("invalid leading dimensions report errors");
+    {
+        int n = 2;
+        int lda = 1;
+        int ldb = 2;
+        float a[4] = {0.0F};
+        float d[2] = {1.0F, 1.0F};
+        float b[4] = {0.0F};
+        int info = 0;
+
+        slactx_(&n, a, &lda, d, b, &ldb, &info);
+        ASSERT_EQ_INT(info, -3, "invalid lda info");
+
+        lda = 2;
+        ldb = 1;
+        info = 0;
+        slactx_(&n, a, &lda, d, b, &ldb, &info);
+        ASSERT_EQ_INT(info, -6, "invalid ldb info");
     }
 }
 

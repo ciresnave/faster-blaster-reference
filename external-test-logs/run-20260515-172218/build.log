@@ -1,0 +1,54 @@
+[0/2] Re-checking globbed directories...
+[1/24] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/24] Building C object CMakeFiles/faster_blaster_reference.dir/src/dnn/fb_wmma.c.obj
+[3/24] Building C object tests/CMakeFiles/test_fb_fused_conv_bias_relu_basic.dir/dnn/test_fb_fused_conv_bias_relu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_bias_relu_basic.c:64:2: warning: no newline at end of file [-Wnewline-eof]
+   64 | }
+      |  ^
+1 warning generated.
+[4/24] Building C object tests/CMakeFiles/test_fb_flash_attention_forward_basic.dir/dnn/test_fb_flash_attention_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_forward_basic.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+1 warning generated.
+[5/24] Building C object tests/CMakeFiles/test_fb_flash_attention_backward_basic.dir/dnn/test_fb_flash_attention_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_flash_attention_backward_basic.c:51:2: warning: no newline at end of file [-Wnewline-eof]
+   51 | }
+      |  ^
+1 warning generated.
+[6/24] Building C object tests/CMakeFiles/test_fb_gru_forward_basic.dir/dnn/test_fb_gru_forward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_forward_basic.c:41:2: warning: no newline at end of file [-Wnewline-eof]
+   41 | }
+      |  ^
+1 warning generated.
+[7/24] Building C object tests/CMakeFiles/test_fb_fused_conv_batchnorm_relu_basic.dir/dnn/test_fb_fused_conv_batchnorm_relu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_fused_conv_batchnorm_relu_basic.c:74:2: warning: no newline at end of file [-Wnewline-eof]
+   74 | }
+      |  ^
+1 warning generated.
+[8/24] Building C object tests/CMakeFiles/test_fb_gru_backward_basic.dir/dnn/test_fb_gru_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_gru_backward_basic.c:49:2: warning: no newline at end of file [-Wnewline-eof]
+   49 | }
+      |  ^
+1 warning generated.
+[9/24] Building C object CMakeFiles/faster_blaster_reference.dir/src/dnn/fb_dnn_aliases.c.obj
+[10/24] Building C object CMakeFiles/faster_blaster_reference.dir/src/dnn/fb_dnn.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:962:38: warning: unused variable 'hbt1' [-Wunused-variable]
+  962 |             const float *hb=ht+b*H, *hbt1=ht1+b*H;
+      |                                      ^~~~
+1 warning generated.
+[11/24] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[12/24] Linking C executable tests\test_fb_flash_attention_backward_basic.exe
+[13/24] Linking C executable tests\test_fb_flash_attention_forward_basic.exe
+[14/24] Linking C executable tests\test_fb_fused_conv_batchnorm_relu_basic.exe
+[15/24] Linking C executable tests\test_fb_fused_conv_bias_relu_basic.exe
+[16/24] Linking C executable tests\test_fb_gru_backward_basic.exe
+[17/24] Linking C executable tests\test_fb_gru_forward_basic.exe
+[18/24] Linking C executable tests\test_fb_histogram_d_basic.exe
+[19/24] Linking C executable tests\test_fb_bspline_eval_basic.exe
+[20/24] Linking C executable tests\test_fb_gmm_fit_basic.exe
+[21/24] Linking C executable tests\test_fb_hierarchical_clustering_basic.exe
+[22/24] Linking C executable tests\test_fb_einsum_d_basic.exe
+[23/24] Linking C executable tests\test_fb_gradient_boosting_fit_basic.exe

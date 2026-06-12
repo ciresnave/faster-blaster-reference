@@ -1,9 +1,7 @@
 /* Deterministic tests for chseqr_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void chseqr_(char *job, char *compz, int *n, int *ilo, int *ihi, float _Complex *h, int *ldh, float _Complex *w,
-                    float _Complex *z, int *ldz, float _Complex *work, int *lwork, int *info);
 
 static void test_chseqr_basic(void) {
     TEST_SUITE("chseqr_ basic");

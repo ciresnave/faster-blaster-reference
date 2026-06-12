@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T10:00:33",
+  "results": [
+    {
+      "target": "test_psgelsy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgelsy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.072,
+      "logFile": ".\\external-test-logs\\run-scalapack-gelsy-slice\\test_psgelsy_basic.log"
+    },
+    {
+      "target": "test_pdgelsy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgelsy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.062,
+      "logFile": ".\\external-test-logs\\run-scalapack-gelsy-slice\\test_pdgelsy_basic.log"
+    }
+  ]
+}

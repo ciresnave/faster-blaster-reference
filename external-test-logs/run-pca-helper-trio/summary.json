@@ -1,0 +1,29 @@
+{
+  "buildExitCode": 0,
+  "passed": 3,
+  "failed": 0,
+  "generatedAt": "2026-05-15T12:09:26",
+  "results": [
+    {
+      "target": "test_fb_pca_destroy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_destroy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.018,
+      "logFile": ".\\external-test-logs\\run-pca-helper-trio\\test_fb_pca_destroy_basic.log"
+    },
+    {
+      "target": "test_fb_pca_incremental_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_incremental_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.018,
+      "logFile": ".\\external-test-logs\\run-pca-helper-trio\\test_fb_pca_incremental_fit_basic.log"
+    },
+    {
+      "target": "test_fb_pca_kernel_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_pca_kernel_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.018,
+      "logFile": ".\\external-test-logs\\run-pca-helper-trio\\test_fb_pca_kernel_fit_basic.log"
+    }
+  ]
+}

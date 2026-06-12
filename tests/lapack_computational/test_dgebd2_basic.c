@@ -1,9 +1,7 @@
 /* Test for dgebd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dgebd2_(int *m, int *n, double *a, int *lda, double *d, double *e, double *tauq, double *taup, double *work,
-                    int *info);
 
 static void test_dgebd2_basic(void) {
     TEST_SUITE("dgebd2_ basic");

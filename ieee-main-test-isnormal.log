@@ -1,0 +1,9 @@
+
+fb_isnormal basic
+  fb_isnormal accepts only normal values
+
+fb_isnormal basic Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

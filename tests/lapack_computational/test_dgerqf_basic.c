@@ -1,7 +1,6 @@
 /* Deterministic tests for dgerqf_. */
 #include "../test_common.h"
-
-extern void dgerqf_(int *m, int *n, double *A, int *lda, double *tau, double *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_dgerqf_basic(void) {
     TEST_SUITE("dgerqf_ basic");

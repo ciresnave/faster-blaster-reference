@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_psgebrd_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgebrd_basic.exe log=.\external-test-logs\run-scalapack-gebrd-slice-rerun\test_psgebrd_basic.log
+test_pdgebrd_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgebrd_basic.exe log=.\external-test-logs\run-scalapack-gebrd-slice-rerun\test_pdgebrd_basic.log

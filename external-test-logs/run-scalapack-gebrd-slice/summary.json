@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T09:46:45",
+  "results": [
+    {
+      "target": "test_psgebrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgebrd_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.08,
+      "logFile": ".\\external-test-logs\\run-scalapack-gebrd-slice\\test_psgebrd_basic.log"
+    }
+  ]
+}

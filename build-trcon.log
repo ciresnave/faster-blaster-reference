@@ -1,0 +1,33 @@
+ninja: Entering directory `c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended'
+[0/2] Re-checking globbed directories...
+[1/10] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/10] Building C object tests/CMakeFiles/test_pstrcon_basic.dir/scalapack/test_pstrcon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pstrcon_basic.c:13:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trcon_test_template.h:263:2: warning: no newline at end of file [-Wnewline-eof]
+  263 | }
+      |  ^
+1 warning generated.
+[3/10] Building C object tests/CMakeFiles/test_pztrcon_basic.dir/scalapack/test_pztrcon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pztrcon_basic.c:21:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trcon_test_template.h:263:2: warning: no newline at end of file [-Wnewline-eof]
+  263 | }
+      |  ^
+1 warning generated.
+[4/10] Building C object tests/CMakeFiles/test_pctrcon_basic.dir/scalapack/test_pctrcon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pctrcon_basic.c:21:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trcon_test_template.h:263:2: warning: no newline at end of file [-Wnewline-eof]
+  263 | }
+      |  ^
+1 warning generated.
+[5/10] Building C object tests/CMakeFiles/test_pdtrcon_basic.dir/scalapack/test_pdtrcon_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pdtrcon_basic.c:13:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_trcon_test_template.h:263:2: warning: no newline at end of file [-Wnewline-eof]
+  263 | }
+      |  ^
+1 warning generated.
+[6/10] Linking C executable tests\test_pstrcon_basic.exe
+[7/10] Linking C executable tests\test_pztrcon_basic.exe
+[8/10] Linking C executable tests\test_pctrcon_basic.exe
+[9/10] Linking C executable tests\test_pdtrcon_basic.exe

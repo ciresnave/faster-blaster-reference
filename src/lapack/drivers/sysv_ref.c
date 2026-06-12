@@ -18,9 +18,8 @@
 /* SSYSV - LAPACK: Symmetric Indefinite Solve (Single Precision)            */
 /* ========================================================================= */
 
-FBR_EXPORT void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
-            int *ipiv, float *b, int *ldb, float *work, int *lwork, int *info)
-{
+FBR_EXPORT void ssysv_(const char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb,
+                       float *work, int *lwork, int *info) {
     int i, j, k;
     float *af;
     int laf;
@@ -164,9 +163,8 @@ FBR_EXPORT void ssysv_(char *uplo, int *n, int *nrhs, float *a, int *lda,
 /* DSYSV - LAPACK: Symmetric Indefinite Solve (Double Precision)            */
 /* ========================================================================= */
 
-FBR_EXPORT void dsysv_(char *uplo, int *n, int *nrhs, double *a, int *lda,
-            int *ipiv, double *b, int *ldb, double *work, int *lwork, int *info)
-{
+FBR_EXPORT void dsysv_(const char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb,
+                       double *work, int *lwork, int *info) {
     int i, j, k;
     double *af;
     int laf;

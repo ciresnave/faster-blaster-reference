@@ -1,7 +1,6 @@
 /* Deterministic tests for zungl2_. */
 #include "../test_common.h"
-
-extern void zungl2_(int * m, int * n, int * k, double _Complex * a, int * lda, const double _Complex * tau, double _Complex * work, int * info);
+#include <blas_reference.h>
 
 static void test_zungl2_basic(void) {
     TEST_SUITE("zungl2_ basic");

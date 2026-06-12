@@ -1,0 +1,50 @@
+
+sgetrf_ basic
+  Smoke test n=0 quick-return
+  Rejects negative m
+  Rejects invalid lda
+  Factorization reconstructs pivoted matrix
+  Singular matrix reports first zero pivot
+
+sgetrf_ Results:
+  Total:  16
+  Passed: 16
+  Failed: 0
+  Success Rate: 100.0%
+
+dgetrf_ basic
+  Smoke test n=0 quick-return
+  Rejects negative n
+  Rejects invalid lda
+  Factorization reconstructs pivoted matrix
+  Singular matrix reports first zero pivot
+
+dgetrf_ Results:
+  Total:  16
+  Passed: 16
+  Failed: 0
+  Success Rate: 100.0%
+
+cgetrf_ basic
+  Smoke test n=0 quick-return
+  Reject invalid lda
+  Factorization reconstructs pivoted matrix
+  Singular matrix reports first zero pivot
+
+cgetrf_ Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%
+
+zgetrf_ basic
+  Smoke test n=0 quick-return
+  Reject invalid lda
+  Factorization reconstructs pivoted matrix
+  Singular matrix reports first zero pivot
+
+zgetrf_ Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%

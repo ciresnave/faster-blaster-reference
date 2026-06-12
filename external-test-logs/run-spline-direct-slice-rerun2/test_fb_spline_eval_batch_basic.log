@@ -1,0 +1,10 @@
+
+fb_spline_eval_batch basic
+  fb_spline_eval_batch returns affine values for batched queries
+  fb_spline_eval_batch rejects invalid arguments
+
+fb_spline_eval_batch basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

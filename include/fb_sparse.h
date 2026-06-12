@@ -233,6 +233,8 @@ FBR_EXPORT fb_status_t fb_sparse_fgmres_z(fb_sparse_mat_t *A, int n, int restart
  * HERMITIAN SPARSE OPERATIONS (complex only)
  * SpHMV: y := alpha * A_hermitian * x + beta * y
  * SpHMM: C := alpha * A_hermitian * B + beta * C
+ *        Both operations require a square matrix; SpHMM also requires ldB and
+ *        ldC at least rows(A).
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_sparse_c_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, float _Complex alpha,
                               const float _Complex *x, float _Complex beta, float _Complex *y);
@@ -243,6 +245,21 @@ FBR_EXPORT fb_status_t fb_sparse_c_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mo
                               const float _Complex *B, int ldB, float _Complex beta, float _Complex *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_z_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double _Complex alpha,
                               const double _Complex *B, int ldB, double _Complex beta, double _Complex *C, int ldC);
+
+/* Dense output C := alpha * op(A) * op(A)^H + beta * C, where op(A) is A or A^H.
+ * ldC must be at least rows(A) for NON_TRANSPOSE and at least cols(A) for
+ * CONJUGATE_TRANSPOSE. */
+FBR_EXPORT fb_status_t fb_sparse_c_herk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                                        float alpha, float beta, float _Complex *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_z_herk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                                        double alpha, double beta, double _Complex *C, int ldC);
+
+/* Dense output C := alpha * A * B^H + conj(alpha) * B * A^H + beta * C.
+ * A and B must have identical shapes, and ldC must be at least rows(A). */
+FBR_EXPORT fb_status_t fb_sparse_c_her2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                                         float _Complex alpha, float beta, float _Complex *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_z_her2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                                         double _Complex alpha, double beta, double _Complex *C, int ldC);
 
 /* -------------------------------------------------------------------------
  * SPARSE MATRIX ADDITION: C = alpha*A + beta*B
@@ -257,6 +274,8 @@ FBR_EXPORT fb_status_t fb_sparse_add_z(fb_sparse_mat_t **C_out, double _Complex 
  * The precision-specific names fb_sparse_{s,d,c,z}_sv / _sm are the primary
  * implementations; these aliases forward to them.
  * ------------------------------------------------------------------------- */
+/* Dense output x := op(mat)^{-1} * (alpha * y). The sparse triangular matrix must
+ * be square. */
 FBR_EXPORT fb_status_t fb_sparse_s_trsv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                              fb_sparse_diag_type_t diag, float alpha, const float *y, float *x);
 FBR_EXPORT fb_status_t fb_sparse_d_trsv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
@@ -268,6 +287,8 @@ FBR_EXPORT fb_status_t fb_sparse_z_trsv(fb_sparse_mat_t *mat, fb_sparse_operatio
                              fb_sparse_diag_type_t diag, double _Complex alpha, const double _Complex *y,
                              double _Complex *x);
 
+/* Dense output X := op(mat)^{-1} * (alpha * B). The sparse triangular matrix must
+ * be square, and ldB/ldX must each be at least mat->rows. */
 FBR_EXPORT fb_status_t fb_sparse_s_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                              fb_sparse_diag_type_t diag, int n_cols, float alpha, const float *B, int ldB, float *X,
                              int ldX);
@@ -283,7 +304,9 @@ FBR_EXPORT fb_status_t fb_sparse_z_trsm(fb_sparse_mat_t *mat, fb_sparse_operatio
 
 /* -------------------------------------------------------------------------
  * PRECONDITIONER APPLY: y := P^{-1} * x
- * (Reference: diagonal (Jacobi) preconditioner built from mat diagonal)
+ * Real variants use a diagonal (Jacobi) preconditioner built from the matrix
+ * diagonal, treating zero diagonals as 1. Complex variants use an identity
+ * preconditioner in this reference implementation.
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_s(fb_sparse_mat_t *mat, const float *x, float *y);
 FBR_EXPORT fb_status_t fb_sparse_precond_apply_d(fb_sparse_mat_t *mat, const double *x, double *y);
@@ -374,6 +397,10 @@ FBR_EXPORT fb_status_t fb_sparse_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode
                             const void *beta, void *y);
 FBR_EXPORT fb_status_t fb_sparse_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, const void *alpha,
                             const void *B, int ldB, const void *beta, void *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_herk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                                      const void *alpha, const void *beta, void *C, int ldC);
+FBR_EXPORT fb_status_t fb_sparse_her2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                                       const void *alpha, const void *beta, void *C, int ldC);
 
 FBR_EXPORT fb_status_t fb_sparse_add(fb_sparse_mat_t **C_out, const void *alpha, fb_sparse_mat_t *A, const void *beta,
                           fb_sparse_mat_t *B);
@@ -407,6 +434,8 @@ FBR_EXPORT fb_status_t fb_sparse_precond_ic0_create(fb_sparse_mat_t **P, fb_spar
 /* -------------------------------------------------------------------------
  * SYMMETRIC SPARSE OPERATIONS
  * Symmetric SpMV/SpMM: treats stored lower/upper triangle as full symmetric.
+ * SpMV requires a square matrix. SpMM requires a square matrix and ldB/ldC at
+ * least rows(mat).
  * Symmetric rank-k update: C := alpha*A*A^T + beta*C  (SpSYRK reference)
  * ------------------------------------------------------------------------- */
 FBR_EXPORT fb_status_t fb_sparse_s_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, float alpha, const float *x, float beta,
@@ -427,7 +456,11 @@ FBR_EXPORT fb_status_t fb_sparse_c_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mod
 FBR_EXPORT fb_status_t fb_sparse_z_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, double _Complex alpha,
                               const double _Complex *B, int ldB, double _Complex beta, double _Complex *C, int ldC);
 
-/* Dense output C := alpha * A * A^T + beta * C  where A is n×k sparse, C is n×n dense */
+/* Dense output C := alpha * op(A) * op(A)^T + beta * C.
+ * NON_TRANSPOSE produces rows(A) × rows(A); TRANSPOSE produces cols(A) × cols(A).
+ * Real precisions treat CONJUGATE_TRANSPOSE as TRANSPOSE. Complex SYRK supports
+ * only NON_TRANSPOSE and TRANSPOSE because conjugation changes the operation.
+ * ldC must be at least the output dimension selected by op(A). */
 FBR_EXPORT fb_status_t fb_sparse_s_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, float alpha,
                              float beta, float *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_d_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, double alpha,
@@ -437,7 +470,8 @@ FBR_EXPORT fb_status_t fb_sparse_c_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_
 FBR_EXPORT fb_status_t fb_sparse_z_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
                              double _Complex alpha, double _Complex beta, double _Complex *C, int ldC);
 
-/* C := alpha * A * B^T + alpha * B * A^T + beta * C  (symmetric rank-2k update) */
+/* C := alpha * A * B^T + alpha * B * A^T + beta * C  (symmetric rank-2k update).
+ * A and B must have identical shapes, and ldC must be at least rows(A). */
 FBR_EXPORT fb_status_t fb_sparse_s_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, float alpha,
                               float beta, float *C, int ldC);
 FBR_EXPORT fb_status_t fb_sparse_d_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, double alpha,

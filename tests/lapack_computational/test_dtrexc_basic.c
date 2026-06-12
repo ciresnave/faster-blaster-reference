@@ -1,37 +1,69 @@
-/* Test for dtrexc_ - smoke test */
+/* Deterministic tests for dtrexc_. */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dtrexc_(const char *compq, const int *n, double *t, const int *ldt, double *q, const int *ldq, int *ifst, int *ilst, double *work, int *info);
 
 static void test_dtrexc_basic(void) {
     TEST_SUITE("dtrexc_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid arguments");
     {
-    char _p_compq = 'N';
-    int _p_n = 0;
-    static double _buf_t[4] = {0.0};
-    int _p_ldt = 0;
-    static double _buf_q[4] = {0.0};
-    int _p_ldq = 0;
-    int _p_ifst = 0;
-    int _p_ilst = 0;
-    static double _buf_work[4] = {0.0};
-    int _p_info = 0;
-        dtrexc_(
-        &_p_compq,
-        &_p_n,
-        _buf_t,
-        &_p_ldt,
-        _buf_q,
-        &_p_ldq,
-        &_p_ifst,
-        &_p_ilst,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dtrexc_ smoke test");
+        char compq = 'X';
+        int n = 0;
+        int ldt = 1;
+        int ldq = 1;
+        int ifst = 1;
+        int ilst = 1;
+        int info = 0;
+        double t[1] = {0.0};
+        double q[1] = {0.0};
+        double work[1] = {0.0};
+
+        dtrexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, -1, "dtrexc_ rejects invalid compq");
+
+        compq = 'N';
+        n = -1;
+        info = 0;
+        dtrexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, -2, "dtrexc_ rejects negative n");
+    }
+
+    TEST_CASE("1x1 no-op leaves Schur form unchanged");
+    {
+        char compq = 'N';
+        int n = 1;
+        int ldt = 1;
+        int ldq = 1;
+        int ifst = 1;
+        int ilst = 1;
+        int info = -1;
+        double t[1] = {3.0};
+        double q[1] = {1.0};
+        double work[1] = {0.0};
+
+        dtrexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, 0, "dtrexc_ accepts 1x1 no-op case");
+        ASSERT_EQ_DBL(t[0], 3.0, 1.0e-12, "dtrexc_ leaves 1x1 Schur form unchanged");
+    }
+
+    TEST_CASE("2x2 diagonal case swaps adjacent 1x1 blocks");
+    {
+        char compq = 'N';
+        int n = 2;
+        int ldt = 2;
+        int ldq = 2;
+        int ifst = 1;
+        int ilst = 2;
+        int info = -1;
+        double t[4] = {1.0, 0.0, 0.0, 2.0};
+        double q[4] = {1.0, 0.0, 0.0, 1.0};
+        double work[2] = {0.0, 0.0};
+
+        dtrexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, 0, "dtrexc_ accepts 2x2 diagonal reorder case");
+        ASSERT_EQ_DBL(t[0], 2.0, 1.0e-12, "dtrexc_ moves second block to the top-left");
+        ASSERT_EQ_DBL(t[3], 1.0, 1.0e-12, "dtrexc_ moves first block to the bottom-right");
     }
 }
 

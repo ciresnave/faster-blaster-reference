@@ -165,6 +165,39 @@ cmake --build . --config Release
 ctest
 ```
 
+### Windows Clang + Ninja
+
+On Windows, the recommended path is the bootstrap script in [bootstrap_windows_clang_env.ps1](bootstrap_windows_clang_env.ps1). It discovers LLVM, Visual Studio Build Tools, Ninja, and the Windows SDK, then sets the environment CMake and `lld-link` need.
+
+```powershell
+.\bootstrap_windows_clang_env.ps1 -Configure -BuildDir build-extended
+cmake -P build-extended/final_ninja_patch.cmake
+cmake --build build-extended --parallel
+ctest --test-dir build-extended --output-on-failure
+```
+
+If you are running inside VS Code, the checked-in tasks `Bootstrap Configure Windows Clang`, `Bootstrap Build Windows Clang`, and `Bootstrap Test Windows Clang` wrap the same sequence.
+
+If you only want to populate `PATH`, `INCLUDE`, `LIB`, and the Windows SDK environment variables for the current shell, dot-source the script so the environment changes persist in your current PowerShell session:
+
+```powershell
+. .\bootstrap_windows_clang_env.ps1
+```
+
+### External Focused Test Runs
+
+If VS Code drops terminal output for focused test slices, run the checked-in helper from a normal PowerShell or Command Prompt window. It writes `build.log`, per-test logs, and `summary.{txt,json}` under `external-test-logs\` so the results can be inspected later.
+
+```powershell
+.\run_focused_test_slice.cmd -Manifest .\test-manifests\pending_header_routing_validation.txt
+```
+
+To reuse existing executables without rebuilding them first:
+
+```powershell
+.\run_focused_test_slice.cmd -SkipBuild -Targets test_dppcon_basic,test_sppcon_basic
+```
+
 ### CMake Options
 ```
 -DBUILD_TESTS=ON/OFF              # Build test suite

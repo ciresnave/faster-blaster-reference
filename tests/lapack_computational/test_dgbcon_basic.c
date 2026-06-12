@@ -1,33 +1,16 @@
-/* Test for dgbcon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dgbcon_(const char *norm, const int *n, const int *kl, const int *ku, const double *AB, const int *ldab, const int *ipiv, const double *anorm, double *rcond, double *work, int *iwork, int *info);
-
-static void test_dgbcon_basic(void) {
-    TEST_SUITE("dgbcon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char norm = 'N';
-    int n = 0;
-    int kl = 0;
-    int ku = 0;
-    double AB[1] = {0.0};
-    int ldab = 0;
-    int ipiv = 0;
-    double anorm[1] = {0.0};
-    double rcond[1] = {0.0};
-    double work[1] = {0.0};
-    int iwork = 0;
-    int info = 0;
-        dgbcon_(&norm, &n, &kl, &ku, AB, &ldab, &ipiv, anorm, rcond, work, &iwork, &info);
-    ASSERT_TRUE(info == 0, "dgbcon_ smoke test (n=0)");
-    }
+static void assert_dgbcon_near(double actual, double expected, const char *label) {
+    ASSERT_EQ_DBL(actual, expected, 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_dgbcon_basic();
-    print_test_summary("dgbcon_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBCON_FN dgbcon_
+#define GBCON_LABEL "dgbcon_"
+#define GBCON_MATRIX_TYPE double
+#define GBCON_REAL_TYPE double
+#define GBCON_WORK_TYPE double
+#define GBCON_A_VALUE(real_part, imag_part) ((double)(real_part))
+#define GBCON_ASSERT_NEAR(actual, expected, label) assert_dgbcon_near((actual), (expected), (label))
+
+#include "gbcon_test_template.h"

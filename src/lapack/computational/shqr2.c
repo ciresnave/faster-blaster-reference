@@ -3,9 +3,6 @@
  */
 #include <blas_reference.h>
 #include <string.h>
-
-extern void slarf_(char *, int *, int *, float *, int *, float *, float *,
-                   int *, float *);
 extern void sgemv_(char *, int *, int *, float *, float *, int *, float *,
                    int *, float *, float *, int *);
 

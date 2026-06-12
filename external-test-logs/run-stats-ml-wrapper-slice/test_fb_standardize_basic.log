@@ -1,0 +1,10 @@
+
+fb_standardize basic
+  fb_standardize standardizes a simple three-point sample
+  fb_standardize rejects invalid arguments
+
+fb_standardize basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

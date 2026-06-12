@@ -57,8 +57,9 @@ LAPACK_KERNEL FBR_EXPORT void ctprfs_(char *uplo, char *trans, char *diag, int *
             } else {
                 for (int row = 0; row < nn; row++) {
                     float _Complex s = 0.0F;
-                    for (int col = row; col < nn; col++) {
-                        float _Complex aval = ap[col * (col + 1) / 2 + row];
+                    int jc = row * (row + 1) / 2;
+                    for (int col = 0; col <= row; col++) {
+                        float _Complex aval = ap[jc + col];
                         if (is_conj)
                             aval = conjf(aval);
                         s += aval * x[col + j * ldx_val];
@@ -77,9 +78,9 @@ LAPACK_KERNEL FBR_EXPORT void ctprfs_(char *uplo, char *trans, char *diag, int *
             } else {
                 for (int row = 0; row < nn; row++) {
                     float _Complex s = 0.0F;
-                    for (int col = 0; col <= row; col++) {
-                        int jc = col * (2 * nn - col + 1) / 2;
-                        float _Complex aval = ap[jc + (row - col)];
+                    int jc = row * (2 * nn - row + 1) / 2;
+                    for (int col = row; col < nn; col++) {
+                        float _Complex aval = ap[jc + (col - row)];
                         if (is_conj)
                             aval = conjf(aval);
                         s += aval * x[col + j * ldx_val];
@@ -122,6 +123,10 @@ LAPACK_KERNEL FBR_EXPORT void ctprfs_(char *uplo, char *trans, char *diag, int *
         char uplo_c = *uplo, trans_c = *trans, diag_c = *diag;
         int one = 1, linfo = 0;
         ctptrs_(&uplo_c, &trans_c, &diag_c, &nn, &one, ap, work, &nn, &linfo);
+        if (linfo != 0) {
+            *info = linfo;
+            return;
+        }
 
         float dnorm = 0.0F, xnorm = 0.0F;
         for (int i = 0; i < nn; i++) {

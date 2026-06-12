@@ -1,0 +1,48 @@
+=== build-extended/tests/test_sgeqp3_basic.exe :: 2026-04-30 10:53:57 ===
+
+sgeqp3_ basic
+  Workspace query returns a positive size
+  1x2 factorization pivots larger column first
+
+sgeqp3_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_dgeqp3_basic.exe :: 2026-04-30 10:53:57 ===
+
+dgeqp3_ basic
+  Workspace query returns a positive size
+  1x2 factorization pivots larger column first
+
+dgeqp3_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_cgeqp3_basic.exe :: 2026-04-30 10:53:57 ===
+
+cgeqp3_ basic
+  Workspace query returns a positive size
+  1x2 factorization pivots larger column first
+
+cgeqp3_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+
+=== build-extended/tests/test_zgeqp3_basic.exe :: 2026-04-30 10:53:57 ===
+
+zgeqp3_ basic
+  Workspace query returns a positive size
+  1x2 factorization pivots larger column first
+
+zgeqp3_ Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+

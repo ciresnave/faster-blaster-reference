@@ -35,8 +35,20 @@ LAPACK_KERNEL FBR_EXPORT void cgebrd_(int *m, int *n, float _Complex *a, int *ld
             }
             a[i + i*la] = (float _Complex)d[i];
         } else {
-            d[i] = crealf(a[i + i*la]);
-            tauq[i] = 0.0f;
+            d[i] = cabsf(a[i + i * la]); /* use modulus, not real part, for complex pivot */
+            if (d[i] > 0.0f) {
+                float mag = d[i];
+                float _Complex phase = conjf(a[i + i * la]) / mag;
+                if (cabsf(phase - 1.0f) > 0.0f) {
+                    /* Rotate to make element real and nonnegative. */
+                    tauq[i] = 1.0f - phase;
+                    a[i + i * la] = (float _Complex)mag;
+                } else {
+                    tauq[i] = 0.0f;
+                }
+            } else {
+                tauq[i] = 0.0f;
+            }
         }
 
         /* row reduction: eliminate A[i, i+2:n] */

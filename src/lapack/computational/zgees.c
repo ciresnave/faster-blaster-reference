@@ -1,56 +1,20 @@
-/*
- * Minimal C23 implementation of zgees
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+typedef int (*zgees_select_t)(double_complex *);
+typedef int (*zgeesx_select_t)(const double_complex *);
 
-LAPACK_KERNEL FBR_EXPORT void zgees_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-            double_complex *w, double_complex *vl, int *ldvl,
-            double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-            double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void zgees_(char *jobvs, char *sort, zgees_select_t select, int *n, double_complex *a,
+                                     int *lda, int *sdim, double_complex *w, double_complex *vs, int *ldvs,
+                                     double_complex *work, int *lwork, double *rwork, int *bwork, int *info) {
+    char sense = 'N';
+    double rconde = 0.0;
+    double rcondv = 0.0;
+    int local_bwork = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
+    zgeesx_(jobvs, sort, (zgeesx_select_t)select, &sense, n, a, lda, sdim, w, vs, ldvs, &rconde, &rcondv, work, lwork,
+            rwork, bwork != NULL ? bwork : &local_bwork, info);
 
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (info != NULL && *info <= -5) {
+        *info += 1;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }

@@ -1,70 +1,21 @@
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#define GELSS_LABEL "sgelss"
+#define GELSS_TYPE float
+#define GELSS_REAL_TYPE float
+#define GELSS_CALL sgelss_
+#define GELSS_VALUE(real_part, imag_part) ((float)(real_part))
+#define GELSS_QUERY_VALUE(buffer) ((buffer)[0])
+#define GELSS_ASSERT_REAL_EQ(actual, expected, tolerance)                                                              \
+    ASSERT_EQ_FLT((actual), (expected), (tolerance), GELSS_LABEL " real result mismatch")
+#define GELSS_ASSERT_VALUE_EQ(actual, expected, tolerance)                                                             \
+    ASSERT_EQ_FLT((actual), (expected), (tolerance), GELSS_LABEL " value mismatch")
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#include "gelss_real_test_template.h"
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void sgelss_(int *m, int *n, int *nrhs, float *a, int *lda,
-             float *b, int *ldb, float *s, float *rcond, int *rank,
-             float *work, int *lwork, int *info);
-
-int main() {
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static float a[2001] = {0};
-    static int lda[2001] = {0};
-    static float b[2001] = {0};
-    static int ldb[2001] = {0};
-    static float s[2001] = {0};
-    static float rcond[2001] = {0};
-    static int rank[2001] = {0};
-    static float work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    sgelss_(m, n, nrhs, a, lda, b, ldb, s, rcond, rank, work, lwork, info);
-    printf("sgelss passed\n");
-    return 0;
+int main(void) {
+    GELSS_RUN_REAL_TESTS();
+    print_test_summary("sgelss");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

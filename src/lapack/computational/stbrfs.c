@@ -11,12 +11,63 @@
 
 extern void stbtrs_(char *, char *, char *, int *, int *, int *, float *, int *, float *, int *, int *);
 
+static float stbrfs_matrix_entry(char uplo, char diag, const float *ab, int ldab, int kd, int row, int col) {
+    if (row == col && (diag == 'U' || diag == 'u')) {
+        return 1.0F;
+    }
+    if (uplo == 'U' || uplo == 'u') {
+        if (row > col || (col - row) > kd) {
+            return 0.0F;
+        }
+        return ab[(kd + row - col) + col * ldab];
+    }
+    if (row < col || (row - col) > kd) {
+        return 0.0F;
+    }
+    return ab[(row - col) + col * ldab];
+}
+
+static float stbrfs_op_entry(char uplo, char trans, char diag, const float *ab, int ldab, int kd, int row, int col) {
+    if (trans == 'N' || trans == 'n') {
+        return stbrfs_matrix_entry(uplo, diag, ab, ldab, kd, row, col);
+    }
+    return stbrfs_matrix_entry(uplo, diag, ab, ldab, kd, col, row);
+}
+
 LAPACK_KERNEL FBR_EXPORT void stbrfs_(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float *ab,
                                       int *ldab, float *b, int *ldb, float *x, int *ldx, float *ferr, float *berr,
                                       float *work, int *iwork, int *info) {
-    int nn = *n, kd_val = *kd, nrhs_val = *nrhs, ldab_val = *ldab;
-    int ldb_val = *ldb, ldx_val = *ldx;
+    int nn;
+    int kd_val;
+    int nrhs_val;
+    int ldab_val;
+    int ldb_val;
+    int ldx_val;
+
+    if (!uplo || !trans || !diag || !n || !kd || !nrhs || !ldab || !ldb || !ldx || !ferr || !berr || !info) {
+        return;
+    }
+
     *info = 0;
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -1;
+        return;
+    }
+    if (*trans != 'N' && *trans != 'n' && *trans != 'T' && *trans != 't' && *trans != 'C' && *trans != 'c') {
+        *info = -2;
+        return;
+    }
+    if (*diag != 'N' && *diag != 'n' && *diag != 'U' && *diag != 'u') {
+        *info = -3;
+        return;
+    }
+
+    nn = *n;
+    kd_val = *kd;
+    nrhs_val = *nrhs;
+    ldab_val = *ldab;
+    ldb_val = *ldb;
+    ldx_val = *ldx;
     if (nn < 0) {
         *info = -4;
         return;
@@ -29,6 +80,18 @@ LAPACK_KERNEL FBR_EXPORT void stbrfs_(char *uplo, char *trans, char *diag, int *
         *info = -6;
         return;
     }
+    if (ldab_val < kd_val + 1) {
+        *info = -8;
+        return;
+    }
+    if (ldb_val < (nn > 0 ? nn : 1)) {
+        *info = -10;
+        return;
+    }
+    if (ldx_val < (nn > 0 ? nn : 1)) {
+        *info = -12;
+        return;
+    }
     (void)iwork;
 
     if (nn == 0 || nrhs_val == 0) {
@@ -39,76 +102,21 @@ LAPACK_KERNEL FBR_EXPORT void stbrfs_(char *uplo, char *trans, char *diag, int *
         return;
     }
 
-    int is_upper = (*uplo == 'U' || *uplo == 'u');
-    int is_notrans = (*trans == 'N' || *trans == 'n');
-
     for (int j = 0; j < nrhs_val; j++) {
-        /* Compute residual r = b - op(A)*x */
-        for (int i = 0; i < nn; i++)
-            work[i] = b[i + j * ldb_val];
-
-        /* Multiply op(A)*x and subtract from b */
-        for (int col = 0; col < nn; col++) {
-            int rmin, rmax;
-            if (is_upper) {
-                if (is_notrans) {
-                    rmin = (col - kd_val > 0) ? col - kd_val : 0;
-                    rmax = col;
-                } else {
-                    rmin = col;
-                    rmax = (col + kd_val < nn - 1) ? col + kd_val : nn - 1;
-                }
-            } else {
-                if (is_notrans) {
-                    rmin = col;
-                    rmax = (col + kd_val < nn - 1) ? col + kd_val : nn - 1;
-                } else {
-                    rmin = (col - kd_val > 0) ? col - kd_val : 0;
-                    rmax = col;
-                }
-            }
-            float xval = x[col + j * ldx_val];
-            for (int row = rmin; row <= rmax; row++) {
-                int band_row;
-                if (is_upper) {
-                    if (is_notrans)
-                        band_row = kd_val + row - col;
-                    else
-                        band_row = kd_val + col - row;
-                } else {
-                    if (is_notrans)
-                        band_row = row - col;
-                    else
-                        band_row = col - row;
-                }
-                work[row] -= ab[band_row + col * ldab_val] * xval;
-            }
-        }
-
-        /* berr */
         float max_berr = 0.0F;
-        for (int i = 0; i < nn; i++) {
-            float denom = fabsf(b[i + j * ldb_val]);
-            /* Add |A(i,:)| * |x| */
+        for (int row = 0; row < nn; row++) {
+            float ax = 0.0F;
+            float denom = fabsf(b[row + j * ldb_val]);
+
             for (int col = 0; col < nn; col++) {
-                int diff = i - col;
-                int in_band;
-                if (is_upper) {
-                    in_band = is_notrans ? (diff >= -kd_val && diff <= 0) : (diff >= 0 && diff <= kd_val);
-                } else {
-                    in_band = is_notrans ? (diff >= 0 && diff <= kd_val) : (diff >= -kd_val && diff <= 0);
-                }
-                if (in_band) {
-                    int band_row;
-                    if (is_upper) {
-                        band_row = is_notrans ? kd_val + i - col : kd_val + col - i;
-                    } else {
-                        band_row = is_notrans ? i - col : col - i;
-                    }
-                    denom += fabsf(ab[band_row + col * ldab_val]) * fabsf(x[col + j * ldx_val]);
-                }
+                const float entry = stbrfs_op_entry(*uplo, *trans, *diag, ab, ldab_val, kd_val, row, col);
+
+                ax += entry * x[col + j * ldx_val];
+                denom += fabsf(entry) * fabsf(x[col + j * ldx_val]);
             }
-            float ratio = (denom > 0.0F) ? fabsf(work[i]) / denom : fabsf(work[i]);
+
+            work[row] = b[row + j * ldb_val] - ax;
+            float ratio = (denom > 0.0F) ? fabsf(work[row]) / denom : fabsf(work[row]);
             if (ratio > max_berr)
                 max_berr = ratio;
         }
@@ -118,10 +126,15 @@ LAPACK_KERNEL FBR_EXPORT void stbrfs_(char *uplo, char *trans, char *diag, int *
         char uplo_c = *uplo, trans_c = *trans, diag_c = *diag;
         int one = 1, linfo = 0;
         stbtrs_(&uplo_c, &trans_c, &diag_c, &nn, &kd_val, &one, ab, &ldab_val, work, &nn, &linfo);
+        if (linfo != 0) {
+            *info = linfo;
+            return;
+        }
 
         float dnorm = 0.0F, xnorm = 0.0F;
         for (int i = 0; i < nn; i++) {
             float ad = fabsf(work[i]);
+            x[i + j * ldx_val] += work[i];
             float ax = fabsf(x[i + j * ldx_val]);
             if (ad > dnorm)
                 dnorm = ad;

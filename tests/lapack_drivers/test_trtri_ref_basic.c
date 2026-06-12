@@ -8,7 +8,7 @@ static void test_strtri_basic(void) {
     TEST_SUITE("strtri_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char uplo = 'N';
+    char uplo = 'L';
     char diag = 'N';
     int n = 0;
     float a[1] = {0};

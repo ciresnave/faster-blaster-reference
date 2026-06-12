@@ -1,56 +1,59 @@
-/*
- * Minimal C23 implementation of ztr2sy
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* ztr2sy - Convert a complex triangular matrix to full symmetric storage. */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void ztr2sy_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-             double_complex *w, double_complex *vl, int *ldvl,
-             double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-             double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void ztr2sy_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, double _Complex *b,
+                                      int *ldb) {
+    int nn;
+    int lda_val;
+    int ldb_val;
+    int is_upper;
+    int is_lower;
+    int unit_diag;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (!uplo || !diag || !n || !a || !lda || !b || !ldb) {
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    nn = *n;
+    lda_val = *lda;
+    ldb_val = *ldb;
+    is_upper = (*uplo == 'U' || *uplo == 'u');
+    is_lower = (*uplo == 'L' || *uplo == 'l');
+    unit_diag = (*diag == 'U' || *diag == 'u');
+
+    if (nn <= 0 || lda_val < nn || ldb_val < nn) {
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (!is_upper && !is_lower) {
+        return;
     }
-  }
+    if (!unit_diag && *diag != 'N' && *diag != 'n') {
+        return;
+    }
 
-  /* Success */
-  if (info)
-    *info = 0;
+    for (int j = 0; j < nn; j++) {
+        for (int i = 0; i < nn; i++) {
+            b[i + (j * ldb_val)] = 0.0;
+        }
+    }
+
+    if (is_upper) {
+        for (int j = 0; j < nn; j++) {
+            for (int i = 0; i <= j; i++) {
+                double _Complex value = ((unit_diag != 0) && (i == j)) ? 1.0 : a[i + (j * lda_val)];
+                b[i + (j * ldb_val)] = value;
+                b[j + (i * ldb_val)] = value;
+            }
+        }
+    } else {
+        for (int j = 0; j < nn; j++) {
+            for (int i = j; i < nn; i++) {
+                double _Complex value = ((unit_diag != 0) && (i == j)) ? 1.0 : a[i + (j * lda_val)];
+                b[i + (j * ldb_val)] = value;
+                b[j + (i * ldb_val)] = value;
+            }
+        }
+    }
 }

@@ -265,11 +265,38 @@ static void test_complex_symbols(void) {
     ASSERT_TRUE(cabs(zc_out[0] - zc(3.0, 0.0)) < 1e-12, "mkl_zomatadd");
 }
 
+static void test_quick_returns_are_no_ops(void) {
+    TEST_CASE("mkl matcopy quick-return paths are no-ops");
+
+    float sim[4] = {1.0F, 2.0F, 3.0F, 4.0F};
+    mkl_simatcopy('R', 'N', 0, 2, 2.0F, sim, 2, 2);
+    ASSERT_TRUE(compare_float_array(sim, (float[4]){1.0F, 2.0F, 3.0F, 4.0F}, 4, 0.0F), "mkl_simatcopy zero rows no-op");
+
+    double a_batch[8] = {1.0, 2.0, 3.0, 4.0, 10.0, 20.0, 30.0, 40.0};
+    double b_batch[8] = {9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0};
+    mkl_domatcopy_batch('R', 'N', 2, 2, 1.0, a_batch, 2, b_batch, 2, 0);
+    ASSERT_TRUE(compare_double_array(b_batch, (double[8]){9.0, 8.0, 7.0, 6.0, 5.0, 4.0, 3.0, 2.0}, 8, 0.0),
+                "mkl_domatcopy_batch zero batch no-op");
+
+    float _Complex cim_strided[10] = {fc(1.0F, 0.0F), fc(2.0F, 0.0F), fc(3.0F, 0.0F), fc(4.0F, 0.0F), fc(9.0F, 1.0F),
+                                      fc(5.0F, 0.0F), fc(6.0F, 0.0F), fc(7.0F, 0.0F), fc(8.0F, 0.0F), fc(8.0F, -1.0F)};
+    mkl_cimatcopy_batch_strided('R', 'N', 2, 2, fc(1.0F, 0.0F), cim_strided, 2, 2, 5, 0);
+    ASSERT_TRUE(cabsf(cim_strided[4] - fc(9.0F, 1.0F)) < 1e-5F, "mkl_cimatcopy_batch_strided zero batch guard 0");
+    ASSERT_TRUE(cabsf(cim_strided[9] - fc(8.0F, -1.0F)) < 1e-5F, "mkl_cimatcopy_batch_strided zero batch guard 1");
+
+    double add_a[4] = {1.0, 2.0, 3.0, 4.0};
+    double add_b[4] = {5.0, 6.0, 7.0, 8.0};
+    double add_c[4] = {9.0, 8.0, 7.0, 6.0};
+    mkl_domatadd('R', 'N', 'N', 0, 2, 2.0, add_a, 2, 3.0, add_b, 2, add_c, 2);
+    ASSERT_TRUE(compare_double_array(add_c, (double[4]){9.0, 8.0, 7.0, 6.0}, 4, 0.0), "mkl_domatadd zero rows no-op");
+}
+
 int main(void) {
     TEST_SUITE("mkl_matcopy_ext_basic");
     test_float_symbols();
     test_double_symbols();
     test_complex_symbols();
+    test_quick_returns_are_no_ops();
     print_test_summary("mkl_matcopy_ext_basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

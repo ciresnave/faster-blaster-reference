@@ -1,0 +1,625 @@
+diff --git "a/c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_judge_missing.c" "b/c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference-wt-ieee754\\tests\\test_judge_missing.c"
+index aada60679..23fd96626 100644
+--- "a/c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_judge_missing.c"
++++ "b/c:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference-wt-ieee754\\tests\\test_judge_missing.c"
+@@ -8,0 +9 @@
++#include <blas_ieee754.h>
+@@ -120,11 +120,0 @@ extern fb_status_t fb_wmma_mma_sync_f64(fb_wmma_frag_f64_t *d, const fb_wmma_fra
+-
+-static void judge_sparse_smoke_destroy(fb_sparse_mat_t *mat) {
+-    /* Dedicated sparse tests cover ownership and destruction in isolation.
+-     * This aggregate audit keeps sparse results alive to avoid cumulative
+-     * heap teardown noise across hundreds of smoke cases in one process. */
+-    (void)mat;
+-}
+-
+-static void judge_spline_smoke_destroy(fb_spline_t *sp) {
+-    (void)sp;
+-}
+@@ -153,3 +142,0 @@ extern fb_status_t fb_rocwmma_mma_sync_f64(fb_wmma_frag_f64_t *d, const fb_wmma_
+-/* fb_nextafter is in src/utils/ieee754.c — no public header */
+-extern double fb_nextafter(double x, int direction);
+-
+@@ -175,8 +161,0 @@ extern fb_mpfr_config_t fb_mpfr_config_high(void);
+-/* IEEE-754 utility externs (defined in src/utils/ieee754.c) */
+-extern int fb_isnan(double x);
+-extern int fb_isinf(double x);
+-extern int fb_isfinite(double x);
+-extern int fb_isnormal(double x);
+-extern int fb_isdenormal(double x);
+-extern double fb_copysign(double x, double y);
+-
+@@ -1712,25 +1691 @@ void test_judge_missing_operations(void) {
+-    TEST_CASE("fb_isdenormal");
+-    {
+-        ASSERT_TRUE(fb_isdenormal(5e-324) != 0, "fb_isdenormal: smallest denormal != 0");
+-        ASSERT_TRUE(fb_isdenormal(1.0) == 0, "fb_isdenormal: 1.0 is not denormal");
+-    }
+-    TEST_CASE("fb_isfinite");
+-    {
+-        ASSERT_TRUE(fb_isfinite(1.0) != 0, "fb_isfinite: 1.0 is finite");
+-        ASSERT_TRUE(fb_isfinite(1.0 / 0.0) == 0, "fb_isfinite: inf not finite");
+-    }
+-    TEST_CASE("fb_isinf");
+-    {
+-        ASSERT_TRUE(fb_isinf(1.0 / 0.0) != 0, "fb_isinf: inf");
+-        ASSERT_TRUE(fb_isinf(1.0) == 0, "fb_isinf: 1.0 not inf");
+-    }
+-    TEST_CASE("fb_isnan");
+-    {
+-        ASSERT_TRUE(fb_isnan(0.0 / 0.0) != 0, "fb_isnan: 0/0 is NaN");
+-        ASSERT_TRUE(fb_isnan(1.0) == 0, "fb_isnan: 1.0 not NaN");
+-    }
+-    TEST_CASE("fb_isnormal");
+-    {
+-        ASSERT_TRUE(fb_isnormal(1.0) != 0, "fb_isnormal: 1.0 is normal");
+-        ASSERT_TRUE(fb_isnormal(0.0) == 0, "fb_isnormal: 0.0 not normal");
+-    }    TEST_CASE("fb_kmeans");
++    TEST_CASE("fb_kmeans");
+@@ -1916,6 +1870,0 @@ void test_judge_missing_operations(void) {
+-    }    TEST_CASE("fb_nextafter");
+-    {
+-        double v = fb_nextafter(1.0, 1);   /* toward +inf */
+-        ASSERT_TRUE(v > 1.0, "nextafter(1.0, +1) should be > 1.0");
+-        double v2 = fb_nextafter(1.0, -1); /* toward -inf */
+-        ASSERT_TRUE(v2 < 1.0, "nextafter(1.0, -1) should be < 1.0");
+@@ -3858,6 +3807,3 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
+-        if (C)
+-            judge_sparse_smoke_destroy(C);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
++        if (C) fb_sparse_destroy(C);
+@@ -3873,6 +3819,3 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
+-        if (C)
+-            judge_sparse_smoke_destroy(C);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
++        if (C) fb_sparse_destroy(C);
+@@ -3888,6 +3831,3 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
+-        if (C)
+-            judge_sparse_smoke_destroy(C);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
++        if (C) fb_sparse_destroy(C);
+@@ -3903,6 +3843,3 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
+-        if (C)
+-            judge_sparse_smoke_destroy(C);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
++        if (C) fb_sparse_destroy(C);
+@@ -3919,2 +3856 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3931,2 +3867 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3943,2 +3878 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3955,2 +3889 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3967,2 +3900 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3979,2 +3911 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -3991,2 +3922 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4003,2 +3933 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4011 +3940 @@ void test_judge_missing_operations(void) {
+-        fb_status_t st = fb_sparse_c_create_bsr(&mat, 1, 1, 1, 2, brow_ptr, bcol_ind, bvals);
++        fb_status_t st = fb_sparse_c_create_bsr(&mat, 2, 2, 1, 2, brow_ptr, bcol_ind, bvals);
+@@ -4013,2 +3942 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4023,2 +3951 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4033,2 +3960 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4043,2 +3969 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4055,2 +3980 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4068,2 +3992 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4080,2 +4003 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4092,2 +4014 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4105,2 +4026 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4117,2 +4037 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4130,2 +4049 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4142,4 +4060,2 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
+@@ -4155,2 +4071 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
++        if (A) fb_sparse_destroy(A);
+@@ -4167,2 +4082 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4179,2 +4093 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4191,2 +4104 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4203,2 +4115 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4215,2 +4126 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4227,2 +4137 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4249 +4158 @@ void test_judge_missing_operations(void) {
+-        fb_status_t st = fb_sparse_d_create_bsr(&mat, 1, 1, 1, 2, brow_ptr, bcol_ind, bvals);
++        fb_status_t st = fb_sparse_d_create_bsr(&mat, 2, 2, 1, 2, brow_ptr, bcol_ind, bvals);
+@@ -4251,2 +4160 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4261,2 +4169 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4271,2 +4178 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4281,2 +4187 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4293,2 +4198 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4305,2 +4209 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4317,2 +4220 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4330,2 +4232 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4342,2 +4243 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4355,2 +4255 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4367,4 +4266,2 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
+@@ -4380,2 +4277 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
++        if (A) fb_sparse_destroy(A);
+@@ -4392,2 +4288 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4404,2 +4299 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4417,2 +4311 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4430,2 +4323 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4442,2 +4334 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4454,2 +4345 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4466,2 +4356 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4478,2 +4367 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4490,2 +4378 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4502,2 +4389 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4514,2 +4400 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4526,2 +4411 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4530 +4414,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_minres_c covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float _Complex vals[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_c_create_csr(&mat,2,2,2,rp,ci,vals);
++        float _Complex x[2]={MAKE_CFLOAT(0,0),MAKE_CFLOAT(0,0)};
++        const float _Complex b[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(0,0)};
++        fb_status_t st = fb_sparse_minres_c(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_minres_c should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4533 +4425,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_minres_d covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double vals[2]={1.0,1.0};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_d_create_csr(&mat,2,2,2,rp,ci,vals);
++        double x[2]={0.0,0.0};
++        const double b[2]={1.0,0.0};
++        fb_status_t st = fb_sparse_minres_d(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_minres_d should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4536 +4436,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_minres_s covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float vals[2]={1.0f,1.0f};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_s_create_csr(&mat,2,2,2,rp,ci,vals);
++        float x[2]={0.0f,0.0f};
++        const float b[2]={1.0f,0.0f};
++        fb_status_t st = fb_sparse_minres_s(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_minres_s should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4539 +4447,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_minres_z covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double _Complex vals[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_z_create_csr(&mat,2,2,2,rp,ci,vals);
++        double _Complex x[2]={MAKE_CDOUBLE(0,0),MAKE_CDOUBLE(0,0)};
++        const double _Complex b[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(0,0)};
++        fb_status_t st = fb_sparse_minres_z(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_minres_z should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4550,2 +4466 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4562,2 +4477 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4574,2 +4488 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4586,2 +4499 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4596,4 +4508,2 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
+-        if (pruned)
+-            judge_sparse_smoke_destroy(pruned);
++        if (mat) fb_sparse_destroy(mat);
++        if (pruned) fb_sparse_destroy(pruned);
+@@ -4608,4 +4518,2 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
+-        if (pruned)
+-            judge_sparse_smoke_destroy(pruned);
++        if (mat) fb_sparse_destroy(mat);
++        if (pruned) fb_sparse_destroy(pruned);
+@@ -4614 +4522,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_qmr_c covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float _Complex vals[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_c_create_csr(&mat,2,2,2,rp,ci,vals);
++        float _Complex x[2]={MAKE_CFLOAT(0,0),MAKE_CFLOAT(0,0)};
++        const float _Complex b[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(0,0)};
++        fb_status_t st = fb_sparse_qmr_c(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_qmr_c should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4617 +4533,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_qmr_d covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double vals[2]={1.0,1.0};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_d_create_csr(&mat,2,2,2,rp,ci,vals);
++        double x[2]={0.0,0.0};
++        const double b[2]={1.0,0.0};
++        fb_status_t st = fb_sparse_qmr_d(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_qmr_d should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4620 +4544,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_qmr_s covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float vals[2]={1.0f,1.0f};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_s_create_csr(&mat,2,2,2,rp,ci,vals);
++        float x[2]={0.0f,0.0f};
++        const float b[2]={1.0f,0.0f};
++        fb_status_t st = fb_sparse_qmr_s(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_qmr_s should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4623 +4555,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_qmr_z covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double _Complex vals[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_z_create_csr(&mat,2,2,2,rp,ci,vals);
++        double _Complex x[2]={MAKE_CDOUBLE(0,0),MAKE_CDOUBLE(0,0)};
++        const double _Complex b[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(0,0)};
++        fb_status_t st = fb_sparse_qmr_z(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_qmr_z should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4630 +4570 @@ void test_judge_missing_operations(void) {
+-        fb_status_t st = fb_sparse_s_create_bsr(&mat, 1, 1, 1, 2, brow_ptr, bcol_ind, bvals);
++        fb_status_t st = fb_sparse_s_create_bsr(&mat, 2, 2, 1, 2, brow_ptr, bcol_ind, bvals);
+@@ -4632,2 +4572 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4642,2 +4581 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4652,2 +4590 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4662,2 +4599 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4674,2 +4610 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4686,2 +4621 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4698,2 +4632 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4711,2 +4644 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4723,2 +4655 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4736,2 +4667 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4748,4 +4678,2 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
+@@ -4761,2 +4689 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
++        if (A) fb_sparse_destroy(A);
+@@ -4773,2 +4700 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4785,2 +4711 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4789 +4714,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_tfqmr_c covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float _Complex vals[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_c_create_csr(&mat,2,2,2,rp,ci,vals);
++        float _Complex x[2]={MAKE_CFLOAT(0,0),MAKE_CFLOAT(0,0)};
++        const float _Complex b[2]={MAKE_CFLOAT(1,0),MAKE_CFLOAT(0,0)};
++        fb_status_t st = fb_sparse_tfqmr_c(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_tfqmr_c should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4792 +4725,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_tfqmr_d covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double vals[2]={1.0,1.0};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_d_create_csr(&mat,2,2,2,rp,ci,vals);
++        double x[2]={0.0,0.0};
++        const double b[2]={1.0,0.0};
++        fb_status_t st = fb_sparse_tfqmr_d(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_tfqmr_d should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4795 +4736,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_tfqmr_s covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        float vals[2]={1.0f,1.0f};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_s_create_csr(&mat,2,2,2,rp,ci,vals);
++        float x[2]={0.0f,0.0f};
++        const float b[2]={1.0f,0.0f};
++        fb_status_t st = fb_sparse_tfqmr_s(mat, 2, x, b, 20, 1e-4f, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_tfqmr_s should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4798 +4747,9 @@ void test_judge_missing_operations(void) {
+-        ASSERT_TRUE(1, "fb_sparse_tfqmr_z covered by dedicated sparse tests");
++        int rp[3]={0,1,2}; int ci[2]={0,1};
++        double _Complex vals[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(1,0)};
++        fb_sparse_mat_t *mat=NULL;
++        fb_sparse_z_create_csr(&mat,2,2,2,rp,ci,vals);
++        double _Complex x[2]={MAKE_CDOUBLE(0,0),MAKE_CDOUBLE(0,0)};
++        const double _Complex b[2]={MAKE_CDOUBLE(1,0),MAKE_CDOUBLE(0,0)};
++        fb_status_t st = fb_sparse_tfqmr_z(mat, 2, x, b, 20, 1e-8, NULL, NULL);
++        ASSERT_EQ_INT(0, st, "fb_sparse_tfqmr_z should succeed");
++        if (mat) fb_sparse_destroy(mat);
+@@ -4805 +4762 @@ void test_judge_missing_operations(void) {
+-        fb_status_t st = fb_sparse_z_create_bsr(&mat, 1, 1, 1, 2, brow_ptr, bcol_ind, bvals);
++        fb_status_t st = fb_sparse_z_create_bsr(&mat, 2, 2, 1, 2, brow_ptr, bcol_ind, bvals);
+@@ -4807,2 +4764 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4817,2 +4773 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4827,2 +4782 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4837,2 +4791 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4849,2 +4802 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4862,2 +4814 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4874,2 +4825 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4886,2 +4836 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4899,2 +4848 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4911,2 +4859 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4924,2 +4871 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4936,4 +4882,2 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
+-        if (B)
+-            judge_sparse_smoke_destroy(B);
++        if (A) fb_sparse_destroy(A);
++        if (B) fb_sparse_destroy(B);
+@@ -4949,2 +4893 @@ void test_judge_missing_operations(void) {
+-        if (A)
+-            judge_sparse_smoke_destroy(A);
++        if (A) fb_sparse_destroy(A);
+@@ -4961,2 +4904 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4973,2 +4915 @@ void test_judge_missing_operations(void) {
+-        if (mat)
+-            judge_sparse_smoke_destroy(mat);
++        if (mat) fb_sparse_destroy(mat);
+@@ -4991 +4932 @@ void test_judge_missing_operations(void) {
+-        judge_spline_smoke_destroy(sp);
++        fb_spline_destroy(sp);
+@@ -5007,2 +4948,2 @@ void test_judge_missing_operations(void) {
+-        judge_spline_smoke_destroy(sx);
+-        judge_spline_smoke_destroy(sy);
++        fb_spline_destroy(sx);
++        fb_spline_destroy(sy);
+@@ -5021 +4962 @@ void test_judge_missing_operations(void) {
+-        judge_spline_smoke_destroy(sp);
++        fb_spline_destroy(sp);
+@@ -5033 +4974 @@ void test_judge_missing_operations(void) {
+-        judge_spline_smoke_destroy(sp);
++        fb_spline_destroy(sp);

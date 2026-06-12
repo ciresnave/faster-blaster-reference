@@ -98,7 +98,7 @@ double _Complex zdotu_ref(int n, const double _Complex *x, int incx, const doubl
     }
 
     /* Build complex result: sum_real + i*sum_imag */
-    double _Complex result = (double _Complex){sum_real, sum_imag};
+    double _Complex result = cset(sum_real, sum_imag);
     return result;
 }
 

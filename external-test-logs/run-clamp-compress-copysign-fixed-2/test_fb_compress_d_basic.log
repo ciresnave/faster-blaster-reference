@@ -1,0 +1,9 @@
+
+fb_compress_d basic
+  fb_compress_d compacts selected values
+
+fb_compress_d basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

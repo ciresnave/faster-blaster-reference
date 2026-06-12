@@ -5,7 +5,13 @@
 LAPACK_KERNEL FBR_EXPORT void zpttrf_(int *n, double *d, double _Complex *e, int *info) {
     int n_val = *n;
     *info = 0;
-    if (n_val <= 0) return;
+    if (n_val < 0) {
+        *info = -1;
+        return;
+    }
+    if (n_val == 0) {
+        return;
+    }
 
     for (int i = 0; i < n_val - 1; i++) {
         if (d[i] <= 0.0) {

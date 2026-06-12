@@ -1,35 +1,106 @@
-/* Test for zbcon_ - smoke test */
+/* Deterministic tests for zbcon_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
 extern void zbcon_(char *norm, int *n, float *ab, int *ldab, float *anorm, float *rcond, float *work, float *rwork, int *info);
 
 static void test_zbcon_basic(void) {
     TEST_SUITE("zbcon_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("null matrix or norm pointer reports info minus one");
     {
-    char _p_norm = 'N';
-    int _p_n = 0;
-    static float _buf_ab[4] = {0.0f};
-    int _p_ldab = 0;
-    static float _buf_anorm[4] = {0.0f};
-    static float _buf_rcond[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        zbcon_(
-        &_p_norm,
-        &_p_n,
-        _buf_ab,
-        &_p_ldab,
-        _buf_anorm,
-        _buf_rcond,
-        _buf_work,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zbcon_ smoke test");
+        char norm = '1';
+        int n = 2;
+        int ldab = 1;
+        float anorm = 3.0F;
+        float rcond = 7.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 99;
+
+        zbcon_(&norm, &n, NULL, &ldab, &anorm, &rcond, work, rwork, &info);
+        ASSERT_EQ_INT(info, -1, "zbcon_ rejects null ab");
+        ASSERT_EQ_FLT(rcond, 7.0F, 0.0F, "zbcon_ leaves rcond unchanged on null ab");
+
+        info = 99;
+        rcond = 8.0F;
+        {
+            float ab[2] = {1.0F, 0.0F};
+            zbcon_(&norm, &n, ab, &ldab, NULL, &rcond, work, rwork, &info);
+        }
+        ASSERT_EQ_INT(info, -1, "zbcon_ rejects null anorm");
+        ASSERT_EQ_FLT(rcond, 8.0F, 0.0F, "zbcon_ leaves rcond unchanged on null anorm");
+    }
+
+    TEST_CASE("negative size reports info minus two");
+    {
+        char norm = 'I';
+        int n = -1;
+        float ab[2] = {1.0F, 0.0F};
+        int ldab = 1;
+        float anorm = 2.0F;
+        float rcond = 9.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 99;
+
+        zbcon_(&norm, &n, ab, &ldab, &anorm, &rcond, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, -2, "zbcon_ reports invalid n");
+        ASSERT_EQ_FLT(rcond, 9.0F, 0.0F, "zbcon_ leaves rcond unchanged on invalid n");
+    }
+
+    TEST_CASE("zero size returns unit reciprocal condition number");
+    {
+        char norm = '1';
+        int n = 0;
+        float ab[1] = {0.0F};
+        int ldab = 1;
+        float anorm = 2.0F;
+        float rcond = -1.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 99;
+
+        zbcon_(&norm, &n, ab, &ldab, &anorm, &rcond, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zbcon_ leaves info zero on quick return");
+        ASSERT_EQ_FLT(rcond, 1.0F, 0.0F, "zbcon_ returns unit rcond for empty matrix");
+    }
+
+    TEST_CASE("non-positive anorm returns zero reciprocal condition number");
+    {
+        char norm = '1';
+        int n = 2;
+        float ab[4] = {2.0F, 0.0F, 4.0F, 0.0F};
+        int ldab = 1;
+        float anorm = 0.0F;
+        float rcond = -1.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 99;
+
+        zbcon_(&norm, &n, ab, &ldab, &anorm, &rcond, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zbcon_ leaves info zero for non-positive anorm");
+        ASSERT_EQ_FLT(rcond, 0.0F, 0.0F, "zbcon_ returns zero rcond for non-positive anorm");
+    }
+
+    TEST_CASE("estimates reciprocal condition number from diagonal magnitudes");
+    {
+        char norm = '1';
+        int n = 2;
+        float ab[4] = {2.0F, 0.0F, 4.0F, 0.0F};
+        int ldab = 1;
+        float anorm = 10.0F;
+        float rcond = -1.0F;
+        float work[1] = {0.0F};
+        float rwork[1] = {0.0F};
+        int info = 99;
+
+        zbcon_(&norm, &n, ab, &ldab, &anorm, &rcond, work, rwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zbcon_ succeeds for valid inputs");
+        ASSERT_EQ_FLT(rcond, 1.0F / 7.5F, 1.0e-6F, "zbcon_ uses reciprocal diagonal magnitudes");
     }
 }
 

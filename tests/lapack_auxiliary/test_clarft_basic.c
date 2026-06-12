@@ -1,9 +1,7 @@
 /* Tests for clarft_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void clarft_(char *direct, char *storev, int *n, int *k, float _Complex *v, int *ldv, float _Complex *tau,
-                    float _Complex *t, int *ldt);
 
 static void test_clarft_basic(void) {
     TEST_SUITE("clarft_ basic");

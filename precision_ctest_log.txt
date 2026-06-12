@@ -1,0 +1,31 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+      Start 2380: test_fb_vcerf_basic
+ 1/11 Test #2380: test_fb_vcerf_basic ...........................   Passed    0.02 sec
+      Start 2509: test_fb_vzerf_basic
+ 2/11 Test #2509: test_fb_vzerf_basic ...........................   Passed    0.02 sec
+      Start 2536: test_fb_precision_base_basic
+ 3/11 Test #2536: test_fb_precision_base_basic ..................   Passed    0.02 sec
+      Start 2537: test_fb_precision_cleanup_basic
+ 4/11 Test #2537: test_fb_precision_cleanup_basic ...............   Passed    0.02 sec
+      Start 2538: test_fb_precision_get_preset_basic
+ 5/11 Test #2538: test_fb_precision_get_preset_basic ............   Passed    0.02 sec
+      Start 2539: test_fb_precision_init_basic
+ 6/11 Test #2539: test_fb_precision_init_basic ..................   Passed    0.02 sec
+      Start 2540: test_fb_precision_is_complex_basic
+ 7/11 Test #2540: test_fb_precision_is_complex_basic ............   Passed    0.02 sec
+      Start 2541: test_fb_precision_is_gmp_mpfr_enabled_basic
+ 8/11 Test #2541: test_fb_precision_is_gmp_mpfr_enabled_basic ...   Passed    0.02 sec
+      Start 2542: test_fb_precision_is_initialized_basic
+ 9/11 Test #2542: test_fb_precision_is_initialized_basic ........   Passed    0.02 sec
+      Start 2543: test_fb_precision_list_presets_basic
+10/11 Test #2543: test_fb_precision_list_presets_basic ..........   Passed    0.02 sec
+      Start 2544: test_fb_precision_size_basic
+11/11 Test #2544: test_fb_precision_size_basic ..................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 11
+
+Label Time Summary:
+math_ext     =   0.04 sec*proc (2 tests)
+precision    =   0.20 sec*proc (9 tests)
+
+Total Test time (real) =   0.39 sec

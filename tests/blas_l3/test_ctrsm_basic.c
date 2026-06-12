@@ -106,15 +106,15 @@ static void apply_trsm_operator_f(char side, char uplo, char transa, char diag, 
 
 static void test_ctrsm_alpha_zero_zeros_output(void) {
     TEST_SUITE("CTRSM basic");
-    TEST_CASE("cblas_ctrsm: alpha zero clears the output matrix");
+    TEST_CASE("cblas_ctrsm: alpha zero clears the output matrix without requiring A");
     {
-        float_complex a[4] = {fc(7.0F, 2.0F), fc(0.0F, 0.0F), fc(-1.0F, 0.5F), fc(3.0F, -4.0F)};
-        float_complex b[4] = {fc(1.0F, 2.0F), fc(3.0F, -1.0F), fc(-2.0F, 0.5F), fc(4.0F, 1.0F)};
+        float_complex b[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN),
+                              fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
         float_complex expected[4] = {fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F), fc(0.0F, 0.0F)};
 
-        cblas_ctrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, fc(0.0F, 0.0F), a,
-                    2, b, 2);
-        assert_matrix_close_f(b, expected, 2, 2, 2, 1.0e-5F, "alpha zero");
+        cblas_ctrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, fc(0.0F, 0.0F),
+                    NULL, 0, b, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(b, expected, 4, 0.0F), "alpha zero");
     }
 }
 
@@ -200,6 +200,81 @@ static void test_ctrsm_row_major_flips_side_uplo_and_transpose(void) {
     }
 }
 
+static void test_ctrsm_zero_dimension_quick_return_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_ctrsm: zero dimension quick return leaves B unchanged");
+    {
+        float_complex a[4] = {fc(7.0F, 2.0F), fc(0.0F, 0.0F), fc(-1.0F, 0.5F), fc(3.0F, -4.0F)};
+        float_complex b[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN),
+                              fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_ctrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 2, fc(1.5F, -0.25F), a,
+                    2, b, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(b, original, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_ctrsm_invalid_ldb_leaves_b_unchanged(void) {
+    TEST_CASE("cblas_ctrsm: invalid ldb leaves B unchanged");
+    {
+        float_complex a[4] = {fc(7.0F, 2.0F), fc(0.0F, 0.0F), fc(-1.0F, 0.5F), fc(3.0F, -4.0F)};
+        float_complex b[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN),
+                              fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(-INFINITY, NAN),
+                                     fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_ctrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 2, 2, fc(1.5F, -0.25F), a,
+                    2, b, 0);
+        ASSERT_TRUE(compare_complex_float_array_ieee(b, original, 4, 0.0F), "invalid ldb");
+    }
+}
+
+static void test_ctrsm_offset_submatrices_reconstruct_scaled_rhs(void) {
+    TEST_CASE("cblas_ctrsm: offset submatrices with non-unit leading dimensions reconstruct scaled rhs");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int ldb = 4;
+        float_complex alpha = fc(1.25F, -0.5F);
+        float_complex a_storage[10] = {fc(50.0F, 0.0F), fc(2.0F, 1.0F),  fc(51.0F, 0.0F), fc(52.0F, 0.0F),
+                                       fc(53.0F, 0.0F), fc(-1.0F, 0.5F), fc(3.0F, -2.0F), fc(54.0F, 0.0F),
+                                       fc(55.0F, 0.0F), fc(56.0F, 0.0F)};
+        float_complex b_storage[10] = {fc(60.0F, 0.0F), fc(1.0F, -0.5F),  fc(-2.0F, 3.0F),  fc(61.0F, 0.0F),
+                                       fc(62.0F, 0.0F), fc(0.75F, 1.25F), fc(-1.5F, 0.25F), fc(63.0F, 0.0F),
+                                       fc(64.0F, 0.0F), fc(65.0F, 0.0F)};
+        float_complex a_expected[10];
+        float_complex b_expected[10];
+        float_complex expected[4];
+        float_complex reconstructed[4];
+        float_complex original_storage[10];
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(original_storage, b_storage, sizeof(b_storage));
+        for (int col = 0; col < n; ++col) {
+            for (int row = 0; row < m; ++row) {
+                expected[row + (col * m)] = alpha * original_storage[1 + row + (col * ldb)];
+            }
+        }
+
+        cblas_ctrsm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, m, n, alpha,
+                    &a_storage[1], lda, &b_storage[1], ldb);
+        apply_trsm_operator_f('L', 'U', 'N', 'N', m, n, &a_storage[1], lda, &b_storage[1], ldb, reconstructed);
+        b_expected[1] = b_storage[1];
+        b_expected[2] = b_storage[2];
+        b_expected[5] = b_storage[5];
+        b_expected[6] = b_storage[6];
+
+        assert_matrix_close_f(reconstructed, expected, m, n, m, 1.0e-5F, "offset reconstruct");
+        ASSERT_TRUE(compare_complex_float_array_ieee(a_storage, a_expected, 10, 0.0F),
+                    "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_complex_float_array_ieee(b_storage, b_expected, 10, 0.0F),
+                    "offset submatrix outer B storage preserved");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ctrsm_alpha_zero_zeros_output();
@@ -207,6 +282,9 @@ int main(void) {
     test_ctrsm_conj_trans_differs_from_transpose();
     test_ctrsm_right_lower_nonunit();
     test_ctrsm_row_major_flips_side_uplo_and_transpose();
+    test_ctrsm_zero_dimension_quick_return_leaves_b_unchanged();
+    test_ctrsm_invalid_ldb_leaves_b_unchanged();
+    test_ctrsm_offset_submatrices_reconstruct_scaled_rhs();
     print_test_summary("ctrsm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,23 +1,19 @@
-/* Test for dorg2l_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void dorg2l_(int * m, int * n, int * k, double * a, int * lda, const double * tau, double * work, int * info);
+#define ORG2L_LABEL "dorg2l"
+#define ORG2L_SCALAR_TYPE double
+#define ORG2L_CALL dorg2l_
+#define GEQL2_CALL dgeql2_
+#define ORG2L_ZERO 0.0
+#define ORG2L_ONE 1.0
+#define ORG2L_SENTINEL 7.5
+#define ORG2L_ASSERT_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0e-12, (label))
 
-static void test_dorg2l_basic(void) {
-    TEST_SUITE("dorg2l_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int info = 0;
-        dorg2l_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "dorg2l_ smoke test (n=0)");
-    }
-}
+#include "org2l_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_dorg2l_basic();
+    ORG2L_RUN_REAL_TESTS();
     print_test_summary("dorg2l_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

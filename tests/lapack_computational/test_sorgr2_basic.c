@@ -1,7 +1,6 @@
 /* Deterministic tests for sorgr2_. */
 #include "../test_common.h"
-
-extern void sorgr2_(int *m, int *n, int *k, float *a, int *lda, const float *tau, float *work, int *info);
+#include <blas_reference.h>
 
 static void test_sorgr2_basic(void) {
     TEST_SUITE("sorgr2_ basic");

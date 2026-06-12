@@ -113,6 +113,42 @@ static void test_dspgvd_basic(void) {
         ASSERT_EQ_INT(info, -9, "dspgvd invalid ldz");
     }
 
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        double ap_query[6] = {2.0, 0.0, 6.0, 0.0, 0.0, 5.0};
+        double bp_query[6] = {1.0, 0.0, 2.0, 0.0, 0.0, 1.0};
+        double w[3] = {0.0};
+        double z[9] = {0.0};
+        int ldz = 3;
+        double work_query[1] = {0.0};
+        int lwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        double ap[6] = {2.0, 0.0, 6.0, 0.0, 0.0, 5.0};
+        double bp[6] = {1.0, 0.0, 2.0, 0.0, 0.0, 1.0};
+        double work[16] = {0.0};
+        int iwork[4] = {0};
+
+        dspgvd_(&itype, &jobz, &uplo, &n, ap_query, bp_query, w, z, &ldz, work_query, &lwork, iwork_query, &liwork,
+                &info);
+        ASSERT_EQ_INT(info, 0, "dspgvd workspace query info");
+        ASSERT_EQ_DBL(work_query[0], 9.0, 0.0, "dspgvd workspace query reports minimal work");
+        ASSERT_EQ_INT(iwork_query[0], 1, "dspgvd workspace query reports minimal iwork");
+
+        lwork = (int)work_query[0];
+        liwork = iwork_query[0];
+        dspgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "dspgvd exact-work execution info");
+        ASSERT_EQ_DBL(w[0], 2.0, 1.0E-12, "dspgvd exact-work eigenvalue 0");
+        ASSERT_EQ_DBL(w[1], 3.0, 1.0E-12, "dspgvd exact-work eigenvalue 1");
+        ASSERT_EQ_DBL(w[2], 5.0, 1.0E-12, "dspgvd exact-work eigenvalue 2");
+    }
+
     TEST_CASE("All eigenvalues are returned in ascending order");
     {
         int itype = 1;

@@ -7,6 +7,12 @@ float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, floa
     int i, j;
     float scale, sum, max_val = 0.0F;
 
+    (void)work;
+
+    if (m <= 0 || n <= 0) {
+        return 0.0F;
+    }
+
     if (norm == 'M' || norm == 'm') {
         for (j = 0; j < n; j++) {
             for (i = 0; i < m; i++) {
@@ -22,6 +28,9 @@ float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, floa
         for (j = 0; j < n; j++) {
             for (i = 0; i < m; i++) {
                 float val = cabsf(a[i + j * lda]);
+                if (val == 0.0F) {
+                    continue;
+                }
                 if (scale < val) {
                     sum = 1.0F + sum * (scale / val) * (scale / val);
                     scale = val;
@@ -29,6 +38,9 @@ float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, floa
                     sum += (val / scale) * (val / scale);
                 }
             }
+        }
+        if (scale == 0.0F) {
+            return 0.0F;
         }
         return scale * sqrtf(sum);
     } else if (norm == 'I' || norm == 'i') {
@@ -52,6 +64,6 @@ float clange_ref(char norm, int m, int n, const float _Complex *a, int lda, floa
         }
         return max_val;
     }
-    return 0.0F;
+    return -1.0F;
 }
 

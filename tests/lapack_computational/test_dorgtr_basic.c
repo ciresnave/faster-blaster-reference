@@ -1,7 +1,6 @@
 /* Test for dorgtr_ */
 #include "../test_common.h"
-
-extern void dorgtr_(char *uplo, int *n, double *a, int *lda, const double *tau, double *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void assert_identity_matrix(const double *a, int lda, int n, const char *label) {
     for (int col = 0; col < n; ++col) {

@@ -1,0 +1,11 @@
+
+fb_impute_median basic
+  fb_impute_median rejects invalid arguments
+  fb_impute_median fills missing entries with the column median
+  fb_impute_median leaves an all-missing column unchanged
+
+fb_impute_median Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%

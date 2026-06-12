@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T11:17:53",
+  "results": [
+    {
+      "target": "test_pssyevd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyevd_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.05,
+      "logFile": ".\\external-test-logs\\run-scalapack-syevd-slice\\test_pssyevd_basic.log"
+    }
+  ]
+}

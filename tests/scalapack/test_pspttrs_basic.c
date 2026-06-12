@@ -1,0 +1,22 @@
+#include "../../include/scalapack_reference.h"
+
+#define SCALAPACK_PTTRS_LABEL "pspttrs"
+#define SCALAPACK_PTTRS_REAL_TYPE float
+#define SCALAPACK_PTTRS_TYPE float
+#define SCALAPACK_PTTRS_VALUE(real, imag) ((float)(real))
+#define SCALAPACK_PTTRS_REAL_VALUE(real) ((float)(real))
+#define SCALAPACK_PTTRS_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0e-6F, (label))
+#define SCALAPACK_PTTRS_UPLO 'L'
+#define SCALAPACK_PTTRS_CALL(uplo, n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info) \
+    pspttrs_(n, nrhs, d, e, je, b, ib, jb, descb, work, lwork, info)
+#define SCALAPACK_PTTRS_FACT_D SCALAPACK_PTTRS_REAL_VALUE(4.0), SCALAPACK_PTTRS_REAL_VALUE(4.75)
+#define SCALAPACK_PTTRS_FACT_E SCALAPACK_PTTRS_VALUE(0.25, 0.0)
+#define SCALAPACK_PTTRS_SOLVE_B SCALAPACK_PTTRS_VALUE(6.0, 0.0), SCALAPACK_PTTRS_VALUE(11.0, 0.0)
+#define SCALAPACK_PTTRS_SOLVE_EXPECTED_B SCALAPACK_PTTRS_VALUE(1.0, 0.0), SCALAPACK_PTTRS_VALUE(2.0, 0.0)
+#define SCALAPACK_PTTRS_MULTI_B SCALAPACK_PTTRS_VALUE(6.0, 0.0), SCALAPACK_PTTRS_VALUE(11.0, 0.0), SCALAPACK_PTTRS_VALUE(1.0, 0.0), SCALAPACK_PTTRS_VALUE(5.0, 0.0)
+#define SCALAPACK_PTTRS_MULTI_EXPECTED_B SCALAPACK_PTTRS_VALUE(1.0, 0.0), SCALAPACK_PTTRS_VALUE(2.0, 0.0), SCALAPACK_PTTRS_VALUE(0.0, 0.0), SCALAPACK_PTTRS_VALUE(1.0, 0.0)
+#define SCALAPACK_PTTRS_NEGATIVE_N_INFO -1
+#define SCALAPACK_PTTRS_NEGATIVE_NRHS_INFO -2
+
+#include "scalapack_pttrs_test_template.h"
+

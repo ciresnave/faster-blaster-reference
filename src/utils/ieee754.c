@@ -5,8 +5,7 @@
  * Used for handling special values and ensuring strict compliance.
  */
 
-#include "fbr_export.h"
-#include <math.h>
+#include "blas_ieee754.h"
 
 /**
  * Check if a double is NaN

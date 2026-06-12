@@ -1,0 +1,11 @@
+
+fb_impute_knn basic
+  fb_impute_knn rejects invalid arguments
+  fb_impute_knn fills missing entries from nearest neighbors
+  fb_impute_knn uses zero when no candidate has an observed value
+
+fb_impute_knn Results:
+  Total:  15
+  Passed: 15
+  Failed: 0
+  Success Rate: 100.0%

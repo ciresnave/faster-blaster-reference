@@ -61,21 +61,29 @@ LAPACK_AUX FBR_EXPORT void zhpgvd_(int *itype, char *jobz, char *uplo, int *n, d
                                    double *rwork, int *lrwork, int *iwork, int *liwork, int *info) {
     const int nn = *n;
     const int want_vectors = fb_zhpgvd_wants_vectors(*jobz);
-    int full_lwork = (nn > 0) ? (2 * nn) : 1;
+    int full_lwork = 1;
     int full_lrwork = (nn > 0) ? (3 * nn) : 1;
     int full_liwork = 1;
     int full_lda = (nn > 0) ? nn : 1;
     int full_iwork = 0;
+    const int workspace_query = (*lwork == -1) || (*lrwork == -1) || (*liwork == -1);
     char dense_jobz;
     char dense_uplo;
+    double _Complex query_work[1] = {0};
+    double _Complex query_a[1] = {0};
+    double _Complex query_b[1] = {0};
+    double query_w[1] = {0.0};
+    double query_rwork[1] = {0.0};
+    int query_lwork = -1;
+    int query_lrwork = -1;
+    int query_iwork[1] = {0};
+    int query_liwork = -1;
+    int query_lda = 1;
+    int query_info = 0;
     double _Complex *full_a;
     double _Complex *full_b;
     double _Complex *full_work;
     double *full_rwork;
-
-    (void)work;
-    (void)rwork;
-    (void)iwork;
 
     *info = 0;
 
@@ -95,12 +103,23 @@ LAPACK_AUX FBR_EXPORT void zhpgvd_(int *itype, char *jobz, char *uplo, int *n, d
         *info = -4;
         return;
     }
+    if (nn > 0) {
+        zhegvd_(itype, jobz, uplo, n, query_a, &query_lda, query_b, &query_lda, query_w, query_work, &query_lwork,
+                query_rwork, &query_lrwork, query_iwork, &query_liwork, &query_info);
+        full_lwork = (int)__real__ query_work[0];
+    }
     if (want_vectors && *ldz < ((nn > 0) ? nn : 1)) {
         *info = -9;
         return;
     }
     if (!want_vectors && *ldz < 1) {
         *info = -9;
+        return;
+    }
+    if (workspace_query) {
+        work[0] = (double)full_lwork;
+        rwork[0] = (double)full_lrwork;
+        iwork[0] = full_liwork;
         return;
     }
     if (*lwork < full_lwork) {

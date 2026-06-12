@@ -1,0 +1,10 @@
+
+fb_ridge_regression_fit basic
+  fb_ridge_regression_fit matches ordinary least squares when alpha is zero
+  fb_ridge_regression_fit rejects invalid arguments
+
+fb_ridge_regression_fit basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

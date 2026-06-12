@@ -1,0 +1,9 @@
+buildExitCode=0
+passed=6
+failed=0
+test_psgbsv_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgbsv_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_psgbsv_basic.log
+test_pdgbsv_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgbsv_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_pdgbsv_basic.log
+test_psgbtrf_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgbtrf_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_psgbtrf_basic.log
+test_pdgbtrf_basic exit=0 durationSeconds=0.039 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgbtrf_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_pdgbtrf_basic.log
+test_psgbtrs_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgbtrs_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_psgbtrs_basic.log
+test_pdgbtrs_basic exit=0 durationSeconds=0.037 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgbtrs_basic.exe log=.\external-test-logs\run-scalapack-banded-slice\test_pdgbtrs_basic.log

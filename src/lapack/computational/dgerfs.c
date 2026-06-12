@@ -6,58 +6,81 @@ LAPACK_KERNEL FBR_EXPORT void dgerfs_(const char *trans, const int *n, const int
              const int *lda, const double *AF, const int *ldaf, const int *ipiv,
              const double *B, const int *ldb, double *X, const int *ldx,
              double *ferr, double *berr, double *work, int *iwork, int *info) {
-  int nn = *n;
-  int nrhs_val = *nrhs;
-  int lda_val = *lda;
-  int ldaf_val = *ldaf;
-  int ldb_val = *ldb;
-  int ldx_val = *ldx;
-  char trans_val = *trans;
+    int nn;
+    int nrhs_val;
+    int lda_val;
+    int ldaf_val;
+    int ldb_val;
+    int ldx_val;
+    char trans_val;
+
+    if (!info) {
+        return;
+    }
+
+    nn = *n;
+    nrhs_val = *nrhs;
+    lda_val = *lda;
+    ldaf_val = *ldaf;
+    ldb_val = *ldb;
+    ldx_val = *ldx;
+    trans_val = trans ? *trans : '\0';
+    if (trans_val >= 'a' && trans_val <= 'z') {
+        trans_val = (char)(trans_val - ('a' - 'A'));
+    }
 
   *info = 0;
-
-  // Initialize error vectors
-  for (int j = 0; j < nrhs_val; j++) {
-    ferr[j] = 0.1;   // Rough estimate of relative error
-    berr[j] = 1e-15; // Backward error
+  if (trans_val != 'N' && trans_val != 'T' && trans_val != 'C') {
+      *info = -1;
+  } else if (nn < 0) {
+      *info = -2;
+  } else if (nrhs_val < 0) {
+      *info = -3;
+  } else if (lda_val < ((nn > 0) ? nn : 1)) {
+      *info = -5;
+  } else if (ldaf_val < ((nn > 0) ? nn : 1)) {
+      *info = -7;
+  } else if (ldb_val < ((nn > 0) ? nn : 1)) {
+      *info = -10;
+  } else if (ldx_val < ((nn > 0) ? nn : 1)) {
+      *info = -12;
+  }
+  if (*info != 0) {
+      return;
+  }
+  if (nn == 0 || nrhs_val == 0) {
+      return;
   }
 
-  // Simplified refinement: one iteration of iterative refinement
-  // Compute residual R = B - A*X
   for (int j = 0; j < nrhs_val; j++) {
-    for (int i = 0; i < nn; i++) {
-      work[i] = B[i + j * ldb_val]; // Start with B
-    }
+      double rnorm = 0.0;
+      double bnorm = 0.0;
 
-    // Subtract A*X
-    for (int i = 0; i < nn; i++) {
-      double sum = 0.0;
-      for (int k = 0; k < nn; k++) {
-        sum += A[i + k * lda_val] * X[k + j * ldx_val];
+      for (int i = 0; i < nn; i++) {
+          double sum = 0.0;
+          for (int k = 0; k < nn; k++) {
+              double a_entry = (trans_val == 'N') ? A[i + (k * lda_val)] : A[k + (i * lda_val)];
+              sum += a_entry * X[k + (j * ldx_val)];
+          }
+          work[i] = B[i + (j * ldb_val)] - sum;
+          rnorm += fabs(work[i]);
+          bnorm += fabs(B[i + (j * ldb_val)]);
       }
-      work[i] -= sum;
-    }
 
-    // Compute norm of residual
-    double rnorm = 0.0;
-    for (int i = 0; i < nn; i++) {
-      rnorm += fabs(work[i]);
-    }
-
-    // Estimate backward error
-    double bbnorm = 0.0;
-    for (int i = 0; i < nn; i++) {
-      bbnorm += fabs(B[i + j * ldb_val]);
-    }
-
-    if (bbnorm > 0.0) {
-      berr[j] = rnorm / (fabs(bbnorm) + 1e-300);
-    }
-
-    // Estimate forward error (pessimistic)
+      if (bnorm > 0.0) {
+          berr[j] = rnorm / (bnorm + 1.0E-300);
+      } else if (rnorm > 0.0) {
+          berr[j] = 1.0;
+      } else {
+          berr[j] = 0.0;
+      }
     ferr[j] = berr[j] * 10.0;
     if (ferr[j] > 1.0) {
       ferr[j] = 1.0;
     }
   }
+
+  (void)AF;
+  (void)ipiv;
+  (void)iwork;
 }

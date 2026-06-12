@@ -6,6 +6,7 @@ and compare against tests + source files.
 
 import re
 import os
+from collections import defaultdict
 
 SUPERSET_PATH = r"C:\Users\cires\OneDrive\Documents\projects\faster-blaster\FASTER-BLASTER-OPERATIONS-SUPERSET.md"
 TESTS_ROOT = r"C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests"
@@ -50,26 +51,71 @@ for m in re.finditer(r'^\s*\d+\.\s+`([A-Z][A-Z0-9_]{2,})`', blas_lapack_content,
 
 print(f"Ops from spec (after numbered list scan): {len(all_ops)}")
 
-# ---- Collect existing tests ----
-existing_tests = {}  # name -> path
-for root, dirs, files in os.walk(TESTS_ROOT):
-    for f in files:
-        if f.endswith('.c') and f.startswith('test_'):
-            name = f.replace('test_', '').replace('_basic.c', '').replace('.c', '').lower()
-            existing_tests[name] = os.path.join(root, f)
 
-print(f"Existing tests: {len(existing_tests)}")
+def normalize_symbol(name):
+    name = name.lower()
+    for prefix in ('cblas_', 'lapacke_'):
+        if name.startswith(prefix):
+            name = name[len(prefix):]
+            break
+    if name.endswith('_ref'):
+        name = name[:-4]
+    elif name.endswith('_'):
+        name = name[:-1]
+    return name
+
+
+def extract_ops_from_text(text, valid_ops):
+    hits = set()
+    for match in re.finditer(r'\b([A-Za-z_][A-Za-z0-9_]*)\s*\(', text):
+        symbol = normalize_symbol(match.group(1))
+        if symbol in valid_ops:
+            hits.add(symbol)
+    return hits
+
+
+def collect_ops_from_files(scan_root, include_file, valid_ops):
+    hits = defaultdict(set)
+    for root, dirs, files in os.walk(scan_root):
+        for filename in files:
+            if not include_file(filename):
+                continue
+
+            path = os.path.join(root, filename)
+            file_hits = set()
+
+            stem = normalize_symbol(os.path.splitext(filename)[0])
+            if stem in valid_ops:
+                file_hits.add(stem)
+
+            try:
+                with open(path, 'r', encoding='utf-8', errors='ignore') as fh:
+                    file_hits.update(extract_ops_from_text(fh.read(), valid_ops))
+            except OSError:
+                continue
+
+            for op in file_hits:
+                hits[op].add(path)
+
+    return hits
+
+# ---- Collect existing tests ----
+existing_tests = collect_ops_from_files(
+    TESTS_ROOT,
+    lambda filename: filename.endswith('.c') and filename.startswith('test_'),
+    all_ops,
+)
+
+print(f"Ops with tests: {len(existing_tests)}")
 
 # ---- Collect existing source files ----
-existing_src = {}  # name -> path
-for root, dirs, files in os.walk(SRC_ROOT):
-    for f in files:
-        if f.endswith('.c') and not f.startswith('test_') and not f.endswith('_stubs.c'):
-            name = f.replace('.c', '').lower()
-            if name not in ('main', 'test', 'common', 'utils'):
-                existing_src[name] = os.path.join(root, f)
+existing_src = collect_ops_from_files(
+    SRC_ROOT,
+    lambda filename: filename.endswith('.c') and not filename.startswith('test_') and not filename.endswith('_stubs.c'),
+    all_ops,
+)
 
-print(f"Existing source files: {len(existing_src)}")
+print(f"Ops with source hits: {len(existing_src)}")
 
 # ---- Find gaps ----
 missing_tests = sorted([op for op in all_ops if op not in existing_tests])
@@ -126,7 +172,8 @@ with open(os.path.join(OUTPUT_ROOT, 'missing_ops_need_src_and_test.txt'), 'w') a
 
 print(f"\nOps that HAVE source but NEED tests: {len(missing_tests_only)}")
 for op in missing_tests_only:
-    print(f"  {op} -> {existing_src.get(op,'?')}")
+    paths = sorted(existing_src.get(op, []))
+    print(f"  {op} -> {', '.join(paths) if paths else '?'}")
 
 print(f"\nOps that need BOTH source AND test: {len(missing_all)}")
 for op in missing_all:
@@ -141,9 +188,8 @@ for root, dirs, files in os.walk(SRC_ROOT):
             try:
                 with open(os.path.join(root, f), 'r', encoding='utf-8', errors='ignore') as fh:
                     src = fh.read()
-                for m in re.finditer(r'void\s+(\w+)_\s*\(', src):
-                    existing_decls.add(m.group(1).lower())
-            except:
+                existing_decls.update(extract_ops_from_text(src, all_ops))
+            except OSError:
                 pass
 
 # Also scan includes
@@ -153,9 +199,8 @@ for root, dirs, files in os.walk(r"C:\Users\cires\OneDrive\Documents\projects\fa
             try:
                 with open(os.path.join(root, f), 'r', encoding='utf-8', errors='ignore') as fh:
                     src = fh.read()
-                for m in re.finditer(r'void\s+(\w+)_\s*\(', src):
-                    existing_decls.add(m.group(1).lower())
-            except:
+                existing_decls.update(extract_ops_from_text(src, all_ops))
+            except OSError:
                 pass
 
 print(f"\nTotal function declarations (from src + includes): {len(existing_decls)}")

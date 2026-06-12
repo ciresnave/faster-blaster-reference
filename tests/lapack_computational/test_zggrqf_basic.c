@@ -1,10 +1,8 @@
 /* Deterministic tests for zggrqf_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
-
-extern void zggrqf_(int *m, int *p, int *n, double _Complex *a, int *lda, double _Complex *taua, double _Complex *b,
-                    int *ldb, double _Complex *taub, double _Complex *work, int *lwork, int *info);
 
 static void test_zggrqf_basic(void) {
     TEST_SUITE("zggrqf_ basic");

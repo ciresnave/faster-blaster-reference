@@ -1,8 +1,7 @@
 /* Tests for dgebal_ - double-precision matrix balancing */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dgebal_(char *job, int *n, double *a, int *lda, int *ilo, int *ihi, double *scale, int *info);
 
 static void test_dgebal_basic(void) {
     TEST_SUITE("dgebal_ basic");

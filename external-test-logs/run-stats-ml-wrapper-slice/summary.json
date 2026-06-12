@@ -1,0 +1,106 @@
+{
+  "buildExitCode": 0,
+  "passed": 14,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:02:36",
+  "results": [
+    {
+      "target": "test_fb_standardize_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_standardize_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_standardize_basic.log"
+    },
+    {
+      "target": "test_fb_min_max_scale_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_min_max_scale_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_min_max_scale_basic.log"
+    },
+    {
+      "target": "test_fb_linear_regression_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_linear_regression_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.039,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_linear_regression_fit_basic.log"
+    },
+    {
+      "target": "test_fb_linear_regression_predict_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_linear_regression_predict_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_linear_regression_predict_basic.log"
+    },
+    {
+      "target": "test_fb_linear_regression_score_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_linear_regression_score_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_linear_regression_score_basic.log"
+    },
+    {
+      "target": "test_fb_ridge_regression_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_ridge_regression_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_ridge_regression_fit_basic.log"
+    },
+    {
+      "target": "test_fb_lasso_regression_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_lasso_regression_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_lasso_regression_fit_basic.log"
+    },
+    {
+      "target": "test_fb_kmeans_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_kmeans_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.028,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_kmeans_fit_basic.log"
+    },
+    {
+      "target": "test_fb_kmeans_predict_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_kmeans_predict_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_kmeans_predict_basic.log"
+    },
+    {
+      "target": "test_fb_kmeans_inertia_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_kmeans_inertia_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_kmeans_inertia_basic.log"
+    },
+    {
+      "target": "test_fb_agglomerative_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_agglomerative_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.028,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_agglomerative_fit_basic.log"
+    },
+    {
+      "target": "test_fb_decision_tree_fit_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_decision_tree_fit_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_decision_tree_fit_basic.log"
+    },
+    {
+      "target": "test_fb_decision_tree_predict_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_decision_tree_predict_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_decision_tree_predict_basic.log"
+    },
+    {
+      "target": "test_fb_decision_tree_feature_importance_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_decision_tree_feature_importance_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-stats-ml-wrapper-slice\\test_fb_decision_tree_feature_importance_basic.log"
+    }
+  ]
+}

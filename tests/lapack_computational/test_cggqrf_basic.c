@@ -1,10 +1,8 @@
 /* Deterministic tests for cggqrf_. */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
-
-extern void cggqrf_(int *n, int *m, int *p, float _Complex *a, int *lda, float _Complex *taua, float _Complex *b,
-                    int *ldb, float _Complex *taub, float _Complex *work, int *lwork, int *info);
 
 static void test_cggqrf_basic(void) {
     TEST_SUITE("cggqrf_ basic");

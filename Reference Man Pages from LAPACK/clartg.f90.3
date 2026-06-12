@@ -1,0 +1,143 @@
+.TH "SRC/clartg.f90" 3 "Sun Jan 12 2025 15:13:29" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+SRC/clartg.f90
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBclartg\fP (f, g, c, s, r)"
+.br
+.RI "\fBCLARTG\fP generates a plane rotation with real cosine and complex sine\&. "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine clartg (complex(wp) f, complex(wp) g, real(wp) c, complex(wp) s, complex(wp) r)"
+
+.PP
+\fBCLARTG\fP generates a plane rotation with real cosine and complex sine\&. 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CLARTG generates a plane rotation so that
+
+    [  C         S  ] \&. [ F ]  =  [ R ]
+    [ -conjg(S)  C  ]   [ G ]     [ 0 ]
+
+ where C is real and C**2 + |S|**2 = 1\&.
+
+ The mathematical formulas used for C and S are
+
+    sgn(x) = {  x / |x|,   x != 0
+             {  1,         x  = 0
+
+    R = sgn(F) * sqrt(|F|**2 + |G|**2)
+
+    C = |F| / sqrt(|F|**2 + |G|**2)
+
+    S = sgn(F) * conjg(G) / sqrt(|F|**2 + |G|**2)
+
+ Special conditions:
+    If G=0, then C=1 and S=0\&.
+    If F=0, then C=0 and S is chosen so that R is real\&.
+
+ When F and G are real, the formulas simplify to C = F/R and
+ S = G/R, and the returned values of C, S, and R should be
+ identical to those returned by SLARTG\&.
+
+ The algorithm used to compute these quantities incorporates scaling
+ to avoid overflow or underflow in computing the square root of the
+ sum of squares\&.
+
+ This is the same routine CROTG fom BLAS1, except that
+ F and G are unchanged on return\&.
+
+ Below, wp=>sp stands for single precision from LA_CONSTANTS module\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIF\fP 
+.PP
+.nf
+          F is COMPLEX(wp)
+          The first component of vector to be rotated\&.
+.fi
+.PP
+.br
+\fIG\fP 
+.PP
+.nf
+          G is COMPLEX(wp)
+          The second component of vector to be rotated\&.
+.fi
+.PP
+.br
+\fIC\fP 
+.PP
+.nf
+          C is REAL(wp)
+          The cosine of the rotation\&.
+.fi
+.PP
+.br
+\fIS\fP 
+.PP
+.nf
+          S is COMPLEX(wp)
+          The sine of the rotation\&.
+.fi
+.PP
+.br
+\fIR\fP 
+.PP
+.nf
+          R is COMPLEX(wp)
+          The nonzero component of the rotated vector\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Weslley Pereira, University of Colorado Denver, USA 
+.RE
+.PP
+\fBDate\fP
+.RS 4
+December 2021 
+.RE
+.PP
+\fBFurther Details:\fP
+.RS 4
+
+.PP
+.nf
+ Based on the algorithm from
+
+  Anderson E\&. (2017)
+  Algorithm 978: Safe Scaling in the Level 1 BLAS
+  ACM Trans Math Softw 44:1--28
+  https://doi\&.org/10\&.1145/3061665
+.fi
+.PP
+ 
+.RE
+.PP
+
+.PP
+Definition at line \fB115\fP of file \fBclartg\&.f90\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

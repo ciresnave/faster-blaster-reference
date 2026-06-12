@@ -146,12 +146,60 @@ static void test_sger_row_major_update(void) {
     }
 }
 
+static void test_sger_zero_dimension_quick_return_leaves_matrix_unchanged(void) {
+    TEST_CASE("cblas_sger: zero dimension quick return leaves matrix unchanged");
+    {
+        float a[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+        float expected[4] = {NAN, -0.0F, INFINITY, FLT_TRUE_MIN};
+        float x[2] = {NAN, INFINITY};
+        float y[2] = {-INFINITY, NAN};
+
+        cblas_sger(CBLAS_COL_MAJOR, 0, 2, 1.25F, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_float_array_ieee(a, expected, 4, 0.0F), "zero dimension");
+    }
+}
+
+static void test_sger_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_sger: offset x/y and embedded submatrix match expected result");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        float alpha = -1.25F;
+        float a_storage[10] = {50.0F, 1.0F, 41.0F, 42.0F, 43.0F, -3.0F, 4.0F, 44.0F, 45.0F, 51.0F};
+        float x_storage[5] = {-9.0F, 2.0F, 8.0F, -1.5F, 7.0F};
+        float y_storage[5] = {-8.0F, 0.5F, 6.0F, -2.0F, 5.0F};
+        float expected_storage[10];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_ger_expected_f(m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_sger(CBLAS_COL_MAJOR, m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1], lda);
+
+        assert_matrix_close_f(&a_storage[1], &expected_storage[1], m, n, lda, 1.0e-6F, "offset window");
+        ASSERT_EQ_FLT(a_storage[0], 50.0F, 1.0e-6F, "a guard before");
+        ASSERT_EQ_FLT(a_storage[3], 42.0F, 1.0e-6F, "a pad 1");
+        ASSERT_EQ_FLT(a_storage[4], 43.0F, 1.0e-6F, "a pad 2");
+        ASSERT_EQ_FLT(a_storage[7], 44.0F, 1.0e-6F, "a pad 3");
+        ASSERT_EQ_FLT(a_storage[8], 45.0F, 1.0e-6F, "a pad 4");
+        ASSERT_EQ_FLT(a_storage[9], 51.0F, 1.0e-6F, "a guard after");
+        ASSERT_EQ_FLT(x_storage[0], -9.0F, 1.0e-6F, "x guard before");
+        ASSERT_EQ_FLT(x_storage[4], 7.0F, 1.0e-6F, "x guard after");
+        ASSERT_EQ_FLT(y_storage[0], -8.0F, 1.0e-6F, "y guard before");
+        ASSERT_EQ_FLT(y_storage[4], 5.0F, 1.0e-6F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_sger_basic_update();
     test_sger_negative_strides();
     test_sger_zero_alpha_noop();
     test_sger_row_major_update();
+    test_sger_zero_dimension_quick_return_leaves_matrix_unchanged();
+    test_sger_offset_windows_match_expected();
     print_test_summary("sger basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

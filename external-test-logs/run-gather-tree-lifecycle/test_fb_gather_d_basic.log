@@ -1,0 +1,9 @@
+
+fb_gather_d basic
+  fb_gather_d collects requested double elements
+
+fb_gather_d basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

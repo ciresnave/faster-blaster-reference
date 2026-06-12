@@ -100,8 +100,9 @@ static void zlascl_apply(char type, int kl, int m, int n, double scale, double _
     }
 }
 
-LAPACK_AUX FBR_EXPORT void zlascl_(char *type, int *kl, int *ku, double *cfrom, double *cto, int *m, int *n,
-                                   double _Complex *a, int *lda, int *info) {
+LAPACK_AUX FBR_EXPORT void zlascl_(const char *type, const int *kl, const int *ku, const double *cfrom,
+                                   const double *cto, const int *m, const int *n, double _Complex *a, const int *lda,
+                                   int *info) {
     char matrix_type = zlascl_upper(type[0]);
     int kl_value = *kl;
     int ku_value = *ku;

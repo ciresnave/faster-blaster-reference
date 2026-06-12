@@ -1,0 +1,10 @@
+
+fb_dnn_globalpool basic
+  fb_dnn_globalpool averages each channel independently
+  fb_dnn_globalpool rejects invalid arguments
+
+fb_dnn_globalpool basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

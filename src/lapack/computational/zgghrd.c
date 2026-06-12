@@ -5,16 +5,31 @@
 LAPACK_KERNEL FBR_EXPORT void zgghrd_(const char *compq, const char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
                                       double _Complex *A, int *lda_ptr, double _Complex *B, int *ldb_ptr,
                                       double _Complex *Q, int *ldq_ptr, double _Complex *Z, int *ldz_ptr, int *info) {
+    int wantq;
+    int wantz;
+    int initq;
+    int initz;
+
     if (!n_ptr || !info) return;
     int n = *n_ptr; *info = 0;
+    wantq = (*compq == 'V' || *compq == 'v' || *compq == 'I' || *compq == 'i');
+    wantz = (*compz == 'V' || *compz == 'v' || *compz == 'I' || *compz == 'i');
+    initq = (*compq == 'I' || *compq == 'i');
+    initz = (*compz == 'I' || *compz == 'i');
+    if (!(*compq == 'N' || *compq == 'n' || wantq)) {
+        *info = -1;
+        return;
+    }
+    if (!(*compz == 'N' || *compz == 'n' || wantz)) {
+        *info = -2;
+        return;
+    }
     if (n < 0) { *info = -3; return; }
     if (!ilo_ptr || !ihi_ptr || !lda_ptr || !ldb_ptr) return;
     int ilo = *ilo_ptr - 1, ihi = *ihi_ptr, lda = *lda_ptr, ldb = *ldb_ptr;
     int ldq = ldq_ptr ? *ldq_ptr : n, ldz = ldz_ptr ? *ldz_ptr : n;
-    if (n == 0) return;
-    int wantq=(*compq=='V'||*compq=='v'||*compq=='I'||*compq=='i');
-    int wantz=(*compz=='V'||*compz=='v'||*compz=='I'||*compz=='i');
-    int initq=(*compq=='I'||*compq=='i'), initz=(*compz=='I'||*compz=='i');
+    if (n == 0)
+        return;
     if (initq&&Q){for(int j=0;j<n;j++)for(int i=0;i<n;i++)Q[i+j*ldq]=(i==j)?1.0:0.0;}
     if (initz&&Z){for(int j=0;j<n;j++)for(int i=0;i<n;i++)Z[i+j*ldz]=(i==j)?1.0:0.0;}
     for (int jcol=ilo; jcol<=ihi-2; jcol++) {

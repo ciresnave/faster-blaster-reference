@@ -1,10 +1,6 @@
 /* Deterministic tests for ztgsy2_. */
 #include "../test_common.h"
-
-extern void ztgsy2_(char *trans, int *ijob, int *m, int *n, const double _Complex *a, int *lda,
-                    const double _Complex *b, int *ldb, double _Complex *c, int *ldc, const double _Complex *d,
-                    int *ldd, const double _Complex *e, int *lde, double _Complex *f, int *ldf, double *scale,
-                    double *rdsum, double *rdscal, int *iwork, int *pq, int *info);
+#include <blas_reference.h>
 
 static void test_ztgsy2_basic(void) {
     TEST_SUITE("ztgsy2_ basic");

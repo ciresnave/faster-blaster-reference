@@ -1,30 +1,26 @@
 #include "../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void slartg_(float *f, float *g, float *cs, float *sn, float *r) {
-    if (*g == 0.0f) {
+LAPACK_AUX FBR_EXPORT void slartg_(const float *f, const float *g, float *cs, float *sn, float *r) {
+    const float f_value = *f;
+    const float g_value = *g;
+
+    if (g_value == 0.0f) {
         *cs = 1.0f;
         *sn = 0.0f;
-        *r = *f;
-    } else if (*f == 0.0f) {
+        *r = f_value;
+    } else if (f_value == 0.0f) {
         *cs = 0.0f;
-        *sn = 1.0f;
-        *r = *g;
+        *sn = copysignf(1.0f, g_value);
+        *r = fabsf(g_value);
     } else {
-        float f1 = *f;
-        float g1 = *g;
-        float scale = fabsf(f1) > fabsf(g1) ? fabsf(f1) : fabsf(g1);
-        float fs = f1 / scale;
-        float gs = g1 / scale;
-        float r_val = scale * sqrtf(fs * fs + gs * gs);
-        *cs = f1 / r_val;
-        *sn = g1 / r_val;
-        if (fabsf(*f) > fabsf(*g) && *cs < 0.0f) {
-            *cs = -*cs;
-            *sn = -*sn;
-            r_val = -r_val;
-        }
-        *r = r_val;
+        const float scale = fmaxf(fabsf(f_value), fabsf(g_value));
+        const float fs = f_value / scale;
+        const float gs = g_value / scale;
+        const float norm = scale * sqrtf((fs * fs) + (gs * gs));
+
+        *r = copysignf(norm, f_value);
+        *cs = f_value / *r;
+        *sn = g_value / *r;
     }
 }
-

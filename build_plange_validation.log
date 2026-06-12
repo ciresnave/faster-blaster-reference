@@ -1,0 +1,24 @@
+[0/2] Re-checking globbed directories...
+[1/6] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/6] Building C object tests/CMakeFiles/test_pclange_basic.dir/scalapack/test_pclange_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pclange_basic.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_plange_test_template.h:209:2: warning: no newline at end of file [-Wnewline-eof]
+  209 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pclange_basic.c:19:44: warning: no newline at end of file [-Wnewline-eof]
+   19 | #include "scalapack_plange_test_template.h"
+      |                                            ^
+2 warnings generated.
+[3/6] Building C object tests/CMakeFiles/test_pzlange_basic.dir/scalapack/test_pzlange_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pzlange_basic.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack\scalapack_plange_test_template.h:209:2: warning: no newline at end of file [-Wnewline-eof]
+  209 | }
+      |  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/scalapack/test_pzlange_basic.c:19:44: warning: no newline at end of file [-Wnewline-eof]
+   19 | #include "scalapack_plange_test_template.h"
+      |                                            ^
+2 warnings generated.
+[4/6] Linking C executable tests\test_pzlange_basic.exe
+[5/6] Linking C executable tests\test_pclange_basic.exe

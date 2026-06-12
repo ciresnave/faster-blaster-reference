@@ -1,0 +1,78 @@
+.TH "TESTING/EIG/cerrst.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/cerrst.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBcerrst\fP (path, nunit)"
+.br
+.RI "\fBCERRST\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine cerrst (character*3 path, integer nunit)"
+
+.PP
+\fBCERRST\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ CERRST tests the error exits for CHETRD, CHETD2, CUNGTR, CUNMTR, CHPTRD,
+ CUNGTR, CUPMTR, CSTEQR, CSTEIN, CPTEQR, CHBTRD,
+ CHEEV, CHEEVX, CHEEVD, CHBEV, CHBEVX, CHBEVD,
+ CHPEV, CHPEVX, CHPEVD, and CSTEDC\&.
+ CHEEVD_2STAGE, CHEEVR_2STAGE, CHEEVX_2STAGE,
+ CHEEV_2STAGE, CHBEV_2STAGE, CHBEVD_2STAGE,
+ CHBEVX_2STAGE, CHETRD_2STAGE, CHETRD_HE2HB,
+ CHETRD_HB2ST
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIPATH\fP 
+.PP
+.nf
+          PATH is CHARACTER*3
+          The LAPACK path name for the routines to be tested\&.
+.fi
+.PP
+.br
+\fINUNIT\fP 
+.PP
+.nf
+          NUNIT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB60\fP of file \fBcerrst\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

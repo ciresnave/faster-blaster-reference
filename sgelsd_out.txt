@@ -1,0 +1,33 @@
+
+sgelsd basic
+  sgelsd: negative m is rejected
+  sgelsd: negative n is rejected
+  sgelsd: short lda is rejected
+  sgelsd: short ldb is rejected
+  sgelsd: short lwork is rejected
+  sgelsd: workspace query reports positive sizes
+  sgelsd: zero-size quick return preserves B
+  sgelsd: exact 2x2 solve reports rank and singular values
+  sgelsd: structured 16x16 multi-rhs exact solve preserves the known solution
+
+sgelsd Results:
+  Total:  295
+  Passed: 38
+  Failed: 257
+  Success Rate: 12.9%
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+start of SGELSD
+SGELSD quickreturn rank=0
+start of SGELSD
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD
+start of SGELSD
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD

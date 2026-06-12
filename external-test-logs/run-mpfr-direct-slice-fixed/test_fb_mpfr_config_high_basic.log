@@ -1,0 +1,9 @@
+
+fb_mpfr_config_high basic
+  fb_mpfr_config_high returns the extended precision preset
+
+fb_mpfr_config_high Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

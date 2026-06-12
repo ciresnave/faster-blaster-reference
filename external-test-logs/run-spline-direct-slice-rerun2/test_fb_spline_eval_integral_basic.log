@@ -1,0 +1,10 @@
+
+fb_spline_eval_integral basic
+  fb_spline_eval_integral matches the exact area under an affine spline
+  fb_spline_eval_integral rejects invalid arguments
+
+fb_spline_eval_integral basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

@@ -3,13 +3,6 @@
 #include <blas_reference.h>
 #include <string.h>
 
-extern void sgeqr2_(int *, int *, float *, int *, float *, float *, int *);
-extern void slarft_(char *, char *, int *, int *, float *, int *, float *,
-                    float *, int *);
-extern void slarfb_(char *, char *, char *, char *, int *, int *, int *,
-                    float *, int *, float *, int *, float *, int *, float *,
-                    int *);
-
 LAPACK_KERNEL FBR_EXPORT void sgeqfb_(int *m, int *n, float *a, int *lda, float *t, int *ldt,
              float *work, int *lwork, int *info) {
   *info = 0;
@@ -65,8 +58,9 @@ LAPACK_KERNEL FBR_EXPORT void sgeqfb_(int *m, int *n, float *a, int *lda, float 
       return;
 
     /* Build triangular factor T for block reflector */
-    slarft_(&direct, &storev, &rows, &ib, &a[i + i * (*lda)], lda, &t[i],
-            &t[i * (*ldt)], ldt);
+    slarft_(&direct, &storev, &rows, &ib, &a[i + i * (*lda)], lda, &t[i], &t[i * (*ldt)], ldt, info);
+    if (*info != 0)
+        return;
 
     /* Apply block reflector to remaining columns */
     if (i + ib < *n) {

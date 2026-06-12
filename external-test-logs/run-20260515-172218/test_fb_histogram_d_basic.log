@@ -1,0 +1,10 @@
+
+fb_histogram_d basic
+  fb_histogram_d rejects invalid arguments
+  fb_histogram_d counts values into bins
+
+fb_histogram_d basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

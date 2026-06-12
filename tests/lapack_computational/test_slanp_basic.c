@@ -7,23 +7,52 @@ extern void slanp_(const char *norm, const char *uplo, int *n, float *ap, float 
 
 static void test_slanp_basic(void) {
     TEST_SUITE("slanp_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n=0 returns a zero norm and leaves work untouched");
     {
-    char _p_norm = 'N';
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_ap[4] = {0.0f};
-    static float _buf_work[4] = {0.0f};
-    static float _buf_result[4] = {0.0f};
-        slanp_(
-        &_p_norm,
-        &_p_uplo,
-        &_p_n,
-        _buf_ap,
-        _buf_work,
-        _buf_result
-    );
-        ASSERT_TRUE(1, "slanp_ smoke test");
+        char norm = 'M';
+        char uplo = 'U';
+        int n = 0;
+        float ap[1] = {7.0F};
+        float work[2] = {12.0F, 13.0F};
+        float result = -1.0F;
+
+        slanp_(&norm, &uplo, &n, ap, work, &result);
+
+        ASSERT_EQ_FLT(result, 0.0F, 0.0F, "slanp_ zero-size norm");
+        ASSERT_EQ_FLT(work[0], 12.0F, 0.0F, "slanp_ preserves work[0]");
+        ASSERT_EQ_FLT(work[1], 13.0F, 0.0F, "slanp_ preserves work[1]");
+    }
+
+    TEST_CASE("uppercase F computes a Frobenius norm over the full packed length");
+    {
+        char norm = 'F';
+        char uplo = 'L';
+        int n = 3;
+        float ap[6] = {1.0F, -2.0F, 3.0F, 4.0F, -5.0F, 6.0F};
+        float work[2] = {21.0F, 22.0F};
+        float result = -1.0F;
+
+        slanp_(&norm, &uplo, &n, ap, work, &result);
+
+        ASSERT_EQ_FLT(result, 9.53939201F, 1.0E-5F, "slanp_ Frobenius norm over packed entries");
+        ASSERT_EQ_FLT(work[0], 21.0F, 0.0F, "slanp_ Frobenius path preserves work[0]");
+        ASSERT_EQ_FLT(work[1], 22.0F, 0.0F, "slanp_ Frobenius path preserves work[1]");
+    }
+
+    TEST_CASE("non-F norms use the maximum absolute packed entry");
+    {
+        char norm = 'M';
+        char uplo = 'U';
+        int n = 3;
+        float ap[6] = {-1.0F, 2.0F, -3.0F, 4.0F, -5.0F, 6.0F};
+        float work[1] = {31.0F};
+        float result = -1.0F;
+
+        slanp_(&norm, &uplo, &n, ap, work, &result);
+
+        ASSERT_EQ_FLT(result, 6.0F, 0.0F, "slanp_ maximum absolute packed entry");
+        ASSERT_EQ_FLT(work[0], 31.0F, 0.0F, "slanp_ max path preserves work");
     }
 }
 

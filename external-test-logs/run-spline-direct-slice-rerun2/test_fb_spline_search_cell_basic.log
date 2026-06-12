@@ -1,0 +1,10 @@
+
+fb_spline_search_cell basic
+  fb_spline_search_cell finds the expected knot interval
+  fb_spline_search_cell rejects invalid arguments
+
+fb_spline_search_cell basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

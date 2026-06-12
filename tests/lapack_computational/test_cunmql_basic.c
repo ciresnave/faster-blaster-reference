@@ -1,10 +1,7 @@
 /* Tests for cunmql_ - complex single-precision apply Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cunmql_(char *side, char *trans, int *m, int *n, int *k, const float _Complex *a, int *lda,
-                    const float _Complex *tau, float _Complex *c, int *ldc, float _Complex *work, int *lwork,
-                    int *info);
 
 static void test_cunmql_basic(void) {
     TEST_SUITE("cunmql_ basic");

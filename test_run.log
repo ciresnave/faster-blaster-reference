@@ -1,0 +1,109 @@
+[0/2] Re-checking globbed directories...
+[1/13] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/13] Building C object CMakeFiles/faster_blaster_reference.dir/src/dnn/fb_dnn.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/dnn/fb_dnn.c:962:38: warning: unused variable 'hbt1' [-Wunused-variable]
+  962 |             const float *hb=ht+b*H, *hbt1=ht1+b*H;
+      |                                      ^~~~
+1 warning generated.
+[3/13] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[4/13] Linking C executable tests\test_fb_conv2d_backward_data_basic.exe
+[5/13] Linking C executable tests\test_fb_dnn_conv3d_forward_basic.exe
+[6/13] Linking C executable tests\test_fb_conv2d_backward_weight_basic.exe
+[7/13] Linking C executable tests\test_fb_dnn_conv_backward_bias_basic.exe
+[8/13] Linking C executable tests\test_fb_conv2d_backward_bias_basic.exe
+[9/13] Linking C executable tests\test_fb_dnn_conv_backward_data_basic.exe
+[10/13] Linking C executable tests\test_fb_dnn_conv_backward_filter_basic.exe
+[11/13] Linking C executable tests\test_fb_dnn_conv_depthwise_basic.exe
+[12/13] Linking C executable tests\test_fb_dnn_conv_dilated_basic.exe
+
+fb_dnn_conv3d_forward basic
+  fb_dnn_conv3d_forward applies a 1x1x1 identity filter
+  fb_dnn_conv3d_forward rejects invalid arguments
+
+fb_dnn_conv3d_forward basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_dnn_conv_depthwise basic
+  fb_dnn_conv_depthwise applies one filter per channel
+  fb_dnn_conv_depthwise rejects invalid arguments
+
+fb_dnn_conv_depthwise basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_dnn_conv_dilated basic
+  fb_dnn_conv_dilated uses the dilation spacing in the kernel
+  fb_dnn_conv_dilated rejects invalid arguments
+
+fb_dnn_conv_dilated basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_dnn_conv_backward_data basic
+  fb_dnn_conv_backward_data computes the input gradient for a 1x1 filter
+  fb_dnn_conv_backward_data rejects invalid arguments
+
+fb_dnn_conv_backward_data basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_dnn_conv_backward_filter basic
+  fb_dnn_conv_backward_filter computes the 1x1 filter gradient
+  fb_dnn_conv_backward_filter rejects invalid arguments
+
+fb_dnn_conv_backward_filter basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_dnn_conv_backward_bias basic
+  fb_dnn_conv_backward_bias sums the output gradient over spatial positions
+  fb_dnn_conv_backward_bias rejects invalid arguments
+
+fb_dnn_conv_backward_bias basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_conv2d_backward_data basic
+  fb_conv2d_backward_data computes the input gradient for a 1x1 filter
+  fb_conv2d_backward_data rejects invalid arguments
+
+fb_conv2d_backward_data basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_conv2d_backward_weight basic
+  fb_conv2d_backward_weight computes the 1x1 filter gradient
+  fb_conv2d_backward_weight rejects invalid arguments
+
+fb_conv2d_backward_weight basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%
+
+fb_conv2d_backward_bias basic
+  fb_conv2d_backward_bias reports that the shape-agnostic API is not supported
+  fb_conv2d_backward_bias rejects invalid arguments
+
+fb_conv2d_backward_bias basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

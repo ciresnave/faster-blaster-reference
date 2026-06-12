@@ -1,0 +1,8 @@
+buildExitCode=0
+passed=5
+failed=0
+test_fb_clamp_s_basic exit=0 durationSeconds=0.035 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_clamp_s_basic.exe log=.\external-test-logs\run-clamp-compress-copysign-fixed-2\test_fb_clamp_s_basic.log
+test_fb_clamp_d_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_clamp_d_basic.exe log=.\external-test-logs\run-clamp-compress-copysign-fixed-2\test_fb_clamp_d_basic.log
+test_fb_compress_s_basic exit=0 durationSeconds=0.031 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_compress_s_basic.exe log=.\external-test-logs\run-clamp-compress-copysign-fixed-2\test_fb_compress_s_basic.log
+test_fb_compress_d_basic exit=0 durationSeconds=0.041 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_compress_d_basic.exe log=.\external-test-logs\run-clamp-compress-copysign-fixed-2\test_fb_compress_d_basic.log
+test_fb_copysign_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_copysign_basic.exe log=.\external-test-logs\run-clamp-compress-copysign-fixed-2\test_fb_copysign_basic.log

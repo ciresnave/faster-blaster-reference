@@ -1,0 +1,10 @@
+
+fb_dnn_avgpool_backward basic
+  fb_dnn_avgpool_backward splits gradient across the pooling window
+  fb_dnn_avgpool_backward rejects invalid arguments
+
+fb_dnn_avgpool_backward basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

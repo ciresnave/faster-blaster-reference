@@ -77,6 +77,8 @@ static void test_dtgsja_trivial_diagonal(void) {
                 &ldv, q, &ldq, work, &ncycle, &info);
         ASSERT_EQ_INT(info, 0, "dtgsja_: 1x1 diagonal GSVD returns info=0");
         ASSERT_TRUE(ncycle >= 0, "dtgsja_: ncycle is non-negative");
+        ASSERT_EQ_DBL(alpha[0], 0.5547001962252291, 1.0e-12, "dtgsja_: alpha uses normalized A magnitude");
+        ASSERT_EQ_DBL(beta_v[0], 0.8320502943378437, 1.0e-12, "dtgsja_: beta uses normalized B magnitude");
     }
 }
 

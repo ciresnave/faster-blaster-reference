@@ -1,8 +1,6 @@
 /* Test for zunghr_ */
 #include "../test_common.h"
-
-extern void zunghr_(int *n, int *ilo, int *ihi, double _Complex *a, int *lda, const double _Complex *tau,
-                    double _Complex *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void build_expected_q(double tau, double _Complex v2, double _Complex *q) {
     for (int col = 0; col < 3; ++col) {

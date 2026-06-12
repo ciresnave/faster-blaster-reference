@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:23:08",
+  "results": [
+    {
+      "target": "test_pssyevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssyevx_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-scalapack-syevx-slice-fixed\\test_pssyevx_basic.log"
+    },
+    {
+      "target": "test_pdsyevx_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdsyevx_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.031,
+      "logFile": ".\\external-test-logs\\run-scalapack-syevx-slice-fixed\\test_pdsyevx_basic.log"
+    }
+  ]
+}

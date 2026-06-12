@@ -1,128 +1,184 @@
-Start testing: Apr 01 20:45 US Mountain Standard Time
+Start testing: May 17 12:54 US Mountain Standard Time
 ----------------------------------------------------------
-293/2028 Testing: test_clanhs_basic
-293/2028 Test: test_clanhs_basic
-Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_clanhs_basic.exe"
+762/3985 Testing: test_fb_reflect_positions_validation
+762/3985 Test: test_fb_reflect_positions_validation
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_reflect_positions_validation.exe"
 Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
-"test_clanhs_basic" start time: Apr 01 20:45 US Mountain Standard Time
+"test_fb_reflect_positions_validation" start time: May 17 12:54 US Mountain Standard Time
 Output:
 ----------------------------------------------------------
 
-clanhs_ quick return
-  n <= 0 returns zero
+fb_reflect_positions validation
+  fb_reflect_positions reflects a point across the plane orthogonal to the supplied normal
 
-clanhs_ Hessenberg norms
-  M, 1, I, and F norms use complex magnitudes and Hessenberg structure
+fb_reflect_positions validation Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_fb_reflect_positions_validation" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_reflect_positions_validation" time elapsed: 00:00:00
+----------------------------------------------------------
 
-clanhs_ singleton
-  1x1 Hessenberg uses complex magnitude
+2993/3985 Testing: test_fb_histogram_s_basic
+2993/3985 Test: test_fb_histogram_s_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_histogram_s_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_fb_histogram_s_basic" start time: May 17 12:54 US Mountain Standard Time
+Output:
+----------------------------------------------------------
 
-clanhs_ Results:
+fb_histogram_s basic
+  fb_histogram_s bins in-range values and clamps xmax into the final bin
+  fb_histogram_s rejects invalid arguments
+
+fb_histogram_s basic Results:
   Total:  6
   Passed: 6
   Failed: 0
   Success Rate: 100.0%
 <end of output>
-Test time =   0.17 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"test_clanhs_basic" end time: Apr 01 20:45 US Mountain Standard Time
-"test_clanhs_basic" time elapsed: 00:00:00
+"test_fb_histogram_s_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_histogram_s_basic" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-827/2028 Testing: test_zlanhs_basic
-827/2028 Test: test_zlanhs_basic
-Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_zlanhs_basic.exe"
+2994/3985 Testing: test_fb_histogram_u32_basic
+2994/3985 Test: test_fb_histogram_u32_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_histogram_u32_basic.exe"
 Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
-"test_zlanhs_basic" start time: Apr 01 20:45 US Mountain Standard Time
+"test_fb_histogram_u32_basic" start time: May 17 12:54 US Mountain Standard Time
 Output:
 ----------------------------------------------------------
 
-zlanhs_ quick return
-  n <= 0 returns zero
+fb_histogram_u32 basic
+  fb_histogram_u32 counts integer bins within the declared range
+  fb_histogram_u32 rejects invalid arguments
 
-zlanhs_ Hessenberg norms
-  M, 1, I, and F norms use complex magnitudes and Hessenberg structure
-
-zlanhs_ singleton
-  1x1 Hessenberg uses complex magnitude
-
-zlanhs_ Results:
+fb_histogram_u32 basic Results:
   Total:  6
   Passed: 6
   Failed: 0
   Success Rate: 100.0%
 <end of output>
-Test time =   0.20 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"test_zlanhs_basic" end time: Apr 01 20:45 US Mountain Standard Time
-"test_zlanhs_basic" time elapsed: 00:00:00
+"test_fb_histogram_u32_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_histogram_u32_basic" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-1151/2028 Testing: test_dlanhs_basic
-1151/2028 Test: test_dlanhs_basic
-Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_dlanhs_basic.exe"
+3938/3985 Testing: test_fb_einsum_basic
+3938/3985 Test: test_fb_einsum_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_einsum_basic.exe"
 Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
-"test_dlanhs_basic" start time: Apr 01 20:45 US Mountain Standard Time
+"test_fb_einsum_basic" start time: May 17 12:54 US Mountain Standard Time
 Output:
 ----------------------------------------------------------
 
-dlanhs_ quick return
-  n <= 0 returns zero
+fb_einsum basic
+  fb_einsum computes a one-dimensional dot product
+  fb_einsum rejects invalid arguments propagated from tensor contraction
 
-dlanhs_ Hessenberg norms
-  M, 1, I, and F norms respect Hessenberg structure
-
-dlanhs_ singleton
-  1x1 Hessenberg uses absolute value
-
-dlanhs_ Results:
-  Total:  6
-  Passed: 6
+fb_einsum basic Results:
+  Total:  3
+  Passed: 3
   Failed: 0
   Success Rate: 100.0%
 <end of output>
-Test time =   0.16 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"test_dlanhs_basic" end time: Apr 01 20:45 US Mountain Standard Time
-"test_dlanhs_basic" time elapsed: 00:00:00
+"test_fb_einsum_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_einsum_basic" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-1398/2028 Testing: test_slanhs_basic
-1398/2028 Test: test_slanhs_basic
-Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_slanhs_basic.exe"
+3940/3985 Testing: test_fb_svd_truncated_basic
+3940/3985 Test: test_fb_svd_truncated_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_svd_truncated_basic.exe"
 Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
-"test_slanhs_basic" start time: Apr 01 20:45 US Mountain Standard Time
+"test_fb_svd_truncated_basic" start time: May 17 12:54 US Mountain Standard Time
 Output:
 ----------------------------------------------------------
 
-slanhs_ quick return
-  n <= 0 returns zero
+fb_svd_truncated basic
+  fb_svd_truncated recovers the leading singular triplet of a rank-one diagonal matrix
+  fb_svd_truncated rejects invalid arguments
 
-slanhs_ Hessenberg norms
-  M, 1, I, and F norms respect Hessenberg structure
-
-slanhs_ singleton
-  1x1 Hessenberg uses absolute value
-
-slanhs_ Results:
-  Total:  6
-  Passed: 6
+fb_svd_truncated basic Results:
+  Total:  7
+  Passed: 7
   Failed: 0
   Success Rate: 100.0%
 <end of output>
-Test time =   0.24 sec
+Test time =   0.01 sec
 ----------------------------------------------------------
 Test Passed.
-"test_slanhs_basic" end time: Apr 01 20:45 US Mountain Standard Time
-"test_slanhs_basic" time elapsed: 00:00:00
+"test_fb_svd_truncated_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_svd_truncated_basic" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Apr 01 20:45 US Mountain Standard Time
+3945/3985 Testing: test_fb_tensor_contract_batched_basic
+3945/3985 Test: test_fb_tensor_contract_batched_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_tensor_contract_batched_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_fb_tensor_contract_batched_basic" start time: May 17 12:54 US Mountain Standard Time
+Output:
+----------------------------------------------------------
 
-lapack_auxiliary =   0.37 sec*proc
+fb_tensor_contract_batched basic
+  fb_tensor_contract_batched rejects invalid arguments
+  fb_tensor_contract_batched processes each batch independently
 
-lapack_computational =   0.39 sec*proc
+fb_tensor_contract_batched basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_fb_tensor_contract_batched_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_tensor_contract_batched_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3946/3985 Testing: test_fb_tensor_contract_batched_d_basic
+3946/3985 Test: test_fb_tensor_contract_batched_d_basic
+Command: "C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests/test_fb_tensor_contract_batched_d_basic.exe"
+Directory: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build/tests
+"test_fb_tensor_contract_batched_d_basic" start time: May 17 12:54 US Mountain Standard Time
+Output:
+----------------------------------------------------------
+
+fb_tensor_contract_batched_d basic
+  fb_tensor_contract_batched_d rejects invalid arguments
+  fb_tensor_contract_batched_d processes each batch independently
+
+fb_tensor_contract_batched_d basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"test_fb_tensor_contract_batched_d_basic" end time: May 17 12:54 US Mountain Standard Time
+"test_fb_tensor_contract_batched_d_basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: May 17 12:54 US Mountain Standard Time
+
+geodl =   0.01 sec*proc
+
+parallel =   0.02 sec*proc
+
+tensor =   0.04 sec*proc
 

@@ -1,0 +1,10 @@
+
+fb_bspline_eval basic
+  fb_bspline_eval rejects invalid arguments
+  fb_bspline_eval returns the expected linear midpoint
+
+fb_bspline_eval basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,18 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_fb_spline_eval_derivative_basic.dir/stats/test_fb_spline_eval_derivative_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_spline_eval_derivative_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_spline_helpers.h:43:7: warning: no newline at end of file [-Wnewline-eof]
+   43 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_spline_eval_derivative_basic.c:45:2: warning: no newline at end of file [-Wnewline-eof]
+   45 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_spline_eval_derivative_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_spline_helpers.h:28:20: warning: unused function 'create_plane_spline_2d' [-Wunused-function]
+   28 | static fb_status_t create_plane_spline_2d(int cubic, fb_spline_t **handle) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[3/4] Linking C executable tests\test_fb_spline_eval_derivative_basic.exe

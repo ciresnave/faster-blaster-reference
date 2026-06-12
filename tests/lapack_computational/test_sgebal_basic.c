@@ -1,8 +1,7 @@
 /* Tests for sgebal_ - single-precision matrix balancing */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void sgebal_(char *job, int *n, float *a, int *lda, int *ilo, int *ihi, float *scale, int *info);
 
 static void test_sgebal_basic(void) {
     TEST_SUITE("sgebal_ basic");

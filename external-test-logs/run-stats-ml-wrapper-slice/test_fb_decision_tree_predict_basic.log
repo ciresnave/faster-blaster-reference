@@ -1,0 +1,10 @@
+
+fb_decision_tree_predict basic
+  fb_decision_tree_predict applies the fitted shallow split
+  fb_decision_tree_predict rejects invalid arguments
+
+fb_decision_tree_predict basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

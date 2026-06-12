@@ -160,6 +160,9 @@ FBR_EXPORT fb_status_t fb_conv2d_grouped_forward(const float *input, const float
 FBR_EXPORT fb_status_t fb_conv2d_depthwise_forward(const float *input, const float *weight,
                                          const float *bias, float *output,
                                          const fb_dnn_conv_desc_t *d) {
+    if (!input || !weight || !output || !d) {
+        return FB_STATUS_INVALID_ARG;
+    }
     fb_dnn_conv_desc_t g = *d;
     g.groups = d->channels;
     return fb_conv2d_grouped_forward(input, weight, bias, output, &g);

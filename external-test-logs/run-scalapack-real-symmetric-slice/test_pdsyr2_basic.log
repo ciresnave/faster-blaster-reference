@@ -1,0 +1,12 @@
+
+pdsyr2 basic
+  pdsyr2: upper update is symmetric and ignores offsets
+  pdsyr2: lower update supports negative strides
+  pdsyr2: zero alpha leaves stored triangle unchanged
+  pdsyr2: n = 0 quick return leaves matrix unchanged
+
+pdsyr2 Results:
+  Total:  18
+  Passed: 18
+  Failed: 0
+  Success Rate: 100.0%

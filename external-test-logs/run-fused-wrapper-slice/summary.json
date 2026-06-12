@@ -1,0 +1,50 @@
+{
+  "buildExitCode": 0,
+  "passed": 6,
+  "failed": 0,
+  "generatedAt": "2026-05-15T08:32:32",
+  "results": [
+    {
+      "target": "test_fb_dnn_conv_find_algorithm_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_find_algorithm_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_conv_find_algorithm_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_bias_relu_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_bias_relu_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_conv_bias_relu_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_batchnorm_relu_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_batchnorm_relu_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_conv_batchnorm_relu_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_linear_relu_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_linear_relu_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_linear_relu_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_linear_gelu_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_linear_gelu_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_linear_gelu_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_residual_block_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_residual_block_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\run-fused-wrapper-slice\\test_fb_dnn_residual_block_basic.log"
+    }
+  ]
+}

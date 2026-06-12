@@ -1,45 +1,104 @@
-/* Test for zkry_ - smoke test */
+/* Test for zkry_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void zkry_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
-
 static void test_zkry_basic(void) {
     TEST_SUITE("zkry_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("rejects negative n");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_w[4] = {0};
-    static double _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static double _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static double _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static double _buf_rwork[4] = {0.0};
-    int _p_info = 0;
-        zkry_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zkry_ smoke test");
+        int n = -1;
+        double _Complex a[1] = {0.0 + 0.0 * _Complex_I};
+        int lda = 1;
+        double _Complex x[1] = {1.0 + 1.0 * _Complex_I};
+        int incx = 1;
+        double _Complex y[1] = {2.0 - 1.0 * _Complex_I};
+        int incy = 1;
+        int k = 0;
+        double _Complex aky[1] = {0.0 + 0.0 * _Complex_I};
+        int ldaky = 1;
+        double rcond = 0.0;
+        double _Complex work[1] = {0.0 + 0.0 * _Complex_I};
+        int info = 99;
+
+        zkry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -1, "zkry_ negative n returns -1");
+    }
+
+    TEST_CASE("rejects lda smaller than n");
+    {
+        int n = 2;
+        double _Complex a[2] = {0.0 + 0.0 * _Complex_I, 0.0 + 0.0 * _Complex_I};
+        int lda = 1;
+        double _Complex x[2] = {1.0 + 2.0 * _Complex_I, 3.0 - 4.0 * _Complex_I};
+        int incx = 1;
+        double _Complex y[2] = {5.0 + 0.0 * _Complex_I, 6.0 + 1.0 * _Complex_I};
+        int incy = 1;
+        int k = 1;
+        double _Complex aky[2] = {0.0 + 0.0 * _Complex_I, 0.0 + 0.0 * _Complex_I};
+        int ldaky = 2;
+        double rcond = 0.0;
+        double _Complex work[1] = {0.0 + 0.0 * _Complex_I};
+        int info = 99;
+
+        zkry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -3, "zkry_ lda check returns -3");
+    }
+
+    TEST_CASE("rejects negative k");
+    {
+        int n = 1;
+        double _Complex a[1] = {0.0 + 0.0 * _Complex_I};
+        int lda = 1;
+        double _Complex x[1] = {1.0 + 2.0 * _Complex_I};
+        int incx = 1;
+        double _Complex y[1] = {3.0 + 4.0 * _Complex_I};
+        int incy = 1;
+        int k = -1;
+        double _Complex aky[1] = {0.0 + 0.0 * _Complex_I};
+        int ldaky = 1;
+        double rcond = 0.0;
+        double _Complex work[1] = {0.0 + 0.0 * _Complex_I};
+        int info = 99;
+
+        zkry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, -7, "zkry_ negative k returns -7");
+    }
+
+    TEST_CASE("copies x into Krylov columns");
+    {
+        int n = 2;
+        double _Complex a[4] = {0.0 + 0.0 * _Complex_I, 0.0 + 0.0 * _Complex_I, 0.0 + 0.0 * _Complex_I,
+                                0.0 + 0.0 * _Complex_I};
+        int lda = 2;
+        double _Complex x[2] = {1.0 + 2.0 * _Complex_I, 3.0 - 4.0 * _Complex_I};
+        int incx = 1;
+        double _Complex y[2] = {5.0 + 0.0 * _Complex_I, 6.0 + 1.0 * _Complex_I};
+        int incy = 1;
+        int k = 3;
+        double _Complex aky[6] = {9.0 - 1.0 * _Complex_I, 9.0 - 1.0 * _Complex_I, 9.0 - 1.0 * _Complex_I,
+                                  9.0 - 1.0 * _Complex_I, 9.0 - 1.0 * _Complex_I, 9.0 - 1.0 * _Complex_I};
+        int ldaky = 2;
+        double rcond = 0.0;
+        double _Complex work[2] = {0.0 + 0.0 * _Complex_I, 0.0 + 0.0 * _Complex_I};
+        int info = -1;
+        double _Complex sentinel = 9.0 - 1.0 * _Complex_I;
+
+        zkry_(&n, a, &lda, x, &incx, y, &incy, &k, aky, &ldaky, &rcond, work, &info);
+
+        ASSERT_EQ_INT(info, 0, "zkry_ succeeds for valid inputs");
+        ASSERT_EQ_DBL(rcond, 1.0, 1.0e-12, "zkry_ sets rcond to 1");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[0], x[0], 1.0e-12), "zkry_ stores x in first column row 0");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[1], x[1], 1.0e-12), "zkry_ stores x in first column row 1");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[2], x[0], 1.0e-12), "zkry_ stores x in second column row 0");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[3], x[1], 1.0e-12), "zkry_ stores x in second column row 1");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[4], sentinel, 1.0e-12), "zkry_ leaves extra columns untouched row 0");
+        ASSERT_TRUE(ieee_equal_complex_double(aky[5], sentinel, 1.0e-12), "zkry_ leaves extra columns untouched row 1");
     }
 }
 

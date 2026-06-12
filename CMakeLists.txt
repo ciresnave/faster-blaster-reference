@@ -29,6 +29,53 @@ endif()
 set(CMAKE_EXECUTABLE_SUFFIX ".exe" CACHE STRING "" FORCE)
 set(CMAKE_EXECUTABLE_ENABLE_EXPORTS OFF CACHE BOOL "" FORCE)
 
+function(fbr_append_unique_flag flag_var flag_value)
+    set(_fbr_flag_value "${${flag_var}}")
+    if(NOT " ${_fbr_flag_value} " MATCHES "(^| )${flag_value}( |$)")
+        string(APPEND _fbr_flag_value " ${flag_value}")
+        string(STRIP "${_fbr_flag_value}" _fbr_flag_value)
+        set(${flag_var} "${_fbr_flag_value}" PARENT_SCOPE)
+    endif()
+endfunction()
+
+function(fbr_append_unique_cached_flag flag_var flag_value)
+    set(_fbr_flag_value "${${flag_var}}")
+    if(NOT " ${_fbr_flag_value} " MATCHES "(^| )${flag_value}( |$)")
+        string(APPEND _fbr_flag_value " ${flag_value}")
+        string(STRIP "${_fbr_flag_value}" _fbr_flag_value)
+        set(${flag_var} "${_fbr_flag_value}" CACHE STRING
+            "Windows Clang linker flags normalized for LLVM LLD" FORCE)
+    endif()
+endfunction()
+
+set(FBR_FORCE_LLD_WITH_CLANG OFF)
+if(WIN32)
+    foreach(FBR_WIN_COMPILER_CANDIDATE
+            "${CMAKE_C_COMPILER}"
+            "${CMAKE_CXX_COMPILER}"
+            "$ENV{CC}"
+            "$ENV{CXX}")
+        if(FBR_WIN_COMPILER_CANDIDATE MATCHES "(^|[\\/])clang(\\+\\+|-cl)?(\\.exe)?$")
+            set(FBR_FORCE_LLD_WITH_CLANG ON)
+            break()
+        endif()
+    endforeach()
+endif()
+
+if(FBR_FORCE_LLD_WITH_CLANG)
+    unset(CMAKE_LINKER CACHE)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.29")
+        set(CMAKE_LINKER_TYPE LLD CACHE STRING
+            "Prefer LLVM lld-link when Clang drives the Windows link step" FORCE)
+    endif()
+    foreach(FBR_WIN_LLD_INIT_VAR
+            CMAKE_EXE_LINKER_FLAGS_INIT
+            CMAKE_SHARED_LINKER_FLAGS_INIT
+            CMAKE_MODULE_LINKER_FLAGS_INIT)
+        fbr_append_unique_flag(${FBR_WIN_LLD_INIT_VAR} "-fuse-ld=lld")
+    endforeach()
+endif()
+
 # Override the link executable rule to avoid ANY CMake-injected flags
 # Use lld directly as the linker which doesn't inject Windows export flags
 set(CMAKE_C_LINK_EXECUTABLE
@@ -41,6 +88,12 @@ string(REPLACE "/out:" "-o " CMAKE_C_LINK_EXECUTABLE "${CMAKE_C_LINK_EXECUTABLE}
 string(REPLACE "/out-implib" "-Wl,--exclude-libs=ALL" CMAKE_C_LINK_EXECUTABLE "${CMAKE_C_LINK_EXECUTABLE}")
 
 message(STATUS "[CRITICAL PRE-CONFIG] CMAKE_EXE_LINKER_FLAGS_INIT cleared BEFORE vcpkg")
+
+# Keep Windows builds on the x64 vcpkg ABI unless the caller explicitly overrides it.
+if(WIN32 AND NOT DEFINED VCPKG_TARGET_TRIPLET)
+    set(VCPKG_TARGET_TRIPLET "x64-windows" CACHE STRING "Vcpkg target triplet (ex. x86-windows)" FORCE)
+    message(STATUS "[VCPKG] Defaulting VCPKG_TARGET_TRIPLET to ${VCPKG_TARGET_TRIPLET}")
+endif()
 
 # ============================================================================
 # CRITICAL SECTION 2: vcpkg Toolchain Integration (MUST be BEFORE project())
@@ -62,7 +115,15 @@ endif()
 # ============================================================================
 # CRITICAL SECTION 3: Compiler Configuration (BEFORE project())
 # ============================================================================
-set(CMAKE_C_COMPILER clang CACHE STRING "C compiler" FORCE)
+set(FB_STANDALONE_LLVM_CLANG "C:/Program Files/LLVM/bin/clang.exe")
+if(NOT DEFINED CMAKE_C_COMPILER OR "${CMAKE_C_COMPILER}" STREQUAL "")
+    if(WIN32 AND EXISTS "${FB_STANDALONE_LLVM_CLANG}")
+        set(CMAKE_C_COMPILER "${FB_STANDALONE_LLVM_CLANG}" CACHE FILEPATH "C compiler" FORCE)
+        message(STATUS "[COMPILER] Defaulting C compiler to ${CMAKE_C_COMPILER}")
+    else()
+        set(CMAKE_C_COMPILER clang CACHE FILEPATH "C compiler" FORCE)
+    endif()
+endif()
 set(CMAKE_C_COMPILER_FORCED TRUE)
 set(CMAKE_C_COMPILER_ID Clang CACHE STRING "C compiler ID" FORCE)
 
@@ -91,29 +152,34 @@ endif()
 # ============================================================================
 # CRITICAL SECTION 3: Compiler Configuration (BEFORE project())
 # ============================================================================
-set(CMAKE_C_COMPILER clang CACHE STRING "C compiler" FORCE)
+if(NOT DEFINED CMAKE_C_COMPILER OR "${CMAKE_C_COMPILER}" STREQUAL "")
+    if(WIN32 AND EXISTS "${FB_STANDALONE_LLVM_CLANG}")
+        set(CMAKE_C_COMPILER "${FB_STANDALONE_LLVM_CLANG}" CACHE FILEPATH "C compiler" FORCE)
+        message(STATUS "[COMPILER] Defaulting C compiler to ${CMAKE_C_COMPILER}")
+    else()
+        set(CMAKE_C_COMPILER clang CACHE FILEPATH "C compiler" FORCE)
+    endif()
+endif()
 set(CMAKE_C_COMPILER_FORCED TRUE)
 set(CMAKE_C_COMPILER_ID Clang CACHE STRING "C compiler ID" FORCE)
 
-# CRITICAL: Prefer lld-link when using Clang on Windows+Ninja to accept GNU-style
-# `-Wl,` flags (vcpkg and toolchains sometimes inject `-Wl,--out-implib`). If
-# lld-link is available in the LLVM installation, use it as the linker so that
-# GNU-style linker flags are interpreted correctly instead of being forwarded
-# to MSVC's link.exe which rejects them.
+# CRITICAL: When Clang drives the Windows link step, force LLVM's MSVC-compatible
+# lld-link via -fuse-ld=lld instead of pinning CMAKE_LINKER to a specific binary.
+# The compiler driver owns argument translation, and a hard CMAKE_LINKER override
+# is brittle enough to be ignored or mis-routed.
 if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    set(LLD_LINK_PATH "C:/Program Files/LLVM/bin/lld-link.exe")
-    if(EXISTS "${LLD_LINK_PATH}")
-        message(STATUS "[LINKER] Using lld-link at ${LLD_LINK_PATH} for Clang on Windows")
-        set(CMAKE_LINKER "${LLD_LINK_PATH}" CACHE FILEPATH "Linker executable" FORCE)
-        # Ensure clang will request lld if it still wants to drive linking
-        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fuse-ld=lld" CACHE STRING "Executable linker flags" FORCE)
-    else()
-        # Fallback: leave CMAKE_LINKER empty (clang default). Build-time patching will be attempted.
-        message(WARNING "[LINKER] lld-link not found at ${LLD_LINK_PATH}; will attempt to sanitize flags later.")
-        set(CMAKE_LINKER "" CACHE FILEPATH "Linker executable" FORCE)
+    unset(CMAKE_LINKER CACHE)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.29")
+        set(CMAKE_LINKER_TYPE LLD CACHE STRING
+            "Prefer LLVM lld-link when Clang drives the Windows link step" FORCE)
     endif()
-else()
-    set(CMAKE_LINKER "" CACHE FILEPATH "Linker executable" FORCE)
+    foreach(FBR_WIN_LLD_FLAG_VAR
+            CMAKE_EXE_LINKER_FLAGS
+            CMAKE_SHARED_LINKER_FLAGS
+            CMAKE_MODULE_LINKER_FLAGS)
+        fbr_append_unique_cached_flag(${FBR_WIN_LLD_FLAG_VAR} "-fuse-ld=lld")
+    endforeach()
+    message(STATUS "[LINKER] Clang will drive Windows links with LLVM LLD (-fuse-ld=lld)")
 endif()
 
 # Disable vcpkg's MSVC-style post-build hooks
@@ -154,16 +220,22 @@ message(STATUS "🔷 Standard Required: CMAKE_C_STANDARD_REQUIRED = ${CMAKE_C_ST
 # We only use -isystem to prioritize clang's headers in search order.
 if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
     message(STATUS "🔒 HEADER ISOLATION: Prioritizing clang's C23 stdlib headers (no -nostdinc)")
+    set(FB_CLANG_RESOURCE_PROBE "clang")
+    if(DEFINED CMAKE_C_COMPILER AND NOT "${CMAKE_C_COMPILER}" STREQUAL "")
+        set(FB_CLANG_RESOURCE_PROBE "${CMAKE_C_COMPILER}")
+    endif()
     
     # Get clang's built-in standard header path
     # Clang stores standard C headers in: <clang-install>/lib/clang/<version>/include
     execute_process(
-        COMMAND clang -print-resource-dir
+        COMMAND "${FB_CLANG_RESOURCE_PROBE}" -print-resource-dir
         OUTPUT_VARIABLE CLANG_RESOURCE_DIR
         OUTPUT_STRIP_TRAILING_WHITESPACE
+        RESULT_VARIABLE CLANG_RESOURCE_DIR_STATUS
+        ERROR_QUIET
     )
     
-    if(EXISTS "${CLANG_RESOURCE_DIR}")
+    if(CLANG_RESOURCE_DIR_STATUS EQUAL 0 AND EXISTS "${CLANG_RESOURCE_DIR}/include")
         set(CLANG_STDLIB_INCLUDE "${CLANG_RESOURCE_DIR}/include")
         message(STATUS "   Clang resource dir: ${CLANG_RESOURCE_DIR}")
         message(STATUS "   Using standard headers from: ${CLANG_STDLIB_INCLUDE}")
@@ -171,8 +243,14 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
         # Store for use in target-level configuration
         set(CLANG_STDLIB_INCLUDE_FLAGS "-isystem${CLANG_STDLIB_INCLUDE}")
     else()
-        message(WARNING "   Could not locate clang resource directory. Windows SDK headers may still be used.")
-        set(CLANG_STDLIB_INCLUDE_FLAGS "")
+        message(FATAL_ERROR
+            "Windows Clang header discovery failed.\n"
+            "  Compiler probe: '${FB_CLANG_RESOURCE_PROBE}'\n"
+            "  Reported resource dir: '${CLANG_RESOURCE_DIR}'\n"
+            "Fix one of the following:\n"
+            "  1. Pass a valid Clang compiler with -DCMAKE_C_COMPILER.\n"
+            "  2. Add clang.exe to PATH.\n"
+            "  3. Run .\\bootstrap_windows_clang_env.ps1 before configuring.\n")
     endif()
 else()
     set(CLANG_STDLIB_INCLUDE_FLAGS "")
@@ -182,7 +260,7 @@ endif()
 # NOW call project() - all templates are set up BEFORE this
 # ============================================================================
 
-project(blas-lapack-reference VERSION 1.0.0 LANGUAGES C)
+project(blas-lapack-reference VERSION 1.0.210 LANGUAGES C)
 
 # ============================================================================
 # CRITICAL Post-project Fix: Suppress Ninja import library generation for executables
@@ -234,6 +312,248 @@ else()
     message(STATUS "✓ No DLL flags detected in CMAKE_EXE_LINKER_FLAGS")
 endif()
 
+# Force Clang on Windows to consume the x64 MSVC CRT explicitly.
+# Some shells still resolve libcmt.lib from x86 even when the active LIB paths
+# are x64-only, which breaks DLL/executable links with an x86/x64 mismatch.
+if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    set(FB_MSVC_LIBCMT "")
+    set(FB_X64_LIBPATHS "")
+    set(FB_WINDOWS_INCLUDE_PATHS "")
+    set(FB_WINDOWS_TOOLCHAIN_MISSING "")
+    set(FB_VCTOOLS_DIR "")
+    set(FB_UCRT_ROOT "")
+    set(FB_UCRT_VERSION "")
+    set(FB_WINDOWS_SDK_ROOT "")
+    set(FB_WINDOWS_SDK_VERSION "")
+    set(FB_PROGRAM_FILES_X86 "C:/Program Files (x86)")
+
+    if(DEFINED ENV{ProgramFiles} AND NOT "$ENV{ProgramFiles}" STREQUAL "")
+        file(TO_CMAKE_PATH "$ENV{ProgramFiles}" FB_PROGRAM_FILES_DIR)
+        get_filename_component(FB_PROGRAM_FILES_ROOT "${FB_PROGRAM_FILES_DIR}" DIRECTORY)
+        if(FB_PROGRAM_FILES_ROOT)
+            set(FB_PROGRAM_FILES_X86 "${FB_PROGRAM_FILES_ROOT}/Program Files (x86)")
+        endif()
+    endif()
+
+    if(DEFINED ENV{VCToolsInstallDir} AND NOT "$ENV{VCToolsInstallDir}" STREQUAL "")
+        file(TO_CMAKE_PATH "$ENV{VCToolsInstallDir}" FB_VCTOOLS_DIR)
+    else()
+        find_program(FB_VSWHERE
+            NAMES vswhere
+            PATHS
+                "${FB_PROGRAM_FILES_X86}/Microsoft Visual Studio/Installer"
+                "$ENV{ProgramFiles}/Microsoft Visual Studio/Installer"
+            NO_DEFAULT_PATH)
+        if(NOT FB_VSWHERE)
+            find_program(FB_VSWHERE NAMES vswhere)
+        endif()
+
+        if(FB_VSWHERE)
+            execute_process(
+                COMMAND "${FB_VSWHERE}" -latest -products *
+                        -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64
+                        -property installationPath
+                OUTPUT_VARIABLE FB_VS_INSTALL_DIR
+                OUTPUT_STRIP_TRAILING_WHITESPACE
+                ERROR_QUIET)
+            if(FB_VS_INSTALL_DIR)
+                file(TO_CMAKE_PATH "${FB_VS_INSTALL_DIR}" FB_VS_INSTALL_DIR)
+                file(GLOB FB_VCTOOLS_CANDIDATES LIST_DIRECTORIES TRUE
+                    "${FB_VS_INSTALL_DIR}/VC/Tools/MSVC/*")
+                if(FB_VCTOOLS_CANDIDATES)
+                    list(SORT FB_VCTOOLS_CANDIDATES COMPARE NATURAL ORDER DESCENDING)
+                    list(GET FB_VCTOOLS_CANDIDATES 0 FB_VCTOOLS_DIR)
+                endif()
+            endif()
+        endif()
+    endif()
+
+    if(FB_VCTOOLS_DIR)
+        if(EXISTS "${FB_VCTOOLS_DIR}/lib/x64")
+            list(APPEND FB_X64_LIBPATHS "${FB_VCTOOLS_DIR}/lib/x64")
+        endif()
+        if(EXISTS "${FB_VCTOOLS_DIR}/ATLMFC/lib/x64")
+            list(APPEND FB_X64_LIBPATHS "${FB_VCTOOLS_DIR}/ATLMFC/lib/x64")
+        endif()
+    endif()
+
+    if(DEFINED ENV{UniversalCRTSdkDir} AND DEFINED ENV{UCRTVersion}
+       AND NOT "$ENV{UniversalCRTSdkDir}" STREQUAL "" AND NOT "$ENV{UCRTVersion}" STREQUAL "")
+        file(TO_CMAKE_PATH "$ENV{UniversalCRTSdkDir}" FB_UCRT_ROOT)
+        set(FB_UCRT_VERSION "$ENV{UCRTVersion}")
+    endif()
+
+    if(DEFINED ENV{WindowsSdkDir} AND DEFINED ENV{WindowsSDKLibVersion}
+       AND NOT "$ENV{WindowsSdkDir}" STREQUAL "" AND NOT "$ENV{WindowsSDKLibVersion}" STREQUAL "")
+        file(TO_CMAKE_PATH "$ENV{WindowsSdkDir}" FB_WINDOWS_SDK_ROOT)
+        set(FB_WINDOWS_SDK_VERSION "$ENV{WindowsSDKLibVersion}")
+    endif()
+
+    if(NOT FB_WINDOWS_SDK_ROOT)
+        if(EXISTS "${FB_PROGRAM_FILES_X86}/Windows Kits/10/Lib")
+            set(FB_WINDOWS_SDK_ROOT "${FB_PROGRAM_FILES_X86}/Windows Kits/10")
+        elseif(DEFINED ENV{ProgramFiles} AND EXISTS "$ENV{ProgramFiles}/Windows Kits/10/Lib")
+            file(TO_CMAKE_PATH "$ENV{ProgramFiles}/Windows Kits/10" FB_WINDOWS_SDK_ROOT)
+        endif()
+    endif()
+
+    if(NOT FB_UCRT_ROOT)
+        set(FB_UCRT_ROOT "${FB_WINDOWS_SDK_ROOT}")
+    endif()
+
+    if(FB_WINDOWS_SDK_ROOT AND NOT FB_WINDOWS_SDK_VERSION)
+        set(FB_WINDOWS_SDK_VERSION_CANDIDATES "")
+        file(GLOB FB_WINDOWS_SDK_LIB_DIRS LIST_DIRECTORIES TRUE
+            "${FB_WINDOWS_SDK_ROOT}/Lib/10.*")
+        foreach(FB_WINDOWS_SDK_LIB_DIR ${FB_WINDOWS_SDK_LIB_DIRS})
+            if(EXISTS "${FB_WINDOWS_SDK_LIB_DIR}/ucrt/x64" AND EXISTS "${FB_WINDOWS_SDK_LIB_DIR}/um/x64")
+                list(APPEND FB_WINDOWS_SDK_VERSION_CANDIDATES "${FB_WINDOWS_SDK_LIB_DIR}")
+            endif()
+        endforeach()
+        if(FB_WINDOWS_SDK_VERSION_CANDIDATES)
+            list(SORT FB_WINDOWS_SDK_VERSION_CANDIDATES COMPARE NATURAL ORDER DESCENDING)
+            list(GET FB_WINDOWS_SDK_VERSION_CANDIDATES 0 FB_WINDOWS_SDK_LIB_DIR)
+            get_filename_component(FB_WINDOWS_SDK_VERSION "${FB_WINDOWS_SDK_LIB_DIR}" NAME)
+        endif()
+    endif()
+
+    if(NOT FB_UCRT_VERSION)
+        set(FB_UCRT_VERSION "${FB_WINDOWS_SDK_VERSION}")
+    endif()
+
+    if(FB_VCTOOLS_DIR AND EXISTS "${FB_VCTOOLS_DIR}/include")
+        list(APPEND FB_WINDOWS_INCLUDE_PATHS "${FB_VCTOOLS_DIR}/include")
+    endif()
+
+    if(FB_UCRT_ROOT AND FB_UCRT_VERSION
+       AND EXISTS "${FB_UCRT_ROOT}/Include/${FB_UCRT_VERSION}/ucrt")
+        list(APPEND FB_WINDOWS_INCLUDE_PATHS "${FB_UCRT_ROOT}/Include/${FB_UCRT_VERSION}/ucrt")
+    endif()
+
+    foreach(FB_WINDOWS_SDK_INCLUDE_SUBDIR shared um winrt)
+        if(FB_WINDOWS_SDK_ROOT AND FB_WINDOWS_SDK_VERSION
+           AND EXISTS "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/${FB_WINDOWS_SDK_INCLUDE_SUBDIR}")
+            list(APPEND FB_WINDOWS_INCLUDE_PATHS
+                "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/${FB_WINDOWS_SDK_INCLUDE_SUBDIR}")
+        endif()
+    endforeach()
+
+    if(FB_WINDOWS_SDK_ROOT AND FB_WINDOWS_SDK_VERSION
+       AND EXISTS "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/cppwinrt")
+        list(APPEND FB_WINDOWS_INCLUDE_PATHS
+            "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/cppwinrt")
+    endif()
+
+    if(FB_UCRT_ROOT AND FB_UCRT_VERSION
+       AND EXISTS "${FB_UCRT_ROOT}/Lib/${FB_UCRT_VERSION}/ucrt/x64")
+        list(APPEND FB_X64_LIBPATHS "${FB_UCRT_ROOT}/Lib/${FB_UCRT_VERSION}/ucrt/x64")
+    endif()
+
+    if(FB_WINDOWS_SDK_ROOT AND FB_WINDOWS_SDK_VERSION
+       AND EXISTS "${FB_WINDOWS_SDK_ROOT}/Lib/${FB_WINDOWS_SDK_VERSION}/um/x64")
+        list(APPEND FB_X64_LIBPATHS "${FB_WINDOWS_SDK_ROOT}/Lib/${FB_WINDOWS_SDK_VERSION}/um/x64")
+    endif()
+
+    if(NOT FB_VCTOOLS_DIR)
+        list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+            "MSVC build tools were not found. Install Visual Studio Build Tools with Desktop development with C++.")
+    else()
+        if(NOT EXISTS "${FB_VCTOOLS_DIR}/include")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "MSVC include directory is missing: ${FB_VCTOOLS_DIR}/include")
+        endif()
+        if(NOT EXISTS "${FB_VCTOOLS_DIR}/lib/x64/libcmt.lib")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "MSVC x64 runtime library is missing: ${FB_VCTOOLS_DIR}/lib/x64/libcmt.lib")
+        endif()
+    endif()
+
+    if(NOT FB_WINDOWS_SDK_ROOT)
+        list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+            "Windows SDK root was not found. Install the Windows 10/11 SDK.")
+    elseif(NOT FB_WINDOWS_SDK_VERSION)
+        list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+            "No Windows SDK version with both um/x64 and ucrt/x64 libraries was found under ${FB_WINDOWS_SDK_ROOT}/Lib.")
+    else()
+        if(NOT FB_UCRT_ROOT OR NOT EXISTS "${FB_UCRT_ROOT}/Include/${FB_UCRT_VERSION}/ucrt")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "UCRT headers are missing: ${FB_UCRT_ROOT}/Include/${FB_UCRT_VERSION}/ucrt")
+        endif()
+        if(NOT EXISTS "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/shared")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "Windows SDK shared headers are missing: ${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/shared")
+        endif()
+        if(NOT EXISTS "${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/um")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "Windows SDK UM headers are missing: ${FB_WINDOWS_SDK_ROOT}/Include/${FB_WINDOWS_SDK_VERSION}/um")
+        endif()
+        if(NOT EXISTS "${FB_WINDOWS_SDK_ROOT}/Lib/${FB_WINDOWS_SDK_VERSION}/um/x64")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "Windows SDK UM x64 libraries are missing: ${FB_WINDOWS_SDK_ROOT}/Lib/${FB_WINDOWS_SDK_VERSION}/um/x64")
+        endif()
+        if(NOT FB_UCRT_ROOT OR NOT EXISTS "${FB_UCRT_ROOT}/Lib/${FB_UCRT_VERSION}/ucrt/x64")
+            list(APPEND FB_WINDOWS_TOOLCHAIN_MISSING
+                "UCRT x64 libraries are missing: ${FB_UCRT_ROOT}/Lib/${FB_UCRT_VERSION}/ucrt/x64")
+        endif()
+    endif()
+
+    if(FB_WINDOWS_TOOLCHAIN_MISSING)
+        string(JOIN "\n  - " FB_WINDOWS_TOOLCHAIN_MISSING_TEXT ${FB_WINDOWS_TOOLCHAIN_MISSING})
+        message(FATAL_ERROR
+            "Windows Clang toolchain discovery failed.\n"
+            "Resolved values:\n"
+            "  CMAKE_C_COMPILER='${CMAKE_C_COMPILER}'\n"
+            "  VCToolsInstallDir='${FB_VCTOOLS_DIR}'\n"
+            "  UniversalCRTSdkDir='${FB_UCRT_ROOT}'\n"
+            "  UCRTVersion='${FB_UCRT_VERSION}'\n"
+            "  WindowsSdkDir='${FB_WINDOWS_SDK_ROOT}'\n"
+            "  WindowsSDKLibVersion='${FB_WINDOWS_SDK_VERSION}'\n"
+            "Fix one of the following:\n"
+            "  1. Run .\\bootstrap_windows_clang_env.ps1 -Configure.\n"
+            "  2. Install LLVM, Ninja, Visual Studio Build Tools (Desktop development with C++), and the Windows SDK.\n"
+            "  3. Set VCToolsInstallDir, UniversalCRTSdkDir, UCRTVersion, WindowsSdkDir, and WindowsSDKLibVersion explicitly.\n"
+            "Missing components:\n  - ${FB_WINDOWS_TOOLCHAIN_MISSING_TEXT}")
+    endif()
+
+    if(FB_VCTOOLS_DIR)
+        set(FB_MSVC_LIBCMT "${FB_VCTOOLS_DIR}/lib/x64/libcmt.lib")
+        if(NOT EXISTS "${FB_MSVC_LIBCMT}")
+            set(FB_MSVC_LIBCMT "")
+        endif()
+    endif()
+
+    if(NOT FB_MSVC_LIBCMT)
+        file(GLOB FB_MSVC_LIBCMT_CANDIDATES
+            "C:/Program Files/Microsoft Visual Studio/*/*/VC/Tools/MSVC/*/lib/x64/libcmt.lib")
+        if(FB_MSVC_LIBCMT_CANDIDATES)
+            list(SORT FB_MSVC_LIBCMT_CANDIDATES COMPARE NATURAL ORDER DESCENDING)
+            list(GET FB_MSVC_LIBCMT_CANDIDATES 0 FB_MSVC_LIBCMT)
+        endif()
+    endif()
+
+    if(FB_MSVC_LIBCMT)
+        list(REMOVE_DUPLICATES FB_WINDOWS_INCLUDE_PATHS)
+        list(REMOVE_DUPLICATES FB_X64_LIBPATHS)
+        if(FB_WINDOWS_INCLUDE_PATHS)
+            include_directories(SYSTEM ${FB_WINDOWS_INCLUDE_PATHS})
+            string(JOIN "; " FB_WINDOWS_INCLUDE_PATHS_MSG ${FB_WINDOWS_INCLUDE_PATHS})
+            message(STATUS "[COMPILER] Adding Windows include paths: ${FB_WINDOWS_INCLUDE_PATHS_MSG}")
+        endif()
+        if(FB_X64_LIBPATHS)
+            link_directories(BEFORE ${FB_X64_LIBPATHS})
+        endif()
+        add_link_options("LINKER:/nodefaultlib:libcmt")
+        link_libraries("${FB_MSVC_LIBCMT}")
+        if(FB_X64_LIBPATHS)
+            string(JOIN "; " FB_X64_LIBPATHS_MSG ${FB_X64_LIBPATHS})
+            message(STATUS "[LINKER] Adding x64 libpaths: ${FB_X64_LIBPATHS_MSG}")
+        endif()
+        message(STATUS "[LINKER] Forcing x64 libcmt: ${FB_MSVC_LIBCMT}")
+    else()
+        message(WARNING "[LINKER] Could not resolve x64 libcmt.lib; Clang links may still pick an x86 CRT.")
+    endif()
+endif()
+
 # ============================================================================
 # Post-project Setup
 # ============================================================================
@@ -242,6 +562,22 @@ endif()
 # CMake emits GNU-style --out-implib and --major-image-version flags that
 # lld-link (COFF mode) does not accept.  Convert to COFF-style equivalents.
 if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
+    if(DEFINED CMAKE_C_LINK_EXECUTABLE)
+        string(REPLACE
+            " -Wl,--out-implib,<TARGET_IMPLIB>"
+            ""
+            CMAKE_C_LINK_EXECUTABLE "${CMAKE_C_LINK_EXECUTABLE}")
+        string(REGEX REPLACE
+            " -Wl,--major-image-version,<TARGET_VERSION_MAJOR>,--minor-image-version,<TARGET_VERSION_MINOR>"
+            ""
+            CMAKE_C_LINK_EXECUTABLE "${CMAKE_C_LINK_EXECUTABLE}")
+        string(REPLACE
+            " -Wl,--major-image-version,0,--minor-image-version,0"
+            ""
+            CMAKE_C_LINK_EXECUTABLE "${CMAKE_C_LINK_EXECUTABLE}")
+        message(STATUS "[EXE FIX] Patched CMAKE_C_LINK_EXECUTABLE for lld COFF mode")
+    endif()
+
     if(DEFINED CMAKE_C_CREATE_SHARED_LIBRARY)
         # Replace --out-implib with /IMPLIB: (COFF linker convention)
         string(REPLACE
@@ -544,10 +880,29 @@ if(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
         "-fuse-ld=lld"
         "LINKER:/DEF:${CMAKE_CURRENT_SOURCE_DIR}/src/lapack/lapack_ref_exports.def")
 
+    set(_FBR_CLANG_RT_BUILTINS "")
     execute_process(
-        COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name
-        OUTPUT_VARIABLE _FBR_CLANG_RT_BUILTINS
+        COMMAND ${CMAKE_C_COMPILER} -print-resource-dir
+        OUTPUT_VARIABLE _FBR_CLANG_RESOURCE_DIR
         OUTPUT_STRIP_TRAILING_WHITESPACE)
+    if(_FBR_CLANG_RESOURCE_DIR)
+        if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+            set(_FBR_CLANG_RT_BUILTINS_CANDIDATE
+                "${_FBR_CLANG_RESOURCE_DIR}/lib/windows/clang_rt.builtins-x86_64.lib")
+        elseif(CMAKE_SIZEOF_VOID_P EQUAL 4)
+            set(_FBR_CLANG_RT_BUILTINS_CANDIDATE
+                "${_FBR_CLANG_RESOURCE_DIR}/lib/windows/clang_rt.builtins-i386.lib")
+        endif()
+        if(DEFINED _FBR_CLANG_RT_BUILTINS_CANDIDATE AND EXISTS "${_FBR_CLANG_RT_BUILTINS_CANDIDATE}")
+            set(_FBR_CLANG_RT_BUILTINS "${_FBR_CLANG_RT_BUILTINS_CANDIDATE}")
+        endif()
+    endif()
+    if(NOT _FBR_CLANG_RT_BUILTINS)
+        execute_process(
+            COMMAND ${CMAKE_C_COMPILER} --rtlib=compiler-rt -print-libgcc-file-name
+            OUTPUT_VARIABLE _FBR_CLANG_RT_BUILTINS
+            OUTPUT_STRIP_TRAILING_WHITESPACE)
+    endif()
     if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
         message(STATUS "[FBR DLL] Linking clang_rt builtins: ${_FBR_CLANG_RT_BUILTINS}")
         target_link_libraries(faster_blaster_reference PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
@@ -1010,11 +1365,11 @@ target_link_libraries(test_blas_level1 PRIVATE faster_blaster_reference)
 if(UNIX)
     target_link_libraries(test_blas_level1 PRIVATE m)
 elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # On Windows with Clang, we need to link against compiler-rt builtins for complex arithmetic
-    # __mulsc3, __muldc3, etc. are generated by the compiler for complex number operations
-    # Use -rtlib=compiler-rt to ensure these are available
-    target_link_options(test_blas_level1 PRIVATE -rtlib=compiler-rt)
-    target_link_libraries(test_blas_level1 PRIVATE clang_rt.builtins-x86_64)
+    # Link the resolved compiler-rt builtins path directly so lld-link does not
+    # try to resolve a toolchain-specific library name.
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(test_blas_level1 PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
 endif()
 
 # ============================================================================
@@ -1039,17 +1394,9 @@ endif()
 # This is a CMake+vcpkg issue. We patch it AFTER generation.
 if(CMAKE_GENERATOR STREQUAL "Ninja" AND WIN32)
     file(WRITE ${CMAKE_BINARY_DIR}/patch_ninja.cmake "
-# Patch build.ninja to remove problematic Windows import library flags
-file(READ \"\${CMAKE_BINARY_DIR}/build.ninja\" NINJA_CONTENT)
-string(REGEX REPLACE \"-Wl,--out-implib[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,/IMPLIB:[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,--major-image-version[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,--minor-image-version[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,/VERSION:[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"TARGET_IMPLIB = [^\\n]*\" \"TARGET_IMPLIB =\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"  +\" \" \" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-file(WRITE \"\${CMAKE_BINARY_DIR}/build.ninja\" \"\${NINJA_CONTENT}\")
-message(STATUS \"✅ Patched build.ninja to remove Windows import library flags\")
+# build.ninja must be left intact so the shared library can keep its import library.
+# Only rules.ninja is patched, and only for executable linker rules.
+message(STATUS \"ℹ️  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only\")
 ")
     # Create a patch target that (1) runs the generated CMake patch script
     # to edit build.ninja and (2) additionally invokes the repository
@@ -1151,9 +1498,9 @@ target_link_libraries(test_blas_level1_extended PRIVATE faster_blaster_reference
 if(UNIX)
     target_link_libraries(test_blas_level1_extended PRIVATE m)
 elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
-    target_link_options(test_blas_level1_extended PRIVATE -rtlib=compiler-rt)
-    target_link_libraries(test_blas_level1_extended PRIVATE clang_rt.builtins-x86_64)
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(test_blas_level1_extended PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
 endif()
 
 # ============================================================================
@@ -1186,18 +1533,9 @@ endif()
 
 # Regenerate the aggressive patch script to make sure it's current
 file(WRITE "${CMAKE_BINARY_DIR}/patch_ninja_aggressive.cmake"
-"# Aggressive patch script to remove Windows import library flags from build.ninja
-file(READ \"\${CMAKE_BINARY_DIR}/build.ninja\" NINJA_CONTENT)
-string(REGEX REPLACE \"-Wl,--out-implib,[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,/IMPLIB:[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,--out-implib=[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,--major-image-version[,=][0-9,]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,--minor-image-version[,=][0-9,]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"-Wl,/VERSION:[^ ]+\" \"\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"TARGET_IMPLIB = [^\\n]*\" \"TARGET_IMPLIB =\" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-string(REGEX REPLACE \"  +\" \" \" NINJA_CONTENT \"\${NINJA_CONTENT}\")
-file(WRITE \"\${CMAKE_BINARY_DIR}/build.ninja\" \"\${NINJA_CONTENT}\")
-message(STATUS \"✅ Patched build.ninja\")
+"# Legacy hook kept as a no-op.
+# build.ninja must retain the shared-library import-library settings.
+message(STATUS \"ℹ️  build.ninja left unchanged by patch_ninja_aggressive.cmake\")
 ")
 
 # CRITICAL INSIGHT: Ninja regenerates build.ninja AFTER patch runs, restoring flags
@@ -1293,9 +1631,9 @@ target_link_libraries(test_blas_level2 PRIVATE faster_blaster_reference)
 if(UNIX)
     target_link_libraries(test_blas_level2 PRIVATE m)
 elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
-    target_link_options(test_blas_level2 PRIVATE -rtlib=compiler-rt)
-    target_link_libraries(test_blas_level2 PRIVATE clang_rt.builtins-x86_64)
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(test_blas_level2 PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
 endif()
 
 # Patch ninja for Windows/Ninja builds
@@ -1377,9 +1715,9 @@ target_link_libraries(test_blas_level2_extended PRIVATE faster_blaster_reference
 if(UNIX)
     target_link_libraries(test_blas_level2_extended PRIVATE m)
 elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
-    target_link_options(test_blas_level2_extended PRIVATE -rtlib=compiler-rt)
-    target_link_libraries(test_blas_level2_extended PRIVATE clang_rt.builtins-x86_64)
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(test_blas_level2_extended PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
 endif()
 
 # CRITICAL INSIGHT: For Windows/Ninja, add patch_ninja as explicit FIRST dependency before any linking
@@ -1462,9 +1800,9 @@ target_link_libraries(test_blas_level3_extended PRIVATE faster_blaster_reference
 if(UNIX)
     target_link_libraries(test_blas_level3_extended PRIVATE m)
 elseif(WIN32 AND CMAKE_C_COMPILER_ID MATCHES "Clang")
-    # On Windows with Clang, link against compiler-rt builtins for complex arithmetic
-    target_link_options(test_blas_level3_extended PRIVATE -rtlib=compiler-rt)
-    target_link_libraries(test_blas_level3_extended PRIVATE clang_rt.builtins-x86_64)
+    if(EXISTS "${_FBR_CLANG_RT_BUILTINS}")
+        target_link_libraries(test_blas_level3_extended PRIVATE "${_FBR_CLANG_RT_BUILTINS}")
+    endif()
     # CRITICAL: Remove Windows DLL import library flags for this executable
     if(CMAKE_GENERATOR STREQUAL "Ninja")
         target_link_options(test_blas_level3_extended PRIVATE LINKER:-fno-ident)

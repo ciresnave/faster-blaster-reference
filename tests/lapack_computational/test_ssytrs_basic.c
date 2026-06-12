@@ -1,11 +1,7 @@
 /* Test for ssytrs_ - solve symmetric system after Bunch-Kaufman factorization (single) */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void ssytrf_(const char *uplo, const int *n, float *a, const int *lda, int *ipiv, float *work, const int *lwork,
-                    int *info);
-extern void ssytrs_(const char *uplo, const int *n, const int *nrhs, const float *a, const int *lda, const int *ipiv,
-                    float *b, const int *ldb, int *info);
 
 static void test_ssytrs_input_validation(void) {
     TEST_SUITE("ssytrs_ input validation");

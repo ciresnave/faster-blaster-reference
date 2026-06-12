@@ -1,0 +1,10 @@
+
+fb_logistic_regression_fit basic
+  fb_logistic_regression_fit rejects invalid arguments
+  fb_logistic_regression_fit learns separating parameters
+
+fb_logistic_regression_fit Results:
+  Total:  9
+  Passed: 9
+  Failed: 0
+  Success Rate: 100.0%

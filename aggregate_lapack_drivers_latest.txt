@@ -1,0 +1,53 @@
+
+Linear System Solvers
+  sgbsv_
+  sgtsv_
+  sposvx_
+  ssysvx_
+  chesvx_
+
+Least Squares
+  sgelsy_
+  sgelsd_
+
+Eigenvalue
+  ssyev_
+  cheev_
+
+SVD
+  sgesvd_
+  sgesdd_
+
+Generalized Eigenvalue
+  ssygv_
+  chegv_
+
+Non-Symmetric Eigenvalue
+  sgeev_
+  sgees_
+  cgeesx_
+  zgeesx_
+
+Generalized Non-Symmetric Eigenvalue & SVD
+  sgges_
+  sggev_
+  sggsvd_
+  sggesx_
+  sggevx_
+
+SVD Support/Decomposition Driver Routines
+  sbdsdc_
+  dbdsdc_
+  cbdsdc_
+  zbdsdc_
+  ssytd2_ / shetd2_
+
+LAPACK Drivers Results:
+  Total:  74
+  Passed: 74
+  Failed: 0
+  Success Rate: 100.0%
+start of SGELSD
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD

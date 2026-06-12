@@ -1,11 +1,7 @@
 /* Test for dsytrs_ - solve symmetric system after Bunch-Kaufman factorization (double) */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dsytrf_(const char *uplo, const int *n, double *a, const int *lda, int *ipiv, double *work,
-                    const int *lwork, int *info);
-extern void dsytrs_(const char *uplo, const int *n, const int *nrhs, const double *a, const int *lda, const int *ipiv,
-                    double *b, const int *ldb, int *info);
 
 static void test_dsytrs_input_validation(void) {
     TEST_SUITE("dsytrs_ input validation");

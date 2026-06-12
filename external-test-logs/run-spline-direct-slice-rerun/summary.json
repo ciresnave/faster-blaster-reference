@@ -1,0 +1,85 @@
+{
+  "buildExitCode": 0,
+  "passed": 10,
+  "failed": 1,
+  "generatedAt": "2026-05-15T08:50:46",
+  "results": [
+    {
+      "target": "test_fb_spline_create_1d_linear_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_linear_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.024,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_linear_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_1d_quadratic_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_quadratic_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.02,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_quadratic_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_1d_cubic_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_cubic_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.02,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_cubic_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_1d_hermite_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_hermite_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_hermite_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_1d_bessel_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_bessel_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_bessel_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_1d_akima_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_1d_akima_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_1d_akima_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_2d_linear_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_2d_linear_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_2d_linear_basic.log"
+    },
+    {
+      "target": "test_fb_spline_create_2d_cubic_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_create_2d_cubic_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_create_2d_cubic_basic.log"
+    },
+    {
+      "target": "test_fb_spline_eval_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_eval_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.017,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_eval_basic.log"
+    },
+    {
+      "target": "test_fb_spline_eval_derivative_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_eval_derivative_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.046,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_eval_derivative_basic.log"
+    },
+    {
+      "target": "test_fb_spline_eval_integral_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_spline_eval_integral_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.062,
+      "logFile": ".\\external-test-logs\\run-spline-direct-slice-rerun\\test_fb_spline_eval_integral_basic.log"
+    }
+  ]
+}

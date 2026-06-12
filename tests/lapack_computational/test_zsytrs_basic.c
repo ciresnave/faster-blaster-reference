@@ -1,8 +1,7 @@
 /* Test for zsytrs_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void zsytrs_(char * uplo, int * n, int * nrhs, double _Complex * a, int * lda, int * ipiv, double _Complex * b, int * ldb, int * info);
 
 static void test_zsytrs_basic(void) {
     TEST_SUITE("zsytrs_ basic");

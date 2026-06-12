@@ -1,0 +1,10 @@
+
+fb_conv2d_backward_bias basic
+  fb_conv2d_backward_bias reports that the shape-agnostic API is not supported
+  fb_conv2d_backward_bias rejects invalid arguments
+
+fb_conv2d_backward_bias basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

@@ -5,10 +5,21 @@
  * Part of Batch 14: SGETRI/DGETRI (2 operations, stubs for C/Z complex and blocked variants)
  */
 
+#include "../../../include/complex_math_builtins.h"
 #include "../../../include/lapack_reference.h"
 #include <fbr_export.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
+
+
+extern void sgetrs_(const char *trans, const int *n, const int *nrhs, const float *a, const int *lda, const int *ipiv,
+                    float *b, const int *ldb, int *info);
+extern void dgetrs_(const char *trans, const int *n, const int *nrhs, const double *a, const int *lda, const int *ipiv,
+                    double *b, const int *ldb, int *info);
+extern void cgetrs_(char *trans, int *n, int *nrhs, _Complex float *a, int *lda, const int *ipiv, _Complex float *b,
+                    int *ldb, int *info);
+extern void zgetrs_(char *trans, int *n, int *nrhs, _Complex double *a, int *lda, const int *ipiv, _Complex double *b,
+                    int *ldb, int *info);
 
 #define SAFE_MIN 1e-15f
 #define SAFE_MIN_DOUBLE 1e-308
@@ -20,92 +31,65 @@
 FBR_EXPORT void sgetri_(int *n, float *a, int *lda, const int *ipiv,
              float *work, int *lwork, int *info)
 {
-    int i, j, k;
-    float *ainv;
-    float temp, diag;
-    int kpiv;
-    
+    int min_dimension = (*n > 1) ? *n : 1;
+    char trans = 'N';
+    int nrhs = *n;
+    int ldb = (*n > 1) ? *n : 1;
+    int solve_info = 0;
+    float *ainv = NULL;
+
     /* Validate inputs */
     *info = 0;
     if (*n < 0) {
         *info = -1;
     } else if (*lda < 1 || *lda < *n) {
         *info = -3;
+    } else if (*lwork < min_dimension && *lwork != -1) {
+        *info = -6;
     }
-    
+
     if (*info != 0) {
         return;
     }
-    
+
+    if (work != NULL) {
+        work[0] = (float)min_dimension;
+    }
+
+    if (*lwork == -1) {
+        return;
+    }
+
     /* Quick return for n=0 */
     if (*n == 0) {
         return;
     }
-    
-    /* Assume input A is already LU factored (from SGETRF) with pivot info in ipiv */
-    
-    /* Allocate temporary space for inverse computation */
-    ainv = (float *)malloc((*n) * (*n) * sizeof(float));
+
+    for (int index = 0; index < *n; ++index) {
+        if (a[index + index * (*lda)] == 0.0F) {
+            *info = index + 1;
+            return;
+        }
+    }
+
+    ainv = (float *)malloc((size_t)(*n) * (size_t)(*n) * sizeof(float));
     if (ainv == NULL) {
         *info = -6;
         return;
     }
-    
-    /* Initialize ainv as identity matrix */
-    memset(ainv, 0, (*n) * (*n) * sizeof(float));
-    for (i = 0; i < *n; i++) {
-        ainv[i + i * (*n)] = 1.0f;
+
+    memset(ainv, 0, (size_t)(*n) * (size_t)(*n) * sizeof(float));
+    for (int column = 0; column < *n; ++column) {
+        ainv[column + column * ldb] = 1.0F;
     }
-    
-    /* Solve A*X = I using the LU factorization */
-    /* Forward substitution: L*Y = I */
-    for (j = 0; j < *n; j++) {
-        for (i = 0; i < *n; i++) {
-            float sum = ainv[i + j * (*n)];
-            for (k = 0; k < i; k++) {
-                sum -= a[i + k * (*lda)] * ainv[k + j * (*n)];
-            }
-            ainv[i + j * (*n)] = sum;
-        }
+
+    sgetrs_(&trans, n, &nrhs, a, lda, ipiv, ainv, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(a, ainv, (size_t)(*n) * (size_t)(*n) * sizeof(float));
     }
-    
-    /* Backward substitution: U*X = Y */
-    for (j = 0; j < *n; j++) {
-        for (i = *n - 1; i >= 0; i--) {
-            float sum = ainv[i + j * (*n)];
-            for (k = i + 1; k < *n; k++) {
-                sum -= a[i + k * (*lda)] * ainv[k + j * (*n)];
-            }
-            
-            diag = a[i + i * (*lda)];
-            if (fabsf(diag) <= SAFE_MIN) {
-                *info = i + 1;
-                free(ainv);
-                return;
-            }
-            
-            ainv[i + j * (*n)] = sum / diag;
-        }
-    }
-    
-    /* Apply row permutations (backward to undo pivoting) */
-    for (i = *n - 1; i >= 0; i--) {
-        kpiv = ipiv[i] - 1;  /* ipiv is 1-based */
-        if (kpiv != i) {
-            /* Swap rows i and kpiv of ainv */
-            for (j = 0; j < *n; j++) {
-                temp = ainv[i + j * (*n)];
-                ainv[i + j * (*n)] = ainv[kpiv + j * (*n)];
-                ainv[kpiv + j * (*n)] = temp;
-            }
-        }
-    }
-    
-    /* Copy computed inverse back to A */
-    memcpy(a, ainv, (*n) * (*n) * sizeof(float));
-    
+
     free(ainv);
-    *info = 0;
+    *info = solve_info;
 }
 
 /* ========================================================================= */
@@ -115,118 +99,195 @@ FBR_EXPORT void sgetri_(int *n, float *a, int *lda, const int *ipiv,
 FBR_EXPORT void dgetri_(int *n, double *a, int *lda, const int *ipiv,
              double *work, int *lwork, int *info)
 {
-    int i, j, k;
-    double *ainv;
-    double temp, diag;
-    int kpiv;
-    
+    int min_dimension = (*n > 1) ? *n : 1;
+    char trans = 'N';
+    int nrhs = *n;
+    int ldb = (*n > 1) ? *n : 1;
+    int solve_info = 0;
+    double *ainv = NULL;
+
     /* Validate inputs */
     *info = 0;
     if (*n < 0) {
         *info = -1;
     } else if (*lda < 1 || *lda < *n) {
         *info = -3;
+    } else if (*lwork < min_dimension && *lwork != -1) {
+        *info = -6;
     }
-    
+
     if (*info != 0) {
         return;
     }
-    
+
+    if (work != NULL) {
+        work[0] = (double)min_dimension;
+    }
+
+    if (*lwork == -1) {
+        return;
+    }
+
     /* Quick return for n=0 */
     if (*n == 0) {
         return;
     }
-    
-    /* Assume input A is already LU factored (from DGETRF) with pivot info in ipiv */
-    
-    /* Allocate temporary space for inverse computation */
-    ainv = (double *)malloc((*n) * (*n) * sizeof(double));
+
+    for (int index = 0; index < *n; ++index) {
+        if (a[index + index * (*lda)] == 0.0) {
+            *info = index + 1;
+            return;
+        }
+    }
+
+    ainv = (double *)malloc((size_t)(*n) * (size_t)(*n) * sizeof(double));
     if (ainv == NULL) {
         *info = -6;
         return;
     }
-    
-    /* Initialize ainv as identity matrix */
-    memset(ainv, 0, (*n) * (*n) * sizeof(double));
-    for (i = 0; i < *n; i++) {
-        ainv[i + i * (*n)] = 1.0;
+
+    memset(ainv, 0, (size_t)(*n) * (size_t)(*n) * sizeof(double));
+    for (int column = 0; column < *n; ++column) {
+        ainv[column + column * ldb] = 1.0;
     }
-    
-    /* Solve A*X = I using the LU factorization */
-    /* Forward substitution: L*Y = I */
-    for (j = 0; j < *n; j++) {
-        for (i = 0; i < *n; i++) {
-            double sum = ainv[i + j * (*n)];
-            for (k = 0; k < i; k++) {
-                sum -= a[i + k * (*lda)] * ainv[k + j * (*n)];
-            }
-            ainv[i + j * (*n)] = sum;
-        }
+
+    dgetrs_(&trans, n, &nrhs, a, lda, ipiv, ainv, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(a, ainv, (size_t)(*n) * (size_t)(*n) * sizeof(double));
     }
-    
-    /* Backward substitution: U*X = Y */
-    for (j = 0; j < *n; j++) {
-        for (i = *n - 1; i >= 0; i--) {
-            double sum = ainv[i + j * (*n)];
-            for (k = i + 1; k < *n; k++) {
-                sum -= a[i + k * (*lda)] * ainv[k + j * (*n)];
-            }
-            
-            diag = a[i + i * (*lda)];
-            if (fabs(diag) <= SAFE_MIN_DOUBLE) {
-                *info = i + 1;
-                free(ainv);
-                return;
-            }
-            
-            ainv[i + j * (*n)] = sum / diag;
-        }
-    }
-    
-    /* Apply row permutations (backward to undo pivoting) */
-    for (i = *n - 1; i >= 0; i--) {
-        kpiv = ipiv[i] - 1;  /* ipiv is 1-based */
-        if (kpiv != i) {
-            /* Swap rows i and kpiv of ainv */
-            for (j = 0; j < *n; j++) {
-                temp = ainv[i + j * (*n)];
-                ainv[i + j * (*n)] = ainv[kpiv + j * (*n)];
-                ainv[kpiv + j * (*n)] = temp;
-            }
-        }
-    }
-    
-    /* Copy computed inverse back to A */
-    memcpy(a, ainv, (*n) * (*n) * sizeof(double));
-    
+
     free(ainv);
-    *info = 0;
+    *info = solve_info;
 }
 
 /* ========================================================================= */
 /* CGETRI - LAPACK: General Matrix Inversion (Complex Single) - Phase 5b    */
 /* ========================================================================= */
 
-FBR_EXPORT void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv,
-             _Complex float *work, int *lwork, int *info)
-{
-    /* Phase 5b: Complex matrix inversion
-     * Requires: Complex arithmetic, LU factorization from CGETRF
-     * Deferred to Phase 5b
-     */
+FBR_EXPORT void cgetri_(int *n, _Complex float *a, int *lda, const int *ipiv, _Complex float *work, int *lwork,
+                        int *info) {
+    int nn = *n;
+    int lda_val = *lda;
+    int min_dimension = (nn > 1) ? nn : 1;
+    char trans = 'N';
+    int nrhs = nn;
+    int ldb = (nn > 1) ? nn : 1;
+    int solve_info = 0;
+    _Complex float *ainv = NULL;
+
+    *info = 0;
+    if (nn < 0) {
+        *info = -1;
+        return;
+    }
+    if (lda_val < min_dimension) {
+        *info = -3;
+        return;
+    }
+    if (*lwork < min_dimension && *lwork != -1) {
+        *info = -6;
+        return;
+    }
+    if (work != NULL) {
+        work[0] = csetf((float)min_dimension, 0.0F);
+    }
+    if (*lwork == -1) {
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+
+    for (int index = 0; index < nn; ++index) {
+        if (crealf(a[index + index * lda_val]) == 0.0F && cimagf(a[index + index * lda_val]) == 0.0F) {
+            *info = index + 1;
+            return;
+        }
+    }
+
+    ainv = (_Complex float *)malloc((size_t)nn * (size_t)nn * sizeof(_Complex float));
+    if (ainv == NULL) {
+        *info = -6;
+        return;
+    }
+
+    memset(ainv, 0, (size_t)nn * (size_t)nn * sizeof(_Complex float));
+    for (int column = 0; column < nn; ++column) {
+        ainv[column + column * ldb] = csetf(1.0F, 0.0F);
+    }
+
+    cgetrs_(&trans, n, &nrhs, a, lda, ipiv, ainv, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(a, ainv, (size_t)nn * (size_t)nn * sizeof(_Complex float));
+    }
+
+    free(ainv);
+    *info = solve_info;
 }
 
 /* ========================================================================= */
 /* ZGETRI - LAPACK: General Matrix Inversion (Complex Double) - Phase 5b    */
 /* ========================================================================= */
 
-FBR_EXPORT void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv,
-             _Complex double *work, int *lwork, int *info)
-{
-    /* Phase 5b: Complex matrix inversion
-     * Requires: Complex arithmetic, LU factorization from ZGETRF
-     * Deferred to Phase 5b
-     */
+FBR_EXPORT void zgetri_(int *n, _Complex double *a, int *lda, const int *ipiv, _Complex double *work, int *lwork,
+                        int *info) {
+    int nn = *n;
+    int lda_val = *lda;
+    int min_dimension = (nn > 1) ? nn : 1;
+    char trans = 'N';
+    int nrhs = nn;
+    int ldb = (nn > 1) ? nn : 1;
+    int solve_info = 0;
+    _Complex double *ainv = NULL;
+
+    *info = 0;
+    if (nn < 0) {
+        *info = -1;
+        return;
+    }
+    if (lda_val < min_dimension) {
+        *info = -3;
+        return;
+    }
+    if (*lwork < min_dimension && *lwork != -1) {
+        *info = -6;
+        return;
+    }
+    if (work != NULL) {
+        work[0] = cset((double)min_dimension, 0.0);
+    }
+    if (*lwork == -1) {
+        return;
+    }
+    if (nn == 0) {
+        return;
+    }
+
+    for (int index = 0; index < nn; ++index) {
+        if (creal(a[index + index * lda_val]) == 0.0 && cimag(a[index + index * lda_val]) == 0.0) {
+            *info = index + 1;
+            return;
+        }
+    }
+
+    ainv = (_Complex double *)malloc((size_t)nn * (size_t)nn * sizeof(_Complex double));
+    if (ainv == NULL) {
+        *info = -6;
+        return;
+    }
+
+    memset(ainv, 0, (size_t)nn * (size_t)nn * sizeof(_Complex double));
+    for (int column = 0; column < nn; ++column) {
+        ainv[column + column * ldb] = cset(1.0, 0.0);
+    }
+
+    zgetrs_(&trans, n, &nrhs, a, lda, ipiv, ainv, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(a, ainv, (size_t)nn * (size_t)nn * sizeof(_Complex double));
+    }
+
+    free(ainv);
+    *info = solve_info;
 }
 
 /* ========================================================================= */

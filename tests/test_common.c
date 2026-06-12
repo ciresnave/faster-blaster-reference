@@ -2,7 +2,17 @@
  * test_common.c - Common testing utilities implementation
  */
 
+#include <math.h>
+
 #include "test_common.h"
+
+static int same_zero_sign_double(double a, double b) {
+    return a == 0.0 && b == 0.0 && signbit(a) == signbit(b);
+}
+
+static int same_zero_sign_float(float a, float b) {
+    return a == 0.0f && b == 0.0f && signbit(a) == signbit(b);
+}
 
 test_stats_t global_stats = {0, 0, 0, 0};
 
@@ -102,6 +112,88 @@ int compare_float_array(const float *a, const float *b, int n, float tol) {
         }
     }
     return 1;  /* Equal within tolerance */
+}
+
+int ieee_equal_double(double actual, double expected, double tol) {
+    if (isnan(actual) || isnan(expected)) {
+        return isnan(actual) && isnan(expected);
+    }
+
+    if (isinf(actual) || isinf(expected)) {
+        return isinf(actual) && isinf(expected) && signbit(actual) == signbit(expected);
+    }
+
+    if (actual == 0.0 && expected == 0.0) {
+        return same_zero_sign_double(actual, expected);
+    }
+
+    return compare_double_array(&actual, &expected, 1, tol);
+}
+
+int ieee_equal_float(float actual, float expected, float tol) {
+    if (isnan(actual) || isnan(expected)) {
+        return isnan(actual) && isnan(expected);
+    }
+
+    if (isinf(actual) || isinf(expected)) {
+        return isinf(actual) && isinf(expected) && signbit(actual) == signbit(expected);
+    }
+
+    if (actual == 0.0f && expected == 0.0f) {
+        return same_zero_sign_float(actual, expected);
+    }
+
+    return compare_float_array(&actual, &expected, 1, tol);
+}
+
+int ieee_equal_complex_double(double _Complex actual, double _Complex expected, double tol) {
+    return ieee_equal_double(creal(actual), creal(expected), tol) &&
+           ieee_equal_double(cimag(actual), cimag(expected), tol);
+}
+
+int ieee_equal_complex_float(float _Complex actual, float _Complex expected, float tol) {
+    return ieee_equal_float(crealf(actual), crealf(expected), tol) &&
+           ieee_equal_float(cimagf(actual), cimagf(expected), tol);
+}
+
+int compare_double_array_ieee(const double *a, const double *b, int n, double tol) {
+    for (int i = 0; i < n; i++) {
+        if (!ieee_equal_double(a[i], b[i], tol)) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int compare_complex_double_array_ieee(const double _Complex *a, const double _Complex *b, int n, double tol) {
+    for (int i = 0; i < n; i++) {
+        if (!ieee_equal_complex_double(a[i], b[i], tol)) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int compare_complex_float_array_ieee(const float _Complex *a, const float _Complex *b, int n, float tol) {
+    for (int i = 0; i < n; i++) {
+        if (!ieee_equal_complex_float(a[i], b[i], tol)) {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int compare_float_array_ieee(const float *a, const float *b, int n, float tol) {
+    for (int i = 0; i < n; i++) {
+        if (!ieee_equal_float(a[i], b[i], tol)) {
+            return 0;
+        }
+    }
+
+    return 1;
 }
 
 void print_test_summary(const char *category) {

@@ -1,8 +1,6 @@
 /* Test for zungbr_. */
 #include "../test_common.h"
-
-extern void zungbr_(char *vect, int *m, int *n, int *k, double _Complex *a, int *lda, double _Complex *tau,
-                    double _Complex *work, int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_zungbr_basic(void) {
     TEST_SUITE("zungbr_ basic");

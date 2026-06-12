@@ -1,33 +1,45 @@
 /* Test for dmlh_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void dmlh_(int *m, int *n, double *tau, double *v, int *ldv, double *c, int *ldc, double *work);
 
 static void test_dmlh_basic(void) {
     TEST_SUITE("dmlh_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+    TEST_CASE("applies a left reflector to each column");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_tau[4] = {0.0};
-    static double _buf_v[4] = {0.0};
-    int _p_ldv = 0;
-    static double _buf_c[4] = {0.0};
-    int _p_ldc = 0;
-    static double _buf_work[4] = {0.0};
-        dmlh_(
-        &_p_m,
-        &_p_n,
-        _buf_tau,
-        _buf_v,
-        &_p_ldv,
-        _buf_c,
-        &_p_ldc,
-        _buf_work
-    );
-        ASSERT_TRUE(1, "dmlh_ smoke test");
+        int m = 2;
+        int n = 2;
+        int ldv = 2;
+        int ldc = 2;
+        double tau = 2.0;
+        double v[2] = {1.0, 0.0};
+        double c[4] = {1.0, 3.0, 2.0, 4.0};
+        double work[2] = {0.0, 0.0};
+
+        dmlh_(&m, &n, &tau, v, &ldv, c, &ldc, work);
+        ASSERT_EQ_DBL(c[0], -1.0, 1e-12, "left reflector c(0,0)");
+        ASSERT_EQ_DBL(c[1], 3.0, 1e-12, "left reflector c(1,0)");
+        ASSERT_EQ_DBL(c[2], -2.0, 1e-12, "left reflector c(0,1)");
+        ASSERT_EQ_DBL(c[3], 4.0, 1e-12, "left reflector c(1,1)");
+    }
+
+    TEST_CASE("zero tau leaves the matrix unchanged");
+    {
+        int m = 2;
+        int n = 2;
+        int ldv = 2;
+        int ldc = 2;
+        double tau = 0.0;
+        double v[2] = {1.0, 0.0};
+        double c[4] = {1.0, 3.0, 2.0, 4.0};
+        double work[2] = {9.0, 8.0};
+
+        dmlh_(&m, &n, &tau, v, &ldv, c, &ldc, work);
+        ASSERT_EQ_DBL(c[0], 1.0, 0.0, "tau zero preserves c(0,0)");
+        ASSERT_EQ_DBL(c[1], 3.0, 0.0, "tau zero preserves c(1,0)");
+        ASSERT_EQ_DBL(c[2], 2.0, 0.0, "tau zero preserves c(0,1)");
+        ASSERT_EQ_DBL(c[3], 4.0, 0.0, "tau zero preserves c(1,1)");
     }
 }
 

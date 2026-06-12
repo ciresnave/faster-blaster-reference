@@ -1,0 +1,10 @@
+
+fb_conv2d_backward_data basic
+  fb_conv2d_backward_data computes the input gradient for a 1x1 filter
+  fb_conv2d_backward_data rejects invalid arguments
+
+fb_conv2d_backward_data basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

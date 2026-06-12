@@ -1,0 +1,10 @@
+
+fb_dnn_linear_relu basic
+  fb_dnn_linear_relu fuses affine projection with ReLU
+  fb_dnn_linear_relu rejects invalid arguments
+
+fb_dnn_linear_relu basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

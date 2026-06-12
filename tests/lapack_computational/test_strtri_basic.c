@@ -1,26 +1,21 @@
-/* Test for strtri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void strtri_(const char *uplo, const char *diag, const int *n, float *A, const int *lda, int *info);
+#define TRTRI_LABEL "strtri"
+#define TRTRI_SCALAR_TYPE float
+#define TRTRI_CALL strtri_
+#define TRTRI_ZERO 0.0F
+#define TRTRI_ONE 1.0F
+#define TRTRI_HALF 0.5F
+#define TRTRI_TWO 2.0F
+#define TRTRI_THREE 3.0F
+#define TRTRI_FOUR 4.0F
+#define TRTRI_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-6F, (label))
 
-static void test_strtri_basic(void) {
-    TEST_SUITE("strtri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    char _cv1 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    strtri_(&_cv0, &_cv1, &_iv0, NULL, &_iv1, &_iv2);
-    ASSERT_TRUE(1, "strtri_ smoke test");
-    }
-}
+#include "trtri_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_strtri_basic();
+    TRTRI_RUN_REAL_TESTS();
     print_test_summary("strtri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

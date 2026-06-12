@@ -1,0 +1,10 @@
+
+fb_dnn_batchnorm_backward basic
+  fb_dnn_batchnorm_backward computes exact gradients in a symmetric two-element case
+  fb_dnn_batchnorm_backward rejects invalid arguments
+
+fb_dnn_batchnorm_backward basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

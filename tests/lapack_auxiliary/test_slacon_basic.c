@@ -3,6 +3,12 @@
 
 extern void slacon_(int *n, float *v, float *x, float *est, int *kase);
 
+static void fb_apply_diag_sa(int n, const float *diag, float *x) {
+    for (int i = 0; i < n; ++i) {
+        x[i] = diag[i] * x[i];
+    }
+}
+
 static void test_slacon_basic(void) {
     TEST_SUITE("slacon_ basic");
 
@@ -18,11 +24,11 @@ static void test_slacon_basic(void) {
         ASSERT_EQ_FLT(est, 0.0F, 1.0e-6F, "slacon_ quick return est");
     }
 
-    TEST_CASE("Initialization produces normalized iterate");
+    TEST_CASE("Initialization produces a uniform iterate");
     {
-        int n = 2;
-        float v[2] = {0.0F, 0.0F};
-        float x[2] = {0.0F, 0.0F};
+        int n = 3;
+        float v[3] = {0.0F, 0.0F, 0.0F};
+        float x[3] = {0.0F, 0.0F, 0.0F};
         float est = -1.0F;
         int kase = 0;
 
@@ -30,32 +36,41 @@ static void test_slacon_basic(void) {
 
         ASSERT_EQ_INT(1, kase, "slacon_ initial kase");
         ASSERT_EQ_FLT(est, 0.0F, 1.0e-6F, "slacon_ initial est");
-        ASSERT_EQ_FLT(x[0], 0.70710678F, 1.0e-6F, "slacon_ x0");
-        ASSERT_EQ_FLT(x[1], 0.70710678F, 1.0e-6F, "slacon_ x1");
+        ASSERT_EQ_FLT(x[0], 1.0F / 3.0F, 1.0e-6F, "slacon_ x0");
+        ASSERT_EQ_FLT(x[1], 1.0F / 3.0F, 1.0e-6F, "slacon_ x1");
+        ASSERT_EQ_FLT(x[2], 1.0F / 3.0F, 1.0e-6F, "slacon_ x2");
     }
 
-    TEST_CASE("Iteration updates estimate and terminates");
+    TEST_CASE("Reverse communication estimates a diagonal real matrix norm");
     {
-        int n = 2;
-        float v[2] = {0.0F, 0.0F};
-        float x[2] = {0.0F, 0.0F};
-        float est = -1.0F;
+        int n = 3;
+        float diag[3] = {2.0F, -3.0F, 1.0F};
+        float v[3] = {0.0F, 0.0F, 0.0F};
+        float x[3] = {0.0F, 0.0F, 0.0F};
+        float est = 0.0F;
         int kase = 0;
 
         slacon_(&n, v, x, &est, &kase);
-        v[0] = 3.0F;
-        v[1] = 4.0F;
+        fb_apply_diag_sa(n, diag, x);
         slacon_(&n, v, x, &est, &kase);
 
         ASSERT_EQ_INT(2, kase, "slacon_ second kase");
-        ASSERT_EQ_FLT(est, 5.0F, 1.0e-6F, "slacon_ second est");
+        ASSERT_EQ_FLT(est, 2.0F, 1.0e-6F, "slacon_ second est");
+        ASSERT_EQ_FLT(x[0], 1.0F, 0.0F, "slacon_ sign x0");
+        ASSERT_EQ_FLT(x[1], -1.0F, 0.0F, "slacon_ sign x1");
+        ASSERT_EQ_FLT(x[2], 1.0F, 0.0F, "slacon_ sign x2");
 
+        fb_apply_diag_sa(n, diag, x);
         slacon_(&n, v, x, &est, &kase);
-        slacon_(&n, v, x, &est, &kase);
-        slacon_(&n, v, x, &est, &kase);
+        ASSERT_EQ_INT(1, kase, "slacon_ third kase");
+        ASSERT_EQ_FLT(x[0], 0.0F, 0.0F, "slacon_ basis x0");
+        ASSERT_EQ_FLT(x[1], 1.0F, 0.0F, "slacon_ basis x1");
+        ASSERT_EQ_FLT(x[2], 0.0F, 0.0F, "slacon_ basis x2");
 
+        fb_apply_diag_sa(n, diag, x);
+        slacon_(&n, v, x, &est, &kase);
         ASSERT_EQ_INT(0, kase, "slacon_ final kase");
-        ASSERT_EQ_FLT(est, 5.0F, 1.0e-6F, "slacon_ final est");
+        ASSERT_EQ_FLT(est, 3.0F, 1.0e-6F, "slacon_ final est");
     }
 }
 

@@ -564,7 +564,10 @@ FBR_EXPORT fb_status_t fb_tensor_reduce_sum_d(int ndim, const int *shape, const 
     /* Build output */
     int out_shape[64];
     for (int i = 0; i < ndim; i++) out_shape[i] = shape[i];
-    for (int a = 0; a < n_axes; a++) out_shape[axes[a]] = 1;
+    for (int a = 0; a < n_axes; a++) {
+        if (axes[a] < 0 || axes[a] >= ndim) return FB_STATUS_INVALID_ARG;
+        out_shape[axes[a]] = 1;
+    }
     size_t total_out = _tensor_total(ndim, out_shape);
     size_t total_in  = _tensor_total(ndim, shape);
     for (size_t i = 0; i < total_out; i++) output[i] = 0.0;

@@ -1,6 +1,1 @@
-1131:test_dggesx_basic
-1254:test_dposvx_basic
-1398:test_sggesx_basic
-1523:test_sposvx_basic
-1886:test_sgees_basic
-2013:test_scalapack_pblas_complex_sym
+3945:test_fb_tensor_contract_batched_basic

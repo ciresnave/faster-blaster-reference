@@ -8,10 +8,28 @@
 LAPACK_KERNEL FBR_EXPORT void sgghrd_(const char *compq, const char *compz, int *n_ptr, int *ilo_ptr, int *ihi_ptr,
                                       float *A, int *lda_ptr, float *B, int *ldb_ptr, float *Q, int *ldq_ptr, float *Z,
                                       int *ldz_ptr, int *info) {
+    int wantq;
+    int wantz;
+    int initq;
+    int initz;
+
     if (!n_ptr || !info)
         return;
     int n = *n_ptr;
     *info = 0;
+
+    wantq = (*compq == 'V' || *compq == 'v' || *compq == 'I' || *compq == 'i');
+    wantz = (*compz == 'V' || *compz == 'v' || *compz == 'I' || *compz == 'i');
+    initq = (*compq == 'I' || *compq == 'i');
+    initz = (*compz == 'I' || *compz == 'i');
+    if (!(*compq == 'N' || *compq == 'n' || wantq)) {
+        *info = -1;
+        return;
+    }
+    if (!(*compz == 'N' || *compz == 'n' || wantz)) {
+        *info = -2;
+        return;
+    }
     if (n < 0) {
         *info = -3;
         return;
@@ -26,11 +44,6 @@ LAPACK_KERNEL FBR_EXPORT void sgghrd_(const char *compq, const char *compz, int 
 
     if (n == 0)
         return;
-
-    int wantq = (*compq == 'V' || *compq == 'v' || *compq == 'I' || *compq == 'i');
-    int wantz = (*compz == 'V' || *compz == 'v' || *compz == 'I' || *compz == 'i');
-    int initq = (*compq == 'I' || *compq == 'i');
-    int initz = (*compz == 'I' || *compz == 'i');
 
     /* Initialize Q, Z to identity if requested */
     if (initq && Q) {

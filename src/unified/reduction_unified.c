@@ -18,6 +18,10 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
 
     if (!x || !y)
         return FB_STATUS_INVALID_ARG;
+    if (n == 0)
+        return FB_STATUS_INVALID_ARG;
+    if ((axis == 0 || axis == 1) && rows * cols != n)
+        return FB_STATUS_INVALID_ARG;
 
     /* BF16/FP16: expand to FP32, run FP32 path, compress scalar/vector output back */
     if (precision == FB_PREC_BF16 || precision == FB_PREC_FP16) {
@@ -182,6 +186,15 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
         case FB_REDUCE_NORM1:
             REDUCE_FULL_D(0.0, acc += fabs(p[i]), acc);
             break;
+        case FB_REDUCE_NORMINF: {
+            const double *p = (const double *)x;
+            double *q = (double *)y;
+            double mx = 0.0;
+            for (int i = 0; i < total; ++i)
+                if (fabs(p[i]) > mx)
+                    mx = fabs(p[i]);
+            *q = mx;
+        } break;
         case FB_REDUCE_VAR: {
             const double *p = (const double *)x;
             double *q = (double *)y;
@@ -204,6 +217,9 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
             double mu = s / total;
             *q = sqrt(s2 / total - mu * mu);
         } break;
+        case FB_REDUCE_ALL_REDUCE:
+            REDUCE_FULL_D(0.0, acc += p[i], acc);
+            break;
         default:
             return FB_STATUS_NOT_SUPPORTED;
         }
@@ -218,10 +234,12 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
             float *q = (float *)y;
             for (int c = 0; c < icols; ++c) {
                 double acc = (op == FB_REDUCE_PROD) ? 1.0 : 0.0;
+                double acc2 = 0.0;
                 for (int r = 0; r < irows; ++r) {
                     float v = p[r * icols + c];
                     switch (op) {
                     case FB_REDUCE_SUM:
+                    case FB_REDUCE_ALL_REDUCE:
                         acc += v;
                         break;
                     case FB_REDUCE_MEAN:
@@ -238,22 +256,67 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
                     case FB_REDUCE_PROD:
                         acc *= v;
                         break;
-                    default:
-                        acc += v;
+                    case FB_REDUCE_SUMSQ:
+                        acc += (double)v * v;
                         break;
+                    case FB_REDUCE_NORM1:
+                        acc += fabsf(v);
+                        break;
+                    case FB_REDUCE_NORM2:
+                        acc += (double)v * v;
+                        break;
+                    case FB_REDUCE_NORMINF:
+                        if (r == 0 || fabsf(v) > acc)
+                            acc = fabsf(v);
+                        break;
+                    case FB_REDUCE_VAR:
+                    case FB_REDUCE_STD:
+                        acc += v;
+                        acc2 += (double)v * v;
+                        break;
+                    default:
+                        return FB_STATUS_NOT_SUPPORTED;
                     }
                 }
-                q[c] = (float)(op == FB_REDUCE_MEAN ? acc / irows : acc);
+                switch (op) {
+                case FB_REDUCE_MEAN:
+                    q[c] = (float)(acc / irows);
+                    break;
+                case FB_REDUCE_NORM2:
+                    q[c] = (float)sqrt(acc);
+                    break;
+                case FB_REDUCE_VAR: {
+                    double mu = acc / irows;
+                    double var = acc2 / irows - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[c] = (float)var;
+                    break;
+                }
+                case FB_REDUCE_STD: {
+                    double mu = acc / irows;
+                    double var = acc2 / irows - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[c] = (float)sqrt(var);
+                    break;
+                }
+                default:
+                    q[c] = (float)acc;
+                    break;
+                }
             }
         } else {
             const double *p = (const double *)x;
             double *q = (double *)y;
             for (int c = 0; c < icols; ++c) {
                 double acc = (op == FB_REDUCE_PROD) ? 1.0 : 0.0;
+                double acc2 = 0.0;
                 for (int r = 0; r < irows; ++r) {
                     double v = p[r * icols + c];
                     switch (op) {
                     case FB_REDUCE_SUM:
+                    case FB_REDUCE_ALL_REDUCE:
                         acc += v;
                         break;
                     case FB_REDUCE_MEAN:
@@ -270,12 +333,55 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
                     case FB_REDUCE_PROD:
                         acc *= v;
                         break;
-                    default:
-                        acc += v;
+                    case FB_REDUCE_SUMSQ:
+                        acc += v * v;
                         break;
+                    case FB_REDUCE_NORM1:
+                        acc += fabs(v);
+                        break;
+                    case FB_REDUCE_NORM2:
+                        acc += v * v;
+                        break;
+                    case FB_REDUCE_NORMINF:
+                        if (r == 0 || fabs(v) > acc)
+                            acc = fabs(v);
+                        break;
+                    case FB_REDUCE_VAR:
+                    case FB_REDUCE_STD:
+                        acc += v;
+                        acc2 += v * v;
+                        break;
+                    default:
+                        return FB_STATUS_NOT_SUPPORTED;
                     }
                 }
-                q[c] = (op == FB_REDUCE_MEAN ? acc / irows : acc);
+                switch (op) {
+                case FB_REDUCE_MEAN:
+                    q[c] = acc / irows;
+                    break;
+                case FB_REDUCE_NORM2:
+                    q[c] = sqrt(acc);
+                    break;
+                case FB_REDUCE_VAR: {
+                    double mu = acc / irows;
+                    double var = acc2 / irows - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[c] = var;
+                    break;
+                }
+                case FB_REDUCE_STD: {
+                    double mu = acc / irows;
+                    double var = acc2 / irows - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[c] = sqrt(var);
+                    break;
+                }
+                default:
+                    q[c] = acc;
+                    break;
+                }
             }
         }
         return FB_STATUS_SUCCESS;
@@ -289,10 +395,12 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
             float *q = (float *)y;
             for (int r = 0; r < irows; ++r) {
                 double acc = (op == FB_REDUCE_PROD) ? 1.0 : 0.0;
+                double acc2 = 0.0;
                 for (int c = 0; c < icols; ++c) {
                     float v = p[r * icols + c];
                     switch (op) {
                     case FB_REDUCE_SUM:
+                    case FB_REDUCE_ALL_REDUCE:
                         acc += v;
                         break;
                     case FB_REDUCE_MEAN:
@@ -309,22 +417,67 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
                     case FB_REDUCE_PROD:
                         acc *= v;
                         break;
-                    default:
-                        acc += v;
+                    case FB_REDUCE_SUMSQ:
+                        acc += (double)v * v;
                         break;
+                    case FB_REDUCE_NORM1:
+                        acc += fabsf(v);
+                        break;
+                    case FB_REDUCE_NORM2:
+                        acc += (double)v * v;
+                        break;
+                    case FB_REDUCE_NORMINF:
+                        if (c == 0 || fabsf(v) > acc)
+                            acc = fabsf(v);
+                        break;
+                    case FB_REDUCE_VAR:
+                    case FB_REDUCE_STD:
+                        acc += v;
+                        acc2 += (double)v * v;
+                        break;
+                    default:
+                        return FB_STATUS_NOT_SUPPORTED;
                     }
                 }
-                q[r] = (float)(op == FB_REDUCE_MEAN ? acc / icols : acc);
+                switch (op) {
+                case FB_REDUCE_MEAN:
+                    q[r] = (float)(acc / icols);
+                    break;
+                case FB_REDUCE_NORM2:
+                    q[r] = (float)sqrt(acc);
+                    break;
+                case FB_REDUCE_VAR: {
+                    double mu = acc / icols;
+                    double var = acc2 / icols - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[r] = (float)var;
+                    break;
+                }
+                case FB_REDUCE_STD: {
+                    double mu = acc / icols;
+                    double var = acc2 / icols - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[r] = (float)sqrt(var);
+                    break;
+                }
+                default:
+                    q[r] = (float)acc;
+                    break;
+                }
             }
         } else {
             const double *p = (const double *)x;
             double *q = (double *)y;
             for (int r = 0; r < irows; ++r) {
                 double acc = (op == FB_REDUCE_PROD) ? 1.0 : 0.0;
+                double acc2 = 0.0;
                 for (int c = 0; c < icols; ++c) {
                     double v = p[r * icols + c];
                     switch (op) {
                     case FB_REDUCE_SUM:
+                    case FB_REDUCE_ALL_REDUCE:
                         acc += v;
                         break;
                     case FB_REDUCE_MEAN:
@@ -341,12 +494,55 @@ FBR_EXPORT fb_status_t fb_reduction_unified(fb_reduce_op_t op, fb_precision_t pr
                     case FB_REDUCE_PROD:
                         acc *= v;
                         break;
-                    default:
-                        acc += v;
+                    case FB_REDUCE_SUMSQ:
+                        acc += v * v;
                         break;
+                    case FB_REDUCE_NORM1:
+                        acc += fabs(v);
+                        break;
+                    case FB_REDUCE_NORM2:
+                        acc += v * v;
+                        break;
+                    case FB_REDUCE_NORMINF:
+                        if (c == 0 || fabs(v) > acc)
+                            acc = fabs(v);
+                        break;
+                    case FB_REDUCE_VAR:
+                    case FB_REDUCE_STD:
+                        acc += v;
+                        acc2 += v * v;
+                        break;
+                    default:
+                        return FB_STATUS_NOT_SUPPORTED;
                     }
                 }
-                q[r] = (op == FB_REDUCE_MEAN ? acc / icols : acc);
+                switch (op) {
+                case FB_REDUCE_MEAN:
+                    q[r] = acc / icols;
+                    break;
+                case FB_REDUCE_NORM2:
+                    q[r] = sqrt(acc);
+                    break;
+                case FB_REDUCE_VAR: {
+                    double mu = acc / icols;
+                    double var = acc2 / icols - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[r] = var;
+                    break;
+                }
+                case FB_REDUCE_STD: {
+                    double mu = acc / icols;
+                    double var = acc2 / icols - mu * mu;
+                    if (var < 0.0 && var > -1e-12)
+                        var = 0.0;
+                    q[r] = sqrt(var);
+                    break;
+                }
+                default:
+                    q[r] = acc;
+                    break;
+                }
             }
         }
         return FB_STATUS_SUCCESS;

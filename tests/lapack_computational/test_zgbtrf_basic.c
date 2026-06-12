@@ -1,30 +1,16 @@
-/* Test for zgbtrf_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zgbtrf_(int *m, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, int *ipiv, int *info);
-
-static void test_zgbtrf_basic(void) {
-    TEST_SUITE("zgbtrf_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0;
-    int n = 0;
-    int kl = 0;
-    int ku = 0;
-    double _Complex ab[1] = {0.0};
-    int ldab = 0;
-    int ipiv = 0;
-    int info = 0;
-        zgbtrf_(&m, &n, &kl, &ku, ab, &ldab, &ipiv, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "zgbtrf_ smoke test (n=0)");
-    }
+static void assert_zgbtrf_matrix_eq(double _Complex actual, double _Complex expected, const char *label) {
+    ASSERT_EQ_DBL(creal(actual), creal(expected), 1.0e-12, label);
+    ASSERT_EQ_DBL(cimag(actual), cimag(expected), 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_zgbtrf_basic();
-    print_test_summary("zgbtrf_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBTRF_FN zgbtrf_
+#define GBTRF_LABEL "zgbtrf_"
+#define GBTRF_MATRIX_TYPE double _Complex
+#define GBTRF_MATRIX_VALUE(real_part, imag_part)                                                                       \
+    ((double _Complex)((double)(real_part) + (double)(imag_part) * _Complex_I))
+#define GBTRF_ASSERT_MATRIX_EQ(actual, expected, label) assert_zgbtrf_matrix_eq((actual), (expected), (label))
+
+#include "gbtrf_test_template.h"

@@ -1,9 +1,6 @@
 /* Deterministic tests for sorglq_. */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void sorglq_(const int *m, const int *n, const int *k, float *A, const int *lda, const float *tau, float *work,
-                    const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_sorglq_basic(void) {
     TEST_SUITE("sorglq_ basic");

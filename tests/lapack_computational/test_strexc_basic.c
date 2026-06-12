@@ -1,37 +1,69 @@
-/* Test for strexc_ - smoke test */
+/* Deterministic tests for strexc_. */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void strexc_(const char *compq, const int *n, float *t, const int *ldt, float *q, const int *ldq, int *ifst, int *ilst, float *work, int *info);
 
 static void test_strexc_basic(void) {
     TEST_SUITE("strexc_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects invalid arguments");
     {
-    char _p_compq = 'N';
-    int _p_n = 0;
-    static float _buf_t[4] = {0.0f};
-    int _p_ldt = 0;
-    static float _buf_q[4] = {0.0f};
-    int _p_ldq = 0;
-    int _p_ifst = 0;
-    int _p_ilst = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_info = 0;
-        strexc_(
-        &_p_compq,
-        &_p_n,
-        _buf_t,
-        &_p_ldt,
-        _buf_q,
-        &_p_ldq,
-        &_p_ifst,
-        &_p_ilst,
-        _buf_work,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "strexc_ smoke test");
+        char compq = 'X';
+        int n = 0;
+        int ldt = 1;
+        int ldq = 1;
+        int ifst = 1;
+        int ilst = 1;
+        int info = 0;
+        float t[1] = {0.0F};
+        float q[1] = {0.0F};
+        float work[1] = {0.0F};
+
+        strexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, -1, "strexc_ rejects invalid compq");
+
+        compq = 'N';
+        n = -1;
+        info = 0;
+        strexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, -2, "strexc_ rejects negative n");
+    }
+
+    TEST_CASE("1x1 no-op leaves Schur form unchanged");
+    {
+        char compq = 'N';
+        int n = 1;
+        int ldt = 1;
+        int ldq = 1;
+        int ifst = 1;
+        int ilst = 1;
+        int info = -1;
+        float t[1] = {3.0F};
+        float q[1] = {1.0F};
+        float work[1] = {0.0F};
+
+        strexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, 0, "strexc_ accepts 1x1 no-op case");
+        ASSERT_EQ_FLT(t[0], 3.0F, 1.0e-6F, "strexc_ leaves 1x1 Schur form unchanged");
+    }
+
+    TEST_CASE("2x2 diagonal case swaps adjacent 1x1 blocks");
+    {
+        char compq = 'N';
+        int n = 2;
+        int ldt = 2;
+        int ldq = 2;
+        int ifst = 1;
+        int ilst = 2;
+        int info = -1;
+        float t[4] = {1.0F, 0.0F, 0.0F, 2.0F};
+        float q[4] = {1.0F, 0.0F, 0.0F, 1.0F};
+        float work[2] = {0.0F, 0.0F};
+
+        strexc_(&compq, &n, t, &ldt, q, &ldq, &ifst, &ilst, work, &info);
+        ASSERT_EQ_INT(info, 0, "strexc_ accepts 2x2 diagonal reorder case");
+        ASSERT_EQ_FLT(t[0], 2.0F, 1.0e-6F, "strexc_ moves second block to the top-left");
+        ASSERT_EQ_FLT(t[3], 1.0F, 1.0e-6F, "strexc_ moves first block to the bottom-right");
     }
 }
 

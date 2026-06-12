@@ -1,72 +1,12 @@
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void dsbevd_(char *jobz, char *uplo, int *n, int *kd, double *ab, int *ldab, double *w, double *z, int *ldz,
+                    double *work, int *lwork, int *iwork, int *liwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#define LAPACK_SBEVD_REAL_FN dsbevd_
+#define LAPACK_SBEVD_LABEL "dsbevd_"
+#define LAPACK_SBEVD_REAL_TYPE double
+#define LAPACK_SBEVD_VALUE(value) value
+#define LAPACK_SBEVD_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-10, (label))
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void dsbevd_(char *jobz, char *uplo, integer *n, integer *kd, 
-	doublereal *ab, integer *ldab, doublereal *w, doublereal *z__, 
-	integer *ldz, doublereal *work, integer *lwork, integer *iwork, 
-	integer *liwork, integer *info);
-
-int main() {
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer kd[2001] = {0};
-    static doublereal ab[2001] = {0};
-    static integer ldab[2001] = {0};
-    static doublereal w[2001] = {0};
-    static doublereal z__[2001] = {0};
-    static integer ldz[2001] = {0};
-    static doublereal work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static integer iwork[2001] = {0};
-    static integer liwork[2001] = {0};
-    static integer info[2001] = {0};
-    dsbevd_(jobz, uplo, n, kd, ab, ldab, w, z__, ldz, work, lwork, iwork, liwork, info);
-    printf("dsbevd passed\n");
-    return 0;
-}
+#include "lapack_sbevd_real_test_template.h"

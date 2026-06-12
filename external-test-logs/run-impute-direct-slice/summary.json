@@ -1,0 +1,29 @@
+{
+  "buildExitCode": 0,
+  "passed": 3,
+  "failed": 0,
+  "generatedAt": "2026-05-15T11:47:37",
+  "results": [
+    {
+      "target": "test_fb_impute_mean_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_impute_mean_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.027,
+      "logFile": ".\\external-test-logs\\run-impute-direct-slice\\test_fb_impute_mean_basic.log"
+    },
+    {
+      "target": "test_fb_impute_median_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_impute_median_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.022,
+      "logFile": ".\\external-test-logs\\run-impute-direct-slice\\test_fb_impute_median_basic.log"
+    },
+    {
+      "target": "test_fb_impute_knn_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_impute_knn_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.024,
+      "logFile": ".\\external-test-logs\\run-impute-direct-slice\\test_fb_impute_knn_basic.log"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[0/2] Re-checking globbed directories...
+[1/12] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/12] Linking C executable tests\test_fb_normalize_basic.exe
+[3/12] Linking C executable tests\test_fb_pca_fit_transform_basic.exe
+[4/12] Building C object tests/CMakeFiles/test_fb_pca_explained_variance_basic.dir/stats/test_fb_pca_explained_variance_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_pca_explained_variance_basic.dir/stats/test_fb_pca_explained_variance_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_pca_explained_variance_basic.dir/stats/test_fb_pca_explained_variance_basic.c.obj -MF tests\CMakeFiles\test_fb_pca_explained_variance_basic.dir\stats\test_fb_pca_explained_variance_basic.c.obj.d -o tests/CMakeFiles/test_fb_pca_explained_variance_basic.dir/stats/test_fb_pca_explained_variance_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:16:24: error: use of undeclared identifier 'fb_pca_destroy'
+   16 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy explained-variance PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:16:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:26:24: error: use of undeclared identifier 'fb_pca_destroy'
+   26 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy invalid-variance PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:26:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+2 warnings and 4 errors generated.
+[5/12] Building C object tests/CMakeFiles/test_fb_pca_inverse_transform_basic.dir/stats/test_fb_pca_inverse_transform_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_pca_inverse_transform_basic.dir/stats/test_fb_pca_inverse_transform_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_pca_inverse_transform_basic.dir/stats/test_fb_pca_inverse_transform_basic.c.obj -MF tests\CMakeFiles\test_fb_pca_inverse_transform_basic.dir\stats\test_fb_pca_inverse_transform_basic.c.obj.d -o tests/CMakeFiles/test_fb_pca_inverse_transform_basic.dir/stats/test_fb_pca_inverse_transform_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:17:24: error: use of undeclared identifier 'fb_pca_destroy'
+   17 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy inverse-transform PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:17:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:28:24: error: use of undeclared identifier 'fb_pca_destroy'
+   28 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy invalid-inverse PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:28:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+2 warnings and 4 errors generated.
+[6/12] Building C object tests/CMakeFiles/test_fb_pca_fit_basic.dir/stats/test_fb_pca_fit_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_pca_fit_basic.dir/stats/test_fb_pca_fit_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_pca_fit_basic.dir/stats/test_fb_pca_fit_basic.c.obj -MF tests\CMakeFiles\test_fb_pca_fit_basic.dir\stats\test_fb_pca_fit_basic.c.obj.d -o tests/CMakeFiles/test_fb_pca_fit_basic.dir/stats/test_fb_pca_fit_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:20:24: error: use of undeclared identifier 'fb_pca_destroy'
+   20 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "fb_pca_destroy fitted model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:20:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+2 warnings and 2 errors generated.
+[7/12] Building C object tests/CMakeFiles/test_fb_pca_transform_basic.dir/stats/test_fb_pca_transform_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_pca_transform_basic.dir/stats/test_fb_pca_transform_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_pca_transform_basic.dir/stats/test_fb_pca_transform_basic.c.obj -MF tests\CMakeFiles\test_fb_pca_transform_basic.dir\stats\test_fb_pca_transform_basic.c.obj.d -o tests/CMakeFiles/test_fb_pca_transform_basic.dir/stats/test_fb_pca_transform_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:17:24: error: use of undeclared identifier 'fb_pca_destroy'
+   17 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy transformed PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:17:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:28:24: error: use of undeclared identifier 'fb_pca_destroy'
+   28 |     ASSERT_EQ_INT((int)fb_pca_destroy(model), (int)FB_STATUS_SUCCESS, "destroy invalid-transform PCA model");
+      |                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:28:24: error: use of undeclared identifier 'fb_pca_destroy'
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+2 warnings and 4 errors generated.
+ninja: build stopped: subcommand failed.

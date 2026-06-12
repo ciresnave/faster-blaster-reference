@@ -1,0 +1,26 @@
+
+sgeqr2_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than max(1,m)
+  Quick return preserves guards
+  Stores Householder scalar in tau
+
+sgeqr2_ Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%
+
+dgeqr2_ basic
+  Rejects negative m
+  Rejects negative n
+  Rejects lda smaller than max(1,m)
+  Quick return preserves guards
+  Stores Householder scalar in tau
+
+dgeqr2_ Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,0 +1,10 @@
+
+fb_dnn_lstm_forward basic
+  fb_dnn_lstm_forward keeps zero state with zero weights and zero inputs
+  fb_dnn_lstm_forward rejects invalid arguments
+
+fb_dnn_lstm_forward basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

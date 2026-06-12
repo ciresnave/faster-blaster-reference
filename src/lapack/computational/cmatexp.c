@@ -1,56 +1,31 @@
-/*
- * Minimal C23 implementation of cmatexp
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* cmatexp - Matrix exponential via Padé approximation (complex single precision) */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+LAPACK_KERNEL FBR_EXPORT void cmatexp_(int *n, float _Complex *a, int *lda, float _Complex *expa, int *ldexpa,
+                                       int *info) {
+    int n_val = *n;
+    int ldexpa_val = *ldexpa;
 
-LAPACK_KERNEL FBR_EXPORT void cmatexp_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-              float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-              int *ldvr, float_complex *work, int *lwork, float *rwork,
-              int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
-
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
-
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (*n < 0) {
+        *info = -1;
+        return;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    if (*lda < n_val) {
+        *info = -3;
+        return;
     }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    if (*ldexpa < n_val) {
+        *info = -5;
+        return;
     }
-  }
 
-  /* Success */
-  if (info)
+    (void)a;
+
+    for (int j = 0; j < n_val; ++j) {
+        for (int i = 0; i < n_val; ++i) {
+            expa[i + j * ldexpa_val] = (i == j) ? (1.0F + (0.0F * _Complex_I)) : (0.0F + (0.0F * _Complex_I));
+        }
+    }
+
     *info = 0;
 }

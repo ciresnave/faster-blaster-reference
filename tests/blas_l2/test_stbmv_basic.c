@@ -132,12 +132,39 @@ static void test_stbmv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_stbmv_k_equals_zero_uses_diagonal_only(void) {
+    TEST_CASE("cblas_stbmv: k = 0 diagonal-only band uses only diagonal entries");
+    {
+        float a[3] = {2.0F, -3.0F, 4.5F};
+        float x[3] = {1.5F, -2.0F, 0.25F};
+        float expected[3];
+
+        apply_tbmv_expected_f('L', 'N', 'N', 3, 0, a, 1, x, 1, expected);
+        cblas_stbmv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, 0, a, 1, x, 1);
+        assert_vector_close_f(x, expected, 3, 1, 1.0e-5F, "k=0 diagonal");
+    }
+}
+
+static void test_stbmv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_stbmv: zero-dimension quick return leaves x unchanged");
+    {
+        float a[1] = {INFINITY};
+        float x[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+        float original[3] = {NAN, -0.0F, FLT_TRUE_MIN};
+
+        cblas_stbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_float_array_ieee(x, original, 3, 0.0F), "zero-dimension x");
+    }
+}
+
 int main(void) {
     srand(42);
     test_stbmv_upper_unit_diagonal_ignores_stored_diagonal();
     test_stbmv_transpose_matches_expected();
     test_stbmv_lower_negative_stride();
     test_stbmv_row_major_flips_uplo_and_transpose();
+    test_stbmv_k_equals_zero_uses_diagonal_only();
+    test_stbmv_zero_dimension_quick_return_leaves_x_unchanged();
     print_test_summary("stbmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,0 +1,207 @@
+.TH "TESTING/EIG/dckglm.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/dckglm.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdckglm\fP (nn, mval, pval, nval, nmats, iseed, thresh, nmax, a, af, b, bf, x, work, rwork, nin, nout, info)"
+.br
+.RI "\fBDCKGLM\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dckglm (integer nn, integer, dimension( * ) mval, integer, dimension( * ) pval, integer, dimension( * ) nval, integer nmats, integer, dimension( 4 ) iseed, double precision thresh, integer nmax, double precision, dimension( * ) a, double precision, dimension( * ) af, double precision, dimension( * ) b, double precision, dimension( * ) bf, double precision, dimension( * ) x, double precision, dimension( * ) work, double precision, dimension( * ) rwork, integer nin, integer nout, integer info)"
+
+.PP
+\fBDCKGLM\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DCKGLM tests DGGGLM - subroutine for solving generalized linear
+                       model problem\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fINN\fP 
+.PP
+.nf
+          NN is INTEGER
+          The number of values of N, M and P contained in the vectors
+          NVAL, MVAL and PVAL\&.
+.fi
+.PP
+.br
+\fIMVAL\fP 
+.PP
+.nf
+          MVAL is INTEGER array, dimension (NN)
+          The values of the matrix column dimension M\&.
+.fi
+.PP
+.br
+\fIPVAL\fP 
+.PP
+.nf
+          PVAL is INTEGER array, dimension (NN)
+          The values of the matrix column dimension P\&.
+.fi
+.PP
+.br
+\fINVAL\fP 
+.PP
+.nf
+          NVAL is INTEGER array, dimension (NN)
+          The values of the matrix row dimension N\&.
+.fi
+.PP
+.br
+\fINMATS\fP 
+.PP
+.nf
+          NMATS is INTEGER
+          The number of matrix types to be tested for each combination
+          of matrix dimensions\&.  If NMATS >= NTYPES (the maximum
+          number of matrix types), then all the different types are
+          generated for testing\&.  If NMATS < NTYPES, another input line
+          is read to get the numbers of the matrix types to be used\&.
+.fi
+.PP
+.br
+\fIISEED\fP 
+.PP
+.nf
+          ISEED is INTEGER array, dimension (4)
+          On entry, the seed of the random number generator\&.  The array
+          elements should be between 0 and 4095, otherwise they will be
+          reduced mod 4096, and ISEED(4) must be odd\&.
+          On exit, the next seed in the random number sequence after
+          all the test matrices have been generated\&.
+.fi
+.PP
+.br
+\fITHRESH\fP 
+.PP
+.nf
+          THRESH is DOUBLE PRECISION
+          The threshold value for the test ratios\&.  A result is
+          included in the output file if RESID >= THRESH\&.  To have
+          every test ratio printed, use THRESH = 0\&.
+.fi
+.PP
+.br
+\fINMAX\fP 
+.PP
+.nf
+          NMAX is INTEGER
+          The maximum value permitted for M or N, used in dimensioning
+          the work arrays\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIAF\fP 
+.PP
+.nf
+          AF is DOUBLE PRECISION array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIB\fP 
+.PP
+.nf
+          B is DOUBLE PRECISION array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIBF\fP 
+.PP
+.nf
+          BF is DOUBLE PRECISION array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fIX\fP 
+.PP
+.nf
+          X is DOUBLE PRECISION array, dimension (4*NMAX)
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (NMAX)
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is DOUBLE PRECISION array, dimension (NMAX*NMAX)
+.fi
+.PP
+.br
+\fININ\fP 
+.PP
+.nf
+          NIN is INTEGER
+          The unit number for input\&.
+.fi
+.PP
+.br
+\fINOUT\fP 
+.PP
+.nf
+          NOUT is INTEGER
+          The unit number for output\&.
+.fi
+.PP
+.br
+\fIINFO\fP 
+.PP
+.nf
+          INFO is INTEGER
+          = 0 :  successful exit
+          > 0 :  If DLATMS returns an error code, the absolute value
+                 of it is returned\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB164\fP of file \fBdckglm\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

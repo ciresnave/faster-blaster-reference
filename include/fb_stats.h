@@ -72,6 +72,7 @@ FBR_EXPORT fb_status_t fb_stats_kurtosis(const float *data, int n, float mean, f
 
 FBR_EXPORT fb_status_t fb_stats_raw_moments(const float *data, int n, int max_order, float *moments);
 FBR_EXPORT fb_status_t fb_stats_central_moments(const float *data, int n, float mean, int max_order, float *moments);
+FBR_EXPORT fb_status_t fb_stats_moments(const float *data, int n, float *moments, int order);
 
 FBR_EXPORT fb_status_t fb_stats_min_max(const float *data, int n, float *min_out, float *max_out);
 FBR_EXPORT fb_status_t fb_stats_median(const float *data, int n, float *result);
@@ -90,6 +91,7 @@ FBR_EXPORT fb_status_t fb_stats_kde(const float *data, int n, float bandwidth, i
 
 FBR_EXPORT fb_status_t fb_stats_zscore(const float *data, int n, float *output);
 FBR_EXPORT fb_status_t fb_stats_modified_zscore(const float *data, int n, float *output);
+FBR_EXPORT fb_status_t fb_stats_iqr(const float *data, int n, float *result);
 FBR_EXPORT fb_status_t fb_stats_iqr_outliers(const float *data, int n, float iqr_factor, int *outlier_flags);
 
 /* =========================================================================
@@ -109,6 +111,7 @@ FBR_EXPORT fb_status_t fb_pca_fit_transform(const float *data, int n_samples, in
 FBR_EXPORT fb_status_t fb_pca_inverse_transform(const float *transformed, const fb_pca_model_t *model, int n_samples,
                                      float *reconstructed);
 FBR_EXPORT fb_status_t fb_pca_explained_variance(const fb_pca_model_t *model, float *variances, int n_components);
+FBR_EXPORT fb_status_t fb_pca_destroy(fb_pca_model_t *model);
 
 FBR_EXPORT fb_status_t fb_svd_truncated(const float *A, int m, int n, int k, float *U, float *S, float *Vt);
 
@@ -123,6 +126,11 @@ FBR_EXPORT fb_status_t fb_linear_regression_predict(const float *X, const float 
 FBR_EXPORT fb_status_t fb_linear_regression_score(const float *X, const float *y, const float *coef, float intercept,
                                        int n_samples, int n_features, float *r_squared);
 
+FBR_EXPORT fb_status_t fb_ridge_regression(const float *X, const float *y, int n, int p, float *beta, float lambda);
+FBR_EXPORT fb_status_t fb_lasso_regression(const float *X, const float *y, int n, int p, float *beta, float lambda,
+                                int max_iter);
+FBR_EXPORT fb_status_t fb_elastic_net_regression(const float *X, const float *y, int n, int p, float *beta,
+                                      float lambda1, float lambda2, int max_iter);
 FBR_EXPORT fb_status_t fb_ridge_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
                                     float *coef, float *intercept);
 FBR_EXPORT fb_status_t fb_lasso_regression_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
@@ -130,6 +138,8 @@ FBR_EXPORT fb_status_t fb_lasso_regression_fit(const float *X, const float *y, i
 FBR_EXPORT fb_status_t fb_elastic_net_fit(const float *X, const float *y, int n_samples, int n_features, float alpha,
                                float l1_ratio, float *coef, float *intercept);
 
+FBR_EXPORT fb_status_t fb_logistic_regression(const float *X, const float *y, int n, int p, float *beta,
+                                   float lambda, int max_iter);
 FBR_EXPORT fb_status_t fb_logistic_regression_fit(const float *X, const float *y, int n_samples, int n_features, int max_iter,
                                        float *coef, float *intercept);
 FBR_EXPORT fb_status_t fb_logistic_regression_predict(const float *X, const float *coef, float intercept, int n_samples,
@@ -148,13 +158,16 @@ FBR_EXPORT fb_status_t fb_kmeans_predict(const float *data, const float *centroi
 FBR_EXPORT fb_status_t fb_kmeans_inertia(const float *data, const float *centroids, const int *labels, int n_samples,
                               int n_features, int k, float *inertia);
 
+FBR_EXPORT fb_status_t fb_dbscan(const float *X, int n, int d, float eps2, int min_pts, int *labels);
 FBR_EXPORT fb_status_t fb_dbscan_fit(const float *data, int n_samples, int n_features, float eps, int min_samples, int *labels,
                           int *n_clusters);
 
+FBR_EXPORT fb_status_t fb_hierarchical_clustering(const float *X, int n, int d, int *labels, int n_clusters);
 FBR_EXPORT fb_status_t fb_hierarchical_fit(const float *data, int n_samples, int n_features, int linkage_type,
                                 float *distance_matrix);
 FBR_EXPORT fb_status_t fb_hierarchical_cut(const float *distance_matrix, int n_samples, int n_clusters, int *labels);
 
+FBR_EXPORT fb_status_t fb_agglomerative_clustering(const float *X, int n, int d, int *labels, int n_clusters);
 FBR_EXPORT fb_status_t fb_agglomerative_fit(const float *data, int n_samples, int n_features, int n_clusters, int linkage,
                                  int *labels);
 
@@ -169,6 +182,7 @@ FBR_EXPORT fb_status_t fb_decision_tree_fit(const float *X, const float *y, int 
 FBR_EXPORT fb_status_t fb_decision_tree_predict(const float *X, const fb_tree_model_t *model, int n_samples, int n_features,
                                      float *predictions);
 FBR_EXPORT fb_status_t fb_decision_tree_feature_importance(const fb_tree_model_t *model, float *importances, int n_features);
+FBR_EXPORT fb_status_t fb_decision_tree_destroy(fb_tree_model_t *model);
 
 /* -------------------------------------------------------------------------
  * 15.5 Preprocessing

@@ -1,0 +1,11 @@
+
+pdgbtrs basic
+  pdgbtrs: invalid trans sets info=-1
+  pdgbtrs: n=0 quick return leaves buffers unchanged
+  pdgbtrs: exact 1x1 band solve
+
+pdgbtrs Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

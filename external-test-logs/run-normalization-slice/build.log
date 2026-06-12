@@ -1,0 +1,28 @@
+[0/2] Re-checking globbed directories...
+[1/10] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/10] Building C object tests/CMakeFiles/test_fb_dnn_batchnorm_backward_basic.dir/dnn/test_fb_dnn_batchnorm_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_batchnorm_backward_basic.c:51:2: warning: no newline at end of file [-Wnewline-eof]
+   51 | }
+      |  ^
+1 warning generated.
+[3/10] Building C object tests/CMakeFiles/test_fb_dnn_batchnorm_forward_inference_basic.dir/dnn/test_fb_dnn_batchnorm_forward_inference_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_batchnorm_forward_inference_basic.c:48:2: warning: no newline at end of file [-Wnewline-eof]
+   48 | }
+      |  ^
+1 warning generated.
+[4/10] Building C object tests/CMakeFiles/test_fb_dnn_layernorm_backward_basic.dir/dnn/test_fb_dnn_layernorm_backward_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_layernorm_backward_basic.c:52:2: warning: no newline at end of file [-Wnewline-eof]
+   52 | }
+      |  ^
+1 warning generated.
+[5/10] Building C object tests/CMakeFiles/test_fb_dnn_batchnorm_forward_training_basic.dir/dnn/test_fb_dnn_batchnorm_forward_training_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_batchnorm_forward_training_basic.c:50:2: warning: no newline at end of file [-Wnewline-eof]
+   50 | }
+      |  ^
+1 warning generated.
+[6/10] Linking C executable tests\test_fb_dnn_batchnorm_forward_inference_basic.exe
+[7/10] Linking C executable tests\test_fb_dnn_layernorm_backward_basic.exe
+[8/10] Linking C executable tests\test_fb_dnn_batchnorm_forward_training_basic.exe
+[9/10] Linking C executable tests\test_fb_dnn_batchnorm_backward_basic.exe

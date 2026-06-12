@@ -7,31 +7,66 @@ extern void dconvx_(int *m, int *n, double *a, int *lda, double *b, int *ldb, do
 
 static void test_dconvx_basic(void) {
     TEST_SUITE("dconvx_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid dimensions report the documented argument index");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    static double _buf_b[4] = {0.0};
-    int _p_ldb = 0;
-    static double _buf_alpha[4] = {0.0};
-    static double _buf_result[4] = {0.0};
-    int _p_ldresult = 0;
-    int _p_info = 0;
-        dconvx_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        &_p_ldb,
-        _buf_alpha,
-        _buf_result,
-        &_p_ldresult,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "dconvx_ smoke test");
+        int m = -1;
+        int n = 1;
+        int lda = 1;
+        int ldb = 1;
+        int ldresult = 1;
+        int info = 0;
+        double a[1] = {1.0};
+        double b[1] = {2.0};
+        double alpha = 0.25;
+        double result[1] = {0.0};
+
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+        ASSERT_EQ_INT(-1, info, "dconvx_ negative m info");
+
+        m = 1;
+        n = -1;
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+        ASSERT_EQ_INT(-2, info, "dconvx_ negative n info");
+
+        n = 1;
+        lda = 0;
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+        ASSERT_EQ_INT(-4, info, "dconvx_ short lda info");
+
+        lda = 1;
+        ldb = 0;
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+        ASSERT_EQ_INT(-6, info, "dconvx_ short ldb info");
+
+        ldb = 1;
+        ldresult = 0;
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+        ASSERT_EQ_INT(-9, info, "dconvx_ short ldresult info");
+    }
+
+    TEST_CASE("computes the convex combination elementwise");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 3;
+        int ldb = 3;
+        int ldresult = 3;
+        int info = -1;
+        double a[6] = {1.0, 2.0, 91.0, 3.0, 4.0, 92.0};
+        double b[6] = {5.0, 6.0, 81.0, 7.0, 8.0, 82.0};
+        double alpha = 0.25;
+        double result[6] = {70.0, 70.0, 700.0, 71.0, 71.0, 710.0};
+
+        dconvx_(&m, &n, a, &lda, b, &ldb, &alpha, result, &ldresult, &info);
+
+        ASSERT_EQ_INT(0, info, "dconvx_ valid case succeeds");
+        ASSERT_EQ_DBL(result[0], 4.0, 1.0E-12, "dconvx_ result(0,0)");
+        ASSERT_EQ_DBL(result[1], 5.0, 1.0E-12, "dconvx_ result(1,0)");
+        ASSERT_EQ_DBL(result[2], 700.0, 0.0, "dconvx_ preserves column 0 padding");
+        ASSERT_EQ_DBL(result[3], 6.0, 1.0E-12, "dconvx_ result(0,1)");
+        ASSERT_EQ_DBL(result[4], 7.0, 1.0E-12, "dconvx_ result(1,1)");
+        ASSERT_EQ_DBL(result[5], 710.0, 0.0, "dconvx_ preserves column 1 padding");
     }
 }
 

@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 1,
+  "failed": 1,
+  "generatedAt": "2026-05-15T07:12:39",
+  "results": [
+    {
+      "target": "test_fb_dnn_conv3d_forward_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv3d_forward_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice\\test_fb_dnn_conv3d_forward_basic.log"
+    },
+    {
+      "target": "test_fb_dnn_conv_depthwise_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dnn_conv_depthwise_basic.exe",
+      "exitCode": -1073741819,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-conv-wrapper-slice\\test_fb_dnn_conv_depthwise_basic.log"
+    }
+  ]
+}

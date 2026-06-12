@@ -1,80 +1,162 @@
-
-#include <stdio.h>
+#include "../test_common.h"
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
+typedef int integer;
 typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+typedef float real;
 
-typedef float _Complex float_complex;
+typedef logical (*sgges_sel_t)(real *, real *, real *);
 
-typedef double _Complex double_complex;
+extern void sgges_(char *jobvsl, char *jobvsr, char *sort, sgges_sel_t selctg, integer *n, real *a, integer *lda,
+                   real *b, integer *ldb, integer *sdim, real *alphar, real *alphai, real *beta, real *vsl,
+                   integer *ldvsl, real *vsr, integer *ldvsr, real *work, integer *lwork, logical *bwork,
+                   integer *info);
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static logical fb_select_positive_ratio(real *alphar, real *alphai, real *beta) {
+    (void)alphai;
+    return fabsf(*beta) > 1.0E-6F && (*alphar / *beta) > 0.0F;
+}
 
-extern void sgges_(char *jobvsl, char *jobvsr, char *sort, logical 
-	(*selctg)(real*,real*,real*), integer *n, real *a, integer *lda, real *b, integer *ldb, 
-	integer *sdim, real *alphar, real *alphai, real *beta, real *vsl, 
-	integer *ldvsl, real *vsr, integer *ldvsr, real *work, integer *lwork,
-	 logical *bwork, integer *info);
+static logical fb_select_negative_ratio(real *alphar, real *alphai, real *beta) {
+    (void)alphai;
+    return fabsf(*beta) > 1.0E-6F && (*alphar / *beta) < 0.0F;
+}
 
-int main() {
-    static char jobvsl[2001] = {0};
-    static char jobvsr[2001] = {0};
-    static char sort[2001] = {0};
-    void* selctg = NULL;
-    static integer n[2001] = {0};
-    static real a[2001] = {0};
-    static integer lda[2001] = {0};
-    static real b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static integer sdim[2001] = {0};
-    static real alphar[2001] = {0};
-    static real alphai[2001] = {0};
-    static real beta[2001] = {0};
-    static real vsl[2001] = {0};
-    static integer ldvsl[2001] = {0};
-    static real vsr[2001] = {0};
-    static integer ldvsr[2001] = {0};
-    static real work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static logical bwork[2001] = {0};
-    static integer info[2001] = {0};
-    sgges_(jobvsl, jobvsr, sort, selctg, n, a, lda, b, ldb, sdim, alphar, alphai, beta, vsl, ldvsl, vsr, ldvsr, work, lwork, bwork, info);
-    printf("sgges passed\n");
-    return 0;
+static void test_sgges_basic(void) {
+    TEST_SUITE("sgges_ basic");
+
+    TEST_CASE("Workspace query");
+    {
+        char jobvsl = 'N';
+        char jobvsr = 'N';
+        char sort = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = 0;
+        integer lwork = -1;
+        integer info = -1;
+        real a[1] = {2.0F};
+        real b[1] = {1.0F};
+        real alphar[1] = {0.0F};
+        real alphai[1] = {0.0F};
+        real beta[1] = {0.0F};
+        real vsl[1] = {0.0F};
+        real vsr[1] = {0.0F};
+        real work[1] = {0.0F};
+        logical bwork[1] = {0};
+
+        sgges_(&jobvsl, &jobvsr, &sort, NULL, &n, a, &lda, b, &ldb, &sdim, alphar, alphai, beta, vsl, &ldvsl, vsr,
+               &ldvsr, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "sgges_ workspace query succeeds");
+        ASSERT_TRUE(work[0] >= 1.0F, "sgges_ reports workspace");
+    }
+
+    TEST_CASE("Sorting requires select callback");
+    {
+        char jobvsl = 'N';
+        char jobvsr = 'N';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = 0;
+        integer lwork = 32;
+        integer info = -1;
+        real a[1] = {2.0F};
+        real b[1] = {1.0F};
+        real alphar[1] = {0.0F};
+        real alphai[1] = {0.0F};
+        real beta[1] = {0.0F};
+        real vsl[1] = {0.0F};
+        real vsr[1] = {0.0F};
+        real work[32] = {0.0F};
+        logical bwork[1] = {0};
+
+        sgges_(&jobvsl, &jobvsr, &sort, NULL, &n, a, &lda, b, &ldb, &sdim, alphar, alphai, beta, vsl, &ldvsl, vsr,
+               &ldvsr, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, -4, "sgges_ rejects sorting without a select callback");
+    }
+
+    TEST_CASE("1x1 generalized Schur fallback with selected ratio");
+    {
+        char jobvsl = 'V';
+        char jobvsr = 'V';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = -1;
+        integer lwork = 32;
+        integer info = -1;
+        real a[1] = {6.0F};
+        real b[1] = {2.0F};
+        real alphar[1] = {0.0F};
+        real alphai[1] = {0.0F};
+        real beta[1] = {0.0F};
+        real vsl[1] = {0.0F};
+        real vsr[1] = {0.0F};
+        real work[32] = {0.0F};
+        logical bwork[1] = {0};
+
+        sgges_(&jobvsl, &jobvsr, &sort, fb_select_positive_ratio, &n, a, &lda, b, &ldb, &sdim, alphar, alphai, beta,
+               vsl, &ldvsl, vsr, &ldvsr, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "sgges_ selected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 1, "sgges_ counts selected eigenvalues");
+        ASSERT_EQ_FLT(alphar[0], 6.0F, 1.0E-6F, "sgges_ returns alpha real part");
+        ASSERT_EQ_FLT(alphai[0], 0.0F, 1.0E-6F, "sgges_ returns alpha imaginary part");
+        ASSERT_EQ_FLT(beta[0], 2.0F, 1.0E-6F, "sgges_ returns beta");
+        ASSERT_EQ_FLT(vsl[0], 1.0F, 1.0E-6F, "sgges_ returns left Schur vector identity");
+        ASSERT_EQ_FLT(vsr[0], 1.0F, 1.0E-6F, "sgges_ returns right Schur vector identity");
+    }
+
+    TEST_CASE("1x1 generalized Schur fallback with rejected ratio");
+    {
+        char jobvsl = 'V';
+        char jobvsr = 'V';
+        char sort = 'S';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvsl = 1;
+        integer ldvsr = 1;
+        integer sdim = -1;
+        integer lwork = 32;
+        integer info = -1;
+        real a[1] = {6.0F};
+        real b[1] = {2.0F};
+        real alphar[1] = {0.0F};
+        real alphai[1] = {0.0F};
+        real beta[1] = {0.0F};
+        real vsl[1] = {0.0F};
+        real vsr[1] = {0.0F};
+        real work[32] = {0.0F};
+        logical bwork[1] = {0};
+
+        sgges_(&jobvsl, &jobvsr, &sort, fb_select_negative_ratio, &n, a, &lda, b, &ldb, &sdim, alphar, alphai, beta,
+               vsl, &ldvsl, vsr, &ldvsr, work, &lwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "sgges_ rejected 1x1 fallback succeeds");
+        ASSERT_EQ_INT(sdim, 0, "sgges_ reports no selected eigenvalues");
+        ASSERT_EQ_FLT(alphar[0], 6.0F, 1.0E-6F, "sgges_ preserves rejected alpha real part");
+        ASSERT_EQ_FLT(beta[0], 2.0F, 1.0E-6F, "sgges_ preserves rejected beta");
+        ASSERT_EQ_FLT(vsl[0], 1.0F, 1.0E-6F, "sgges_ keeps left Schur vector identity");
+        ASSERT_EQ_FLT(vsr[0], 1.0F, 1.0E-6F, "sgges_ keeps right Schur vector identity");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sgges_basic();
+    print_test_summary("sgges_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

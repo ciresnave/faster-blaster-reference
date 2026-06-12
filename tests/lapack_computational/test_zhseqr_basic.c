@@ -1,9 +1,7 @@
 /* Deterministic tests for zhseqr_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
-
-extern void zhseqr_(char *job, char *compz, int *n, int *ilo, int *ihi, double _Complex *h, int *ldh,
-                    double _Complex *w, double _Complex *z, int *ldz, double _Complex *work, int *lwork, int *info);
 
 static void test_zhseqr_basic(void) {
     TEST_SUITE("zhseqr_ basic");

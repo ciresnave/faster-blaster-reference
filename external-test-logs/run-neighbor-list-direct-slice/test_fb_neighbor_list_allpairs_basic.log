@@ -1,0 +1,11 @@
+
+fb_neighbor_list_allpairs basic
+  fb_neighbor_list_allpairs rejects invalid arguments
+  fb_neighbor_list_allpairs returns all pairs for a large cutoff
+  fb_neighbor_list_allpairs filters distant pairs with a small cutoff
+
+fb_neighbor_list_allpairs Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%

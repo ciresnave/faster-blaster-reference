@@ -101,6 +101,11 @@ FBR_EXPORT fb_status_t fb_mish_backward     (int n, const float *dy, const float
 FBR_EXPORT fb_status_t fb_softplus_backward (int n, const float *dy, const float *x, float *dx);
 
 /* LSTM / GRU backward (stub — returns NOT_SUPPORTED until forward is implemented) */
+FBR_EXPORT fb_status_t fb_gru_forward(
+        const float *input, const float *h0,
+        const float *weights, const float *bias,
+        float *output, float *h_n,
+        int seq_len, int batch, int input_size, int hidden_size);
 FBR_EXPORT fb_status_t fb_lstm_backward(
         const float *grad_output, const float *grad_h_n, const float *grad_c_n,
         const float *input, const float *h0, const float *c0,
@@ -115,6 +120,9 @@ FBR_EXPORT fb_status_t fb_gru_backward(
         int seq_len, int batch, int input_size, int hidden_size);
 
 /* Flash / scaled-dot-product attention backward */
+FBR_EXPORT fb_status_t fb_flash_attention_forward(
+        const float *Q, const float *K, const float *V,
+        float *output, int batch, int heads, int seq_len, int head_dim);
 FBR_EXPORT fb_status_t fb_flash_attention_backward(
         const float *Q, const float *K, const float *V,
         const float *output, const float *grad_output,
@@ -122,7 +130,9 @@ FBR_EXPORT fb_status_t fb_flash_attention_backward(
         int batch, int heads, int seq_len, int head_dim);
 
 /* =========================================================================
- * 13.4 Normalization (aliases — implemented via fb_normalize_unified stub)
+ * 13.4 Normalization
+ * fb_normalize_unified() is the shared flat-vector convenience entry point;
+ * the shaped DNN aliases below expose N/C/H/W and N/D forms directly.
  * ========================================================================= */
 
 FBR_EXPORT fb_status_t fb_normalize_unified(int n, const float *input, float *output, int norm_type, /* fb_norm_type_t */
@@ -168,6 +178,12 @@ FBR_EXPORT fb_status_t fb_dnn_logsoftmax_backward(int N, int D, const float *out
  * 13.7 RNN / LSTM / GRU
  * ========================================================================= */
 
+FBR_EXPORT fb_status_t fb_rnn_forward(const float *input, const float *h0, const float *w_ih, const float *w_hh,
+                           const float *bias, float *output, float *h_n,
+                           int seq_len, int batch, int input_size, int hidden_size);
+FBR_EXPORT fb_status_t fb_lstm_forward(const float *input, const float *h0, const float *c0,
+                            const float *weights, const float *bias, float *output, float *h_n, float *c_n,
+                            int seq_len, int batch, int input_size, int hidden_size);
 FBR_EXPORT fb_status_t fb_dnn_rnn_forward(int seq_len, int batch, int input_size, int hidden_size, const float *input,
                                const float *hidden, const float *weights, float *output, float *new_hidden);
 FBR_EXPORT fb_status_t fb_dnn_lstm_forward(int seq_len, int batch, int input_size, int hidden_size, const float *input,
@@ -184,6 +200,11 @@ FBR_EXPORT fb_status_t fb_dnn_rnn_backward_weights(int seq_len, int batch, int i
  * 13.8 Attention
  * ========================================================================= */
 
+FBR_EXPORT fb_status_t fb_scaled_dot_product_attention(const float *Q, const float *K, const float *V, float *output,
+                                             int batch, int heads, int seq_len, int head_dim);
+FBR_EXPORT fb_status_t fb_multi_head_attention(const float *Q, const float *K, const float *V,
+                                     const float *w_q, const float *w_k, const float *w_v, const float *w_o,
+                                     float *output, int batch, int seq_len, int embed_dim, int num_heads);
 FBR_EXPORT fb_status_t fb_dnn_scaled_dot_product_attention(int N, int H, int S, int D, const float *Q, const float *K_mat,
                                                 const float *V_mat, const float *mask, float dropout, float *output);
 FBR_EXPORT fb_status_t fb_dnn_multi_head_attention(int N, int S, int E, int num_heads, const float *input, const float *Q_w,
@@ -198,6 +219,13 @@ FBR_EXPORT fb_status_t fb_dnn_flash_attention_backward(int N, int H, int S, int 
  * 13.9 Fused operations
  * ========================================================================= */
 
+FBR_EXPORT fb_status_t fb_fused_conv_bias_relu(
+        const float *input, const float *weight, const float *bias,
+        float *output, const fb_dnn_conv_desc_t *desc);
+FBR_EXPORT fb_status_t fb_fused_conv_batchnorm_relu(
+        const float *input, const float *weight, const float *bias,
+        const float *gamma, const float *beta, const float *mean, const float *var,
+        float *output, const fb_dnn_conv_desc_t *desc, float eps);
 FBR_EXPORT fb_status_t fb_dnn_conv_bias_relu(const float *input, const float *weights, const float *bias, float *output,
                                   const fb_dnn_conv_desc_t *desc);
 FBR_EXPORT fb_status_t fb_dnn_conv_batchnorm_relu(const float *input, const float *weights, const float *gamma,

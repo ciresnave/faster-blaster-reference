@@ -1,91 +1,166 @@
-
-#include <stdio.h>
+#include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
+typedef int integer;
 typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+typedef double doublereal;
 
-typedef float _Complex float_complex;
+static double _Complex make_zggevx_value(doublereal real_part, doublereal imag_part) {
+    double _Complex value = 0.0;
 
-typedef double _Complex double_complex;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static doublereal zggevx_real(double _Complex value) {
+    return __real__ value;
+}
 
-extern void zggevx_(char *balanc, char *jobvl, char *jobvr, char *
-	sense, integer *n, doublecomplex *a, integer *lda, doublecomplex *b, 
-	integer *ldb, doublecomplex *alpha, doublecomplex *beta, 
-	doublecomplex *vl, integer *ldvl, doublecomplex *vr, integer *ldvr, 
-	integer *ilo, integer *ihi, doublereal *lscale, doublereal *rscale, 
-	doublereal *abnrm, doublereal *bbnrm, doublereal *rconde, doublereal *
-	rcondv, doublecomplex *work, integer *lwork, doublereal *rwork, 
-	integer *iwork, logical *bwork, integer *info);
+static doublereal zggevx_imag(double _Complex value) {
+    return __imag__ value;
+}
 
-int main() {
-    static char balanc[2001] = {0};
-    static char jobvl[2001] = {0};
-    static char jobvr[2001] = {0};
-    static char sense[2001] = {0};
-    static integer n[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublecomplex alpha[2001] = {0};
-    static doublecomplex beta[2001] = {0};
-    static doublecomplex vl[2001] = {0};
-    static integer ldvl[2001] = {0};
-    static doublecomplex vr[2001] = {0};
-    static integer ldvr[2001] = {0};
-    static integer ilo[2001] = {0};
-    static integer ihi[2001] = {0};
-    static doublereal lscale[2001] = {0};
-    static doublereal rscale[2001] = {0};
-    static doublereal abnrm[2001] = {0};
-    static doublereal bbnrm[2001] = {0};
-    static doublereal rconde[2001] = {0};
-    static doublereal rcondv[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer iwork[2001] = {0};
-    static logical bwork[2001] = {0};
-    static integer info[2001] = {0};
-    zggevx_(balanc, jobvl, jobvr, sense, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, ilo, ihi, lscale, rscale, abnrm, bbnrm, rconde, rcondv, work, lwork, rwork, iwork, bwork, info);
-    printf("zggevx passed\n");
-    return 0;
+static void test_zggevx_basic(void) {
+    TEST_SUITE("zggevx_ basic");
+
+    TEST_CASE("Workspace query");
+    {
+        char balanc = 'N';
+        char jobvl = 'N';
+        char jobvr = 'N';
+        char sense = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer ilo = 0;
+        integer ihi = 0;
+        integer lwork = -1;
+        integer info = -1;
+        double _Complex a[1] = {make_zggevx_value(2.0, 0.0)};
+        double _Complex b[1] = {make_zggevx_value(1.0, 0.0)};
+        double _Complex alpha[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggevx_value(0.0, 0.0)};
+        doublereal lscale[1] = {0.0};
+        doublereal rscale[1] = {0.0};
+        doublereal abnrm = 0.0;
+        doublereal bbnrm = 0.0;
+        doublereal rconde[1] = {0.0};
+        doublereal rcondv[1] = {0.0};
+        double _Complex work[1] = {make_zggevx_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+        integer iwork[1] = {0};
+        logical bwork[1] = {0};
+
+        zggevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, &ilo, &ihi,
+                lscale, rscale, &abnrm, &bbnrm, rconde, rcondv, work, &lwork, rwork, iwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zggevx_ workspace query succeeds");
+        ASSERT_TRUE(zggevx_real(work[0]) >= 1.0, "zggevx_ reports workspace");
+        ASSERT_EQ_DBL(zggevx_imag(work[0]), 0.0, 1.0E-12, "zggevx_ workspace query keeps imaginary part zero");
+    }
+
+    TEST_CASE("Invalid sense is rejected");
+    {
+        char balanc = 'N';
+        char jobvl = 'N';
+        char jobvr = 'N';
+        char sense = 'X';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer ilo = 0;
+        integer ihi = 0;
+        integer lwork = 8;
+        integer info = -1;
+        double _Complex a[1] = {make_zggevx_value(2.0, 0.0)};
+        double _Complex b[1] = {make_zggevx_value(1.0, 0.0)};
+        double _Complex alpha[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggevx_value(0.0, 0.0)};
+        doublereal lscale[1] = {0.0};
+        doublereal rscale[1] = {0.0};
+        doublereal abnrm = 0.0;
+        doublereal bbnrm = 0.0;
+        doublereal rconde[1] = {0.0};
+        doublereal rcondv[1] = {0.0};
+        double _Complex work[8] = {make_zggevx_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+        integer iwork[1] = {0};
+        logical bwork[1] = {0};
+
+        zggevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, &ilo, &ihi,
+                lscale, rscale, &abnrm, &bbnrm, rconde, rcondv, work, &lwork, rwork, iwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, -4, "zggevx_ rejects invalid sense");
+    }
+
+    TEST_CASE("1x1 generalized eigen fallback");
+    {
+        char balanc = 'N';
+        char jobvl = 'V';
+        char jobvr = 'V';
+        char sense = 'B';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer ilo = 0;
+        integer ihi = 0;
+        integer lwork = 8;
+        integer info = -1;
+        double _Complex a[1] = {make_zggevx_value(6.0, 0.0)};
+        double _Complex b[1] = {make_zggevx_value(2.0, 0.0)};
+        double _Complex alpha[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggevx_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggevx_value(0.0, 0.0)};
+        doublereal lscale[1] = {0.0};
+        doublereal rscale[1] = {0.0};
+        doublereal abnrm = 0.0;
+        doublereal bbnrm = 0.0;
+        doublereal rconde[1] = {0.0};
+        doublereal rcondv[1] = {0.0};
+        double _Complex work[8] = {make_zggevx_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+        integer iwork[1] = {0};
+        logical bwork[1] = {0};
+
+        zggevx_(&balanc, &jobvl, &jobvr, &sense, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, &ilo, &ihi,
+                lscale, rscale, &abnrm, &bbnrm, rconde, rcondv, work, &lwork, rwork, iwork, bwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zggevx_ 1x1 fallback succeeds");
+        ASSERT_EQ_INT(ilo, 1, "zggevx_ sets ilo");
+        ASSERT_EQ_INT(ihi, 1, "zggevx_ sets ihi");
+        ASSERT_EQ_DBL(zggevx_real(alpha[0]), 6.0, 1.0E-12, "zggevx_ returns alpha real part");
+        ASSERT_EQ_DBL(zggevx_imag(alpha[0]), 0.0, 1.0E-12, "zggevx_ returns alpha imaginary part");
+        ASSERT_EQ_DBL(zggevx_real(beta[0]), 2.0, 1.0E-12, "zggevx_ returns beta real part");
+        ASSERT_EQ_DBL(zggevx_imag(beta[0]), 0.0, 1.0E-12, "zggevx_ returns beta imaginary part");
+        ASSERT_EQ_DBL(zggevx_real(vl[0]), 1.0, 1.0E-12, "zggevx_ returns left eigenvector real part");
+        ASSERT_EQ_DBL(zggevx_imag(vl[0]), 0.0, 1.0E-12, "zggevx_ returns left eigenvector imaginary part");
+        ASSERT_EQ_DBL(zggevx_real(vr[0]), 1.0, 1.0E-12, "zggevx_ returns right eigenvector real part");
+        ASSERT_EQ_DBL(zggevx_imag(vr[0]), 0.0, 1.0E-12, "zggevx_ returns right eigenvector imaginary part");
+        ASSERT_EQ_DBL(lscale[0], 1.0, 1.0E-12, "zggevx_ sets left scale");
+        ASSERT_EQ_DBL(rscale[0], 1.0, 1.0E-12, "zggevx_ sets right scale");
+        ASSERT_EQ_DBL(abnrm, 6.0, 1.0E-12, "zggevx_ reports A norm");
+        ASSERT_EQ_DBL(bbnrm, 2.0, 1.0E-12, "zggevx_ reports B norm");
+        ASSERT_TRUE(rconde[0] > 0.0, "zggevx_ sets reciprocal condition estimate");
+        ASSERT_TRUE(rcondv[0] > 0.0, "zggevx_ sets eigenvector condition estimate");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zggevx_basic();
+    print_test_summary("zggevx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

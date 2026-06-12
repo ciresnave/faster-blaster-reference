@@ -1,9 +1,7 @@
 /* Tests for zgebak_ - complex double-precision backward balance transform */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void zgebak_(char *job, char *side, int *n, int *ilo, int *ihi, double *scale, int *m, double _Complex *v,
-                    int *ldv, int *info);
 
 static void test_zgebak_basic(void) {
     TEST_SUITE("zgebak_ basic");

@@ -6,11 +6,20 @@
 LAPACK_KERNEL FBR_EXPORT void stptri_(const char *uplo, const char *diag,
     const int *n, float *ap, int *info) {
     int n_val = *n;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
-    int is_unit  = (diag[0] == 'U' || diag[0] == 'u');
     *info = 0;
+    if (!(uplo[0] == 'U' || uplo[0] == 'u' || uplo[0] == 'L' || uplo[0] == 'l')) {
+        *info = -1;
+        return;
+    }
+    if (!(diag[0] == 'N' || diag[0] == 'n' || diag[0] == 'U' || diag[0] == 'u')) {
+        *info = -2;
+        return;
+    }
     if (n_val < 0) { *info = -3; return; }
     if (n_val == 0) return;
+
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
+    int is_unit = (diag[0] == 'U' || diag[0] == 'u');
 
     if (!is_lower) {
         /* Upper: process columns right to left, rows top-down within each column */
@@ -34,8 +43,9 @@ LAPACK_KERNEL FBR_EXPORT void stptri_(const char *uplo, const char *diag,
                     s += ap[k*(k+1)/2+i] * ap[j*(j+1)/2+k];
                 }
                 if (!is_unit) {
-                    /* ap[ii] = T^-1[i,i] (col i < j already processed) */
-                    ap[j*(j+1)/2+i] = -s * ap[ii];
+                    /* ap[ii] still holds the original diagonal until column i is processed. */
+                    if (ap[ii] == (float)0) { *info = i+1; return; }
+                    ap[j*(j+1)/2+i] = -s / ap[ii];
                 } else {
                     ap[j*(j+1)/2+i] = -s;
                 }
@@ -65,6 +75,7 @@ LAPACK_KERNEL FBR_EXPORT void stptri_(const char *uplo, const char *diag,
                 }
                 if (!is_unit) {
                     /* AP[istart] = T[i,i] (col i>j, not yet processed -> original) */
+                    if (ap[istart] == (float)0) { *info = i+1; return; }
                     ap[jstart+(i-j)] = -s / ap[istart];
                 } else {
                     ap[jstart+(i-j)] = -s;

@@ -5,97 +5,72 @@
  */
 
 #include <blas_reference.h>
+#include <stdlib.h>
 #include <string.h>
 
-/* Static helper: Invert triangular matrix in-place */
-static void dtrtri_helper(char uplo, char diag, int n, double *A, int lda,
-                          int *info) {
+extern void dgetrs_(const char *trans, const int *n, const int *nrhs, const double *a, const int *lda, const int *ipiv,
+                    double *b, const int *ldb, int *info);
 
-  if (n <= 0) {
+LAPACK_KERNEL FBR_EXPORT void dgetri_(const int *n, double *A, const int *lda, const int *ipiv, double *work,
+                                      const int *lwork, int *info) {
+    int nn = *n;
+    int lda_val = *lda;
+    int min_dimension = (nn > 1) ? nn : 1;
+    int lwork_val = *lwork;
+    char trans = 'N';
+    int nrhs = nn;
+    int ldb = (nn > 1) ? nn : 1;
+    int solve_info = 0;
+    double *inverse = NULL;
+
     *info = 0;
-    return;
-  }
-
-  *info = 0;
-
-  int is_lower = (uplo == 'L' || uplo == 'l');
-  int is_unit = (diag == 'U' || diag == 'u');
-
-  if (is_lower) {
-    for (int j = 0; j < n; j++) {
-      if (!is_unit) {
-        if (A[j + j * lda] == 0.0) {
-          *info = j + 1;
-          return;
-        }
-        A[j + j * lda] = 1.0 / A[j + j * lda];
-      }
-      double ajj = A[j + j * lda];
-
-      for (int i = j + 1; i < n; i++) {
-        double sum = 0.0;
-        for (int k = j; k < i; k++) {
-          sum -= A[i + k * lda] * A[k + j * lda];
-        }
-        A[i + j * lda] = sum / ajj;
-      }
+    if (nn < 0) {
+        *info = -1;
+    } else if (lda_val < min_dimension) {
+        *info = -3;
+    } else if (lwork_val < min_dimension && lwork_val != -1) {
+        *info = -6;
     }
-  } else {
-    for (int j = n - 1; j >= 0; j--) {
-      if (!is_unit) {
-        if (A[j + j * lda] == 0.0) {
-          *info = j + 1;
-          return;
+
+    if (*info != 0) {
+        return;
+    }
+
+    if (work != NULL) {
+        work[0] = (double)min_dimension;
+    }
+
+    if (lwork_val == -1) {
+        return;
+    }
+
+    if (nn == 0) {
+        return;
+    }
+
+    for (int index = 0; index < nn; ++index) {
+        if (A[index + index * lda_val] == 0.0) {
+            *info = index + 1;
+            return;
         }
-        A[j + j * lda] = 1.0 / A[j + j * lda];
-      }
-      double ajj = A[j + j * lda];
-
-      for (int i = j - 1; i >= 0; i--) {
-        double sum = 0.0;
-        for (int k = i + 1; k <= j; k++) {
-          sum -= A[i + k * lda] * A[k + j * lda];
-        }
-        A[i + j * lda] = sum / ajj;
-      }
     }
-  }
-}
 
-LAPACK_KERNEL FBR_EXPORT void dgetri_(const int *n, double *A, const int *lda, const int *ipiv,
-             double *work, const int *lwork, int *info) {
-  (void)work; (void)lwork;
-  int nn = *n;
-  int lda_val = *lda;
-
-  if (nn <= 0) {
-    *info = 0;
-    return;
-  }
-
-  *info = 0;
-
-  dtrtri_helper('U', 'N', nn, A, lda_val, info);
-
-  if (*info != 0)
-    return;
-
-  for (int k = nn - 2; k >= 0; k--) {
-    for (int i = k + 1; i < nn; i++) {
-      for (int j = 0; j < nn; j++) {
-        A[i + j * lda_val] -= A[k + j * lda_val] * A[i + k * lda_val];
-      }
+    inverse = (double *)malloc((size_t)nn * (size_t)nn * sizeof(double));
+    if (inverse == NULL) {
+        *info = -6;
+        return;
     }
-  }
 
-  for (int i = nn - 1; i >= 0; i--) {
-    int ipiv_i = ipiv[i] - 1;
-    if (ipiv_i != i) {
-      for (int j = 0; j < nn; j++) {
-        double temp = A[i + j * lda_val];
-        A[i + j * lda_val] = A[ipiv_i + j * lda_val];
-        A[ipiv_i + j * lda_val] = temp;
-      }
+    memset(inverse, 0, (size_t)nn * (size_t)nn * sizeof(double));
+    for (int column = 0; column < nn; ++column) {
+        inverse[column + column * ldb] = 1.0;
     }
-  }
+
+    dgetrs_(&trans, &nn, &nrhs, A, &lda_val, ipiv, inverse, &ldb, &solve_info);
+    if (solve_info == 0) {
+        memcpy(A, inverse, (size_t)nn * (size_t)nn * sizeof(double));
+    }
+
+    free(inverse);
+    *info = solve_info;
 }

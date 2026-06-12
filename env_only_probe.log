@@ -1,0 +1,13 @@
+
+Windows Clang environment configured.
+  LLVM bin:        C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin
+  Ninja bin:       C:\bin
+  MSVC tools:      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207
+  Windows SDK:     C:\Program Files (x86)\Windows Kits\10
+  SDK version:     10.0.26100.0
+  UCRT version:    10.0.26100.0
+  Source dir:      C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference
+  Build dir:       C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\build-extended
+
+CMake was not run. Use -Configure to configure immediately, or dot-source the script to keep the environment in your current shell:
+  . .\bootstrap_windows_clang_env.ps1

@@ -1,76 +1,143 @@
-
-#include <stdio.h>
+#include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
+typedef int integer;
 typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
 
-typedef float _Complex float_complex;
+static double _Complex make_zggev_value(doublereal real_part, doublereal imag_part) {
+    double _Complex value = 0.0;
 
-typedef double _Complex double_complex;
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+static doublereal zggev_real(double _Complex value) {
+    return __real__ value;
+}
 
-extern void zggev_(char *jobvl, char *jobvr, integer *n, 
-	doublecomplex *a, integer *lda, doublecomplex *b, integer *ldb, 
-	doublecomplex *alpha, doublecomplex *beta, doublecomplex *vl, integer 
-	*ldvl, doublecomplex *vr, integer *ldvr, doublecomplex *work, integer 
-	*lwork, doublereal *rwork, integer *info);
+static doublereal zggev_imag(double _Complex value) {
+    return __imag__ value;
+}
 
-int main() {
-    static char jobvl[2001] = {0};
-    static char jobvr[2001] = {0};
-    static integer n[2001] = {0};
-    static doublecomplex a[2001] = {0};
-    static integer lda[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublecomplex alpha[2001] = {0};
-    static doublecomplex beta[2001] = {0};
-    static doublecomplex vl[2001] = {0};
-    static integer ldvl[2001] = {0};
-    static doublecomplex vr[2001] = {0};
-    static integer ldvr[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static integer lwork[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer info[2001] = {0};
-    zggev_(jobvl, jobvr, n, a, lda, b, ldb, alpha, beta, vl, ldvl, vr, ldvr, work, lwork, rwork, info);
-    printf("zggev passed\n");
-    return 0;
+static void test_zggev_basic(void) {
+    TEST_SUITE("zggev_ basic");
+
+    TEST_CASE("Workspace query");
+    {
+        char jobvl = 'N';
+        char jobvr = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer lwork = -1;
+        integer info = -1;
+        double _Complex a[1] = {make_zggev_value(2.0, 0.0)};
+        double _Complex b[1] = {make_zggev_value(1.0, 0.0)};
+        double _Complex alpha[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex work[1] = {make_zggev_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+
+        zggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zggev_ workspace query succeeds");
+        ASSERT_TRUE(zggev_real(work[0]) >= 1.0, "zggev_ reports workspace");
+        ASSERT_EQ_DBL(zggev_imag(work[0]), 0.0, 1.0E-12, "zggev_ keeps workspace imaginary part zero");
+    }
+
+    TEST_CASE("Invalid left eigenvector job is rejected");
+    {
+        char jobvl = 'X';
+        char jobvr = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer lwork = 8;
+        integer info = -1;
+        double _Complex a[1] = {make_zggev_value(2.0, 0.0)};
+        double _Complex b[1] = {make_zggev_value(1.0, 0.0)};
+        double _Complex alpha[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex work[8] = {make_zggev_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+
+        zggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(info, -1, "zggev_ rejects invalid jobvl");
+    }
+
+    TEST_CASE("Invalid left eigenvector leading dimension is rejected");
+    {
+        char jobvl = 'V';
+        char jobvr = 'N';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 0;
+        integer ldvr = 1;
+        integer lwork = 8;
+        integer info = -1;
+        double _Complex a[1] = {make_zggev_value(2.0, 0.0)};
+        double _Complex b[1] = {make_zggev_value(1.0, 0.0)};
+        double _Complex alpha[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex work[8] = {make_zggev_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+
+        zggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(info, -11, "zggev_ rejects invalid ldvl when left eigenvectors are requested");
+    }
+
+    TEST_CASE("1x1 generalized eigen fallback");
+    {
+        char jobvl = 'V';
+        char jobvr = 'V';
+        integer n = 1;
+        integer lda = 1;
+        integer ldb = 1;
+        integer ldvl = 1;
+        integer ldvr = 1;
+        integer lwork = 8;
+        integer info = -1;
+        double _Complex a[1] = {make_zggev_value(6.0, 0.0)};
+        double _Complex b[1] = {make_zggev_value(2.0, 0.0)};
+        double _Complex alpha[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex beta[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vl[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex vr[1] = {make_zggev_value(0.0, 0.0)};
+        double _Complex work[8] = {make_zggev_value(0.0, 0.0)};
+        doublereal rwork[8] = {0.0};
+
+        zggev_(&jobvl, &jobvr, &n, a, &lda, b, &ldb, alpha, beta, vl, &ldvl, vr, &ldvr, work, &lwork, rwork, &info);
+
+        ASSERT_EQ_INT(info, 0, "zggev_ 1x1 fallback succeeds");
+        ASSERT_EQ_DBL(zggev_real(alpha[0]), 6.0, 1.0E-12, "zggev_ returns alpha real part");
+        ASSERT_EQ_DBL(zggev_imag(alpha[0]), 0.0, 1.0E-12, "zggev_ returns alpha imaginary part");
+        ASSERT_EQ_DBL(zggev_real(beta[0]), 2.0, 1.0E-12, "zggev_ returns beta real part");
+        ASSERT_EQ_DBL(zggev_imag(beta[0]), 0.0, 1.0E-12, "zggev_ returns beta imaginary part");
+        ASSERT_EQ_DBL(zggev_real(vl[0]), 1.0, 1.0E-12, "zggev_ returns left identity eigenvector real part");
+        ASSERT_EQ_DBL(zggev_imag(vl[0]), 0.0, 1.0E-12, "zggev_ returns left identity eigenvector imaginary part");
+        ASSERT_EQ_DBL(zggev_real(vr[0]), 1.0, 1.0E-12, "zggev_ returns right identity eigenvector real part");
+        ASSERT_EQ_DBL(zggev_imag(vr[0]), 0.0, 1.0E-12, "zggev_ returns right identity eigenvector imaginary part");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zggev_basic();
+    print_test_summary("zggev_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

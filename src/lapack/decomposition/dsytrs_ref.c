@@ -15,13 +15,13 @@ int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda,
     *info = 0;
 
     if (*uplo == 'U' || *uplo == 'u') {
-        /* Factored form: A = U^T * D * U, U unit upper stored above diagonal. */
+        /* Factored form: A = U * D * U^T, U unit upper stored above diagonal. */
         for (int col = 0; col < nrhs; col++) {
-            /* Step 1: forward substitution — solve U^T * y = b */
-            for (int i = 1; i < n; i++) {
+            /* Step 1: backward substitution — solve U * y = b */
+            for (int i = n - 2; i >= 0; i--) {
                 double sum = b[i + (long)col * ldb];
-                for (int k = 0; k < i; k++)
-                    sum -= a[k + (long)i * lda] * b[k + (long)col * ldb];
+                for (int k = i + 1; k < n; k++)
+                    sum -= a[i + (long)k * lda] * b[k + (long)col * ldb];
                 b[i + (long)col * ldb] = sum;
             }
             /* Step 2: diagonal — solve D * z = y */
@@ -30,11 +30,11 @@ int dsytrs_ref(const char *uplo, int n, int nrhs, const double *a, int lda,
                 if (diag == 0.0) { *info = i + 1; return i + 1; }
                 b[i + (long)col * ldb] /= diag;
             }
-            /* Step 3: backward substitution — solve U * x = z */
-            for (int i = n - 2; i >= 0; i--) {
+            /* Step 3: forward substitution — solve U^T * x = z */
+            for (int i = 1; i < n; i++) {
                 double sum = b[i + (long)col * ldb];
-                for (int k = i + 1; k < n; k++)
-                    sum -= a[i + (long)k * lda] * b[k + (long)col * ldb];
+                for (int k = 0; k < i; k++)
+                    sum -= a[k + (long)i * lda] * b[k + (long)col * ldb];
                 b[i + (long)col * ldb] = sum;
             }
         }

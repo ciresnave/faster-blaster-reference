@@ -164,12 +164,66 @@ static void test_cgeru_row_major_update(void) {
     }
 }
 
+static void test_cgeru_zero_dimension_quick_return_leaves_a_unchanged(void) {
+    TEST_CASE("cblas_cgeru: zero dimension quick return leaves matrix unchanged");
+    {
+        float_complex alpha = fc(1.0F, -0.5F);
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[2] = {fc(-INFINITY, NAN), fc(NAN, INFINITY)};
+        float_complex a[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN), fc(-0.0F, NAN)};
+        float_complex expected[4] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN),
+                                     fc(-0.0F, NAN)};
+
+        cblas_cgeru(CBLAS_COL_MAJOR, 0, 2, alpha, x, 1, y, 1, a, 2);
+        ASSERT_TRUE(compare_complex_float_array_ieee(a, expected, 4, 0.0F), "zero-dimension");
+    }
+}
+
+static void test_cgeru_offset_windows_update_only_target_region(void) {
+    TEST_CASE("cblas_cgeru: offset x/y and embedded matrix window update only target region");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        float_complex alpha = fc(-0.75F, 1.25F);
+        float_complex x_storage[6] = {fc(-9.0F, 1.0F),  fc(2.0F, -1.0F), fc(8.0F, -3.0F),
+                                      fc(-0.5F, 0.25F), fc(7.0F, 4.0F),  fc(6.0F, 6.0F)};
+        float_complex y_storage[6] = {fc(-7.0F, 2.0F),  fc(3.0F, 0.5F), fc(5.0F, -4.0F),
+                                      fc(-1.0F, -2.0F), fc(4.0F, 3.0F), fc(3.5F, -2.5F)};
+        float_complex a_storage[12] = {fc(50.0F, 0.0F), fc(0.0F, 0.0F), fc(1.0F, 1.0F), fc(51.0F, 0.0F),
+                                       fc(52.0F, 0.0F), fc(2.0F, 2.0F), fc(3.0F, 3.0F), fc(53.0F, 0.0F),
+                                       fc(54.0F, 0.0F), fc(4.0F, 4.0F), fc(5.0F, 5.0F), fc(55.0F, 0.0F)};
+        float_complex expected_storage[12];
+
+        memcpy(expected_storage, a_storage, sizeof(a_storage));
+        apply_geru_expected_f(m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1], lda);
+
+        cblas_cgeru(CBLAS_COL_MAJOR, m, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &a_storage[1], lda);
+
+        assert_matrix_close_f(&a_storage[1], &expected_storage[1], m, n, lda, 1.0e-5F, "offset window");
+        assert_complex_close_f(a_storage[0], fc(50.0F, 0.0F), 1.0e-5F, "a guard 0");
+        assert_complex_close_f(a_storage[3], fc(51.0F, 0.0F), 1.0e-5F, "a guard 3");
+        assert_complex_close_f(a_storage[4], fc(52.0F, 0.0F), 1.0e-5F, "a guard 4");
+        assert_complex_close_f(a_storage[7], fc(53.0F, 0.0F), 1.0e-5F, "a guard 7");
+        assert_complex_close_f(a_storage[8], fc(54.0F, 0.0F), 1.0e-5F, "a guard 8");
+        assert_complex_close_f(a_storage[11], fc(55.0F, 0.0F), 1.0e-5F, "a guard 11");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-5F, "x guard before");
+        assert_complex_close_f(x_storage[5], fc(6.0F, 6.0F), 1.0e-5F, "x guard after");
+        assert_complex_close_f(y_storage[0], fc(-7.0F, 2.0F), 1.0e-5F, "y guard before");
+        assert_complex_close_f(y_storage[5], fc(3.5F, -2.5F), 1.0e-5F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_cgeru_basic_update();
     test_cgeru_negative_strides();
     test_cgeru_zero_alpha_noop();
     test_cgeru_row_major_update();
+    test_cgeru_zero_dimension_quick_return_leaves_a_unchanged();
+    test_cgeru_offset_windows_update_only_target_region();
     print_test_summary("cgeru basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

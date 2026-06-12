@@ -1,0 +1,52 @@
+========================================
+BLAS Level 1 Test Suite
+Testing all 56 operations across precisions
+========================================
+
+BLAS Level 1 - Vector Scaling (SCAL)
+  DSCAL: Scale double vector by scalar
+  SSCAL: Scale float vector by scalar
+  DSCAL: Negative scalar
+  DSCAL: Zero scalar
+
+BLAS Level 1 - Vector Copy (COPY)
+  DCOPY: Copy double vector
+  SCOPY: Copy float vector
+  DCOPY: Copy with stride 2
+
+BLAS Level 1 - Vector Swap (SWAP)
+  DSWAP: Swap double vectors
+  SSWAP: Swap float vectors
+
+BLAS Level 1 - Dot Product (DOT)
+  DDOT: Double precision dot product
+  SDOT: Single precision dot product
+  DDOT: Dot product with stride
+
+BLAS Level 1 - Norm (NORM2)
+  DNRM2: Double precision Euclidean norm
+  SNRM2: Single precision Euclidean norm
+
+BLAS Level 1 - Absolute Sum (ASUM)
+  DASUM: Double precision absolute sum
+  SASUM: Single precision absolute sum
+
+BLAS Level 1 - Max Index (AMAX)
+  IDAMAX: Index of max absolute value (double)
+  ISAMAX: Index of max absolute value (float)
+
+BLAS Level 1 - AXPY (Y = alpha*X + Y)
+  DAXPY: Double precision AXPY
+  SAXPY: Single precision AXPY
+
+BLAS Level 1 - Rotation (ROT)
+  DROT: Apply Givens rotation (double)
+
+BLAS Level 1 - Givens Rotation (ROTG)
+  DROTG: Generate Givens rotation (double)
+
+BLAS Level 1 Results:
+  Total:  27
+  Passed: 27
+  Failed: 0
+  Success Rate: 100.0%

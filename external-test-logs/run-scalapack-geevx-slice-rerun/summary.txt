@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_psgeevx_basic exit=0 durationSeconds=0.043 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psgeevx_basic.exe log=.\external-test-logs\run-scalapack-geevx-slice-rerun\test_psgeevx_basic.log
+test_pdgeevx_basic exit=0 durationSeconds=0.04 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdgeevx_basic.exe log=.\external-test-logs\run-scalapack-geevx-slice-rerun\test_pdgeevx_basic.log

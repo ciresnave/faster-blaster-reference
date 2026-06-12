@@ -1,0 +1,10 @@
+
+fb_nccl_reducescatter_segmented basic
+  fb_nccl_reducescatter_segmented rejects invalid arguments
+  fb_nccl_reducescatter_segmented copies the full segmented payload for a single rank
+
+fb_nccl_reducescatter_segmented basic Results:
+  Total:  11
+  Passed: 11
+  Failed: 0
+  Success Rate: 100.0%

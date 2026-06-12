@@ -1,97 +1,183 @@
-/* dtrsm_ex - Extended triangular solve B := alpha*inv(A)*B or B :=
- * alpha*B*inv(A) */
+/* dtrsm_ex - Extended triangular solve. */
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag,
-                             int *m, int *n, double *alpha, double *a, int *lda,
-                             double *b, int *ldb, int *info) {
-  if (!a || !b) {
-    *info = -1;
-    return;
-  }
-  *info = 0;
-
-  int mm = *m, nn = *n, ldaa = *lda, ldbb = *ldb;
-  char sd = toupper(*side);
-  char up = toupper(*uplo);
-  char tr = toupper(*transa);
-  char di = toupper(*diag);
-  double alphaa = *alpha;
-
-  if (mm <= 0 || nn <= 0)
-    return;
-  if (alphaa == 0.0) {
-    // B := 0
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        b[i + j * ldbb] = 0.0;
-      }
+static int dtrsm_ex_lsame(char lhs, char rhs) {
+    if (lhs >= 'a' && lhs <= 'z') {
+        lhs = (char)(lhs - ('a' - 'A'));
     }
-    return;
-  }
+    if (rhs >= 'a' && rhs <= 'z') {
+        rhs = (char)(rhs - ('a' - 'A'));
+    }
+    return lhs == rhs;
+}
 
-  if (sd == 'L') {
-    // Solve A*X = alpha*B (left side)
-    if (tr == 'N') {
-      // A*X = alpha*B
-      if (up == 'U') {
-        // Upper triangular
-        for (int j = 0; j < nn; j++) {
-          for (int i = 0; i < mm; i++) {
-            b[i + j * ldbb] *= alphaa;
-          }
-          for (int k = mm - 1; k >= 0; k--) {
-            double akk = (di == 'U') ? 1.0 : a[k + k * ldaa];
-            if (fabs(akk) < 1e-14) {
-              *info = k + 1;
-              return;
-            }
-            b[k + j * ldbb] /= akk;
-            for (int i = 0; i < k; i++) {
-              b[i + j * ldbb] -= a[i + k * ldaa] * b[k + j * ldbb];
-            }
-          }
-        }
-      } else {
-        // Lower triangular
-        for (int j = 0; j < nn; j++) {
-          for (int i = 0; i < mm; i++) {
-            b[i + j * ldbb] *= alphaa;
-          }
-          for (int k = 0; k < mm; k++) {
-            double akk = (di == 'U') ? 1.0 : a[k + k * ldaa];
-            if (fabs(akk) < 1e-14) {
-              *info = k + 1;
-              return;
-            }
-            b[k + j * ldbb] /= akk;
-            for (int i = k + 1; i < mm; i++) {
-              b[i + j * ldbb] -= a[i + k * ldaa] * b[k + j * ldbb];
-            }
-          }
-        }
-      }
+static double dtrsm_ex_op_entry(const double *a, int lda, char transa, int row, int col) {
+    return dtrsm_ex_lsame(transa, 'N') ? a[row + (col * lda)] : a[col + (row * lda)];
+}
+
+LAPACK_AUX FBR_EXPORT void dtrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double *alpha,
+                                     double *a, int *lda, double *b, int *ldb, int *info) {
+    int m_val;
+    int n_val;
+    int lda_val;
+    int ldb_val;
+    int side_left;
+    int unit_diag;
+    int op_upper;
+    int a_order;
+
+    if (!info) {
+        return;
     }
-  } else {
-    // Solve X*A = alpha*B (right side)
-    if (tr == 'N') {
-      if (up == 'U') {
-        for (int j = 0; j < nn; j++) {
-          double ajj = (di == 'U') ? 1.0 : a[j + j * ldaa];
-          if (fabs(ajj) < 1e-14) {
-            *info = j + 1;
-            return;
-          }
-          for (int i = 0; i < mm; i++) {
-            b[i + j * ldbb] = alphaa * b[i + j * ldbb] / ajj;
-          }
-          for (int k = j + 1; k < nn; k++) {
-            for (int i = 0; i < mm; i++) {
-              b[i + k * ldbb] -= a[j + k * ldaa] * b[i + j * ldbb];
-            }
-          }
-        }
-      }
+    if (!side || !uplo || !transa || !diag || !m || !n || !alpha || !a || !lda || !b || !ldb) {
+        *info = -1;
+        return;
     }
-  }
+
+    *info = 0;
+    side_left = dtrsm_ex_lsame(*side, 'L');
+    m_val = *m;
+    n_val = *n;
+    lda_val = *lda;
+    ldb_val = *ldb;
+    a_order = side_left ? m_val : n_val;
+    unit_diag = dtrsm_ex_lsame(*diag, 'U');
+
+    if (!side_left && !dtrsm_ex_lsame(*side, 'R')) {
+        *info = -1;
+        return;
+    }
+    if (!dtrsm_ex_lsame(*uplo, 'U') && !dtrsm_ex_lsame(*uplo, 'L')) {
+        *info = -2;
+        return;
+    }
+    if (!dtrsm_ex_lsame(*transa, 'N') && !dtrsm_ex_lsame(*transa, 'T') && !dtrsm_ex_lsame(*transa, 'C')) {
+        *info = -3;
+        return;
+    }
+    if (!unit_diag && !dtrsm_ex_lsame(*diag, 'N')) {
+        *info = -4;
+        return;
+    }
+    if (m_val < 0) {
+        *info = -5;
+        return;
+    }
+    if (n_val < 0) {
+        *info = -6;
+        return;
+    }
+    if (lda_val < ((a_order > 0) ? a_order : 1)) {
+        *info = -9;
+        return;
+    }
+    if (ldb_val < ((m_val > 0) ? m_val : 1)) {
+        *info = -11;
+        return;
+    }
+    if (m_val == 0 || n_val == 0) {
+        return;
+    }
+
+    if (*alpha == 0.0) {
+        for (int col = 0; col < n_val; ++col) {
+            for (int row = 0; row < m_val; ++row) {
+                b[row + (col * ldb_val)] = 0.0;
+            }
+        }
+        return;
+    }
+
+    op_upper = dtrsm_ex_lsame(*transa, 'N') ? dtrsm_ex_lsame(*uplo, 'U') : dtrsm_ex_lsame(*uplo, 'L');
+
+    if (side_left) {
+        for (int col = 0; col < n_val; ++col) {
+            if (op_upper) {
+                for (int row = m_val - 1; row >= 0; --row) {
+                    double temp = (*alpha) * b[row + (col * ldb_val)];
+
+                    for (int k = row + 1; k < m_val; ++k) {
+                        temp -= dtrsm_ex_op_entry(a, lda_val, *transa, row, k) * b[k + (col * ldb_val)];
+                    }
+
+                    if (!unit_diag) {
+                        const double diagonal = dtrsm_ex_op_entry(a, lda_val, *transa, row, row);
+
+                        if (diagonal == 0.0) {
+                            *info = row + 1;
+                            return;
+                        }
+                        temp /= diagonal;
+                    }
+
+                    b[row + (col * ldb_val)] = temp;
+                }
+            } else {
+                for (int row = 0; row < m_val; ++row) {
+                    double temp = (*alpha) * b[row + (col * ldb_val)];
+
+                    for (int k = 0; k < row; ++k) {
+                        temp -= dtrsm_ex_op_entry(a, lda_val, *transa, row, k) * b[k + (col * ldb_val)];
+                    }
+
+                    if (!unit_diag) {
+                        const double diagonal = dtrsm_ex_op_entry(a, lda_val, *transa, row, row);
+
+                        if (diagonal == 0.0) {
+                            *info = row + 1;
+                            return;
+                        }
+                        temp /= diagonal;
+                    }
+
+                    b[row + (col * ldb_val)] = temp;
+                }
+            }
+        }
+        return;
+    }
+
+    for (int row = 0; row < m_val; ++row) {
+        if (op_upper) {
+            for (int col = 0; col < n_val; ++col) {
+                double temp = (*alpha) * b[row + (col * ldb_val)];
+
+                for (int k = 0; k < col; ++k) {
+                    temp -= b[row + (k * ldb_val)] * dtrsm_ex_op_entry(a, lda_val, *transa, k, col);
+                }
+
+                if (!unit_diag) {
+                    const double diagonal = dtrsm_ex_op_entry(a, lda_val, *transa, col, col);
+
+                    if (diagonal == 0.0) {
+                        *info = col + 1;
+                        return;
+                    }
+                    temp /= diagonal;
+                }
+
+                b[row + (col * ldb_val)] = temp;
+            }
+        } else {
+            for (int col = n_val - 1; col >= 0; --col) {
+                double temp = (*alpha) * b[row + (col * ldb_val)];
+
+                for (int k = col + 1; k < n_val; ++k) {
+                    temp -= b[row + (k * ldb_val)] * dtrsm_ex_op_entry(a, lda_val, *transa, k, col);
+                }
+
+                if (!unit_diag) {
+                    const double diagonal = dtrsm_ex_op_entry(a, lda_val, *transa, col, col);
+
+                    if (diagonal == 0.0) {
+                        *info = col + 1;
+                        return;
+                    }
+                    temp /= diagonal;
+                }
+
+                b[row + (col * ldb_val)] = temp;
+            }
+        }
+    }
 }

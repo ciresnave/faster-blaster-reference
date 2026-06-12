@@ -1,0 +1,543 @@
+[0/2] Re-checking globbed directories...
+[1/6] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/6] Building C object CMakeFiles/faster_blaster_reference.dir/src/scalapack/scalapack_reference.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:371:17: warning: redeclaration of 'sptsv_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  371 | FBR_EXPORT void sptsv_(const int *n, const int *nrhs, float *d, float *e, float *b, const int *ldb, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:52:6: note: previous declaration is here
+   52 | void sptsv_(const int *n, const int *nrhs, float *d, float *e, float *b, const int *ldb, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:372:17: warning: redeclaration of 'dptsv_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  372 | FBR_EXPORT void dptsv_(const int *n, const int *nrhs, double *d, double *e, double *b, const int *ldb, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:53:6: note: previous declaration is here
+   53 | void dptsv_(const int *n, const int *nrhs, double *d, double *e, double *b, const int *ldb, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:719:17: warning: redeclaration of 'sgeesx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  719 | FBR_EXPORT void sgeesx_(char *jobvs, char *sort, sgeesx_sel_t select, char *sense, int *n, float *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:575:6: note: previous declaration is here
+  575 | void sgeesx_(char *jobvs, char *sort, sgeesx_sel_t select, char *sense, int *n, float *a, int *lda, int *sdim,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:722:17: warning: redeclaration of 'dgeesx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  722 | FBR_EXPORT void dgeesx_(char *jobvs, char *sort, dgeesx_sel_t select, char *sense, int *n, double *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:578:6: note: previous declaration is here
+  578 | void dgeesx_(char *jobvs, char *sort, dgeesx_sel_t select, char *sense, int *n, double *a, int *lda, int *sdim,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:725:17: warning: redeclaration of 'sgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  725 | FBR_EXPORT void sgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, float *a,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:597:6: note: previous declaration is here
+  597 | void sgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, float *a, int *lda,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:729:17: warning: redeclaration of 'dgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  729 | FBR_EXPORT void dgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, double *a,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:600:6: note: previous declaration is here
+  600 | void dgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, double *a, int *lda,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:733:17: warning: redeclaration of 'cgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  733 | FBR_EXPORT void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:603:6: note: previous declaration is here
+  603 | void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, float _Complex *a,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:737:17: warning: redeclaration of 'zgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  737 | FBR_EXPORT void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:607:6: note: previous declaration is here
+  607 | void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, double _Complex *a,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:741:17: warning: redeclaration of 'dggevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  741 | FBR_EXPORT void dggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, const int *n,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:696:6: note: previous declaration is here
+  696 | void dggevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, const int *n, double *a,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:747:17: warning: redeclaration of 'dggesx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  747 | FBR_EXPORT void dggesx_(char *jobvsl, char *jobvsr, char *sort, dggesx_sel_t selctg, char *sense, int *n, double *a,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:667:6: note: previous declaration is here
+  667 | void dggesx_(char *jobvsl, char *jobvsr, char *sort, dggesx_sel_t selctg, char *sense, int *n, double *a, int *lda,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1040:17: warning: redeclaration of 'ssytd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1040 | FBR_EXPORT void ssytd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:875:6: note: previous declaration is here
+  875 | void ssytd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1041:17: warning: redeclaration of 'dsytd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1041 | FBR_EXPORT void dsytd2_(char *uplo, int *n, double *a, int *lda, double *d, double *e, double *tau, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:876:6: note: previous declaration is here
+  876 | void dsytd2_(char *uplo, int *n, double *a, int *lda, double *d, double *e, double *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1042:17: warning: redeclaration of 'shetd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1042 | FBR_EXPORT void shetd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:877:6: note: previous declaration is here
+  877 | void shetd2_(char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1043:17: warning: redeclaration of 'chetd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1043 | FBR_EXPORT void chetd2_(char *uplo, int *n, float _Complex *a, int *lda, float *d, float *e, float _Complex *tau,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:878:6: note: previous declaration is here
+  878 | void chetd2_(char *uplo, int *n, float _Complex *a, int *lda, float *d, float *e, float _Complex *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1045:17: warning: redeclaration of 'dhetd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1045 | FBR_EXPORT void dhetd2_(char *uplo, int *n, double *a, int *lda, double *d, double *e, double *tau, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:879:6: note: previous declaration is here
+  879 | void dhetd2_(char *uplo, int *n, double *a, int *lda, double *d, double *e, double *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1046:17: warning: redeclaration of 'zhetd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1046 | FBR_EXPORT void zhetd2_(char *uplo, int *n, double _Complex *a, int *lda, double *d, double *e, double _Complex *tau,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:880:6: note: previous declaration is here
+  880 | void zhetd2_(char *uplo, int *n, double _Complex *a, int *lda, double *d, double *e, double _Complex *tau, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1136:17: warning: redeclaration of 'sstev_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1136 | FBR_EXPORT void sstev_(const char *jobz, const int *n, float *d, float *e, float *z, const int *ldz, float *work,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:394:6: note: previous declaration is here
+  394 | void sstev_(const char *jobz, const int *n, float *d, float *e, float *z, const int *ldz, float *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1138:17: warning: redeclaration of 'dstev_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1138 | FBR_EXPORT void dstev_(const char *jobz, const int *n, double *d, double *e, double *z, const int *ldz, double *work,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:395:6: note: previous declaration is here
+  395 | void dstev_(const char *jobz, const int *n, double *d, double *e, double *z, const int *ldz, double *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1145:17: warning: redeclaration of 'sstevd_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1145 | FBR_EXPORT void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *lwork, int *iwork,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:396:6: note: previous declaration is here
+  396 | void sstevd_(char *jobz, int *n, float *d, float *e, float *z, int *ldz, float *work, int *lwork, int *iwork,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1147:17: warning: redeclaration of 'dstevd_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1147 | FBR_EXPORT void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, double *work, int *lwork,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:398:6: note: previous declaration is here
+  398 | void dstevd_(char *jobz, int *n, double *d, double *e, double *z, int *ldz, double *work, int *lwork, int *iwork,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1149:17: warning: redeclaration of 'sstevr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1149 | FBR_EXPORT void sstevr_(char *jobz, char *range, int *n, float *d, float *e, float *vl, float *vu, int *il, int *iu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:400:6: note: previous declaration is here
+  400 | void sstevr_(char *jobz, char *range, int *n, float *d, float *e, float *vl, float *vu, int *il, int *iu, float *abstol,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1152:17: warning: redeclaration of 'dstevr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1152 | FBR_EXPORT void dstevr_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:403:6: note: previous declaration is here
+  403 | void dstevr_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1155:17: warning: redeclaration of 'sstevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1155 | FBR_EXPORT void sstevx_(char *jobz, char *range, int *n, float *d, float *e, float *vl, float *vu, int *il, int *iu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:406:6: note: previous declaration is here
+  406 | void sstevx_(char *jobz, char *range, int *n, float *d, float *e, float *vl, float *vu, int *il, int *iu, float *abstol,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1157:17: warning: redeclaration of 'dstevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1157 | FBR_EXPORT void dstevx_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:408:6: note: previous declaration is here
+  408 | void dstevx_(char *jobz, char *range, int *n, double *d, double *e, double *vl, double *vu, int *il, int *iu,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1301:17: warning: redeclaration of 'sbdsqr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1301 | FBR_EXPORT void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru, const int *ncc, float *d,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:768:6: note: previous declaration is here
+  768 | void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru, const int *ncc, float *d, float *e,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1304:17: warning: redeclaration of 'dbdsqr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1304 | FBR_EXPORT void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru, const int *ncc, double *d,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:770:6: note: previous declaration is here
+  770 | void dbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *nru, const int *ncc, double *d, double *e,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1307:17: warning: redeclaration of 'cbdsqr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1307 | FBR_EXPORT void cbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc, float *d, float *e, float _Complex *vt,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:773:6: note: previous declaration is here
+  773 | void cbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc, float *d, float *e, float _Complex *vt, int *ldvt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1309:17: warning: redeclaration of 'zbdsqr_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1309 | FBR_EXPORT void zbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc, double *d, double *e, double _Complex *vt,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:775:6: note: previous declaration is here
+  775 | void zbdsqr_(char *uplo, int *n, int *ncvt, int *nru, int *ncc, double *d, double *e, double _Complex *vt, int *ldvt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1312:17: warning: redeclaration of 'slasd0_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1312 | FBR_EXPORT void slasd0_(const int *n, const int *sqre, float *d, const float *e, float *u, const int *ldu, float *vt,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:800:6: note: previous declaration is here
+  800 | void slasd0_(const int *n, const int *sqre, float *d, const float *e, float *u, const int *ldu, float *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1314:17: warning: redeclaration of 'dlasd0_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1314 | FBR_EXPORT void dlasd0_(const int *n, const int *sqre, double *d, const double *e, double *u, const int *ldu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:802:6: note: previous declaration is here
+  802 | void dlasd0_(const int *n, const int *sqre, double *d, const double *e, double *u, const int *ldu, double *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1316:17: warning: redeclaration of 'slasd1_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1316 | FBR_EXPORT void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu, float *vt,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:804:6: note: previous declaration is here
+  804 | void slasd1_(int *nl, int *nr, int *sqre, float *d, float *alpha, float *beta, float *u, int *ldu, float *vt, int *ldvt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1318:17: warning: redeclaration of 'dlasd1_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1318 | FBR_EXPORT void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:806:6: note: previous declaration is here
+  806 | void dlasd1_(int *nl, int *nr, int *sqre, double *d, double *alpha, double *beta, double *u, int *ldu, double *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1320:17: warning: redeclaration of 'slasd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1320 | FBR_EXPORT void slasd2_(const int *nl, const int *nr, const int *sqre, int *k, float *d, float *z, float *alpha,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:808:6: note: previous declaration is here
+  808 | void slasd2_(const int *nl, const int *nr, const int *sqre, int *k, float *d, float *z, float *alpha, float *beta,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1324:17: warning: redeclaration of 'dlasd2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1324 | FBR_EXPORT void dlasd2_(const int *nl, const int *nr, const int *sqre, int *k, double *d, double *z, double *alpha,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:811:6: note: previous declaration is here
+  811 | void dlasd2_(const int *nl, const int *nr, const int *sqre, int *k, double *d, double *z, double *alpha, double *beta,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1328:17: warning: redeclaration of 'slasd3_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1328 | FBR_EXPORT void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k, float *d, float *q, const int *ldq,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:814:6: note: previous declaration is here
+  814 | void slasd3_(const int *nl, const int *nr, const int *sqre, const int *k, float *d, float *q, const int *ldq,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1331:17: warning: redeclaration of 'dlasd3_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1331 | FBR_EXPORT void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q, int *ldq, double *dsigma, double *u,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:817:6: note: previous declaration is here
+  817 | void dlasd3_(int *nl, int *nr, int *sqre, int *k, double *d, double *q, int *ldq, double *dsigma, double *u, int *ldu,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1334:17: warning: redeclaration of 'slasd4_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1334 | FBR_EXPORT void slasd4_(int *n, float *d, float *z, float *delta, float *rho, float *sigma, float *work, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:820:6: note: previous declaration is here
+  820 | void slasd4_(int *n, float *d, float *z, float *delta, float *rho, float *sigma, float *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1335:17: warning: redeclaration of 'dlasd4_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1335 | FBR_EXPORT void dlasd4_(int *n, double *d, double *z, double *delta, double *rho, double *sigma, double *work,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:821:6: note: previous declaration is here
+  821 | void dlasd4_(int *n, double *d, double *z, double *delta, double *rho, double *sigma, double *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1337:17: warning: redeclaration of 'slasda_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1337 | FBR_EXPORT void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e, float *u, int *ldu, float *vt,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:822:6: note: previous declaration is here
+  822 | void slasda_(int *icompq, int *smlsiz, int *n, int *sqre, float *d, float *e, float *u, int *ldu, float *vt, int *ldvt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1340:17: warning: redeclaration of 'dlasda_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1340 | FBR_EXPORT void dlasda_(int *icompq, int *smlsiz, int *n, int *sqre, double *d, double *e, double *u, int *ldu,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:824:6: note: previous declaration is here
+  824 | void dlasda_(int *icompq, int *smlsiz, int *n, int *sqre, double *d, double *e, double *u, int *ldu, double *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1343:17: warning: redeclaration of 'slasdq_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1343 | FBR_EXPORT void slasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc, float *d, float *e,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:845:6: note: previous declaration is here
+  845 | void slasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc, float *d, float *e, float *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1345:17: warning: redeclaration of 'dlasdq_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1345 | FBR_EXPORT void dlasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc, double *d, double *e,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:847:6: note: previous declaration is here
+  847 | void dlasdq_(const char *uplo, int *sqre, int *n, int *ncvt, int *nru, int *ncc, double *d, double *e, double *vt,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1347:17: warning: redeclaration of 'slasdt_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1347 | FBR_EXPORT void slasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr, int *msub);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:849:6: note: previous declaration is here
+  849 | void slasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr, int *msub);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1348:17: warning: redeclaration of 'dlasdt_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1348 | FBR_EXPORT void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr, int *msub);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:850:6: note: previous declaration is here
+  850 | void dlasdt_(int *n, int *lvl, int *lnode, int *inode, int *ndiml, int *ndimr, int *msub);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1349:17: warning: redeclaration of 'slasdx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1349 | FBR_EXPORT void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *z, float *deltak, float *delta,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:851:6: note: previous declaration is here
+  851 | void slasdx_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *z, float *deltak, float *delta, float *rho,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1351:17: warning: redeclaration of 'dlasdx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1351 | FBR_EXPORT void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *z, double *deltak, double *delta,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:853:6: note: previous declaration is here
+  853 | void dlasdx_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *z, double *deltak, double *delta, double *rho,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1353:17: warning: redeclaration of 'slasq1_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1353 | FBR_EXPORT void slasq1_(int *n, float *d, float *e, float *work, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:855:6: note: previous declaration is here
+  855 | void slasq1_(int *n, float *d, float *e, float *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1354:17: warning: redeclaration of 'dlasq1_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1354 | FBR_EXPORT void dlasq1_(int *n, double *d, double *e, double *work, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:856:6: note: previous declaration is here
+  856 | void dlasq1_(int *n, double *d, double *e, double *work, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1355:17: warning: redeclaration of 'slasq2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1355 | FBR_EXPORT void slasq2_(int *n, float *z, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:857:6: note: previous declaration is here
+  857 | void slasq2_(int *n, float *z, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1356:17: warning: redeclaration of 'dlasq2_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1356 | FBR_EXPORT void dlasq2_(int *n, double *z, int *info);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:858:6: note: previous declaration is here
+  858 | void dlasq2_(int *n, double *z, int *info);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1357:17: warning: redeclaration of 'slasq3_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1357 | FBR_EXPORT void slasq3_(int *i0, int *n0, float *z, int *pp, float *dmin, float *sigma, float *desig, float *qmax,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:859:6: note: previous declaration is here
+  859 | void slasq3_(int *i0, int *n0, float *z, int *pp, float *dmin, float *sigma, float *desig, float *qmax, int *nfail,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:18:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_computational_reference.h:1360:17: warning: redeclaration of 'dlasq3_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1360 | FBR_EXPORT void dlasq3_(int *i0, int *n0, double *z, int *pp, double *dmin, double *sigma, double *desig, double *qmax,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:862:6: note: previous declaration is here
+  862 | void dlasq3_(int *i0, int *n0, double *z, int *pp, double *dmin, double *sigma, double *desig, double *qmax, int *nfail,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:744:17: warning: redeclaration of 'slasd5_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  744 | FBR_EXPORT void slasd5_(int *i, float *d, float *z, float *delta, float *rho, float *dsigma, float *work);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:826:6: note: previous declaration is here
+  826 | void slasd5_(int *i, float *d, float *z, float *delta, float *rho, float *dsigma, float *work);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:745:17: warning: redeclaration of 'dlasd5_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  745 | FBR_EXPORT void dlasd5_(int *i, double *d, double *z, double *delta, double *rho, double *dsigma, double *work);
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:827:6: note: previous declaration is here
+  827 | void dlasd5_(int *i, double *d, double *z, double *delta, double *rho, double *dsigma, double *work);
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:746:17: warning: redeclaration of 'slasd6_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  746 | FBR_EXPORT void slasd6_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *vf, float *vl, float *alpha,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:828:6: note: previous declaration is here
+  828 | void slasd6_(int *icompq, int *nl, int *nr, int *sqre, float *d, float *vf, float *vl, float *alpha, float *beta,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:750:17: warning: redeclaration of 'dlasd6_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  750 | FBR_EXPORT void dlasd6_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *vf, double *vl, double *alpha,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:831:6: note: previous declaration is here
+  831 | void dlasd6_(int *icompq, int *nl, int *nr, int *sqre, double *d, double *vf, double *vl, double *alpha, double *beta,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:754:17: warning: redeclaration of 'slasd7_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  754 | FBR_EXPORT void slasd7_(int *icompq, int *nl, int *nr, int *sqre, int *k, float *d, float *z, float *zw, float *vf,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:834:6: note: previous declaration is here
+  834 | void slasd7_(int *icompq, int *nl, int *nr, int *sqre, int *k, float *d, float *z, float *zw, float *vf, float *vfw,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:758:17: warning: redeclaration of 'dlasd7_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  758 | FBR_EXPORT void dlasd7_(int *icompq, int *nl, int *nr, int *sqre, int *k, double *d, double *z, double *zw, double *vf,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:837:6: note: previous declaration is here
+  837 | void dlasd7_(int *icompq, int *nl, int *nr, int *sqre, int *k, double *d, double *z, double *zw, double *vf,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:762:17: warning: redeclaration of 'slasd8_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  762 | FBR_EXPORT void slasd8_(int *icompq, int *k, float *d, float *z, float *vf, float *vl, float *difl, float *difr,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:841:6: note: previous declaration is here
+  841 | void slasd8_(int *icompq, int *k, float *d, float *z, float *vf, float *vl, float *difl, float *difr, int *lddifr,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:764:17: warning: redeclaration of 'dlasd8_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  764 | FBR_EXPORT void dlasd8_(int *icompq, int *k, double *d, double *z, double *vf, double *vl, double *difl, double *difr,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:843:6: note: previous declaration is here
+  843 | void dlasd8_(int *icompq, int *k, double *d, double *z, double *vf, double *vl, double *difl, double *difr, int *lddifr,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:766:17: warning: redeclaration of 'slasq4_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  766 | FBR_EXPORT void slasq4_(int *i0, int *n0, float *z, int *pp, int *n0in, float *dmin, float *dmin1, float *dmin2,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:865:6: note: previous declaration is here
+  865 | void slasq4_(int *i0, int *n0, float *z, int *pp, int *n0in, float *dmin, float *dmin1, float *dmin2, float *dn,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:768:17: warning: redeclaration of 'dlasq4_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  768 | FBR_EXPORT void dlasq4_(int *i0, int *n0, double *z, int *pp, int *n0in, double *dmin, double *dmin1, double *dmin2,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:867:6: note: previous declaration is here
+  867 | void dlasq4_(int *i0, int *n0, double *z, int *pp, int *n0in, double *dmin, double *dmin1, double *dmin2, double *dn,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:770:17: warning: redeclaration of 'slasq5_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  770 | FBR_EXPORT void slasq5_(int *i0, int *n0, float *z, int *pp, float *tau, float *sigma, float *dmin, float *dmin1,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:869:6: note: previous declaration is here
+  869 | void slasq5_(int *i0, int *n0, float *z, int *pp, float *tau, float *sigma, float *dmin, float *dmin1, float *dmin2,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:772:17: warning: redeclaration of 'dlasq5_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  772 | FBR_EXPORT void dlasq5_(int *i0, int *n0, double *z, int *pp, double *tau, double *sigma, double *dmin, double *dmin1,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:871:6: note: previous declaration is here
+  871 | void dlasq5_(int *i0, int *n0, double *z, int *pp, double *tau, double *sigma, double *dmin, double *dmin1,
+      |      ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:774:16: warning: redeclaration of 'slasq6_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  774 | FBR_EXPORT int slasq6_(int *i0, int *n0, float *z, int *pp);
+      |                ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:873:5: note: previous declaration is here
+  873 | int slasq6_(int *i0, int *n0, float *z, int *pp);
+      |     ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:19:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_auxiliary_reference.h:775:16: warning: redeclaration of 'dlasq6_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  775 | FBR_EXPORT int dlasq6_(int *i0, int *n0, double *z, int *pp);
+      |                ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_drivers_reference.h:874:5: note: previous declaration is here
+  874 | int dlasq6_(int *i0, int *n0, double *z, int *pp);
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4335:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4335 |     chetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:450:27: note: passing argument to parameter 'uplo' here
+  450 | extern void chetrf_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *lwork,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4348:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4348 |     zhetrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:452:27: note: passing argument to parameter 'uplo' here
+  452 | extern void zhetrf_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv, double _Complex *work, int *lwork,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4362:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4362 |     csytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:454:27: note: passing argument to parameter 'uplo' here
+  454 | extern void csytrf_(char *uplo, int *n, float _Complex *a, int *lda, int *ipiv, float _Complex *work, int *lwork,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4375:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4375 |     zsytrf_(uplo, n, a, &lda, ipiv, work, lwork, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:456:27: note: passing argument to parameter 'uplo' here
+  456 | extern void zsytrf_(char *uplo, int *n, double _Complex *a, int *lda, int *ipiv, double _Complex *work, int *lwork,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4419:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4419 |     chetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:462:27: note: passing argument to parameter 'uplo' here
+  462 | extern void chetrs_(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv, float _Complex *b, int *ldb,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4434:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4434 |     zhetrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:464:27: note: passing argument to parameter 'uplo' here
+  464 | extern void zhetrs_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv, double _Complex *b,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4450:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4450 |     csytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:466:27: note: passing argument to parameter 'uplo' here
+  466 | extern void csytrs_(char *uplo, int *n, int *nrhs, float _Complex *a, int *lda, int *ipiv, float _Complex *b, int *ldb,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:4465:13: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 4465 |     zsytrs_(uplo, n, nrhs, a, &lda, ipiv, b, &ldb, info);
+      |             ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:468:27: note: passing argument to parameter 'uplo' here
+  468 | extern void zsytrs_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, int *ipiv, double _Complex *b,
+      |                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:5159:12: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 5159 |     sppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+      |            ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:503:26: note: passing argument to parameter 'uplo' here
+  503 | extern void sppsv_(char *uplo, int *n, int *nrhs, float *ap, float *b, int *ldb, int *info);
+      |                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:5173:12: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 5173 |     dppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+      |            ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:504:26: note: passing argument to parameter 'uplo' here
+  504 | extern void dppsv_(char *uplo, int *n, int *nrhs, double *ap, double *b, int *ldb, int *info);
+      |                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:5187:12: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 5187 |     cppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+      |            ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:505:26: note: passing argument to parameter 'uplo' here
+  505 | extern void cppsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, float _Complex *b, int *ldb, int *info);
+      |                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:5201:12: warning: passing 'const char *' to parameter of type 'char *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+ 5201 |     zppsv_(uplo, n, nrhs, ap, b, &ldb, info);
+      |            ^~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/scalapack/scalapack_reference.c:506:26: note: passing argument to parameter 'uplo' here
+  506 | extern void zppsv_(char *uplo, int *n, int *nrhs, double _Complex *ap, double _Complex *b, int *ldb, int *info);
+      |                          ^
+78 warnings generated.
+[3/6] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[4/6] Linking C executable tests\test_pdgeevx_basic.exe
+[5/6] Linking C executable tests\test_psgeevx_basic.exe

@@ -1,0 +1,10 @@
+
+fb_dnn_conv_transposed basic
+  fb_dnn_conv_transposed applies a 1x1 identity filter
+  fb_dnn_conv_transposed rejects invalid arguments
+
+fb_dnn_conv_transposed basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

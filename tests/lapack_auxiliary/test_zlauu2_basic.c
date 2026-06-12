@@ -1,25 +1,19 @@
-/* Test for zlauu2_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
 
 extern void zlauu2_(char *uplo, int *n, double _Complex *a, int *lda, int *info);
 
-static void test_zlauu2_basic(void) {
-    TEST_SUITE("zlauu2_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    zlauu2_(&_cv0, &_iv0, NULL, &_iv1, &_iv2);
-    ASSERT_TRUE(1, "zlauu2_ smoke test");
-    }
-}
+#define LAUU2_LABEL "zlauu2"
+#define LAUU2_SCALAR_TYPE double _Complex
+#define LAUU2_CALL zlauu2_
+#define LAUU2_VALUE(real, imag) cset((double)(real), (double)(imag))
+#define LAUU2_REAL_PART(value) creal(value)
+#define LAUU2_IMAG_PART(value) cimag(value)
+#define LAUU2_ASSERT_PART_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (double)(expected), 1.0e-12, (label))
+
+#include "lauu2_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_zlauu2_basic();
+    LAUU2_RUN_COMPLEX_TESTS();
     print_test_summary("zlauu2_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,0 +1,10 @@
+
+fb_elastic_net_regression basic
+  fb_elastic_net_regression rejects invalid arguments
+  fb_elastic_net_regression mixes l1 and l2 shrinkage
+
+fb_elastic_net_regression basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

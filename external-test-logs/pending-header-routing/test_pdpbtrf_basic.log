@@ -1,0 +1,14 @@
+
+pdpbtrf basic
+  pdpbtrf: n=0 quick-return preserves guards
+  pdpbtrf: invalid uplo reports argument error
+  pdpbtrf: negative order reports argument error
+  pdpbtrf: negative kd reports argument error
+  pdpbtrf: descriptor offsets are ignored for 1x1 factorization
+  pdpbtrf: non positive definite diagonal reports failure
+
+pdpbtrf Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

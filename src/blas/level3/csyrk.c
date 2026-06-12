@@ -1,6 +1,14 @@
 ﻿#include "../../../include/blas_attributes.h"
 #include "../../../include/blas_complex.h"
 
+static int syrk_complex_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't';
+}
+
+static int syrk_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 /**
  * @file csyrk.c
  * @brief CSYRK - Complex Symmetric Rank-K Update
@@ -18,8 +26,13 @@ static float_complex syrk_product_f(const float_complex *a, int lda, char trans,
 BLAS_L3_KERNEL void csyrk_ref(char uplo, char trans, int n, int k, float_complex alpha, const float_complex *a, int lda,
                               float_complex beta, float_complex *c, int ldc) {
     int upper;
+    int is_trans;
 
-    if (!a || !c || n <= 0) {
+    if (!c || n <= 0) {
+        return;
+    }
+
+    if (!syrk_uplo_valid(uplo) || !syrk_complex_trans_valid(trans) || ldc < n) {
         return;
     }
 
@@ -28,6 +41,11 @@ BLAS_L3_KERNEL void csyrk_ref(char uplo, char trans, int n, int k, float_complex
     }
 
     upper = (uplo == 'U' || uplo == 'u');
+    is_trans = (trans == 'T' || trans == 't');
+
+    if (k > 0 && (!a || lda < (is_trans ? k : n))) {
+        return;
+    }
 
     for (int col = 0; col < n; ++col) {
         int row_start = upper ? 0 : col;

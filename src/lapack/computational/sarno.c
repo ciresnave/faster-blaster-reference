@@ -1,51 +1,44 @@
-/* sarno - Arnoldi process norm computation (float)
- * Computes matrix norm for Arnoldi iteration convergence testing */
+/* sarno - Single-precision Arnoldi iteration skeleton. */
 #include <blas_reference.h>
-extern float slange_(char *, int *, int *, float *, int *, float *);
 
-LAPACK_KERNEL FBR_EXPORT void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm, int *info) {
-  *info = 0;
+#include "../../../include/blas_attributes.h"
 
-  /* Validate parameters */
-  if (*n < 0) {
-    *info = -1;
-    return;
-  }
-  if (*lda < *n) {
-    *info = -3;
-    return;
-  }
+LAPACK_KERNEL FBR_EXPORT void sarno_(int *m, int *n, int *k, float *a, int *lda, float *v, int *ldv, float *h, int *ldh,
+                                     float *work, int *info) {
+    int mm;
+    int kk;
+    int ldv_val;
+    int ldh_val;
 
-  if (*n == 0) {
-    *arnorm = 0.0f;
-    return;
-  }
+    (void)a;
+    (void)lda;
+    (void)work;
 
-  /* Compute Frobenius norm of Arnoldi residual matrix
-   * For Arnoldi iteration: ||A*V - V*H|| where V is orthonormal basis */
-
-  /* Use infinity norm (maximum row sum) for stability */
-  char norm_type = 'I';
-  float work_dummy;
-  *arnorm = slange_(&norm_type, n, n, a, lda, &work_dummy);
-
-  /* Alternative: compute Frobenius norm explicitly */
-  float frobenius = 0.0f;
-  for (int j = 0; j < *n; j++) {
-    for (int i = 0; i < *n; i++) {
-      float val = a[i + j * (*lda)];
-      frobenius += val * val;
+    if (*m <= 0 || *n <= 0) {
+        *info = -1;
+        return;
     }
-  }
-  frobenius = sqrtf(frobenius);
+    *info = 0;
 
-  /* Use smaller of infinity norm and Frobenius norm */
-  if (frobenius < *arnorm) {
-    *arnorm = frobenius;
-  }
+    mm = *m;
+    kk = *k;
+    ldv_val = *ldv;
+    ldh_val = *ldh;
 
-  /* Store result in arn array if provided */
-  if (arn) {
-    arn[0] = *arnorm;
-  }
+    if (kk <= 0 || kk > mm) {
+        *info = -1;
+        return;
+    }
+
+    for (int j = 0; j < kk; j++) {
+        for (int i = 0; i < mm; i++) {
+            v[i + (j * ldv_val)] = (i == j) ? 1.0F : 0.0F;
+        }
+    }
+
+    for (int j = 0; j < kk; j++) {
+        for (int i = 0; i < kk; i++) {
+            h[i + (j * ldh_val)] = 0.0F;
+        }
+    }
 }

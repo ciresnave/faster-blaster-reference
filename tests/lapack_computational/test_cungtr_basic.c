@@ -1,8 +1,6 @@
 /* Test for cungtr_ */
 #include "../test_common.h"
-
-extern void cungtr_(char *uplo, int *n, float _Complex *a, int *lda, const float _Complex *tau, float _Complex *work,
-                    int *lwork, int *info);
+#include <blas_reference.h>
 
 #define REALPARTF(c) (((float *)&(c))[0])
 #define IMAGPARTF(c) (((float *)&(c))[1])

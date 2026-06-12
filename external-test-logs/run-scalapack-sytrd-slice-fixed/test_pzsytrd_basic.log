@@ -1,0 +1,13 @@
+
+pzsytrd basic
+  pzsytrd: negative n is rejected
+  pzsytrd: workspace query matches direct call
+  pzsytrd: n=0 quick return matches direct call
+  pzsytrd: upper 2x2 reduction matches direct call
+  pzsytrd: lower 2x2 reduction matches direct call
+
+pzsytrd Results:
+  Total:  68
+  Passed: 68
+  Failed: 0
+  Success Rate: 100.0%

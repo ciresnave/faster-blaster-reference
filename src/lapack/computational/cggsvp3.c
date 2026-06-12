@@ -11,18 +11,6 @@
  * This is the preprocessing step for the generalized SVD (GSVD).
  */
 
-extern void cgeqrf_(int *m, int *n, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-extern void cungqr_(int *m, int *n, int *k, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-extern void cunmqr_(char *side, char *trans, int *m, int *n, int *k,
-                    float _Complex *a, int *lda, float _Complex *tau,
-                    float _Complex *c, int *ldc, float _Complex *work, int *lwork, int *info);
-extern void cgelqf_(int *m, int *n, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-extern void cunglq_(int *m, int *n, int *k, float _Complex *a, int *lda,
-                    float _Complex *tau, float _Complex *work, int *lwork, int *info);
-
 LAPACK_KERNEL FBR_EXPORT void cggsvp3_(char *jobu, char *jobv, char *jobq,
                                         int *m, int *p, int *n,
                                         float _Complex *a, int *lda,
@@ -37,9 +25,9 @@ LAPACK_KERNEL FBR_EXPORT void cggsvp3_(char *jobu, char *jobv, char *jobq,
                                         float _Complex *work, int *lwork,
                                         int *info) {
     *info = 0;
-    const int mv = *m;
-    const int pv = *p;
-    const int nv = *n;
+    int mv = *m;
+    int pv = *p;
+    int nv = *n;
     const int wantu = (jobu[0] == 'U' || jobu[0] == 'u');
     const int wantv = (jobv[0] == 'V' || jobv[0] == 'v');
     const int wantq = (jobq[0] == 'Q' || jobq[0] == 'q');

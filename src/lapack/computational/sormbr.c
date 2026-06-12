@@ -1,27 +1,22 @@
 #include <blas_reference.h>
 
-/*
- * SORMBR - Apply orthogonal matrix Q or P^T from bidiagonal reduction.
- * If VECT='Q': apply Q stored as Householder vectors in columns of A.
- * If VECT='P': apply P stored as Householder vectors in rows of A.
- */
-extern void sormqr_(char *side, char *trans, int *m, int *n, int *k,
-                    float *a, int *lda, float *tau, float *c, int *ldc,
-                    float *work, int *lwork, int *info);
-extern void sormlq_(char *side, char *trans, int *m, int *n, int *k,
-                    float *a, int *lda, float *tau, float *c, int *ldc,
-                    float *work, int *lwork, int *info);
-
 LAPACK_KERNEL FBR_EXPORT void sormbr_(char *vect, char *side, char *trans, int *m, int *n, int *k, float *a, int *lda,
                                       float *tau, float *c, int *ldc, float *work, int *lwork, int *info) {
     int want_q = (vect[0] == 'Q' || vect[0] == 'q');
     int want_p = (vect[0] == 'P' || vect[0] == 'p');
     int left = (side[0] == 'L' || side[0] == 'l');
     int right = (side[0] == 'R' || side[0] == 'r');
-    int trans_ok = (trans[0] == 'N' || trans[0] == 'n' || trans[0] == 'T' || trans[0] == 't');
+    int notran = (trans[0] == 'N' || trans[0] == 'n');
+    int trans_ok = notran || trans[0] == 'T' || trans[0] == 't';
     int nq = left ? *m : *n;
     int nw = left ? *n : *m;
     int lwkopt = nw > 1 ? nw : 1;
+    char transt = notran ? 'T' : 'N';
+    int mi;
+    int ni;
+    int reflector_count;
+    float *a_sub;
+    float *c_sub;
 
     *info = 0;
 
@@ -45,13 +40,21 @@ LAPACK_KERNEL FBR_EXPORT void sormbr_(char *vect, char *side, char *trans, int *
         *info = -5;
         return;
     }
-    if (*k < 0 || *k > nq) {
+    if (*k < 0) {
         *info = -6;
         return;
     }
-    if (*lda < (nq > 1 ? nq : 1)) {
-        *info = -8;
-        return;
+    if (want_q) {
+        if (*lda < (nq > 1 ? nq : 1)) {
+            *info = -8;
+            return;
+        }
+    } else {
+        int min_nq_k = nq < *k ? nq : *k;
+        if (*lda < (min_nq_k > 1 ? min_nq_k : 1)) {
+            *info = -8;
+            return;
+        }
     }
     if (*ldc < (*m > 1 ? *m : 1)) {
         *info = -11;
@@ -68,13 +71,54 @@ LAPACK_KERNEL FBR_EXPORT void sormbr_(char *vect, char *side, char *trans, int *
 
     work[0] = (float)lwkopt;
 
-    if (*m == 0 || *n == 0 || *k == 0) {
+    if (*m == 0 || *n == 0) {
         return;
     }
 
     if (want_q) {
-        sormqr_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
-    } else {
-        sormlq_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+        if (nq >= *k) {
+            sormqr_(side, trans, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+            return;
+        }
+
+        if (nq <= 1) {
+            return;
+        }
+
+        reflector_count = nq - 1;
+        if (left) {
+            mi = *m - 1;
+            ni = *n;
+            c_sub = c + 1;
+        } else {
+            mi = *m;
+            ni = *n - 1;
+            c_sub = c + *ldc;
+        }
+        a_sub = a + 1;
+        sormqr_(side, trans, &mi, &ni, &reflector_count, a_sub, lda, tau, c_sub, ldc, work, lwork, info);
+        return;
     }
+
+    if (nq > *k) {
+        sormlq_(side, &transt, m, n, k, a, lda, tau, c, ldc, work, lwork, info);
+        return;
+    }
+
+    if (nq <= 1) {
+        return;
+    }
+
+    reflector_count = nq - 1;
+    if (left) {
+        mi = *m - 1;
+        ni = *n;
+        c_sub = c + 1;
+    } else {
+        mi = *m;
+        ni = *n - 1;
+        c_sub = c + *ldc;
+    }
+    a_sub = a + *lda;
+    sormlq_(side, &transt, &mi, &ni, &reflector_count, a_sub, lda, tau, c_sub, ldc, work, lwork, info);
 }

@@ -127,11 +127,55 @@ static void test_csymv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_csymv_zero_dimension_noop(void) {
+    TEST_CASE("cblas_csymv: zero dimension leaves y unchanged");
+    {
+        float_complex a[4] = {fc(NAN, -INFINITY), fc(10.0F, 10.0F), fc(1.0F, 2.0F), fc(INFINITY, NAN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[2] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY)};
+        float_complex original[2] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY)};
+
+        cblas_csymv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, fc(1.5F, -0.5F), a, 2, x, 1, fc(-0.25F, 0.75F), y, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(y, original, 2, 0.0F), "zero-dimension");
+    }
+}
+
+static void test_csymv_offset_subset_windows(void) {
+    TEST_CASE("cblas_csymv: offset subset uses only embedded x and y windows");
+    {
+        float_complex a_storage[25] = {
+            fc(10.0F, 0.0F), fc(11.0F, 0.0F), fc(12.0F, 0.0F), fc(13.0F, 0.0F), fc(14.0F, 0.0F),
+            fc(20.0F, 0.0F), fc(21.0F, 1.0F), fc(22.0F, 1.0F), fc(23.0F, 1.0F), fc(24.0F, 1.0F),
+            fc(30.0F, 0.0F), fc(31.0F, 2.0F), fc(32.0F, 2.0F), fc(33.0F, 2.0F), fc(34.0F, 2.0F),
+            fc(40.0F, 0.0F), fc(41.0F, 3.0F), fc(42.0F, 3.0F), fc(43.0F, 3.0F), fc(44.0F, 3.0F),
+            fc(50.0F, 0.0F), fc(51.0F, 4.0F), fc(52.0F, 4.0F), fc(53.0F, 4.0F), fc(54.0F, 4.0F)};
+        float_complex x_storage[7] = {fc(90.0F, 0.0F), fc(1.0F, -1.0F),  fc(80.0F, 0.0F), fc(2.0F, 0.5F),
+                                      fc(70.0F, 0.0F), fc(-0.25F, 3.0F), fc(60.0F, 0.0F)};
+        float_complex y_storage[7] = {fc(50.0F, 0.0F), fc(1.0F, 2.0F),  fc(40.0F, 0.0F), fc(-2.0F, 1.0F),
+                                      fc(30.0F, 0.0F), fc(0.5F, -1.5F), fc(20.0F, 0.0F)};
+        float_complex expected_storage[7];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_symv_expected_f('U', 3, fc(1.5F, -0.5F), &a_storage[6], 5, &x_storage[1], 2, fc(-0.25F, 0.75F),
+                              &expected_storage[1], 2);
+
+        cblas_csymv(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, fc(1.5F, -0.5F), &a_storage[6], 5, &x_storage[1], 2,
+                    fc(-0.25F, 0.75F), &y_storage[1], 2);
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], 3, 2, 1.0e-5F, "offset-subset");
+        assert_complex_close_f(y_storage[0], expected_storage[0], 1.0e-6F, "offset-subset guard y[0]");
+        assert_complex_close_f(y_storage[2], expected_storage[2], 1.0e-6F, "offset-subset guard y[2]");
+        assert_complex_close_f(y_storage[4], expected_storage[4], 1.0e-6F, "offset-subset guard y[4]");
+        assert_complex_close_f(y_storage[6], expected_storage[6], 1.0e-6F, "offset-subset guard y[6]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_csymv_upper_is_symmetric_not_hermitian();
     test_csymv_lower_negative_strides();
     test_csymv_row_major_flips_uplo();
+    test_csymv_zero_dimension_noop();
+    test_csymv_offset_subset_windows();
     print_test_summary("csymv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

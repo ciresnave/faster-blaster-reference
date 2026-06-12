@@ -1,0 +1,6 @@
+buildExitCode=0
+passed=2
+failed=1
+test_pssygv_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssygv_basic.exe log=.\external-test-logs\run-scalapack-sygv-slice\test_pssygv_basic.log
+test_pdsygv_basic exit=0 durationSeconds=0.035 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsygv_basic.exe log=.\external-test-logs\run-scalapack-sygv-slice\test_pdsygv_basic.log
+test_pcsygv_basic exit=1 durationSeconds=0.059 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pcsygv_basic.exe log=.\external-test-logs\run-scalapack-sygv-slice\test_pcsygv_basic.log

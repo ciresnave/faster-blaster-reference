@@ -6,17 +6,45 @@
 #include <stddef.h>
 #include <math.h>
 
-LAPACK_KERNEL FBR_EXPORT void ssytrd_(char *uplo, int *n, float *a, int *lda, float *d,
-                           float *e, float *tau, float *work, int *lwork, int *info) {
+LAPACK_KERNEL FBR_EXPORT void ssytrd_(const char *uplo, int *n, float *a, int *lda, float *d, float *e, float *tau,
+                                      float *work, int *lwork, int *info) {
     int i, j, k;
     float alpha, taui, beta, inv_beta;
     const float zero = 0.0f;
     int nn = *n;
     int ld = *lda;
-    int is_upper = (*uplo == 'U' || *uplo == 'u');
+    int min_lwork;
+    int is_upper;
 
-    (void)work; (void)lwork;
     *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (ld < ((nn > 0) ? nn : 1)) {
+        *info = -4;
+        return;
+    }
+    if (*lwork == -1) {
+        if (work) {
+            work[0] = (float)((nn > 0) ? (nn * 32) : 1);
+        }
+        return;
+    }
+    min_lwork = (nn > 1) ? nn : 1;
+    if (*lwork < min_lwork) {
+        *info = -9;
+        return;
+    }
+    is_upper = (*uplo == 'U' || *uplo == 'u');
+
+    if (nn <= 0) {
+        return;
+    }
 
     if (nn <= 1) {
         if (nn == 1) d[0] = a[0];
@@ -62,11 +90,11 @@ LAPACK_KERNEL FBR_EXPORT void ssytrd_(char *uplo, int *n, float *a, int *lda, fl
                 }
 
                 d[i] = a[i + i * ld];
-                e[i] = beta;
+                e[i - 1] = beta;
             } else {
                 tau[i - 1] = zero;
                 d[i] = a[i + i * ld];
-                e[i] = zero;
+                e[i - 1] = zero;
             }
         }
         d[0] = a[0];
@@ -119,4 +147,3 @@ LAPACK_KERNEL FBR_EXPORT void ssytrd_(char *uplo, int *n, float *a, int *lda, fl
         d[nn - 1] = a[(nn - 1) + (nn - 1) * ld];
     }
 }
-

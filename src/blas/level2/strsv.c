@@ -52,12 +52,13 @@ void strsv_ref(char uplo, char trans, char diag, int n, const float *a, int lda,
     int transpose;
     int op_is_lower;
     int x_start;
-    float rhs[n];
-    float solution[n];
 
     if (n <= 0 || incx == 0) {
         return;
     }
+
+    float rhs[n];
+    float solution[n];
 
     is_unit = (diag == 'U' || diag == 'u');
     is_lower = (uplo == 'L' || uplo == 'l');

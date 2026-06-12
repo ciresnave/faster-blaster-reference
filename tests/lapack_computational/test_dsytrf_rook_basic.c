@@ -1,25 +1,24 @@
-/* Test for dsytrf_rook_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void dsytrf_rook_(const char *uplo, const int *n, double *a, const int *lda, int *ipiv, double *work,
-                         const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_dsytrf_rook_basic(void) {
     TEST_SUITE("dsytrf_rook_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("1x1 symmetric rook factorization");
     {
         char uplo = 'U';
-        int n = 0;
-        double a[1] = {0.0};
+        int n = 1;
         int lda = 1;
-        int ipiv = 0;
-        double work[1] = {0.0};
         int lwork = 1;
-        int info = 0;
-        dsytrf_rook_(&uplo, &n, a, &lda, &ipiv, work, &lwork, &info);
-        (void)info;
-        ASSERT_TRUE(1, "dsytrf_rook_ smoke test (n=0)");
+        int info = -1;
+        int ipiv[1] = {-1};
+        double a[1] = {4.0};
+        double work[1] = {0.0};
+
+        dsytrf_rook_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "dsytrf_rook info");
+        ASSERT_EQ_INT(0, ipiv[0], "dsytrf_rook pivot index");
+        ASSERT_EQ_DBL(a[0], 4.0, 1.0E-12, "dsytrf_rook diagonal preserved");
     }
 }
 

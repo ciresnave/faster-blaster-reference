@@ -1,8 +1,6 @@
 /* Deterministic tests for cungr2_. */
 #include "../test_common.h"
-
-extern void cungr2_(int *m, int *n, int *k, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *info);
+#include <blas_reference.h>
 
 static void test_cungr2_basic(void) {
     TEST_SUITE("cungr2_ basic");

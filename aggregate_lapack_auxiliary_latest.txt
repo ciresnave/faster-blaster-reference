@@ -1,0 +1,52 @@
+
+===== LAPACK Auxiliary Function Tests =====
+
+SLANGE Tests (single precision):
+  Test: SLANGE Max Norm... PASSED
+  Test: SLANGE Frobenius Norm... PASSED
+  Test: SLANGE One Norm... PASSED
+  Test: SLANGE Infinity Norm... PASSED
+
+DLANGE Tests (double precision):
+  Test: DLANGE Max Norm... PASSED
+  Test: DLANGE Frobenius Norm... PASSED
+  Test: DLANGE One Norm... PASSED
+  Test: DLANGE Infinity Norm... PASSED
+
+CLANGE Tests (complex single precision):
+  Test: CLANGE Max Norm... PASSED
+  Test: CLANGE Frobenius Norm... PASSED
+  Test: CLANGE One Norm... PASSED
+  Test: CLANGE Infinity Norm... PASSED
+
+ZLANGE Tests (complex double precision):
+  Test: ZLANGE Max Norm... PASSED
+  Test: ZLANGE Frobenius Norm... PASSED
+  Test: ZLANGE One Norm... PASSED
+  Test: ZLANGE Infinity Norm... PASSED
+
+SLANHE / DLANHE Tests (Hermitian matrix norms):
+  Test: SLANHE Hermitian matrix norms... PASSED
+  Test: DLANHE Hermitian matrix norms... PASSED
+
+SLACON / DLACON / CLACON / ZLACON Tests (iterative 1-norm estimation):
+  Test: SLACON iterative estimate... PASSED
+  Test: DLACON iterative estimate... PASSED
+  Test: CLACON iterative estimate... PASSED
+  Test: ZLACON iterative estimate... PASSED
+
+SLAS2 / DLAS2 Tests (2x2 triangular SVD):
+  Test: SLAS2 diagonal matrix... PASSED
+  Test: SLAS2 rank-1 (h=0)... PASSED
+  Test: DLAS2 diagonal matrix... PASSED
+
+SLAR2V / DLAR2V Tests (plane rotation application):
+  Test: SLAR2V identity rotation... PASSED
+  Test: SLAR2V 90-degree rotation... PASSED
+
+===== Test Summary =====
+Total:  27
+Passed: 27
+Failed: 0
+Success Rate: 100.0%
+

@@ -1,72 +1,28 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static double _Complex make_zgesvd_complex(double real, double imag) {
+    double _Complex value = 0.0;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static double zgesvd_query_value(double _Complex value) {
+    return (double)__real__(value);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+#define GESVD_LABEL "zgesvd"
+#define GESVD_REAL_TYPE double
+#define GESVD_COMPLEX_TYPE double _Complex
+#define GESVD_CALL zgesvd_
+#define GESVD_VALUE(real_part, imag_part) make_zgesvd_complex((double)(real_part), (double)(imag_part))
+#define GESVD_QUERY_VALUE(work_array) zgesvd_query_value((work_array)[0])
 
-typedef float _Complex float_complex;
+#include "gesvd_complex_test_template.h"
 
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void zgesvd_(char *jobu, char *jobvt, int *m, int *n, double _Complex *a, int *lda,
-             double *s, double _Complex *u, int *ldu, double _Complex *vt, int *ldvt,
-             double _Complex *work, int *lwork, double *rwork, int *info);
-
-int main() {
-    static char jobu[2001] = {0};
-    static char jobvt[2001] = {0};
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static double _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double s[2001] = {0};
-    static double _Complex u[2001] = {0};
-    static int ldu[2001] = {0};
-    static double _Complex vt[2001] = {0};
-    static int ldvt[2001] = {0};
-    static double _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static double rwork[2001] = {0};
-    static int info[2001] = {0};
-    zgesvd_(jobu, jobvt, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, rwork, info);
-    printf("zgesvd passed\n");
-    return 0;
+int main(void) {
+    GESVD_RUN_COMPLEX_TESTS();
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -182,12 +182,53 @@ static void test_zhpr2_row_major_flips_uplo(void) {
     }
 }
 
+static void test_zhpr2_zero_dimension_noop(void) {
+    TEST_CASE("cblas_zhpr2: zero dimension quick return leaves packed matrix unchanged");
+    {
+        double_complex alpha = zc(1.0, 2.0);
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[2] = {zc(-INFINITY, NAN), zc(NAN, INFINITY)};
+        double_complex ap[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex original[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_zhpr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, alpha, x, 1, y, 1, ap);
+        ASSERT_TRUE(compare_complex_double_array_ieee(ap, original, 3, 0.0), "zero-dimension");
+    }
+}
+
+static void test_zhpr2_offset_subset_windows(void) {
+    TEST_CASE("cblas_zhpr2: offset subset uses only embedded x/y windows and packed window");
+    {
+        double_complex alpha = zc(1.0, 2.0);
+        double_complex ap_storage[8] = {zc(90.0, 0.0), zc(2.0, 5.0),  zc(8.0, 3.0), zc(6.0, -7.0),
+                                        zc(-3.0, 2.0), zc(4.0, -1.0), zc(5.0, 6.0), zc(80.0, 0.0)};
+        double_complex expected_storage[8];
+        double_complex x_storage[7] = {zc(95.0, 0.0), zc(1.0, -1.0),  zc(85.0, 0.0), zc(2.0, 0.5),
+                                       zc(75.0, 0.0), zc(-0.25, 1.5), zc(65.0, 0.0)};
+        double_complex y_storage[7] = {zc(96.0, 0.0), zc(-0.5, 1.0),  zc(86.0, 0.0), zc(3.0, -2.0),
+                                       zc(76.0, 0.0), zc(0.75, 0.25), zc(66.0, 0.0)};
+
+        memcpy(expected_storage, ap_storage, sizeof(ap_storage));
+        apply_hpr2_expected_d('U', 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &expected_storage[1]);
+
+        cblas_zhpr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, alpha, &x_storage[1], 2, &y_storage[1], 2, &ap_storage[1]);
+        assert_packed_close_d(&ap_storage[1], &expected_storage[1], 6, 1.0e-12, "offset-subset");
+        ASSERT_EQ_DBL(cimag(ap_storage[1]), 0.0, 1.0e-14, "offset-subset diag 0 imag cleared");
+        ASSERT_EQ_DBL(cimag(ap_storage[3]), 0.0, 1.0e-14, "offset-subset diag 1 imag cleared");
+        ASSERT_EQ_DBL(cimag(ap_storage[6]), 0.0, 1.0e-14, "offset-subset diag 2 imag cleared");
+        assert_complex_close_d(ap_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard ap[0]");
+        assert_complex_close_d(ap_storage[7], expected_storage[7], 1.0e-12, "offset-subset guard ap[7]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zhpr2_upper_conjugation_and_diagonal();
     test_zhpr2_lower_negative_stride();
     test_zhpr2_zero_alpha_noop();
     test_zhpr2_row_major_flips_uplo();
+    test_zhpr2_zero_dimension_noop();
+    test_zhpr2_offset_subset_windows();
     print_test_summary("zhpr2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

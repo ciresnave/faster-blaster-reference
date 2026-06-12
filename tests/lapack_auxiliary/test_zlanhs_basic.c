@@ -1,9 +1,7 @@
 /* Tests for zlanhs_ - norm of complex upper Hessenberg matrix */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-/* NOLINTNEXTLINE(readability-identifier-naming) */
-extern double zlanhs_(char *norm, int *n, double _Complex *a, int *lda, double *work);
 
 static void test_zlanhs_zero_size(void) {
     TEST_SUITE("zlanhs_ quick return");

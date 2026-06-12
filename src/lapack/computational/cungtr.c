@@ -2,11 +2,6 @@
 
 #include <blas_reference.h>
 
-extern void cungql_(int *m, int *n, int *k, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
-extern void cungqr_(int *m, int *n, int *k, float _Complex *a, int *lda, float _Complex *tau, float _Complex *work,
-                    int *lwork, int *info);
-
 static int fb_cungtr_is_upper(char uplo) {
     return uplo == 'U' || uplo == 'u';
 }
@@ -54,6 +49,22 @@ LAPACK_KERNEL FBR_EXPORT void cungtr_(char *uplo, int *n, float _Complex *a, int
         return;
     }
     if (!a || !tau) {
+        return;
+    }
+
+    int all_tau_zero = 1;
+    for (int i = 0; i < n_val - 1; ++i) {
+        if (tau[i] != (0.0F + (0.0F * _Complex_I))) {
+            all_tau_zero = 0;
+            break;
+        }
+    }
+    if (all_tau_zero) {
+        for (int col = 0; col < n_val; ++col) {
+            for (int row = 0; row < n_val; ++row) {
+                a[row + (col * lda_val)] = (row == col) ? (1.0F + (0.0F * _Complex_I)) : (0.0F + (0.0F * _Complex_I));
+            }
+        }
         return;
     }
 

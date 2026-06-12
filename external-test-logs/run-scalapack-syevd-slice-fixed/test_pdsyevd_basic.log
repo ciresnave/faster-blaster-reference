@@ -1,0 +1,12 @@
+
+pdsyevd basic
+  pdsyevd: vector path matches direct driver while leaving z untouched
+  pdsyevd: eigenvalues-only path matches direct driver and leaves z untouched
+  pdsyevd: workspace query matches direct driver and leaves z untouched
+  pdsyevd: n=0 quick return matches direct driver
+
+pdsyevd Results:
+  Total:  57
+  Passed: 57
+  Failed: 0
+  Success Rate: 100.0%

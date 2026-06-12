@@ -1,0 +1,136 @@
+.TH "TESTING/LIN/dspt01.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/dspt01.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdspt01\fP (uplo, n, a, afac, ipiv, c, ldc, rwork, resid)"
+.br
+.RI "\fBDSPT01\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dspt01 (character uplo, integer n, double precision, dimension( * ) a, double precision, dimension( * ) afac, integer, dimension( * ) ipiv, double precision, dimension( ldc, * ) c, integer ldc, double precision, dimension( * ) rwork, double precision resid)"
+
+.PP
+\fBDSPT01\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DSPT01 reconstructs a symmetric indefinite packed matrix A from its
+ block L*D*L' or U*D*U' factorization and computes the residual
+      norm( C - A ) / ( N * norm(A) * EPS ),
+ where C is the reconstructed matrix and EPS is the machine epsilon\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIUPLO\fP 
+.PP
+.nf
+          UPLO is CHARACTER*1
+          Specifies whether the upper or lower triangular part of the
+          symmetric matrix A is stored:
+          = 'U':  Upper triangular
+          = 'L':  Lower triangular
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of rows and columns of the matrix A\&.  N >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (N*(N+1)/2)
+          The original symmetric matrix A, stored as a packed
+          triangular matrix\&.
+.fi
+.PP
+.br
+\fIAFAC\fP 
+.PP
+.nf
+          AFAC is DOUBLE PRECISION array, dimension (N*(N+1)/2)
+          The factored form of the matrix A, stored as a packed
+          triangular matrix\&.  AFAC contains the block diagonal matrix D
+          and the multipliers used to obtain the factor L or U from the
+          block L*D*L' or U*D*U' factorization as computed by DSPTRF\&.
+.fi
+.PP
+.br
+\fIIPIV\fP 
+.PP
+.nf
+          IPIV is INTEGER array, dimension (N)
+          The pivot indices from DSPTRF\&.
+.fi
+.PP
+.br
+\fIC\fP 
+.PP
+.nf
+          C is DOUBLE PRECISION array, dimension (LDC,N)
+.fi
+.PP
+.br
+\fILDC\fP 
+.PP
+.nf
+          LDC is INTEGER
+          The leading dimension of the array C\&.  LDC >= max(1,N)\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (N)
+.fi
+.PP
+.br
+\fIRESID\fP 
+.PP
+.nf
+          RESID is DOUBLE PRECISION
+          If UPLO = 'L', norm(L*D*L' - A) / ( N * norm(A) * EPS )
+          If UPLO = 'U', norm(U*D*U' - A) / ( N * norm(A) * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB109\fP of file \fBdspt01\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

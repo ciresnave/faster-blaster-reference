@@ -1,0 +1,6 @@
+buildExitCode=0
+passed=3
+failed=0
+test_fb_covariance_matrix_equivariant_basic exit=0 durationSeconds=0.046 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_covariance_matrix_equivariant_basic.exe log=.\external-test-logs\run-stats-geodl-slice\test_fb_covariance_matrix_equivariant_basic.log
+test_fb_permutation_equivariant_attention_basic exit=0 durationSeconds=0.042 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_permutation_equivariant_attention_basic.exe log=.\external-test-logs\run-stats-geodl-slice\test_fb_permutation_equivariant_attention_basic.log
+test_fb_permutation_invariant_aggregation_basic exit=0 durationSeconds=0.038 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_permutation_invariant_aggregation_basic.exe log=.\external-test-logs\run-stats-geodl-slice\test_fb_permutation_invariant_aggregation_basic.log

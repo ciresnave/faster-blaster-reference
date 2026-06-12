@@ -1,0 +1,10 @@
+
+fb_dnn_adaptivepool basic
+  fb_dnn_adaptivepool averages each adaptive output block
+  fb_dnn_adaptivepool rejects null buffers
+
+fb_dnn_adaptivepool basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

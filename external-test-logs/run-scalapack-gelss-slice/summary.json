@@ -1,0 +1,22 @@
+{
+  "buildExitCode": 0,
+  "passed": 2,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:57:29",
+  "results": [
+    {
+      "target": "test_psgelss_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgelss_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.126,
+      "logFile": ".\\external-test-logs\\run-scalapack-gelss-slice\\test_psgelss_basic.log"
+    },
+    {
+      "target": "test_pdgelss_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgelss_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.043,
+      "logFile": ".\\external-test-logs\\run-scalapack-gelss-slice\\test_pdgelss_basic.log"
+    }
+  ]
+}

@@ -28,6 +28,23 @@ The reference backend needs **1248 operations**:
 - Explain edge case handling
 - Add usage examples
 
+## Windows Clang Contributor Workflow
+
+On Windows, use the repo bootstrap script instead of relying on a pre-opened Visual Studio developer shell. The script discovers LLVM, the MSVC toolset, Ninja, and the Windows SDK/UCRT layout on the current machine.
+
+```powershell
+.\bootstrap_windows_clang_env.ps1 -Configure -BuildDir build-extended
+cmake -P build-extended/final_ninja_patch.cmake
+cmake --build build-extended --parallel
+ctest --test-dir build-extended --output-on-failure
+```
+
+The `cmake -P build-extended/final_ninja_patch.cmake` step is required after configure for the current Clang + Ninja + Windows import-library workaround.
+
+If you prefer VS Code task entry points, use `Bootstrap Configure Windows Clang`, `Bootstrap Build Windows Clang`, and `Bootstrap Test Windows Clang` from the checked-in [tasks.json](.vscode/tasks.json).
+
+The GitHub Actions Windows smoke workflow uses the same bootstrap, patch, build, and test sequence so contributor instructions and CI stay aligned.
+
 ## Implementation Template
 
 ### Step 1: Create Implementation File

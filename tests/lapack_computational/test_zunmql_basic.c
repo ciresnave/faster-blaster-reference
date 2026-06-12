@@ -1,10 +1,7 @@
 /* Tests for zunmql_ - complex double-precision apply Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void zunmql_(char *side, char *trans, int *m, int *n, int *k, const double _Complex *a, int *lda,
-                    const double _Complex *tau, double _Complex *c, int *ldc, double _Complex *work, int *lwork,
-                    int *info);
 
 static void test_zunmql_basic(void) {
     TEST_SUITE("zunmql_ basic");

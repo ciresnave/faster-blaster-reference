@@ -1,0 +1,10 @@
+
+fb_dnn_batchnorm_forward_inference basic
+  fb_dnn_batchnorm_forward_inference normalizes using the provided mean and variance
+  fb_dnn_batchnorm_forward_inference rejects invalid arguments
+
+fb_dnn_batchnorm_forward_inference basic Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

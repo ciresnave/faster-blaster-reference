@@ -24,9 +24,15 @@
 FBR_EXPORT void sgemm_strided(int layout, int transa, int transb, int m, int n, int k, float alpha, const float *A,
                               int lda, long long strideA, const float *B, int ldb, long long strideB, float beta,
                               float *C, int ldc, long long strideC, int batch_count) {
+    if (!C || batch_count <= 0) {
+        return;
+    }
+
     for (int i = 0; i < batch_count; i++) {
-        cblas_sgemm(layout, transa, transb, m, n, k, alpha, A + (i * strideA), lda, B + (i * strideB), ldb, beta,
-                    C + (i * strideC), ldc);
+        const float *batch_a = A ? A + (i * strideA) : NULL;
+        const float *batch_b = B ? B + (i * strideB) : NULL;
+
+        cblas_sgemm(layout, transa, transb, m, n, k, alpha, batch_a, lda, batch_b, ldb, beta, C + (i * strideC), ldc);
     }
 }
 
@@ -36,9 +42,15 @@ FBR_EXPORT void sgemm_strided(int layout, int transa, int transb, int m, int n, 
 FBR_EXPORT void dgemm_strided(int layout, int transa, int transb, int m, int n, int k, double alpha, const double *A,
                               int lda, long long strideA, const double *B, int ldb, long long strideB, double beta,
                               double *C, int ldc, long long strideC, int batch_count) {
+    if (!C || batch_count <= 0) {
+        return;
+    }
+
     for (int i = 0; i < batch_count; i++) {
-        cblas_dgemm(layout, transa, transb, m, n, k, alpha, A + (i * strideA), lda, B + (i * strideB), ldb, beta,
-                    C + (i * strideC), ldc);
+        const double *batch_a = A ? A + (i * strideA) : NULL;
+        const double *batch_b = B ? B + (i * strideB) : NULL;
+
+        cblas_dgemm(layout, transa, transb, m, n, k, alpha, batch_a, lda, batch_b, ldb, beta, C + (i * strideC), ldc);
     }
 }
 
@@ -49,9 +61,15 @@ FBR_EXPORT void cgemm_strided(int layout, int transa, int transb, int m, int n, 
                               const float_complex *A, int lda, long long strideA, const float_complex *B, int ldb,
                               long long strideB, float_complex beta, float_complex *C, int ldc, long long strideC,
                               int batch_count) {
+    if (!C || batch_count <= 0) {
+        return;
+    }
+
     for (int i = 0; i < batch_count; i++) {
-        cblas_cgemm(layout, transa, transb, m, n, k, alpha, A + (i * strideA), lda, B + (i * strideB), ldb, beta,
-                    C + (i * strideC), ldc);
+        const float_complex *batch_a = A ? A + (i * strideA) : NULL;
+        const float_complex *batch_b = B ? B + (i * strideB) : NULL;
+
+        cblas_cgemm(layout, transa, transb, m, n, k, alpha, batch_a, lda, batch_b, ldb, beta, C + (i * strideC), ldc);
     }
 }
 
@@ -62,8 +80,14 @@ FBR_EXPORT void zgemm_strided(int layout, int transa, int transb, int m, int n, 
                               const double_complex *A, int lda, long long strideA, const double_complex *B, int ldb,
                               long long strideB, double_complex beta, double_complex *C, int ldc, long long strideC,
                               int batch_count) {
+    if (!C || batch_count <= 0) {
+        return;
+    }
+
     for (int i = 0; i < batch_count; i++) {
-        cblas_zgemm(layout, transa, transb, m, n, k, alpha, A + (i * strideA), lda, B + (i * strideB), ldb, beta,
-                    C + (i * strideC), ldc);
+        const double_complex *batch_a = A ? A + (i * strideA) : NULL;
+        const double_complex *batch_b = B ? B + (i * strideB) : NULL;
+
+        cblas_zgemm(layout, transa, transb, m, n, k, alpha, batch_a, lda, batch_b, ldb, beta, C + (i * strideC), ldc);
     }
 }

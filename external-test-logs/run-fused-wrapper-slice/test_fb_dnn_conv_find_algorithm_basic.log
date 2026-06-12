@@ -1,0 +1,10 @@
+
+fb_dnn_conv_find_algorithm basic
+  fb_dnn_conv_find_algorithm reports the default algorithm id
+  fb_dnn_conv_find_algorithm rejects invalid arguments
+
+fb_dnn_conv_find_algorithm basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

@@ -1,17 +1,210 @@
-/* Test for zherfs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void zherfs_(char *uplo, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *af, int *ldaf, int *ipiv, double _Complex *b, int *ldb, double _Complex *x, int *ldx, double *ferr, double *berr, double _Complex *work, double *rwork, int *info);
+#include <blas_reference.h>
 
 static void test_zherfs_basic(void) {
     TEST_SUITE("zherfs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+
+    TEST_CASE("Invalid uplo is rejected");
     {
-    int info = 0;
-        zherfs_(NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, &info);
-    (void)info; /* info may be non-zero for degenerate n=0 input */
-    ASSERT_TRUE(1, "zherfs_ smoke test (n=0)");
+        char uplo = 'X';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = 0;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex af[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex b[1] = {18.0 + (0.0 * _Complex_I)};
+        double _Complex x[1] = {2.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(-1, info, "zherfs rejects invalid uplo");
+    }
+
+    TEST_CASE("Invalid dimensions are rejected");
+    {
+        char uplo = 'L';
+        int n = -1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = 0;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex af[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex b[1] = {18.0 + (0.0 * _Complex_I)};
+        double _Complex x[1] = {2.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-2, info, "zherfs rejects negative n");
+
+        n = 1;
+        nrhs = -1;
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-3, info, "zherfs rejects negative nrhs");
+    }
+
+    TEST_CASE("Invalid leading dimensions are rejected");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 2;
+        int ldb = 2;
+        int ldx = 2;
+        int info = 0;
+        int ipiv[2] = {1, 2};
+        double _Complex a[4] = {9.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I),
+                                16.0 + (0.0 * _Complex_I)};
+        double _Complex af[4] = {9.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I),
+                                 16.0 + (0.0 * _Complex_I)};
+        double _Complex b[2] = {18.0 + (0.0 * _Complex_I), 32.0 + (0.0 * _Complex_I)};
+        double _Complex x[2] = {2.0 + (0.0 * _Complex_I), 2.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[2] = {0.0 + (0.0 * _Complex_I), 0.0 + (0.0 * _Complex_I)};
+        double rwork[2] = {0.0, 0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-5, info, "zherfs rejects too-small lda");
+
+        lda = 2;
+        ldaf = 1;
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-7, info, "zherfs rejects too-small ldaf");
+
+        ldaf = 2;
+        ldb = 1;
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-10, info, "zherfs rejects too-small ldb");
+
+        ldb = 2;
+        ldx = 1;
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+        ASSERT_EQ_INT(-12, info, "zherfs rejects too-small ldx");
+    }
+
+    TEST_CASE("Quick return zeros error estimates");
+    {
+        char uplo = 'L';
+        int n = 0;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex af[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex b[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex x[1] = {0.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zherfs quick return info");
+        ASSERT_EQ_DBL(ferr[0], 0.0, 1.0E-12, "zherfs quick return ferr");
+        ASSERT_EQ_DBL(berr[0], 0.0, 1.0E-12, "zherfs quick return berr");
+    }
+
+    TEST_CASE("Exact 1x1 diagonal solution reports zero error");
+    {
+        char uplo = 'L';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {9.0};
+        double _Complex af[1] = {9.0};
+        double _Complex b[1] = {18.0};
+        double _Complex x[1] = {2.0};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zherfs info");
+        ASSERT_EQ_DBL(ferr[0], 0.0, 1.0E-12, "zherfs forward error");
+        ASSERT_EQ_DBL(berr[0], 0.0, 1.0E-12, "zherfs backward error");
+    }
+
+    TEST_CASE("Inexact 1x1 solution is corrected");
+    {
+        char uplo = 'U';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex af[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex b[1] = {18.0 + (0.0 * _Complex_I)};
+        double _Complex x[1] = {0.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(0, info, "zherfs correction info");
+        ASSERT_EQ_DBL(__real__ x[0], 2.0, 1.0E-12, "zherfs corrects real part");
+        ASSERT_EQ_DBL(__imag__ x[0], 0.0, 1.0E-12, "zherfs corrects imag part");
+        ASSERT_EQ_DBL(ferr[0], 1.0, 1.0E-12, "zherfs reports full relative correction");
+        ASSERT_EQ_DBL(berr[0], 1.0, 1.0E-12, "zherfs reports maximal backward error");
+    }
+
+    TEST_CASE("Singular factor solve is surfaced as failure");
+    {
+        char uplo = 'L';
+        int n = 1;
+        int nrhs = 1;
+        int lda = 1;
+        int ldaf = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        int ipiv[1] = {1};
+        double _Complex a[1] = {9.0 + (0.0 * _Complex_I)};
+        double _Complex af[1] = {0.0 + (0.0 * _Complex_I)};
+        double _Complex b[1] = {18.0 + (0.0 * _Complex_I)};
+        double _Complex x[1] = {0.0 + (0.0 * _Complex_I)};
+        double ferr[1] = {-1.0};
+        double berr[1] = {-1.0};
+        double _Complex work[1] = {0.0 + (0.0 * _Complex_I)};
+        double rwork[1] = {0.0};
+
+        zherfs_(&uplo, &n, &nrhs, a, &lda, af, &ldaf, ipiv, b, &ldb, x, &ldx, ferr, berr, work, rwork, &info);
+
+        ASSERT_EQ_INT(1, info, "zherfs propagates correction solve failure");
     }
 }
 

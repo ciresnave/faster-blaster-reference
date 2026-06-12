@@ -1,9 +1,9 @@
 /* Test for sormbr_ - apply bidiagonalization transformations (single) */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
+#include <string.h>
 
-extern void sormbr_(char *vect, char *side, char *trans, int *m, int *n, int *k, float *a, int *lda, float *tau,
-                    float *c, int *ldc, float *work, int *lwork, int *info);
 
 static void test_sormbr_input_validation(void) {
     TEST_SUITE("sormbr_ input validation");
@@ -87,11 +87,73 @@ static void test_sormbr_identity(void) {
     }
 }
 
+static void test_sormbr_p_left_no_trans_matches_gebrd_reflector_path(void) {
+    TEST_SUITE("sormbr_ P reflector path");
+    TEST_CASE("P from SGEBRD uses the reduced left-side LQ application path");
+    {
+        char vect = 'P';
+        char side = 'L';
+        char trans = 'N';
+        char expected_trans = 'T';
+        int n = 4;
+        int nrhs = 2;
+        int lda = 4;
+        int ldc = 4;
+        int info = 0;
+        int mi = n - 1;
+        int ni = nrhs;
+        int reflector_count = n - 1;
+        float a[16] = {
+            4.0f, 1.0f, -2.0f, 0.5f,
+            -1.0f, 3.5f, 0.75f, 2.0f,
+            0.5f, -1.5f, 2.5f, 1.25f,
+            2.0f, 0.25f, -0.5f, 4.5f,
+        };
+        float a_gebrd[16];
+        float d[4];
+        float e[3];
+        float tauq[4];
+        float taup[4];
+        float gebrd_work[64];
+        int gebrd_lwork = 64;
+        float c_actual[8] = {
+            1.0f, -2.0f, 0.5f, 3.0f,
+            -1.5f, 0.75f, 2.25f, -0.25f,
+        };
+        float c_expected[8];
+        float sormbr_work[64];
+        float sormlq_work[64];
+        int sormbr_lwork = 64;
+        int sormlq_lwork = 64;
+
+        memcpy(a_gebrd, a, sizeof(a));
+        memcpy(c_expected, c_actual, sizeof(c_actual));
+
+        sgebrd_(&n, &n, a_gebrd, &lda, d, e, tauq, taup, gebrd_work, &gebrd_lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sormbr_: SGEBRD setup returns info=0");
+
+        sormbr_(&vect, &side, &trans, &n, &nrhs, &n, a_gebrd, &lda, taup, c_actual, &ldc, sormbr_work, &sormbr_lwork,
+                &info);
+        ASSERT_EQ_INT(info, 0, "sormbr_: P reflector application returns info=0");
+
+        sormlq_(&side, &expected_trans, &mi, &ni, &reflector_count, a_gebrd + lda, &lda, taup, c_expected + 1, &ldc,
+                sormlq_work, &sormlq_lwork, &info);
+        ASSERT_EQ_INT(info, 0, "sormbr_: expected reduced SORMLQ path returns info=0");
+
+        for (int index = 0; index < 8; ++index) {
+            char message[96];
+            snprintf(message, sizeof(message), "sormbr_: SGEBRD P-path entry %d matches expected", index);
+            ASSERT_EQ_FLT(c_actual[index], c_expected[index], 1e-4f, message);
+        }
+    }
+}
+
 int main(void) {
     srand(42);
     test_sormbr_input_validation();
     test_sormbr_workspace_query();
     test_sormbr_identity();
+    test_sormbr_p_left_no_trans_matches_gebrd_reflector_path();
     print_test_summary("sormbr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

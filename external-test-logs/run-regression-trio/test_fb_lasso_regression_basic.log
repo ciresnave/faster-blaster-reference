@@ -1,0 +1,10 @@
+
+fb_lasso_regression basic
+  fb_lasso_regression rejects invalid arguments
+  fb_lasso_regression performs soft-thresholding on identity design
+
+fb_lasso_regression basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

@@ -213,12 +213,73 @@ static void test_cgbmv_row_major_flips_transpose_and_bands(void) {
     }
 }
 
+static void test_cgbmv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_cgbmv: zero dimension quick return leaves y unchanged");
+    {
+        int m = 0;
+        int n = 2;
+        float_complex alpha = fc(1.25F, -0.5F);
+        float_complex beta = fc(-0.25F, 0.75F);
+        float_complex a[4] = {fc(NAN, -INFINITY), fc(3.0F, 1.0F), fc(4.0F, -2.0F), fc(INFINITY, NAN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+        float_complex original[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_cgbmv(CBLAS_COL_MAJOR, CBLAS_NO_TRANS, m, n, 1, 1, alpha, a, 2, x, 1, beta, y, 1);
+        ASSERT_TRUE(compare_complex_float_array_ieee(y, original, 3, 0.0F), "zero-dimension y");
+    }
+}
+
+static void test_cgbmv_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_cgbmv: offset x/y windows and embedded band storage match expected result");
+    {
+        int m = 2;
+        int n = 2;
+        int kl = 1;
+        int ku = 1;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        float_complex alpha = fc(-1.25F, 0.5F);
+        float_complex beta = fc(0.25F, -0.25F);
+        float_complex a_storage[10] = {fc(50.0F, 0.0F), fc(40.0F, 1.0F), fc(3.0F, -1.0F), fc(4.0F, 2.0F),
+                                       fc(41.0F, 2.0F), fc(-2.0F, 0.5F), fc(5.0F, -1.5F), fc(42.0F, 3.0F),
+                                       fc(43.0F, 4.0F), fc(51.0F, 0.0F)};
+        float_complex x_storage[5] = {fc(-9.0F, 1.0F), fc(2.0F, -1.0F), fc(8.0F, -3.0F), fc(-1.5F, 0.5F),
+                                      fc(7.0F, 4.0F)};
+        float_complex y_storage[5] = {fc(-7.0F, 2.0F), fc(1.0F, -3.0F), fc(5.0F, -4.0F), fc(-2.0F, 4.0F),
+                                      fc(4.0F, 3.0F)};
+        float_complex expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_gbmv_expected_f('N', m, n, kl, ku, alpha, &a_storage[1], lda, &x_storage[1], incx, beta,
+                              &expected_storage[1], incy);
+
+        cblas_cgbmv(CBLAS_COL_MAJOR, CBLAS_NO_TRANS, m, n, kl, ku, alpha, &a_storage[1], lda, &x_storage[1], incx, beta,
+                    &y_storage[1], incy);
+
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], m, incy, 1.0e-5F, "offset window");
+        assert_complex_close_f(a_storage[0], fc(50.0F, 0.0F), 1.0e-6F, "a guard before");
+        assert_complex_close_f(a_storage[1], fc(40.0F, 1.0F), 1.0e-6F, "a pad 0");
+        assert_complex_close_f(a_storage[4], fc(41.0F, 2.0F), 1.0e-6F, "a pad 1");
+        assert_complex_close_f(a_storage[7], fc(42.0F, 3.0F), 1.0e-6F, "a pad 2");
+        assert_complex_close_f(a_storage[8], fc(43.0F, 4.0F), 1.0e-6F, "a pad 3");
+        assert_complex_close_f(a_storage[9], fc(51.0F, 0.0F), 1.0e-6F, "a guard after");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-6F, "x guard before");
+        assert_complex_close_f(x_storage[4], fc(7.0F, 4.0F), 1.0e-6F, "x guard after");
+        assert_complex_close_f(y_storage[0], fc(-7.0F, 2.0F), 1.0e-6F, "y guard before");
+        assert_complex_close_f(y_storage[4], fc(4.0F, 3.0F), 1.0e-6F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_cgbmv_no_transpose_banded_layout();
     test_cgbmv_conj_trans_negative_strides();
     test_cgbmv_zero_alpha_scales_y_only();
     test_cgbmv_row_major_flips_transpose_and_bands();
+    test_cgbmv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_cgbmv_offset_windows_match_expected();
     print_test_summary("cgbmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

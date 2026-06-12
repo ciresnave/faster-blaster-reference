@@ -1,23 +1,18 @@
-/* Test for stbtrs_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void stbtrs_(char *uplo, char *trans, char *diag, int *n, int *kd, int *nrhs, float *ab, int *ldab, float *b, int *ldb, int *info);
+#define TBTRS_LABEL "stbtrs"
+#define TBTRS_SCALAR_TYPE float
+#define TBTRS_CALL stbtrs_
+#define TBTRS_ZERO 0.0F
+#define TBTRS_TWO 2.0F
+#define TBTRS_FOUR 4.0F
+#define TBTRS_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-5F, (label))
 
-static void test_stbtrs_basic(void) {
-    TEST_SUITE("stbtrs_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'U', trans = 'N', diag = 'N'; int n = 0, kd = 0, nrhs = 0, ldab = 1, ldb = 1, info = 0;
-    stbtrs_(&uplo, &trans, &diag, &n, &kd, &nrhs, NULL, &ldab, NULL, &ldb, &info);
-    (void)info; /* info may vary for degenerate input */
-    ASSERT_TRUE(1, "stbtrs_ smoke test (n=0)");
-    }
-}
+#include "tbtrs_real_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_stbtrs_basic();
+    TBTRS_RUN_REAL_TESTS();
     print_test_summary("stbtrs_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

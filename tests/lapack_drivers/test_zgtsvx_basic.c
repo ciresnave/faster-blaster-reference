@@ -1,83 +1,93 @@
+/* Deterministic tests for zgtsvx_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+typedef struct {
+    double r;
+    double i;
+} lapack_complex_double;
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void zgtsvx_(char *fact, char *trans, int *n, int *nrhs, lapack_complex_double *dl, lapack_complex_double *d,
+                    lapack_complex_double *du, lapack_complex_double *dlf, lapack_complex_double *df,
+                    lapack_complex_double *duf, lapack_complex_double *du2, int *ipiv, lapack_complex_double *b,
+                    int *ldb, lapack_complex_double *x, int *ldx, double *rcond, double *ferr, double *berr,
+                    lapack_complex_double *work, double *rwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void test_zgtsvx_basic(void) {
+    TEST_SUITE("zgtsvx_ basic");
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    TEST_CASE("Solves a 1x1 complex tridiagonal system with error estimates");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 1;
+        int nrhs = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        lapack_complex_double dl[1] = {{0.0, 0.0}};
+        lapack_complex_double d[1] = {{4.0, 0.0}};
+        lapack_complex_double du[1] = {{0.0, 0.0}};
+        lapack_complex_double dlf[1] = {{0.0, 0.0}};
+        lapack_complex_double df[1] = {{0.0, 0.0}};
+        lapack_complex_double duf[1] = {{0.0, 0.0}};
+        lapack_complex_double du2[1] = {{0.0, 0.0}};
+        int ipiv[1] = {0};
+        lapack_complex_double b[1] = {{8.0, 0.0}};
+        lapack_complex_double x[1] = {{0.0, 0.0}};
+        double rcond = 0.0;
+        double ferr[1] = {0.0};
+        double berr[1] = {0.0};
+        lapack_complex_double work[2] = {{0.0, 0.0}, {0.0, 0.0}};
+        double rwork[1] = {0.0};
 
-typedef float _Complex float_complex;
+        zgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, rwork, &info);
 
-typedef double _Complex double_complex;
+        ASSERT_EQ_INT(info, 0, "zgtsvx_ returns success");
+        ASSERT_EQ_DBL(x[0].r, 2.0, 1.0e-12, "zgtsvx_ computes the real solution component");
+        ASSERT_EQ_DBL(x[0].i, 0.0, 1.0e-12, "zgtsvx_ computes the imaginary solution component");
+        ASSERT_TRUE(rcond > 0.0, "zgtsvx_ reports a positive reciprocal condition estimate");
+        ASSERT_TRUE(ferr[0] >= 0.0, "zgtsvx_ reports a nonnegative forward error estimate");
+        ASSERT_TRUE(berr[0] >= 0.0, "zgtsvx_ reports a nonnegative backward error estimate");
+    }
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 1;
+        int nrhs = 1;
+        int ldb = 0;
+        int ldx = 1;
+        int info = 0;
+        lapack_complex_double dl[1] = {{0.0, 0.0}};
+        lapack_complex_double d[1] = {{4.0, 0.0}};
+        lapack_complex_double du[1] = {{0.0, 0.0}};
+        lapack_complex_double dlf[1] = {{0.0, 0.0}};
+        lapack_complex_double df[1] = {{0.0, 0.0}};
+        lapack_complex_double duf[1] = {{0.0, 0.0}};
+        lapack_complex_double du2[1] = {{0.0, 0.0}};
+        int ipiv[1] = {0};
+        lapack_complex_double b[1] = {{8.0, 0.0}};
+        lapack_complex_double x[1] = {{123.0, -7.0}};
+        double rcond = 0.0;
+        double ferr[1] = {0.0};
+        double berr[1] = {0.0};
+        lapack_complex_double work[2] = {{0.0, 0.0}, {0.0, 0.0}};
+        double rwork[1] = {0.0};
 
-extern void zgtsvx_(char *fact, char *trans, integer *n, integer *
-	nrhs, doublecomplex *dl, doublecomplex *d__, doublecomplex *du, 
-	doublecomplex *dlf, doublecomplex *df, doublecomplex *duf, 
-	doublecomplex *du2, integer *ipiv, doublecomplex *b, integer *ldb, 
-	doublecomplex *x, integer *ldx, doublereal *rcond, doublereal *ferr, 
-	doublereal *berr, doublecomplex *work, doublereal *rwork, integer *
-	info);
+        zgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, rwork, &info);
 
-int main() {
-    static char fact[2001] = {0};
-    static char trans[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static doublecomplex dl[2001] = {0};
-    static doublecomplex d__[2001] = {0};
-    static doublecomplex du[2001] = {0};
-    static doublecomplex dlf[2001] = {0};
-    static doublecomplex df[2001] = {0};
-    static doublecomplex duf[2001] = {0};
-    static doublecomplex du2[2001] = {0};
-    static integer ipiv[2001] = {0};
-    static doublecomplex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static doublecomplex x[2001] = {0};
-    static integer ldx[2001] = {0};
-    static doublereal rcond[2001] = {0};
-    static doublereal ferr[2001] = {0};
-    static doublereal berr[2001] = {0};
-    static doublecomplex work[2001] = {0};
-    static doublereal rwork[2001] = {0};
-    static integer info[2001] = {0};
-    zgtsvx_(fact, trans, n, nrhs, dl, d__, du, dlf, df, duf, du2, ipiv, b, ldb, x, ldx, rcond, ferr, berr, work, rwork, info);
-    printf("zgtsvx passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, -14, "zgtsvx_ reports an invalid leading dimension");
+        ASSERT_EQ_DBL(x[0].r, 123.0, 0.0, "zgtsvx_ leaves X.real unchanged on error");
+        ASSERT_EQ_DBL(x[0].i, -7.0, 0.0, "zgtsvx_ leaves X.imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_zgtsvx_basic();
+    print_test_summary("zgtsvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

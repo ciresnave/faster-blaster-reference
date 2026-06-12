@@ -1,0 +1,466 @@
+ninja: Entering directory `c:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference'
+[0/2] Re-checking globbed directories...
+[1/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlacrm.c.obj
+[2/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zladiv.c.obj
+[3/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaexc.c.obj
+[4/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagge.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlagge.c:6:69: warning: unused parameter 'work' [-Wunused-parameter]
+    6 |                            double *a, int *lda, int *iseed, double *work,
+      |                                                                     ^
+1 warning generated.
+[5/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlacrt.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlacrt.c:3:28: warning: redeclaration of 'zlacrt_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+    3 | LAPACK_AUX FBR_EXPORT void zlacrt_(int *n, double _Complex *cx, int *incx, double _Complex *cy, int *incy,
+      |                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:652:6: note: previous declaration is here
+  652 | void zlacrt_(int *n, double _Complex *cx, int *incx, double _Complex *cy, int *incy, double _Complex *c,
+      |      ^
+1 warning generated.
+[6/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zgelsy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zgelsy.c:4:17: warning: redeclaration of 'zgelsy_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+    4 | FBR_EXPORT void zgelsy_(int *m, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:225:6: note: previous declaration is here
+  225 | void zgelsy_(int *m, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, int *jpvt,
+      |      ^
+1 warning generated.
+[7/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlags2.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlags2.c:220:2: warning: no newline at end of file [-Wnewline-eof]
+  220 | }
+      |  ^
+1 warning generated.
+[8/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagsy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlagsy.c:6:48: warning: unused parameter 'work' [-Wunused-parameter]
+    6 |                            int *iseed, double *work, int *info) {
+      |                                                ^
+1 warning generated.
+[9/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagtf.c.obj
+[10/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagts.c.obj
+[11/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagv2.c.obj
+[12/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlahr2.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlahr2.c:14:20: warning: unused variable 'ldtt' [-Wunused-variable]
+   14 |   int ldaa = *lda, ldtt = *ldt, ldyy = *ldy;
+      |                    ^~~~
+1 warning generated.
+[13/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlagtm.c.obj
+[14/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanbs.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlanbs.c:4:52: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                           const int *ldab, double *work) {
+      |                                                    ^
+1 warning generated.
+[15/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlangb.c.obj
+[16/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlancb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlancb.c:4:35: warning: unused parameter 'work' [-Wunused-parameter]
+    4 |                           double *work) {
+      |                                   ^
+1 warning generated.
+[17/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlahrd.c.obj
+[18/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhb.c.obj
+[19/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhe.c.obj
+[20/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlannb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:33: warning: unused parameter 'norm' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:44: warning: unused parameter 'n' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:52: warning: unused parameter 'k' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                                    ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:72: warning: unused parameter 'ab' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                                                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:81: warning: unused parameter 'ldab' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                                                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlannb.c:6:95: warning: unused parameter 'work' [-Wunused-parameter]
+    6 | FBR_EXPORT double zlannb_(char *norm, int *n, int *k, double _Complex *ab, int *ldab, double *work) {
+      |                                                                                               ^
+6 warnings generated.
+[21/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhp.c.obj
+[22/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlangt.c.obj
+[23/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlansp.c.obj
+[24/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlanhs.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlanhs.c:9:30: warning: redeclaration of 'zlanhs_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+    9 | LAPACK_AUX FBR_EXPORT double zlanhs_(const char *norm, const int *n, const double _Complex *a, const int *lda,
+      |                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:615:8: note: previous declaration is here
+  615 | double zlanhs_(const char *norm, const int *n, const double _Complex *a, const int *lda, double *work);
+      |        ^
+1 warning generated.
+[25/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlansy.c.obj
+[26/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlansb.c.obj
+[27/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlantp.c.obj
+[28/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqgb.c.obj
+[29/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqge.c.obj
+[30/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlantr.c.obj
+[31/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqhe.c.obj
+[32/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlantb.c.obj
+[33/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqhp.c.obj
+[34/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlapmt.c.obj
+[35/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqsb.c.obj
+[36/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqsp.c.obj
+[37/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqsy.c.obj
+[38/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlar2v.c.obj
+[39/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarfp.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarfp.c:76:2: warning: no newline at end of file [-Wnewline-eof]
+   76 | }
+      |  ^
+1 warning generated.
+[40/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlargv.c.obj
+[41/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarnt.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:31: warning: unused parameter 'uplo' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                               ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:43: warning: unused parameter 'diag' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:54: warning: unused parameter 'n' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:74: warning: unused parameter 'a' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:82: warning: unused parameter 'lda' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                                                                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:92: warning: unused parameter 'iseed' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                                                                            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarnt.c:6:107: warning: unused parameter 'work' [-Wunused-parameter]
+    6 | FBR_EXPORT void zlarnt_(char *uplo, char *diag, int *n, double _Complex *a, int *lda, int *iseed, double *work, int *info) {
+      |                                                                                                           ^
+7 warnings generated.
+[42/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarfx.c.obj
+[43/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqp2.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlaqp2.c:2:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary\../laqp_pivot_internal.h:504:7: warning: no newline at end of file [-Wnewline-eof]
+  504 | #endif
+      |       ^
+1 warning generated.
+[44/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaqps.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlaqps.c:2:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary\../laqp_pivot_internal.h:504:7: warning: no newline at end of file [-Wnewline-eof]
+  504 | #endif
+      |       ^
+1 warning generated.
+[45/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarrm.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:3:61: warning: unused parameter 'e' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void zlarrm_(int *n, float *d, float *e, int *ifirst, int *ilast,
+      |                                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:4:33: warning: unused parameter 'w' [-Wunused-parameter]
+    4 |                            int *w, int *wend, float *sigma, float *dplus,
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:4:41: warning: unused parameter 'wend' [-Wunused-parameter]
+    4 |                            int *w, int *wend, float *sigma, float *dplus,
+      |                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:4:54: warning: unused parameter 'sigma' [-Wunused-parameter]
+    4 |                            int *w, int *wend, float *sigma, float *dplus,
+      |                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:5:35: warning: unused parameter 'lplus' [-Wunused-parameter]
+    5 |                            float *lplus, float *work, int *iwork, int *info) {
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:5:49: warning: unused parameter 'work' [-Wunused-parameter]
+    5 |                            float *lplus, float *work, int *iwork, int *info) {
+      |                                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrm.c:5:60: warning: unused parameter 'iwork' [-Wunused-parameter]
+    5 |                            float *lplus, float *work, int *iwork, int *info) {
+      |                                                            ^
+7 warnings generated.
+[46/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlartg.c.obj
+[47/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarnv.c.obj
+[48/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarrl.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:3:61: warning: unused parameter 'l' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void zlarrl_(int *n, float *d, float *l, float *ld, float *lld,
+      |                                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:3:71: warning: unused parameter 'ld' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void zlarrl_(int *n, float *d, float *l, float *ld, float *lld,
+      |                                                                       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:3:82: warning: unused parameter 'lld' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void zlarrl_(int *n, float *d, float *l, float *ld, float *lld,
+      |                                                                                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:5:63: warning: unused parameter 'lplus' [-Wunused-parameter]
+    5 |                            float *sigma, float *dplus, float *lplus,
+      |                                                               ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:6:35: warning: unused parameter 'work' [-Wunused-parameter]
+    6 |                            float *work, int *iwork, int *info) {
+      |                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlarrl.c:6:46: warning: unused parameter 'iwork' [-Wunused-parameter]
+    6 |                            float *work, int *iwork, int *info) {
+      |                                              ^
+6 warnings generated.
+[49/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarfb.c.obj
+[50/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlartv.c.obj
+[51/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarz.c.obj
+[52/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaset.c.obj
+[53/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlascl.c.obj
+[54/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlassq.c.obj
+[55/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlasr.c.obj
+[56/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlasy2.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zlasy2.c:3:73: warning: unused parameter 'b' [-Wunused-parameter]
+    3 | LAPACK_AUX FBR_EXPORT void zlasy2_(double _Complex *a, double _Complex *b, double _Complex *c, double _Complex *rt1,
+      |                                                                         ^
+1 warning generated.
+[57/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlaswp.c.obj
+[58/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatbs.c.obj
+[59/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatps.c.obj
+[60/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarzb.c.obj
+[61/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatrz.c.obj
+[62/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlay2.c.obj
+[63/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatrd.c.obj
+[64/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlarzt.c.obj
+[65/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatrs.c.obj
+[66/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlauu2.c.obj
+[67/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zmlh.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zmlh.c:9:42: warning: unused parameter 'ldv' [-Wunused-parameter]
+    9 |                          double *v, int *ldv, double *c, int *ldc) {
+      |                                          ^
+1 warning generated.
+[68/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zmlm.c.obj
+[69/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zpcon.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:30: warning: unused parameter 'uplo' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:41: warning: unused parameter 'n' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:61: warning: unused parameter 'ap' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:70: warning: unused parameter 'ipiv' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                                                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:84: warning: unused parameter 'anorm' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                                                                                    ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:13:123: warning: unused parameter 'work' [-Wunused-parameter]
+   13 | FBR_EXPORT void zpcon_(char *uplo, int *n, double _Complex *ap, int *ipiv, double *anorm, double *rcond, double _Complex *work,
+      |                                                                                                                           ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zpcon.c:14:21: warning: unused parameter 'rwork' [-Wunused-parameter]
+   14 |             double *rwork, int *info) {
+      |                     ^
+7 warnings generated.
+[70/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zpertb.c.obj
+[71/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zlatdf.c.obj
+[72/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zpivot.c.obj
+[73/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zprec.c.obj
+[74/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zmlr.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zmlr.c:9:42: warning: unused parameter 'ldv' [-Wunused-parameter]
+    9 |                          double *v, int *ldv, double *c, int *ldc) {
+      |                                          ^
+1 warning generated.
+[75/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/znstb.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/znstb.c:6:29: warning: unused parameter 'n' [-Wunused-parameter]
+    6 | FBR_EXPORT void znstb_(int *n, double _Complex *a, int *lda, int *info) {
+      |                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/znstb.c:6:49: warning: unused parameter 'a' [-Wunused-parameter]
+    6 | FBR_EXPORT void znstb_(int *n, double _Complex *a, int *lda, int *info) {
+      |                                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/znstb.c:6:57: warning: unused parameter 'lda' [-Wunused-parameter]
+    6 | FBR_EXPORT void znstb_(int *n, double _Complex *a, int *lda, int *info) {
+      |                                                         ^
+3 warnings generated.
+[76/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zrcond.c.obj
+[77/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zpivstr.c.obj
+[78/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/ztol.c.obj
+[79/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/ztoleq.c.obj
+[80/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zsysvx.c.obj
+[81/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zsymmx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zsymmx.c:45:2: warning: no newline at end of file [-Wnewline-eof]
+   45 | }
+      |  ^
+1 warning generated.
+[82/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zsyr2kx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/zsyr2kx.c:6:78: warning: unused parameter 'beta' [-Wunused-parameter]
+    6 |               const int *lda, const double *b, const int *ldb, const double *beta, double *c, const int *ldc) {
+      |                                                                              ^
+1 warning generated.
+[83/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/ztrsm_ex.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:33: warning: unused parameter 'side' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:45: warning: unused parameter 'uplo' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:57: warning: unused parameter 'transa' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:71: warning: unused parameter 'diag' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                                                       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:82: warning: unused parameter 'm' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                                                                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:90: warning: unused parameter 'n' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                                                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:6:110: warning: unused parameter 'alpha' [-Wunused-parameter]
+    6 | FBR_EXPORT void ztrsm_ex_(char *side, char *uplo, char *transa, char *diag, int *m, int *n, double _Complex *alpha,
+      |                                                                                                              ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:7:33: warning: unused parameter 'a' [-Wunused-parameter]
+    7 |                double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
+      |                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:7:41: warning: unused parameter 'lda' [-Wunused-parameter]
+    7 |                double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
+      |                                         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:7:63: warning: unused parameter 'b' [-Wunused-parameter]
+    7 |                double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
+      |                                                               ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/auxiliary/ztrsm_ex.c:7:71: warning: unused parameter 'ldb' [-Wunused-parameter]
+    7 |                double _Complex *a, int *lda, double _Complex *b, int *ldb, int *info) {
+      |                                                                       ^
+11 warnings generated.
+[84/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zsyrkx.c.obj
+[85/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/ztpmv2.c.obj
+[86/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/ztzrqf.c.obj
+[87/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/auxiliary/zunmlq3.c.obj
+[88/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/cpbtrs_ref.c.obj
+[89/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/cpbtrf_ref.c.obj
+[90/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/cgbtrs_ref.c.obj
+[91/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/cpptrs_ref.c.obj
+[92/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/chetrf_ref.c.obj
+[93/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/cpptrf_ref.c.obj
+[94/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dpptrs_ref.c.obj
+[95/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dpbtrf_ref.c.obj
+[96/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dpptrf_ref.c.obj
+[97/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/csytrf_ref.c.obj
+[98/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dpbtrs_ref.c.obj
+[99/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/dsytrf_ref.c.obj
+[100/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gecon_ref.c.obj
+[101/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gbcon_ref.c.obj
+[102/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gtcon_ref.c.obj
+[103/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/pocon_ref.c.obj
+[104/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/spbtrf_ref.c.obj
+[105/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/spptrf_ref.c.obj
+[106/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/spptrs_ref.c.obj
+[107/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/spbtrs_ref.c.obj
+[108/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/pbequ_ref.c.obj
+[109/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/ssytrf_ref.c.obj
+[110/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/sycon_ref.c.obj
+[111/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/gbequ_ref.c.obj
+[112/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/utils/constants.c.obj
+[113/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zpptrf_ref.c.obj
+[114/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zhetrf_ref.c.obj
+[115/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zpbtrf_ref.c.obj
+[116/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/sparse/mkl_sparse_ext.c.obj
+[117/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zpptrs_ref.c.obj
+[118/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zsytrf_ref.c.obj
+[119/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/utils/blas_fortran_bridge.c.obj
+FAILED: [code=1] CMakeFiles/faster_blaster_reference.dir/src/utils/blas_fortran_bridge.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe -Dfaster_blaster_reference_EXPORTS -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -isystemC:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\lib\clang\19/include -MD -MT CMakeFiles/faster_blaster_reference.dir/src/utils/blas_fortran_bridge.c.obj -MF CMakeFiles\faster_blaster_reference.dir\src\utils\blas_fortran_bridge.c.obj.d -o CMakeFiles/faster_blaster_reference.dir/src/utils/blas_fortran_bridge.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:31:13: error: conflicting types for 'ssytrf_'
+   31 | extern void ssytrf_(char *uplo, int *n, float *a, int *lda, int *ipiv, float *work, int *lwork, int *info);
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:526:6: note: previous declaration is here
+  526 | void ssytrf_(const char *uplo, const int *n, float *a, const int *lda, int *ipiv, float *work, const int *lwork,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:32:13: error: conflicting types for 'dsytrf_'
+   32 | extern void dsytrf_(char *uplo, int *n, double *a, int *lda, int *ipiv, double *work, int *lwork, int *info);
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:528:6: note: previous declaration is here
+  528 | void dsytrf_(const char *uplo, const int *n, double *a, const int *lda, int *ipiv, double *work, const int *lwork,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:37:13: error: conflicting types for 'ssytrs_'
+   37 | extern void ssytrs_(char *uplo, int *n, int *nrhs, float *a, int *lda, int *ipiv, float *b, int *ldb, int *info);
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:532:6: note: previous declaration is here
+  532 | void ssytrs_(const char *uplo, const int *n, const int *nrhs, const float *a, const int *lda, const int *ipiv, float *b,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:38:13: error: conflicting types for 'dsytrs_'
+   38 | extern void dsytrs_(char *uplo, int *n, int *nrhs, double *a, int *lda, int *ipiv, double *b, int *ldb, int *info);
+      |             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:534:6: note: previous declaration is here
+  534 | void dsytrs_(const char *uplo, const int *n, const int *nrhs, const double *a, const int *lda, const int *ipiv,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:480:18: warning: redeclaration of 'slange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  480 | FBR_EXPORT float slange_(const char *norm, const int *m, const int *n, const float *a, const int *lda, float *work) {
+      |                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:606:7: note: previous declaration is here
+  606 | float slange_(const char *norm, const int *m, const int *n, const float *a, const int *lda, float *work);
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:484:19: warning: redeclaration of 'dlange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  484 | FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *a, const int *lda, double *work) {
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:607:8: note: previous declaration is here
+  607 | double dlange_(const char *norm, const int *m, const int *n, const double *a, const int *lda, double *work);
+      |        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:488:18: warning: redeclaration of 'clange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  488 | FBR_EXPORT float clange_(const char *norm, const int *m, const int *n, const float_complex *a, const int *lda,
+      |                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:612:7: note: previous declaration is here
+  612 | float clange_(const char *norm, const int *m, const int *n, const float _Complex *a, const int *lda, float *work);
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:493:19: warning: redeclaration of 'zlange_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  493 | FBR_EXPORT double zlange_(const char *norm, const int *m, const int *n, const double_complex *a, const int *lda,
+      |                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:613:8: note: previous declaration is here
+  613 | double zlange_(const char *norm, const int *m, const int *n, const double _Complex *a, const int *lda, double *work);
+      |        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:878:17: warning: redeclaration of 'cgels_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+  878 | FBR_EXPORT void cgels_(const char *trans, int *m, int *n, int *nrhs,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:199:6: note: previous declaration is here
+  199 | void cgels_(const char *trans, int *m, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1023:17: warning: redeclaration of 'zgels_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1023 | FBR_EXPORT void zgels_(const char *trans, int *m, int *n, int *nrhs,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:201:6: note: previous declaration is here
+  201 | void zgels_(const char *trans, int *m, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1195:17: warning: redeclaration of 'sgelss_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1195 | FBR_EXPORT void sgelss_(int *m, int *n, int *nrhs, float *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:203:6: note: previous declaration is here
+  203 | void sgelss_(int *m, int *n, int *nrhs, float *a, int *lda, float *b, int *ldb, float *s, float *rcond, int *rank,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1218:17: warning: redeclaration of 'dgelss_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1218 | FBR_EXPORT void dgelss_(int *m, int *n, int *nrhs, double *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:205:6: note: previous declaration is here
+  205 | void dgelss_(int *m, int *n, int *nrhs, double *a, int *lda, double *b, int *ldb, double *s, double *rcond, int *rank,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1241:17: warning: redeclaration of 'cgelss_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1241 | FBR_EXPORT void cgelss_(int *m, int *n, int *nrhs, float_complex *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:207:6: note: previous declaration is here
+  207 | void cgelss_(int *m, int *n, int *nrhs, float _Complex *a, int *lda, float _Complex *b, int *ldb, float *s,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1264:17: warning: redeclaration of 'zgelss_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1264 | FBR_EXPORT void zgelss_(int *m, int *n, int *nrhs, double_complex *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:209:6: note: previous declaration is here
+  209 | void zgelss_(int *m, int *n, int *nrhs, double _Complex *a, int *lda, double _Complex *b, int *ldb, double *s,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1333:17: warning: redeclaration of 'sgesdd_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1333 | FBR_EXPORT void sgesdd_(const char *jobz, int *m, int *n, float *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:74:6: note: previous declaration is here
+   74 | void sgesdd_(const char *jobz, int *m, int *n, float *a, int *lda, float *s, float *u, int *ldu, float *vt, int *ldvt,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1382:17: warning: redeclaration of 'dgesdd_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1382 | FBR_EXPORT void dgesdd_(const char *jobz, int *m, int *n, double *a, int *lda,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:76:6: note: previous declaration is here
+   76 | void dgesdd_(const char *jobz, int *m, int *n, double *a, int *lda, double *s, double *u, int *ldu, double *vt,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1616:17: warning: redeclaration of 'cgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1616 | FBR_EXPORT void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:185:6: note: previous declaration is here
+  185 | void cgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, float _Complex *a,
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/utils/blas_fortran_bridge.c:1723:17: warning: redeclaration of 'zgeevx_' should not add 'dllexport' attribute [-Wdll-attribute-on-redeclaration]
+ 1723 | FBR_EXPORT void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr,
+      |                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\lapack_forward_decls.h:189:6: note: previous declaration is here
+  189 | void zgeevx_(const char *balanc, const char *jobvl, const char *jobvr, const char *sense, int *n, double _Complex *a,
+      |      ^
+14 warnings and 4 errors generated.
+[120/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zgbtrs_ref.c.obj
+[121/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/zpbtrs_ref.c.obj
+[122/141] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[123/141] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/decomposition/trcon_ref.c.obj
+ninja: build stopped: subcommand failed.

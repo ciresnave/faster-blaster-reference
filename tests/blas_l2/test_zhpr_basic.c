@@ -117,11 +117,47 @@ static void test_zhpr_row_major_flip(void) {
     }
 }
 
+static void test_zhpr_zero_dimension_noop(void) {
+    TEST_CASE("cblas_zhpr: zero dimension quick return leaves packed matrix unchanged");
+    {
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex ap[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex original[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_zhpr(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 2.0, x, 1, ap);
+        ASSERT_TRUE(compare_complex_double_array_ieee(ap, original, 3, 0.0), "zero-dimension");
+    }
+}
+
+static void test_zhpr_offset_subset_windows(void) {
+    TEST_CASE("cblas_zhpr: offset subset uses only embedded x window and packed window");
+    {
+        double_complex ap_storage[8] = {zc(90.0, 0.0), zc(3.0, 7.0),  zc(1.0, -2.0), zc(4.0, -1.0),
+                                        zc(2.0, 0.25), zc(-3.0, 2.0), zc(5.0, -4.0), zc(80.0, 0.0)};
+        double_complex expected_storage[8];
+        double_complex x_storage[7] = {zc(95.0, 0.0), zc(1.0, 2.0),  zc(85.0, 0.0), zc(-0.5, 1.5),
+                                       zc(75.0, 0.0), zc(2.0, -1.0), zc(65.0, 0.0)};
+
+        memcpy(expected_storage, ap_storage, sizeof(ap_storage));
+        apply_hpr_expected_d('U', 3, 1.5, &x_storage[1], 2, &expected_storage[1]);
+
+        cblas_zhpr(CBLAS_COL_MAJOR, CBLAS_UPPER, 3, 1.5, &x_storage[1], 2, &ap_storage[1]);
+        assert_packed_close_d(&ap_storage[1], &expected_storage[1], 6, 1.0e-12, "offset-subset");
+        ASSERT_EQ_DBL(cimag(ap_storage[1]), 0.0, 1.0e-14, "offset-subset diag 0 imag cleared");
+        ASSERT_EQ_DBL(cimag(ap_storage[3]), 0.0, 1.0e-14, "offset-subset diag 1 imag cleared");
+        ASSERT_EQ_DBL(cimag(ap_storage[6]), 0.0, 1.0e-14, "offset-subset diag 2 imag cleared");
+        assert_complex_close_d(ap_storage[0], expected_storage[0], 1.0e-12, "offset-subset guard ap[0]");
+        assert_complex_close_d(ap_storage[7], expected_storage[7], 1.0e-12, "offset-subset guard ap[7]");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zhpr_upper_real_diagonal();
     test_zhpr_lower_negative_stride();
     test_zhpr_row_major_flip();
+    test_zhpr_zero_dimension_noop();
+    test_zhpr_offset_subset_windows();
     print_test_summary("zhpr basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

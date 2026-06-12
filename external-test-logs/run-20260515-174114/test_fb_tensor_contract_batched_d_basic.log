@@ -1,0 +1,10 @@
+
+fb_tensor_contract_batched_d basic
+  fb_tensor_contract_batched_d rejects invalid arguments
+  fb_tensor_contract_batched_d processes each batch independently
+
+fb_tensor_contract_batched_d basic Results:
+  Total:  12
+  Passed: 12
+  Failed: 0
+  Success Rate: 100.0%

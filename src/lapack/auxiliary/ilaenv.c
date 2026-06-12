@@ -15,7 +15,10 @@ LAPACK_AUX FBR_EXPORT int ilaenv_(const int *ispec, const char *name, const char
   // 3 = crossover point
   // 4 = number of shifts in xHSEQR
   // 5 = minimum column dimension for blocking
-  // 6-8 = crossover points for other algorithms
+  // 6 = crossover point for SVD-based drivers
+  // 7 = number of processors
+  // 8 = crossover point for multishift QR
+  // 9 = divide-and-conquer subproblem size for xGELSD/xGESDD
 
   // Default blocksize for reference implementation
   int nb = 64; // Conservative blocksize
@@ -45,14 +48,23 @@ LAPACK_AUX FBR_EXPORT int ilaenv_(const int *ispec, const char *name, const char
   case 5: // Minimum column dimension
     return 2;
 
-  case 6: // Crossover point for SVD
-    return 32;
+  case 6: { // Crossover point for SVD-based drivers
+    int min_dim = (*n1 < *n2) ? *n1 : *n2;
+
+    if (min_dim < 0) {
+      min_dim = 0;
+    }
+    return (int)((float)min_dim * 1.6f);
+  }
 
   case 7: // Number of processors (always 1 in reference)
     return 1;
 
-  case 8: // Crossover point for banded QR
-    return 32;
+  case 8: // Crossover point for multishift QR
+    return 50;
+
+  case 9: // Divide-and-conquer subproblem size for xGELSD/xGESDD
+    return 25;
 
   default:
     return 1;

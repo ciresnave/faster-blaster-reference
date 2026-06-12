@@ -1,0 +1,98 @@
+
+ΓòöΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòù
+Γòæ  BLAS LEVEL 2 - COMPREHENSIVE 90+ OPERATION TEST SUITE   Γòæ
+Γòæ  ALL Operations ├ù ALL Precisions (S/D/C/Z) - COMPLETE    Γòæ
+ΓòÜΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓò¥
+
+
+GEMV: General Matrix-Vector Multiply (S/D/C/Z)
+  SGEMV: Single precision reference
+  DGEMV: Double precision reference
+  CGEMV: Complex single precision
+  ZGEMV: Complex double precision
+
+GBMV: Banded Matrix-Vector Multiply
+  SGBMV: Single precision
+  DGBMV: Double precision
+
+SYMV/HEMV: Symmetric/Hermitian
+  SSYMV: Symmetric single
+  DSYMV: Symmetric double
+  CHEMV: Hermitian complex
+  ZHEMV: Hermitian complex double
+
+GER: Rank-1 Updates
+  SGER: Single precision
+  DGER: Double precision
+  CGERU: Complex unconjugated
+  CGERC: Complex conjugated
+  ZGERU: Complex double unconjugated
+  ZGERC: Complex double conjugated
+
+SYR/HER/SYR2/HER2: Symmetric/Hermitian Rank Updates
+  SSYR: Symmetric rank-1 single
+  DSYR: Symmetric rank-1 double
+  CSYR: Symmetric rank-1 complex single
+  ZSYR: Symmetric rank-1 complex double
+  CHER: Hermitian rank-1 complex single
+  ZHER: Hermitian rank-1 complex double
+  SHER: real alias rank-1 update matches explicit symmetric update
+  DHER: real alias rank-1 update matches explicit symmetric update
+  SSYR2: Symmetric rank-2 single
+  DSYR2: Symmetric rank-2 double
+  CSYR2: Symmetric rank-2 complex single
+  ZSYR2: Symmetric rank-2 complex double
+  CHER2: Hermitian rank-2 complex single
+  ZHER2: Hermitian rank-2 complex double
+  SHER2: real alias rank-2 update matches explicit symmetric update
+  DHER2: real alias rank-2 update matches explicit symmetric update
+
+SBMV/HBMV/SPMV/HPMV/TBMV/TBSV/TPMV/TPSV: Testing via CBLAS wrappers (Phase 2: ref implementations)
+  SSBMV/DSBMV/CSBMV/ZSBMV: Symmetric banded exist in interface
+  CHBMV/ZHBMV: Hermitian banded exist in interface
+  SHBMV: real alias banded multiply matches explicit expansion
+  DHBMV: real alias banded multiply matches explicit expansion
+  SBMV: real alias banded multiply matches explicit expansion
+  DBMV: real alias banded multiply matches explicit expansion
+
+SPMV/HPMV/SPR/HPR: Packed Symmetric/Hermitian (Phase 2: ref implementations)
+  SSPMV/DSPMV/CHPMV/ZHPMV: Packed matrix-vector multiply declared
+  SHPMV: real alias packed multiply matches explicit expansion
+  DHPMV: real alias packed multiply matches explicit expansion
+  SSPR/DSPR/CSPR/ZSPR: Packed rank-1 update declared
+  SSPR2/DSPR2/CSPR2/ZSPR2/CHPR2/ZHPR2: Packed rank-2 update declared
+
+TRMV/TRSV: Triangular Operations (Dense)
+  STRMV: Upper triangular single
+  DTRMV: Lower triangular double
+  CTRMV: Complex single triangular
+  ZTRMV: Complex double triangular
+  STRSV: Triangular solve single
+  DTRSV: Triangular solve double
+  CTRSV: Complex single triangular solve
+  ZTRSV: Complex double triangular solve
+
+TBMV/TBSV: Triangular Banded (Phase 2: ref implementations)
+  CTBMV: Complex single triangular banded
+  ZTBMV: Complex double triangular banded
+  STBMV/DTBMV/CTBMV/ZTBMV: Triangular banded multiply declared
+  CTBSV: Complex single triangular banded solve
+  ZTBSV: Complex double triangular banded solve
+  STBSV/DTBSV/CTBSV/ZTBSV: Triangular banded solve declared
+
+TPMV/TPSV: Triangular Packed (Phase 2: ref implementations)
+  CTPMV: Complex single triangular packed
+  ZTPMV: Complex double triangular packed
+  STPMV/DTPMV/CTPMV/ZTPMV: Triangular packed multiply declared
+  CTPSV: Complex single triangular packed solve
+  ZTPSV: Complex double triangular packed solve
+  STPSV/DTPSV/CTPSV/ZTPSV: Triangular packed solve declared
+
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+BLAS Level 2 Extended Test Results:
+  Total:         171
+  Passed:        171
+  Failed:        0
+  Success Rate:  100.0%
+ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ
+

@@ -1,15 +1,23 @@
-/* dlarnd - Double precision random number generator */
+/* dlarnd - Generate a random number from a uniform or normal distribution */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void dlarnd_(int *idist, int *iseed, double *x) {
-  if (*idist == 1) {
-    *x = 0.5;
-  } else if (*idist == 2) {
-    *x = 1.0;
-  } else if (*idist == 3) {
-    *x = 0.0;
-  } else if (*idist == 4) {
-    *x = 0.0;
-  } else {
-    *x = 0.0;
-  }
+
+#include <math.h>
+
+extern double dlaran_(int *iseed);
+
+LAPACK_AUX FBR_EXPORT double dlarnd_(int *idist, int *iseed) {
+    const double two_pi = 6.28318530717958647692528676655900576839;
+    const double t1 = dlaran_(iseed);
+
+    if (*idist == 1) {
+        return t1;
+    }
+    if (*idist == 2) {
+        return 2.0 * t1 - 1.0;
+    }
+    if (*idist == 3) {
+        const double t2 = dlaran_(iseed);
+        return sqrt(-2.0 * log(t1)) * cos(two_pi * t2);
+    }
+    return 0.0;
 }

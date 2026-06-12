@@ -1,0 +1,13 @@
+[0/2] Re-checking globbed directories...
+[1/4] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/4] Building C object tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_lapack_computational.c:13205:13: warning: unused variable 'lwork' [-Wunused-variable]
+ 13205 |         int lwork = 1;
+       |             ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/test_lapack_computational.c:13235:13: warning: unused variable 'lwork' [-Wunused-variable]
+ 13235 |         int lwork = 1;
+       |             ^~~~~
+2 warnings generated.
+[3/4] Linking C executable tests\test_lapack_computational.exe

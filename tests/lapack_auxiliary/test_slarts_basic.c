@@ -1,35 +1,52 @@
-/* Test for slarts_ - smoke test */
+/* Tests for slarts_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slarts_(int *m, int *n, int *ks, float *d, float *e, float *a, int *lda, float *c, float *s);
 
 static void test_slarts_basic(void) {
     TEST_SUITE("slarts_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Applies the current Givens update to d and e");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    int _p_ks = 0;
-    static float _buf_d[4] = {0.0f};
-    static float _buf_e[4] = {0.0f};
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_c[4] = {0.0f};
-    static float _buf_s[4] = {0.0f};
-        slarts_(
-        &_p_m,
-        &_p_n,
-        &_p_ks,
-        _buf_d,
-        _buf_e,
-        _buf_a,
-        &_p_lda,
-        _buf_c,
-        _buf_s
-    );
-        ASSERT_TRUE(1, "slarts_ smoke test");
+        int m = 3;
+        int n = 3;
+        int ks = 0;
+        int lda = 1;
+        float c = 0.0F;
+        float s = 1.0F;
+        float d[3] = {1.0F, 2.0F, 5.0F};
+        float e[3] = {3.0F, 4.0F, 6.0F};
+        float a[1] = {0.0F};
+
+        slarts_(&m, &n, &ks, d, e, a, &lda, &c, &s);
+
+        ASSERT_EQ_FLT(d[0], 3.0F, 0.0F, "slarts d0 rotated from e0");
+        ASSERT_EQ_FLT(d[1], 4.0F, 0.0F, "slarts d1 rotated from e1");
+        ASSERT_EQ_FLT(d[2], 5.0F, 0.0F, "slarts d2 unchanged");
+        ASSERT_EQ_FLT(e[0], -1.0F, 0.0F, "slarts e0 rotated from d0");
+        ASSERT_EQ_FLT(e[1], -2.0F, 0.0F, "slarts e1 rotated from d1");
+        ASSERT_EQ_FLT(e[2], 6.0F, 0.0F, "slarts e2 unchanged");
+    }
+
+    TEST_CASE("Nonpositive dimensions leave d and e unchanged");
+    {
+        int m = 0;
+        int n = 3;
+        int ks = 0;
+        int lda = 1;
+        float c = 0.6F;
+        float s = 0.8F;
+        float d[2] = {7.0F, 8.0F};
+        float e[2] = {9.0F, 10.0F};
+        float a[1] = {0.0F};
+
+        slarts_(&m, &n, &ks, d, e, a, &lda, &c, &s);
+
+        ASSERT_EQ_FLT(d[0], 7.0F, 0.0F, "slarts quick return d0");
+        ASSERT_EQ_FLT(d[1], 8.0F, 0.0F, "slarts quick return d1");
+        ASSERT_EQ_FLT(e[0], 9.0F, 0.0F, "slarts quick return e0");
+        ASSERT_EQ_FLT(e[1], 10.0F, 0.0F, "slarts quick return e1");
     }
 }
 

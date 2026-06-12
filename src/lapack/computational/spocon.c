@@ -7,18 +7,53 @@
 
 LAPACK_KERNEL FBR_EXPORT void spocon_(char *uplo, int *n, float *a, int *lda,
     float *anorm, float *rcond, float *work, int *iwork, int *info) {
+    (void)iwork;
+    if (!n || !lda || !anorm || !rcond || !info) {
+        if (info) {
+            *info = 0;
+        }
+        if (rcond) {
+            *rcond = 0.0F;
+        }
+        return;
+    }
+
     *info = 0;
-    int nn = *n, lda_v = *lda;
-    (void)iwork; (void)work;
-    if (nn <= 0) { if (rcond) *rcond = 0; return; }
-    *rcond = 0;
-    if (*anorm == 0) return;
+    *rcond = 0.0F;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    int nn = *n;
+    int lda_v = *lda;
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (lda_v < ((nn > 1) ? nn : 1)) {
+        *info = -4;
+        return;
+    }
+    if (*anorm < 0.0F) {
+        *info = -5;
+        return;
+    }
+    if (nn == 0) {
+        *rcond = 1.0F;
+        return;
+    }
+    if (*anorm == 0.0F || !a || !work) {
+        return;
+    }
 
     int is_upper = (*uplo == 'U' || *uplo == 'u');
     /* Estimate ||A^{-1}|| as max column of A^{-1} via Cholesky solve */
-    float ainv_norm = 0;
+    float ainv_norm = 0.0F;
     for (int col = 0; col < nn; col++) {
-        for (int i = 0; i < nn; i++) work[i] = (i == col) ? (float)1 : (float)0;
+        for (int i = 0; i < nn; i++) {
+            work[i] = (i == col) ? 1.0F : 0.0F;
+        }
         /* Solve using Cholesky factor: forward and backward sub */
         if (is_upper) {
             /* Solve U^T * y = e, then U * x = y */
@@ -42,10 +77,13 @@ LAPACK_KERNEL FBR_EXPORT void spocon_(char *uplo, int *n, float *a, int *lda,
                 work[i] /= a[i + i * lda_v];
             }
         }
-        float xnorm = 0;
+        float xnorm = 0.0F;
         for (int i = 0; i < nn; i++) xnorm += (float)fabs((double)work[i]);
         if (xnorm > ainv_norm) ainv_norm = xnorm;
     }
-    *rcond = (ainv_norm > 0) ? (float)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : (float)0;
+    *rcond = (ainv_norm > 0.0F) ? (float)(1.0 / ((double)(*anorm) * (double)ainv_norm)) : 0.0F;
+    if (*rcond > 1.0F) {
+        *rcond = 1.0F;
+    }
 }
 

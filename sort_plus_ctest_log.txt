@@ -1,0 +1,135 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 2531: test_fb_argsort_d_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_d_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_argsort_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_argsort_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_argsort_d_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_d_basic.exe
+1/8 Test #2531: test_fb_argsort_d_basic ..........***Not Run   0.00 sec
+    Start 2532: test_fb_argsort_s_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_s_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_argsort_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_argsort_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_argsort_s_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_argsort_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_argsort_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_argsort_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_argsort_s_basic.exe.exe
+2/8 Test #2532: test_fb_argsort_s_basic ..........***Not Run   0.00 sec
+    Start 2537: test_fb_sort_basic
+3/8 Test #2537: test_fb_sort_basic ...............   Passed    0.03 sec
+    Start 2542: test_fb_sort_u32_basic
+4/8 Test #2542: test_fb_sort_u32_basic ...........   Passed    0.02 sec
+    Start 2544: test_fb_topk_d_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_d_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_topk_d_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_topk_d_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_topk_d_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_d_basic.exe
+5/8 Test #2544: test_fb_topk_d_basic .............***Not Run   0.00 sec
+    Start 2545: test_fb_topk_s_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_s_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_topk_s_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_topk_s_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_topk_s_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_topk_s_basic.exe
+6/8 Test #2545: test_fb_topk_s_basic .............***Not Run   0.00 sec
+    Start 2546: test_fb_unique_i32_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_i32_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_unique_i32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_unique_i32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_unique_i32_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_i32_basic.exe
+7/8 Test #2546: test_fb_unique_i32_basic .........***Not Run   0.00 sec
+    Start 2547: test_fb_unique_u32_basic
+Could not find executable C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_u32_basic.exe
+Looked in the following places:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Release/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Debug/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/MinSizeRel/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/RelWithDebInfo/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Deployment/test_fb_unique_u32_basic.exe.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_unique_u32_basic.exe
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/Development/test_fb_unique_u32_basic.exe.exe
+Unable to find executable: C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/tests/test_fb_unique_u32_basic.exe
+8/8 Test #2547: test_fb_unique_u32_basic .........***Not Run   0.00 sec
+
+25% tests passed, 6 tests failed out of 8
+
+Label Time Summary:
+parallel    =   0.04 sec*proc (8 tests)
+
+Total Test time (real) =   0.22 sec
+
+The following tests FAILED:
+	2531 - test_fb_argsort_d_basic (Not Run)                 parallel
+	2532 - test_fb_argsort_s_basic (Not Run)                 parallel
+	2544 - test_fb_topk_d_basic (Not Run)                    parallel
+	2545 - test_fb_topk_s_basic (Not Run)                    parallel
+	2546 - test_fb_unique_i32_basic (Not Run)                parallel
+	2547 - test_fb_unique_u32_basic (Not Run)                parallel
+Errors while running CTest

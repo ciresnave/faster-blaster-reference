@@ -6,7 +6,7 @@
 LAPACK_KERNEL FBR_EXPORT void spoequ_(const int *n, const float *A, const int *lda, float *s,
              float *scond, float *amax, int *info) {
     /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
+    if (!n) {
         if (info) *info = 0;
         return;
     }

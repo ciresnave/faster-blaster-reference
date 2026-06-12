@@ -1,8 +1,6 @@
 /* Test for dlabrd_ */
 #include "../test_common.h"
-
-extern void dlabrd_(int *m, int *n, int *nb, double *a, int *lda, double *d, double *e, double *tauq, double *taup,
-                    double *x, int *ldx, double *y, int *ldy);
+#include <blas_reference.h>
 
 static void test_dlabrd_basic(void) {
     TEST_SUITE("dlabrd_ basic");

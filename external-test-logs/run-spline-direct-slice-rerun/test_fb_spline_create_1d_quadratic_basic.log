@@ -1,0 +1,10 @@
+
+fb_spline_create_1d_quadratic basic
+  fb_spline_create_1d_quadratic reproduces affine data exactly
+  fb_spline_create_1d_quadratic rejects invalid arguments
+
+fb_spline_create_1d_quadratic basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

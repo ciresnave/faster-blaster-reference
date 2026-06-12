@@ -1,0 +1,11 @@
+
+fb_impute_mean basic
+  fb_impute_mean rejects invalid arguments
+  fb_impute_mean fills missing entries with the column mean
+  fb_impute_mean leaves an all-missing column unchanged
+
+fb_impute_mean Results:
+  Total:  17
+  Passed: 17
+  Failed: 0
+  Success Rate: 100.0%

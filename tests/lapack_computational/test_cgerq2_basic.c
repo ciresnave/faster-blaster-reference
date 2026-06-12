@@ -1,7 +1,6 @@
 /* Deterministic tests for cgerq2_. */
 #include "../test_common.h"
-
-extern void cgerq2_(int *m, int *n, float _Complex *a, int *lda, float _Complex *tau, float _Complex *work, int *info);
+#include <blas_reference.h>
 
 static void test_cgerq2_basic(void) {
     TEST_SUITE("cgerq2_ basic");

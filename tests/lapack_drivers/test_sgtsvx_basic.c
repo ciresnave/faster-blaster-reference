@@ -1,81 +1,90 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+/* Deterministic tests for sgtsvx_. */
+#include "../test_common.h"
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+extern void sgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs, const float *dl, const float *d,
+                    const float *du, float *dlf, float *df, float *duf, float *du2, int *ipiv, const float *b,
+                    const int *ldb, float *x, const int *ldx, float *rcond, float *ferr, float *berr, float *work,
+                    int *iwork, int *info);
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static void test_sgtsvx_basic(void) {
+    TEST_SUITE("sgtsvx_ basic");
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+    TEST_CASE("Solves a 1x1 real tridiagonal system with error estimates");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 1;
+        int nrhs = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        float dl[1] = {0.0F};
+        float d[1] = {4.0F};
+        float du[1] = {0.0F};
+        float dlf[1] = {0.0F};
+        float df[1] = {0.0F};
+        float duf[1] = {0.0F};
+        float du2[1] = {0.0F};
+        int ipiv[1] = {0};
+        float b[1] = {8.0F};
+        float x[1] = {0.0F};
+        float rcond = 0.0F;
+        float ferr[1] = {0.0F};
+        float berr[1] = {0.0F};
+        float work[3] = {0.0F, 0.0F, 0.0F};
+        int iwork[1] = {0};
 
-typedef float _Complex float_complex;
+        sgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, iwork, &info);
 
-typedef double _Complex double_complex;
+        ASSERT_EQ_INT(info, 0, "sgtsvx_ returns success");
+        ASSERT_EQ_FLT(x[0], 2.0F, 1.0e-5F, "sgtsvx_ computes the solution");
+        ASSERT_TRUE(rcond > 0.0F, "sgtsvx_ reports a positive reciprocal condition estimate");
+        ASSERT_TRUE(rcond <= 1.0F, "sgtsvx_ keeps the reciprocal condition estimate bounded");
+        ASSERT_TRUE(ferr[0] >= 0.0F, "sgtsvx_ reports a nonnegative forward error estimate");
+        ASSERT_TRUE(berr[0] >= 0.0F, "sgtsvx_ reports a nonnegative backward error estimate");
+    }
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+    TEST_CASE("Quick-returns when there are no equations");
+    {
+        char fact = 'N';
+        char trans = 'N';
+        int n = 0;
+        int nrhs = 1;
+        int ldb = 1;
+        int ldx = 1;
+        int info = -1;
+        float dl[1] = {0.0F};
+        float d[1] = {0.0F};
+        float du[1] = {0.0F};
+        float dlf[1] = {0.0F};
+        float df[1] = {0.0F};
+        float duf[1] = {0.0F};
+        float du2[1] = {0.0F};
+        int ipiv[1] = {0};
+        float b[1] = {8.0F};
+        float x[1] = {123.0F};
+        float rcond = 456.0F;
+        float ferr[1] = {789.0F};
+        float berr[1] = {321.0F};
+        float work[3] = {0.0F, 0.0F, 0.0F};
+        int iwork[1] = {0};
 
-extern void sgtsvx_(const char *fact, const char *trans, const int *n, const int *nrhs,
-                                      const float *dl, const float *d, const float *du, float *dlf, float *df,
-                                      float *duf, float *du2, int *ipiv, const float *B, const int *ldb, float *X,
-                                      const int *ldx, float *rcond, float *ferr, float *berr, float *work, int *iwork,
-                                      int *info);
+        sgtsvx_(&fact, &trans, &n, &nrhs, dl, d, du, dlf, df, duf, du2, ipiv, b, &ldb, x, &ldx, &rcond, ferr, berr,
+                work, iwork, &info);
 
-int main() {
-    static const char fact[2001] = {0};
-    static const char trans[2001] = {0};
-    static const int n[2001] = {0};
-    static const int nrhs[2001] = {0};
-    static const float dl[2001] = {0};
-    static const float d[2001] = {0};
-    static const float du[2001] = {0};
-    static float dlf[2001] = {0};
-    static float df[2001] = {0};
-    static float duf[2001] = {0};
-    static float du2[2001] = {0};
-    static int ipiv[2001] = {0};
-    static const float B[2001] = {0};
-    static const int ldb[2001] = {0};
-    static float X[2001] = {0};
-    static const int ldx[2001] = {0};
-    static float rcond[2001] = {0};
-    static float ferr[2001] = {0};
-    static float berr[2001] = {0};
-    static float work[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    sgtsvx_(fact, trans, n, nrhs, dl, d, du, dlf, df, duf, du2, ipiv, B, ldb, X, ldx, rcond, ferr, berr, work, iwork, info);
-    printf("sgtsvx passed\n");
-    return 0;
+        ASSERT_EQ_INT(info, 0, "sgtsvx_ quick-return succeeds");
+        ASSERT_EQ_FLT(x[0], 123.0F, 0.0F, "sgtsvx_ leaves X unchanged on quick return");
+        ASSERT_EQ_FLT(rcond, 456.0F, 0.0F, "sgtsvx_ leaves RCOND unchanged on quick return");
+        ASSERT_EQ_FLT(ferr[0], 789.0F, 0.0F, "sgtsvx_ leaves FERR unchanged on quick return");
+        ASSERT_EQ_FLT(berr[0], 321.0F, 0.0F, "sgtsvx_ leaves BERR unchanged on quick return");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_sgtsvx_basic();
+    print_test_summary("sgtsvx_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,0 +1,10 @@
+
+fb_spline_get_coefficients basic
+  fb_spline_get_coefficients returns zero curvature for a linear spline
+  fb_spline_get_coefficients rejects invalid arguments
+
+fb_spline_get_coefficients basic Results:
+  Total:  10
+  Passed: 10
+  Failed: 0
+  Success Rate: 100.0%

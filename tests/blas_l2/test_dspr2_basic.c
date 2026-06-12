@@ -100,12 +100,54 @@ static void test_dspr2_zero_alpha_noop(void) {
     }
 }
 
+static void test_dspr2_zero_dimension_quick_return_leaves_packed_matrix_unchanged(void) {
+    TEST_CASE("cblas_dspr2: zero dimension quick return leaves packed matrix unchanged");
+    {
+        double ap[3] = {NAN, -0.0, INFINITY};
+        double original[3] = {NAN, -0.0, INFINITY};
+        double x[2] = {NAN, INFINITY};
+        double y[2] = {-INFINITY, NAN};
+
+        cblas_dspr2(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, 0.75, x, 1, y, 1, ap);
+        ASSERT_TRUE(compare_double_array_ieee(ap, original, 3, 0.0), "zero dimension");
+    }
+}
+
+static void test_dspr2_offset_vectors_update_only_target_window(void) {
+    TEST_CASE("cblas_dspr2: offset vectors update only the packed target window");
+    {
+        int n = 2;
+        int incx = 2;
+        int incy = 2;
+        double alpha = -1.25;
+        double x_storage[5] = {-9.0, 3.0, 8.0, -2.0, 7.0};
+        double y_storage[5] = {-7.0, -0.5, 5.0, 2.25, 4.0};
+        double ap_storage[5] = {50.0, 2.0, 1.0, 3.0, 51.0};
+        double expected_storage[5];
+
+        memcpy(expected_storage, ap_storage, sizeof(ap_storage));
+        apply_spr2_expected_d('L', n, alpha, &x_storage[1], incx, &y_storage[1], incy, &expected_storage[1]);
+
+        cblas_dspr2(CBLAS_COL_MAJOR, CBLAS_LOWER, n, alpha, &x_storage[1], incx, &y_storage[1], incy, &ap_storage[1]);
+
+        assert_packed_close_d(&ap_storage[1], &expected_storage[1], 3, 1.0e-12, "offset window");
+        ASSERT_EQ_DBL(ap_storage[0], 50.0, 1.0e-12, "ap guard before");
+        ASSERT_EQ_DBL(ap_storage[4], 51.0, 1.0e-12, "ap guard after");
+        ASSERT_EQ_DBL(x_storage[0], -9.0, 1.0e-12, "x guard before");
+        ASSERT_EQ_DBL(x_storage[4], 7.0, 1.0e-12, "x guard after");
+        ASSERT_EQ_DBL(y_storage[0], -7.0, 1.0e-12, "y guard before");
+        ASSERT_EQ_DBL(y_storage[4], 4.0, 1.0e-12, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_dspr2_upper_packed_update();
     test_dspr2_lower_negative_strides();
     test_dspr2_row_major_flips_uplo();
     test_dspr2_zero_alpha_noop();
+    test_dspr2_zero_dimension_quick_return_leaves_packed_matrix_unchanged();
+    test_dspr2_offset_vectors_update_only_target_window();
     print_test_summary("dspr2 basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -9,24 +9,78 @@ extern void sbdsqr_(const char *uplo, const int *n, const int *ncvt, const int *
                     float *vt, const int *ldvt, float *u, const int *ldu, float *c, const int *ldc, float *work,
                     int *info);
 
+static int fb_sgesvd_valid_job(char job) {
+    return job == 'A' || job == 'a' || job == 'S' || job == 's' || job == 'O' || job == 'o' || job == 'N' || job == 'n';
+}
+
+static int fb_sgesvd_ldu_min(char jobu, int m, int minmn) {
+    if (jobu == 'N' || jobu == 'n') {
+        return 1;
+    }
+    return (jobu == 'A' || jobu == 'a') ? (m > 1 ? m : 1) : (minmn > 1 ? minmn : 1);
+}
+
+static int fb_sgesvd_ldvt_min(char jobvt, int n, int minmn) {
+    if (jobvt == 'N' || jobvt == 'n') {
+        return 1;
+    }
+    return (jobvt == 'A' || jobvt == 'a') ? (n > 1 ? n : 1) : (minmn > 1 ? minmn : 1);
+}
+
 LAPACK_KERNEL FBR_EXPORT void sgesvd_(char *jobu, char *jobvt, int *m, int *n, float *a, int *lda,
                            float *s, float *u, int *ldu, float *vt, int *ldvt,
                            float *work, int *lwork, int *info) {
     int mm = *m, nn = *n;
     int minmn = (mm < nn) ? mm : nn;
+    int min_work = (5 * minmn) + 1;
     int zero = 0, lwork_brd, info_brd = 0;
     float dummy_e[1024], tauq[1024], taup[1024], work_brd[4096];
     float *e_arr, *tq, *tp;
     char uplo = (mm >= nn) ? 'U' : 'L';
-    (void)jobu;
-    (void)jobvt;
-    (void)u;
-    (void)ldu;
-    (void)vt;
-    (void)ldvt;
 
     *info = 0;
-    if (mm < 0 || nn < 0 || minmn > 1024) {
+    if (!fb_sgesvd_valid_job(*jobu)) {
+        *info = -1;
+        return;
+    }
+    if (!fb_sgesvd_valid_job(*jobvt)) {
+        *info = -2;
+        return;
+    }
+    if (mm < 0) {
+        *info = -3;
+        return;
+    }
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (*lda < (mm > 1 ? mm : 1)) {
+        *info = -6;
+        return;
+    }
+    if (*ldu < fb_sgesvd_ldu_min(*jobu, mm, minmn)) {
+        *info = -9;
+        return;
+    }
+    if (*ldvt < fb_sgesvd_ldvt_min(*jobvt, nn, minmn)) {
+        *info = -11;
+        return;
+    }
+    if (*lwork == -1) {
+        if (work != NULL) {
+            work[0] = (float)(min_work > 1 ? min_work : 1);
+        }
+        return;
+    }
+    if (*lwork < (min_work > 1 ? min_work : 1)) {
+        *info = -13;
+        return;
+    }
+    if (mm == 0 || nn == 0) {
+        return;
+    }
+    if (minmn > 1024) {
         *info = -99;
         return;
     }

@@ -1,31 +1,47 @@
 /* Test for slag2d_ - smoke test */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slag2d_(int *m, int *n, float *sa, int *ldsa, double *a, int *lda, int *info);
 
 static void test_slag2d_basic(void) {
     TEST_SUITE("slag2d_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("converts a padded single precision matrix to double precision");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_sa[4] = {0.0f};
-    int _p_ldsa = 0;
-    static double _buf_a[4] = {0.0};
-    int _p_lda = 0;
-    int _p_info = 0;
-        slag2d_(
-        &_p_m,
-        &_p_n,
-        _buf_sa,
-        &_p_ldsa,
-        _buf_a,
-        &_p_lda,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "slag2d_ smoke test");
+        int m = 2;
+        int n = 2;
+        int ldsa = 3;
+        int lda = 3;
+        float sa[6] = {1.25F, 2.5F, 99.0F, -3.75F, 4.125F, 99.0F};
+        double a[6] = {0.0, 0.0, 7.0, 0.0, 0.0, 7.0};
+        int info = -1;
+
+        slag2d_(&m, &n, sa, &ldsa, a, &lda, &info);
+        ASSERT_EQ_INT(info, 0, "info");
+        ASSERT_EQ_DBL(a[0], 1.25, 0.0, "col 0 row 0");
+        ASSERT_EQ_DBL(a[1], 2.5, 0.0, "col 0 row 1");
+        ASSERT_EQ_DBL(a[3], -3.75, 0.0, "col 1 row 0");
+        ASSERT_EQ_DBL(a[4], 4.125, 0.0, "col 1 row 1");
+        ASSERT_EQ_DBL(a[2], 7.0, 0.0, "guard 0");
+        ASSERT_EQ_DBL(a[5], 7.0, 0.0, "guard 1");
+    }
+
+    TEST_CASE("null matrix pointers report current error code");
+    {
+        int m = 1;
+        int n = 1;
+        int ldsa = 1;
+        int lda = 1;
+        double a[1] = {9.0};
+        int info = 0;
+
+        slag2d_(&m, &n, NULL, &ldsa, a, &lda, &info);
+        ASSERT_EQ_INT(info, -1, "null input matrix");
+
+        info = 0;
+        slag2d_(&m, &n, (float[]){1.0F}, &ldsa, NULL, &lda, &info);
+        ASSERT_EQ_INT(info, -1, "null output matrix");
     }
 }
 

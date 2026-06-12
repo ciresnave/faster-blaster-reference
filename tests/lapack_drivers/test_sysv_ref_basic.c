@@ -8,7 +8,7 @@ static void test_ssysv_basic(void) {
     TEST_SUITE("ssysv_ basic");
     TEST_CASE("Smoke test n=0 quick-return");
     {
-    char uplo = 'N';
+    char uplo = 'L';
     int n = 0;
     int nrhs = 0;
     float a[1] = {0};

@@ -1,0 +1,65 @@
+[0/2] Re-checking globbed directories...
+[1/8] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/8] Linking C executable tests\test_fb_clamp_d_basic.exe
+[3/8] Linking C executable tests\test_fb_compress_d_basic.exe
+[4/8] Linking C executable tests\test_fb_clamp_s_basic.exe
+[5/8] Linking C executable tests\test_fb_compress_s_basic.exe
+[6/8] Building C object tests/CMakeFiles/test_fb_copysign_basic.dir/math_ext/test_fb_copysign_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_copysign_basic.dir/math_ext/test_fb_copysign_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_copysign_basic.dir/math_ext/test_fb_copysign_basic.c.obj -MF tests\CMakeFiles\test_fb_copysign_basic.dir\math_ext\test_fb_copysign_basic.c.obj.d -o tests/CMakeFiles/test_fb_copysign_basic.dir/math_ext/test_fb_copysign_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/math_ext/test_fb_copysign_basic.c
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/math_ext/test_fb_copysign_basic.c:1:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:196:23: error: use of undeclared identifier 'FLT_MIN'
+  196 |     return fabsf(x) < FLT_MIN;
+      |                       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:205:22: error: use of undeclared identifier 'DBL_MIN'
+  205 |     return fabs(x) < DBL_MIN;
+      |                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:233:12: error: use of undeclared identifier 'FLT_TRUE_MIN'
+  233 |     return FLT_TRUE_MIN; /* Smallest positive denormal */
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:240:12: error: use of undeclared identifier 'DBL_TRUE_MIN'
+  240 |     return DBL_TRUE_MIN; /* Smallest positive denormal */
+      |            ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:384:5: error: use of undeclared identifier 'FLT_MAX'
+  384 |     FLT_MAX,       /* Largest finite */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:385:6: error: use of undeclared identifier 'FLT_MAX'
+  385 |     -FLT_MAX,      /* Smallest finite */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:386:5: error: use of undeclared identifier 'FLT_MIN'
+  386 |     FLT_MIN,       /* Smallest normal positive */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:387:6: error: use of undeclared identifier 'FLT_MIN'
+  387 |     -FLT_MIN,      /* Largest normal negative */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:388:5: error: use of undeclared identifier 'FLT_TRUE_MIN'
+  388 |     FLT_TRUE_MIN,  /* Smallest denormal */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:389:6: error: use of undeclared identifier 'FLT_TRUE_MIN'
+  389 |     -FLT_TRUE_MIN, /* Largest negative denormal */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:404:5: error: use of undeclared identifier 'DBL_MAX'
+  404 |     DBL_MAX,       /* Largest finite */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:405:6: error: use of undeclared identifier 'DBL_MAX'
+  405 |     -DBL_MAX,      /* Smallest finite */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:406:5: error: use of undeclared identifier 'DBL_MIN'
+  406 |     DBL_MIN,       /* Smallest normal positive */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:407:6: error: use of undeclared identifier 'DBL_MIN'
+  407 |     -DBL_MIN,      /* Largest normal negative */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:408:5: error: use of undeclared identifier 'DBL_TRUE_MIN'
+  408 |     DBL_TRUE_MIN,  /* Smallest denormal */
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include\blas_ieee754.h:409:6: error: use of undeclared identifier 'DBL_TRUE_MIN'
+  409 |     -DBL_TRUE_MIN, /* Largest negative denormal */
+      |      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/math_ext/test_fb_copysign_basic.c:17:2: warning: no newline at end of file [-Wnewline-eof]
+   17 | }
+      |  ^
+1 warning and 16 errors generated.
+ninja: build stopped: subcommand failed.

@@ -1,9 +1,7 @@
 /* Tests for zgehrd_ - complex double-precision Hessenberg reduction */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void zgehrd_(int *n, int *ilo, int *ihi, double _Complex *A, int *lda, double _Complex *tau,
-                    double _Complex *work, int *lwork, int *info);
 
 static void test_zgehrd_basic(void) {
     TEST_SUITE("zgehrd_ basic");

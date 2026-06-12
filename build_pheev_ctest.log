@@ -1,0 +1,12 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 2768: test_pcheev_basic
+1/2 Test #2768: test_pcheev_basic ................   Passed    0.06 sec
+    Start 2834: test_pzheev_basic
+2/2 Test #2834: test_pzheev_basic ................   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+scalapack    =   0.11 sec*proc (2 tests)
+
+Total Test time (real) =   0.57 sec

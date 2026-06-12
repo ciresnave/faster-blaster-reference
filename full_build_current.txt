@@ -1,0 +1,146 @@
+[0/2] Re-checking globbed directories...
+[1/4120] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/ssyrfsx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/ssyrfsx.c:42:51: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   42 |         ssymm_("L", uplo, &nv_, &one_, &alpha, a, &ldav, xj, &nv_, &beta, r, &nv_);
+      |                                                   ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/ssyrfsx.c:5:73: note: passing argument to parameter here
+    5 | extern void ssymm_(char *, char *, int *, int *, float *, float *, int *,
+      |                                                                         ^
+1 warning generated.
+[2/4120] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/dsyrfsx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:29:27: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   29 |         dsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &nv, &beta, tmp, &nv);
+      |                           ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:20:45: note: passing argument to parameter here
+   20 |     extern void dsymm_(char *, char *, int *, int *, double *, double *, int *,
+      |                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:29:58: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   29 |         dsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &nv, &beta, tmp, &nv);
+      |                                                          ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:21:39: note: passing argument to parameter here
+   21 |                        double *, int *, double *, double *, int *);
+      |                                       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:29:75: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   29 |         dsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &nv, &beta, tmp, &nv);
+      |                                                                           ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:21:66: note: passing argument to parameter here
+   21 |                        double *, int *, double *, double *, int *);
+      |                                                                  ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:31:23: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   31 |         dsytrs_(uplo, &nv, &one, af, ldaf, ipiv, tmp, &nv, info);
+      |                       ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:18:38: note: passing argument to parameter here
+   18 |     extern void dsytrs_(char *, int *, int *, double *, int *,
+      |                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:31:55: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   31 |         dsytrs_(uplo, &nv, &one, af, ldaf, ipiv, tmp, &nv, info);
+      |                                                       ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/dsyrfsx.c:19:47: note: passing argument to parameter here
+   19 |                         int *, double *, int *, int *);
+      |                                               ^
+5 warnings generated.
+[3/4120] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/csyrfsx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:45:27: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   45 |         csymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                           ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:32:45: note: passing argument to parameter here
+   32 |     extern void csymm_(char *, char *, int *, int *, float _Complex *,
+      |                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:45:58: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   45 |         csymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                                                          ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:33:72: note: passing argument to parameter here
+   33 |                        float _Complex *, int *, float _Complex *, int *,
+      |                                                                        ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:45:78: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   45 |         csymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                                                                              ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:34:65: note: passing argument to parameter here
+   34 |                        float _Complex *, float _Complex *, int *);
+      |                                                                 ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:50:23: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   50 |         csytrs_(uplo, &nv, &one, af, ldaf, ipiv, work, &nv, info);
+      |                       ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:30:38: note: passing argument to parameter here
+   30 |     extern void csytrs_(char *, int *, int *, float _Complex *, int *,
+      |                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:50:56: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   50 |         csytrs_(uplo, &nv, &one, af, ldaf, ipiv, work, &nv, info);
+      |                                                        ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/csyrfsx.c:31:55: note: passing argument to parameter here
+   31 |                         int *, float _Complex *, int *, int *);
+      |                                                       ^
+5 warnings generated.
+[4/4120] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zsyrfsx.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:41:27: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   41 |         zsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                           ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:30:45: note: passing argument to parameter here
+   30 |     extern void zsymm_(char *, char *, int *, int *, double _Complex *,
+      |                                             ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:41:58: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   41 |         zsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                                                          ^~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:31:74: note: passing argument to parameter here
+   31 |                        double _Complex *, int *, double _Complex *, int *,
+      |                                                                          ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:41:78: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   41 |         zsymm_("L", uplo, &nv, &one, &alpha, a, lda, xj, &ldxv, &beta, work, &nv);
+      |                                                                              ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:32:67: note: passing argument to parameter here
+   32 |                        double _Complex *, double _Complex *, int *);
+      |                                                                   ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:44:23: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   44 |         zsytrs_(uplo, &nv, &one, af, ldaf, ipiv, work, &nv, info);
+      |                       ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:28:38: note: passing argument to parameter here
+   28 |     extern void zsytrs_(char *, int *, int *, double _Complex *, int *,
+      |                                      ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:44:56: warning: passing 'const int *' to parameter of type 'int *' discards qualifiers [-Wincompatible-pointer-types-discards-qualifiers]
+   44 |         zsytrs_(uplo, &nv, &one, af, ldaf, ipiv, work, &nv, info);
+      |                                                        ^~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/lapack/computational/zsyrfsx.c:29:56: note: passing argument to parameter here
+   29 |                         int *, double _Complex *, int *, int *);
+      |                                                        ^
+5 warnings generated.
+[5/4120] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[6/4120] Building C object tests/CMakeFiles/test_lapack_drivers.dir/test_lapack_drivers.c.obj
+[7/4120] Building C object tests/CMakeFiles/test_chpr2_basic_v2.dir/blas_l2/test_chpr2_basic_v2.c.obj
+[8/4120] Building C object tests/CMakeFiles/test_chpr_basic_v2.dir/blas_l2/test_chpr_basic_v2.c.obj
+[9/4120] Building C object tests/CMakeFiles/test_zhpr2_basic_v2.dir/blas_l2/test_zhpr2_basic_v2.c.obj
+[10/4120] Building C object tests/CMakeFiles/test_zhpr_basic_v2.dir/blas_l2/test_zhpr_basic_v2.c.obj
+[11/4120] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[12/4120] Building C object tests/CMakeFiles/test_fb_prim_merge_basic.dir/parallel/test_fb_prim_merge_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_prim_merge_basic.dir/parallel/test_fb_prim_merge_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_prim_merge_basic.dir/parallel/test_fb_prim_merge_basic.c.obj -MF tests\CMakeFiles\test_fb_prim_merge_basic.dir\parallel\test_fb_prim_merge_basic.c.obj.d -o tests/CMakeFiles/test_fb_prim_merge_basic.dir/parallel/test_fb_prim_merge_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_basic.c:35:5: error: redefinition of 'main'
+   35 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_basic.c:4:5: note: previous definition is here
+    4 | int main(void) {
+      |     ^
+1 error generated.
+[13/4120] Building C object tests/CMakeFiles/test_fb_prim_merge_by_key_basic.dir/parallel/test_fb_prim_merge_by_key_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_prim_merge_by_key_basic.dir/parallel/test_fb_prim_merge_by_key_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_prim_merge_by_key_basic.dir/parallel/test_fb_prim_merge_by_key_basic.c.obj -MF tests\CMakeFiles\test_fb_prim_merge_by_key_basic.dir\parallel\test_fb_prim_merge_by_key_basic.c.obj.d -o tests/CMakeFiles/test_fb_prim_merge_by_key_basic.dir/parallel/test_fb_prim_merge_by_key_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_by_key_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_by_key_basic.c:41:9: error: redefinition of 'main'
+   41 |     int main(void) {
+      |         ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_by_key_basic.c:4:5: note: previous definition is here
+    4 | int main(void) {
+      |     ^
+1 error generated.
+[14/4120] Building C object tests/CMakeFiles/test_fb_prim_merge_sort_basic.dir/parallel/test_fb_prim_merge_sort_basic.c.obj
+FAILED: [code=1] tests/CMakeFiles/test_fb_prim_merge_sort_basic.dir/parallel/test_fb_prim_merge_sort_basic.c.obj 
+sccache C:\Users\cires\AppData\Local\Programs\Swift\Toolchains\6.2.3+Asserts\usr\bin\clang.exe  -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests -IC:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/include -isystem "C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt" -isystem "C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt" -O3 -DNDEBUG -std=c23 -Wall -Wextra -Wpedantic -ffp-contract=off -fno-math-errno -O3 -MD -MT tests/CMakeFiles/test_fb_prim_merge_sort_basic.dir/parallel/test_fb_prim_merge_sort_basic.c.obj -MF tests\CMakeFiles\test_fb_prim_merge_sort_basic.dir\parallel\test_fb_prim_merge_sort_basic.c.obj.d -o tests/CMakeFiles/test_fb_prim_merge_sort_basic.dir/parallel/test_fb_prim_merge_sort_basic.c.obj -c C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_sort_basic.c
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_sort_basic.c:29:5: error: redefinition of 'main'
+   29 | int main(void) {
+      |     ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/parallel/test_fb_prim_merge_sort_basic.c:4:5: note: previous definition is here
+    4 | int main(void) {
+      |     ^
+1 error generated.
+[15/4120] Building C object tests/CMakeFiles/test_lapack_computational.dir/test_lapack_computational.c.obj
+ninja: build stopped: subcommand failed.

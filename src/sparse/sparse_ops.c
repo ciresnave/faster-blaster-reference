@@ -274,14 +274,64 @@ FBR_EXPORT fb_status_t fb_sparse_z_mm(fb_sparse_mat_t *mat, fb_sparse_operation_
  * ========================================================================= */
 FBR_EXPORT fb_status_t fb_sparse_s_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, float alpha, const float *y, float *x) {
-    if (!mat || !y || !x || mat->dtype != FB_DTYPE_S)
+    if (!mat || !y || !x || mat->dtype != FB_DTYPE_S) {
         return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE)
-        return FB_STATUS_NOT_SUPPORTED;
+    }
     int n = mat->rows;
+    if (mat->cols != n) {
+        return FB_STATUS_INVALID_ARG;
+    }
     /* Copy rhs * alpha */
     for (int i = 0; i < n; ++i)
         x[i] = alpha * y[i];
+    if (op != FB_SPARSE_NON_TRANSPOSE) {
+        if (fill == FB_SPARSE_FILL_LOWER) {
+            for (int r = n - 1; r >= 0; --r) {
+                float acc = x[r];
+                float dv = 1.0f;
+                for (int ii = r + 1; ii < n; ++ii) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            acc -= mat->val.vs[p] * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            dv = mat->val.vs[p];
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        } else {
+            for (int r = 0; r < n; ++r) {
+                float acc = x[r];
+                float dv = 1.0f;
+                for (int ii = 0; ii < r; ++ii) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            acc -= mat->val.vs[p] * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            dv = mat->val.vs[p];
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        }
+        return FB_STATUS_SUCCESS;
+    }
     if (fill == FB_SPARSE_FILL_LOWER) {
         /* Forward substitution */
         for (int r = 0; r < n; ++r) {
@@ -314,13 +364,63 @@ FBR_EXPORT fb_status_t fb_sparse_s_sv(fb_sparse_mat_t *mat, fb_sparse_operation_
 
 FBR_EXPORT fb_status_t fb_sparse_d_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, double alpha, const double *y, double *x) {
-    if (!mat || !y || !x || mat->dtype != FB_DTYPE_D)
+    if (!mat || !y || !x || mat->dtype != FB_DTYPE_D) {
         return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE)
-        return FB_STATUS_NOT_SUPPORTED;
+    }
     int n = mat->rows;
+    if (mat->cols != n) {
+        return FB_STATUS_INVALID_ARG;
+    }
     for (int i = 0; i < n; ++i)
         x[i] = alpha * y[i];
+    if (op != FB_SPARSE_NON_TRANSPOSE) {
+        if (fill == FB_SPARSE_FILL_LOWER) {
+            for (int r = n - 1; r >= 0; --r) {
+                double acc = x[r];
+                double dv = 1.0;
+                for (int ii = r + 1; ii < n; ++ii) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            acc -= mat->val.vd[p] * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            dv = mat->val.vd[p];
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        } else {
+            for (int r = 0; r < n; ++r) {
+                double acc = x[r];
+                double dv = 1.0;
+                for (int ii = 0; ii < r; ++ii) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            acc -= mat->val.vd[p] * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; ++p) {
+                        if (mat->col_ind[p] == r) {
+                            dv = mat->val.vd[p];
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        }
+        return FB_STATUS_SUCCESS;
+    }
     if (fill == FB_SPARSE_FILL_LOWER) {
         for (int r = 0; r < n; ++r) {
             double dv = 1.0;
@@ -352,10 +452,67 @@ FBR_EXPORT fb_status_t fb_sparse_d_sv(fb_sparse_mat_t *mat, fb_sparse_operation_
 FBR_EXPORT fb_status_t fb_sparse_c_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, float _Complex alpha, const float _Complex *y,
                            float _Complex *x) {
-    if (!mat || !y || !x || mat->dtype != FB_DTYPE_C) return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE) return FB_STATUS_NOT_SUPPORTED;
+    if (!mat || !y || !x || mat->dtype != FB_DTYPE_C) {
+        return FB_STATUS_INVALID_ARG;
+    }
     int n = mat->rows;
+    if (mat->cols != n) {
+        return FB_STATUS_INVALID_ARG;
+    }
     for (int i = 0; i < n; i++) x[i] = alpha * y[i];
+    if (op != FB_SPARSE_NON_TRANSPOSE) {
+        int do_conj = (op == FB_SPARSE_CONJUGATE_TRANSPOSE);
+        if (fill == FB_SPARSE_FILL_LOWER) {
+            for (int r = n - 1; r >= 0; r--) {
+                float _Complex acc = x[r];
+                float _Complex dv = 1.0f;
+                for (int ii = r + 1; ii < n; ii++) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            float _Complex v = mat->val.vc[p];
+                            acc -= (do_conj ? conjf(v) : v) * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            float _Complex d = mat->val.vc[p];
+                            dv = do_conj ? conjf(d) : d;
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        } else {
+            for (int r = 0; r < n; r++) {
+                float _Complex acc = x[r];
+                float _Complex dv = 1.0f;
+                for (int ii = 0; ii < r; ii++) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            float _Complex v = mat->val.vc[p];
+                            acc -= (do_conj ? conjf(v) : v) * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            float _Complex d = mat->val.vc[p];
+                            dv = do_conj ? conjf(d) : d;
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        }
+        return FB_STATUS_SUCCESS;
+    }
     if (fill == FB_SPARSE_FILL_LOWER) {
         for (int r = 0; r < n; r++) {
             float _Complex dv = 1.0f;
@@ -383,10 +540,67 @@ FBR_EXPORT fb_status_t fb_sparse_c_sv(fb_sparse_mat_t *mat, fb_sparse_operation_
 FBR_EXPORT fb_status_t fb_sparse_z_sv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, double _Complex alpha, const double _Complex *y,
                            double _Complex *x) {
-    if (!mat || !y || !x || mat->dtype != FB_DTYPE_Z) return FB_STATUS_INVALID_ARG;
-    if (op != FB_SPARSE_NON_TRANSPOSE) return FB_STATUS_NOT_SUPPORTED;
+    if (!mat || !y || !x || mat->dtype != FB_DTYPE_Z) {
+        return FB_STATUS_INVALID_ARG;
+    }
     int n = mat->rows;
+    if (mat->cols != n) {
+        return FB_STATUS_INVALID_ARG;
+    }
     for (int i = 0; i < n; i++) x[i] = alpha * y[i];
+    if (op != FB_SPARSE_NON_TRANSPOSE) {
+        int do_conj = (op == FB_SPARSE_CONJUGATE_TRANSPOSE);
+        if (fill == FB_SPARSE_FILL_LOWER) {
+            for (int r = n - 1; r >= 0; r--) {
+                double _Complex acc = x[r];
+                double _Complex dv = 1.0;
+                for (int ii = r + 1; ii < n; ii++) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            double _Complex v = mat->val.vz[p];
+                            acc -= (do_conj ? conj(v) : v) * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            double _Complex d = mat->val.vz[p];
+                            dv = do_conj ? conj(d) : d;
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        } else {
+            for (int r = 0; r < n; r++) {
+                double _Complex acc = x[r];
+                double _Complex dv = 1.0;
+                for (int ii = 0; ii < r; ii++) {
+                    for (int p = mat->row_ptr[ii]; p < mat->row_ptr[ii + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            double _Complex v = mat->val.vz[p];
+                            acc -= (do_conj ? conj(v) : v) * x[ii];
+                            break;
+                        }
+                    }
+                }
+                if (diag == FB_SPARSE_DIAG_NON_UNIT) {
+                    for (int p = mat->row_ptr[r]; p < mat->row_ptr[r + 1]; p++) {
+                        if (mat->col_ind[p] == r) {
+                            double _Complex d = mat->val.vz[p];
+                            dv = do_conj ? conj(d) : d;
+                            break;
+                        }
+                    }
+                }
+                x[r] = acc / dv;
+            }
+        }
+        return FB_STATUS_SUCCESS;
+    }
     if (fill == FB_SPARSE_FILL_LOWER) {
         for (int r = 0; r < n; r++) {
             double _Complex dv = 1.0;
@@ -417,8 +631,14 @@ FBR_EXPORT fb_status_t fb_sparse_z_sv(fb_sparse_mat_t *mat, fb_sparse_operation_
 FBR_EXPORT fb_status_t fb_sparse_s_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, int n_cols, float alpha, const float *B, int ldB, float *X,
                            int ldX) {
-    if (!mat || !B || !X)
+    int n;
+
+    if (!mat || !B || !X || mat->dtype != FB_DTYPE_S)
         return FB_STATUS_INVALID_ARG;
+    n = mat->rows;
+    if (mat->cols != n || n_cols < 0 || ldB < n || ldX < n)
+        return FB_STATUS_INVALID_ARG;
+
     for (int j = 0; j < n_cols; ++j) {
         float *xcol = X + j * ldX;
         const float *bcol = B + j * ldB;
@@ -432,8 +652,14 @@ FBR_EXPORT fb_status_t fb_sparse_s_sm(fb_sparse_mat_t *mat, fb_sparse_operation_
 FBR_EXPORT fb_status_t fb_sparse_d_sm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, int n_cols, double alpha, const double *B, int ldB, double *X,
                            int ldX) {
-    if (!mat || !B || !X)
+    int n;
+
+    if (!mat || !B || !X || mat->dtype != FB_DTYPE_D)
         return FB_STATUS_INVALID_ARG;
+    n = mat->rows;
+    if (mat->cols != n || n_cols < 0 || ldB < n || ldX < n)
+        return FB_STATUS_INVALID_ARG;
+
     for (int j = 0; j < n_cols; ++j) {
         double *xcol = X + j * ldX;
         const double *bcol = B + j * ldB;

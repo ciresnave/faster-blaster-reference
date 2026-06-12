@@ -1,31 +1,64 @@
 /* Test for sgetf2_ - smoke test */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-extern void sgetf2_(const int *m, const int *n, float *A, const int *lda, float *work, const int *lwork, int *info);
-
 static void test_sgetf2_basic(void) {
     TEST_SUITE("sgetf2_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("quick return with zero rows leaves the matrix unchanged");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_A[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_work[4] = {0.0f};
-    int _p_lwork = 0;
-    int _p_info = 0;
-        sgetf2_(
-        &_p_m,
-        &_p_n,
-        _buf_A,
-        &_p_lda,
-        _buf_work,
-        &_p_lwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "sgetf2_ smoke test");
+        int m = 0;
+        int n = 2;
+        int lda = 1;
+        int lwork = 0;
+        int info = -1;
+        float a[2] = {7.0F, 8.0F};
+        float work[1] = {9.0F};
+
+        sgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgetf2_ quick return succeeds");
+        ASSERT_EQ_FLT(a[0], 7.0F, 0.0F, "sgetf2_ quick return preserves first entry");
+        ASSERT_EQ_FLT(a[1], 8.0F, 0.0F, "sgetf2_ quick return preserves second entry");
+    }
+
+    TEST_CASE("computes a 2x2 LU factorization without pivoting");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int lwork = 0;
+        int info = -1;
+        float a[4] = {2.0F, 4.0F, 1.0F, 3.0F};
+        float work[1] = {0.0F};
+
+        sgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "sgetf2_ factorization succeeds");
+        ASSERT_EQ_FLT(a[0], 2.0F, 1.0E-6F, "sgetf2_ stores U(0,0)");
+        ASSERT_EQ_FLT(a[1], 2.0F, 1.0E-6F, "sgetf2_ stores multiplier L(1,0)");
+        ASSERT_EQ_FLT(a[2], 1.0F, 1.0E-6F, "sgetf2_ stores U(0,1)");
+        ASSERT_EQ_FLT(a[3], 1.0F, 1.0E-6F, "sgetf2_ stores U(1,1)");
+    }
+
+    TEST_CASE("reports a zero pivot after updating the trailing submatrix");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 2;
+        int lwork = 0;
+        int info = -1;
+        float a[4] = {1.0F, 1.0F, 1.0F, 1.0F};
+        float work[1] = {0.0F};
+
+        sgetf2_(&m, &n, a, &lda, work, &lwork, &info);
+
+        ASSERT_EQ_INT(2, info, "sgetf2_ reports the second pivot failure");
+        ASSERT_EQ_FLT(a[0], 1.0F, 1.0E-6F, "sgetf2_ preserves the first pivot");
+        ASSERT_EQ_FLT(a[1], 1.0F, 1.0E-6F, "sgetf2_ stores the first multiplier before failing");
+        ASSERT_EQ_FLT(a[3], 0.0F, 1.0E-6F, "sgetf2_ updates the trailing pivot to zero before failing");
     }
 }
 

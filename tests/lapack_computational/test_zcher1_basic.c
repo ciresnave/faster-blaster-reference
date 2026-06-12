@@ -1,50 +1,74 @@
-/* Test for zcher1_ - smoke test */
+/* Deterministic tests for zcher1_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
 
-extern void zcher1_(char *jobvl, char *jobvr, int *n, double _Complex *a, int *lda, double _Complex *w, double _Complex *vl, int *ldvl, double _Complex *vr, int *ldvr, double _Complex *work, int *lwork, double *rwork, int *info);
+extern void zcher1_(char *uplo, int *n, double *alpha, double _Complex *x, int *incx, double _Complex *a, int *lda);
+
+static double _Complex make_zc(double real, double imag) {
+    double _Complex value = 0.0;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
 
 static void test_zcher1_basic(void) {
     TEST_SUITE("zcher1_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("n=0 is a no-op");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static double _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static double _Complex _buf_w[4] = {0};
-    static double _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static double _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static double _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static double _buf_rwork[4] = {0.0};
-    int _p_info = 0;
-        zcher1_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "zcher1_ smoke test");
+        char uplo = 'U';
+        int n = 0;
+        double alpha = 2.0;
+        int incx = 1;
+        int lda = 1;
+        double _Complex x[1] = {make_zc(1.0, 1.0)};
+        double _Complex a[1] = {make_zc(3.0, 4.0)};
+
+        zcher1_(&uplo, &n, &alpha, x, &incx, a, &lda);
+
+        ASSERT_EQ_DBL(__real__ a[0], 3.0, 1.0E-12, "zcher1 leaves matrix real part unchanged when n=0");
+        ASSERT_EQ_DBL(__imag__ a[0], 4.0, 1.0E-12, "zcher1 leaves matrix imaginary part unchanged when n=0");
+    }
+
+    TEST_CASE("alpha=0 is a no-op");
+    {
+        char uplo = 'U';
+        int n = 1;
+        double alpha = 0.0;
+        int incx = 1;
+        int lda = 1;
+        double _Complex x[1] = {make_zc(1.0, -1.0)};
+        double _Complex a[1] = {make_zc(2.0, 0.5)};
+
+        zcher1_(&uplo, &n, &alpha, x, &incx, a, &lda);
+
+        ASSERT_EQ_DBL(__real__ a[0], 2.0, 1.0E-12, "zcher1 leaves matrix real part unchanged when alpha=0");
+        ASSERT_EQ_DBL(__imag__ a[0], 0.5, 1.0E-12, "zcher1 leaves matrix imaginary part unchanged when alpha=0");
+    }
+
+    TEST_CASE("2x2 upper-triangular Hermitian update");
+    {
+        char uplo = 'U';
+        int n = 2;
+        double alpha = 2.0;
+        int incx = 1;
+        int lda = 2;
+        double _Complex x[2] = {make_zc(1.0, 1.0), make_zc(2.0, -1.0)};
+        double _Complex a[4] = {make_zc(0.0, 0.0), make_zc(0.0, 0.0), make_zc(0.0, 0.0), make_zc(0.0, 0.0)};
+
+        zcher1_(&uplo, &n, &alpha, x, &incx, a, &lda);
+
+        ASSERT_EQ_DBL(__real__ a[0], 4.0, 1.0E-12, "zcher1 updates A(0,0) real part");
+        ASSERT_EQ_DBL(__imag__ a[0], 0.0, 1.0E-12, "zcher1 keeps A(0,0) imaginary part zero");
+        ASSERT_EQ_DBL(__real__ a[2], 2.0, 1.0E-12, "zcher1 updates A(0,1) real part");
+        ASSERT_EQ_DBL(__imag__ a[2], 6.0, 1.0E-12, "zcher1 updates A(0,1) imaginary part");
+        ASSERT_EQ_DBL(__real__ a[3], 10.0, 1.0E-12, "zcher1 updates A(1,1) real part");
+        ASSERT_EQ_DBL(__imag__ a[3], 0.0, 1.0E-12, "zcher1 keeps A(1,1) imaginary part zero");
+        ASSERT_EQ_DBL(__real__ a[1], 0.0, 1.0E-12, "zcher1 does not touch unstored lower entry real part");
+        ASSERT_EQ_DBL(__imag__ a[1], 0.0, 1.0E-12, "zcher1 does not touch unstored lower entry imaginary part");
     }
 }
 
 int main(void) {
-    srand(42);
     test_zcher1_basic();
     print_test_summary("zcher1_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

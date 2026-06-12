@@ -1,0 +1,12 @@
+
+pssyrk basic
+  pssyrk: upper no-trans ignores offsets and descriptors
+  pssyrk: lower trans uses k-based lda and updates stored triangle
+  pssyrk: k = 0 scales stored triangle by beta
+  pssyrk: n = 0 quick return leaves C unchanged
+
+pssyrk Results:
+  Total:  22
+  Passed: 22
+  Failed: 0
+  Success Rate: 100.0%

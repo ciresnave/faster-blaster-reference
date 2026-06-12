@@ -7,13 +7,6 @@
 #include <blas_reference.h>
 
 /**
- * Complex single precision multiplication
- */
-static inline float _Complex cmul_f(float _Complex a, float _Complex b) {
-    return (a * b);
-}
-
-/**
  * Complex single precision vector y := alpha*x + y
  */
 BLAS_L1_KERNEL

@@ -1,0 +1,60 @@
+.TH "ilaprec" 3 "Sun Jan 12 2025 15:13:38" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+ilaprec \- ilaprec: precision string to BLAST const
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "integer function \fBilaprec\fP (prec)"
+.br
+.RI "\fBILAPREC\fP "
+.in -1c
+.SH "Detailed Description"
+.PP 
+
+.SH "Function Documentation"
+.PP 
+.SS "integer function ilaprec (character prec)"
+
+.PP
+\fBILAPREC\fP  
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ This subroutine translated from a character string specifying an
+ intermediate precision to the relevant BLAST-specified integer
+ constant\&.
+
+ ILAPREC returns an INTEGER\&.  If ILAPREC < 0, then the input is not a
+ character indicating a supported intermediate precision\&.  Otherwise
+ ILAPREC returns the constant value corresponding to PREC\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB57\fP of file \fBilaprec\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

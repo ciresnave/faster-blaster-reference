@@ -1,0 +1,10 @@
+
+fb_pca_explained_variance basic
+  fb_pca_explained_variance returns a unit ratio for the only component
+  fb_pca_explained_variance rejects invalid arguments
+
+fb_pca_explained_variance basic Results:
+  Total:  7
+  Passed: 7
+  Failed: 0
+  Success Rate: 100.0%

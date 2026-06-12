@@ -1,73 +1,30 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static float _Complex make_cgesdd_complex(float real, float imag) {
+    float _Complex value = 0.0F;
+    __real__(value) = real;
+    __imag__(value) = imag;
+    return value;
+}
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+static float cgesdd_query_value(float _Complex value) {
+    return __real__(value);
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+#define GESDD_LABEL "cgesdd"
+#define GESDD_REAL_TYPE float
+#define GESDD_COMPLEX_TYPE float _Complex
+#define GESDD_CALL cgesdd_
+#define GESDD_VALUE(real_part, imag_part) make_cgesdd_complex((float)(real_part), (float)(imag_part))
+#define GESDD_QUERY_VALUE(work_array) cgesdd_query_value((work_array)[0])
+#define GESDD_ASSERT_REAL_EQ(actual, expected, tol)                                                                    \
+    ASSERT_EQ_FLT((actual), (expected), (tol), GESDD_LABEL " value mismatch")
 
-typedef float _Complex float_complex;
+#include "gesdd_complex_test_template.h"
 
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void cgesdd_(const char *jobz, int *m, int *n,
-    float _Complex *a, int *lda, float *s,
-    float _Complex *u, int *ldu, float _Complex *vt, int *ldvt,
-    float _Complex *work, int *lwork, float *rwork, int *iwork, int *info);
-
-int main() {
-    static const char jobz[2001] = {0};
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static float _Complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static float s[2001] = {0};
-    static float _Complex u[2001] = {0};
-    static int ldu[2001] = {0};
-    static float _Complex vt[2001] = {0};
-    static int ldvt[2001] = {0};
-    static float _Complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static float rwork[2001] = {0};
-    static int iwork[2001] = {0};
-    static int info[2001] = {0};
-    cgesdd_(jobz, m, n, a, lda, s, u, ldu, vt, ldvt, work, lwork, rwork, iwork, info);
-    printf("cgesdd passed\n");
-    return 0;
+int main(void) {
+    GESDD_RUN_COMPLEX_TESTS();
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

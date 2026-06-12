@@ -1,8 +1,7 @@
 /* Tests for dgehrd_ - double-precision Hessenberg reduction */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void dgehrd_(int *n, int *ilo, int *ihi, double *a, int *lda, double *tau, double *work, int *lwork, int *info);
 
 static void test_dgehrd_basic(void) {
     TEST_SUITE("dgehrd_ basic");

@@ -1,8 +1,7 @@
 /* Tests for zlarfg_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void zlarfg_(int *n, double _Complex *alpha, double _Complex *x, int *incx, double _Complex *tau);
 
 static void test_zlarfg_basic(void) {
     TEST_SUITE("zlarfg_ basic");

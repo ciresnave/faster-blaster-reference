@@ -1,9 +1,7 @@
 /* Tests for zlarft_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void zlarft_(char *direct, char *storev, int *n, int *k, double _Complex *v, int *ldv, double _Complex *tau,
-                    double _Complex *t, int *ldt);
 
 static void test_zlarft_basic(void) {
     TEST_SUITE("zlarft_ basic");

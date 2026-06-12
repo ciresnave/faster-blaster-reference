@@ -1,0 +1,64 @@
+{
+  "buildExitCode": 0,
+  "passed": 7,
+  "failed": 1,
+  "generatedAt": "2026-05-15T08:55:58",
+  "results": [
+    {
+      "target": "test_fb_coulomb_direct_energy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_coulomb_direct_energy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_coulomb_direct_energy_basic.log"
+    },
+    {
+      "target": "test_fb_coulomb_direct_forces_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_coulomb_direct_forces_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_coulomb_direct_forces_basic.log"
+    },
+    {
+      "target": "test_fb_dftd3_dispersion_energy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dftd3_dispersion_energy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.046,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_dftd3_dispersion_energy_basic.log"
+    },
+    {
+      "target": "test_fb_dftd3_dispersion_forces_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dftd3_dispersion_forces_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.037,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_dftd3_dispersion_forces_basic.log"
+    },
+    {
+      "target": "test_fb_dftd4_dispersion_energy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dftd4_dispersion_energy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_dftd4_dispersion_energy_basic.log"
+    },
+    {
+      "target": "test_fb_dftd4_dispersion_forces_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_dftd4_dispersion_forces_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_dftd4_dispersion_forces_basic.log"
+    },
+    {
+      "target": "test_fb_ewald_energy_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_ewald_energy_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_ewald_energy_basic.log"
+    },
+    {
+      "target": "test_fb_ewald_forces_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_fb_ewald_forces_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.04,
+      "logFile": ".\\external-test-logs\\run-chemistry-direct-slice\\test_fb_ewald_forces_basic.log"
+    }
+  ]
+}

@@ -1,25 +1,40 @@
-/* Test for slatet_ - smoke test */
+/* Tests for slatet_ */
 #include "../test_common.h"
-#include <stdio.h>
 #include <stdlib.h>
 
 extern void slatet_(char *uplo, int *n, float *a, int *lda);
 
 static void test_slatet_basic(void) {
     TEST_SUITE("slatet_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Zero-fills the active matrix entries");
     {
-    char _p_uplo = 'N';
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-        slatet_(
-        &_p_uplo,
-        &_p_n,
-        _buf_a,
-        &_p_lda
-    );
-        ASSERT_TRUE(1, "slatet_ smoke test");
+        char uplo = 'U';
+        int n = 3;
+        int lda = 3;
+        float a[9] = {
+            1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F, 7.0F, 8.0F, 9.0F,
+        };
+
+        slatet_(&uplo, &n, a, &lda);
+
+        for (int i = 0; i < 9; ++i) {
+            ASSERT_EQ_FLT(a[i], 0.0F, 0.0F, "slatet zero-fills matrix");
+        }
+    }
+
+    TEST_CASE("Leaves data unchanged when lda is too small");
+    {
+        char uplo = 'L';
+        int n = 3;
+        int lda = 2;
+        float a[6] = {1.0F, 2.0F, 3.0F, 4.0F, 5.0F, 6.0F};
+
+        slatet_(&uplo, &n, a, &lda);
+
+        ASSERT_EQ_FLT(a[0], 1.0F, 0.0F, "slatet invalid lda keeps a0");
+        ASSERT_EQ_FLT(a[3], 4.0F, 0.0F, "slatet invalid lda keeps a3");
+        ASSERT_EQ_FLT(a[5], 6.0F, 0.0F, "slatet invalid lda keeps a5");
     }
 }
 

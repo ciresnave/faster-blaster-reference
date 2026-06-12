@@ -491,8 +491,8 @@ FBR_EXPORT void sgelsd_(integer *m, integer *n, integer *nrhs, real *a,
     integer mm;
     extern /* Subroutine */ void sgebrd_(integer *, integer *, real *, integer 
 	    *, real *, real *, real *, real *, real *, integer *, integer *);
-    extern real slamch_(char *), slange_(char *, integer *, integer *,
-	     real *, integer *, real *);
+    extern real slamch_(char *),
+        slange_(const char *, const integer *, const integer *, const real *, const integer *, real *);
     extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
     extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
 	    integer *, integer *, ftnlen, ftnlen);
@@ -547,7 +547,6 @@ FBR_EXPORT void sgelsd_(integer *m, integer *n, integer *nrhs, real *a,
     --s;
     --work;
     --iwork;
-fprintf(stdout,"start of SGELSD\n");
     /* Function Body */
     *info = 0;
     minmn = f2cmin(*m,*n);
@@ -730,7 +729,6 @@ fprintf(stdout,"start of SGELSD\n");
 /*     Quick return if possible. */
 
     if (*m == 0 || *n == 0) {
-	    fprintf(stdout,"SGELSD quickreturn rank=0\n");
 	*rank = 0;
 	return;
     }
@@ -753,7 +751,6 @@ fprintf(stdout,"start of SGELSD\n");
     if (anrm > 0.f && anrm < smlnum) {
 
 /*        Scale matrix norm up to SMLNUM. */
-fprintf(stdout,"scaling A up to SML\n");
 	slascl_("G", &c__0, &c__0, &anrm, &smlnum, m, n, &a[a_offset], lda, 
 		info);
 	iascl = 1;
@@ -761,7 +758,6 @@ fprintf(stdout,"scaling A up to SML\n");
 
 /*        Scale matrix norm down to BIGNUM. */
 
-fprintf(stdout,"scaling A down to BIG\n");
 	slascl_("G", &c__0, &c__0, &anrm, &bignum, m, n, &a[a_offset], lda, 
 		info);
 	iascl = 2;
@@ -769,7 +765,6 @@ fprintf(stdout,"scaling A down to BIG\n");
 
 /*        Matrix all zero. Return zero solution. */
 
-fprintf(stdout,"A is zero soln\n");
 	i__1 = f2cmax(*m,*n);
 	slaset_("F", &i__1, nrhs, &c_b81, &c_b81, &b[b_offset], ldb);
 	slaset_("F", &minmn, &c__1, &c_b81, &c_b81, &s[1], &c__1);
@@ -784,7 +779,6 @@ fprintf(stdout,"A is zero soln\n");
     if (bnrm > 0.f && bnrm < smlnum) {
 
 /*        Scale matrix norm up to SMLNUM. */
-fprintf(stdout,"scaling B up to SML\n");
 
 	slascl_("G", &c__0, &c__0, &bnrm, &smlnum, m, nrhs, &b[b_offset], ldb,
 		 info);
@@ -792,7 +786,6 @@ fprintf(stdout,"scaling B up to SML\n");
     } else if (bnrm > bignum) {
 
 /*        Scale matrix norm down to BIGNUM. */
-fprintf(stdout,"scaling B down to BIG\n");
 
 	slascl_("G", &c__0, &c__0, &bnrm, &bignum, m, nrhs, &b[b_offset], ldb,
 		 info);
@@ -803,14 +796,12 @@ fprintf(stdout,"scaling B down to BIG\n");
 
     if (*m < *n) {
 	i__1 = *n - *m;
-fprintf(stdout,"zeroing parts of B \n");
 	slaset_("F", &i__1, nrhs, &c_b81, &c_b81, &b[*m + 1 + b_dim1], ldb);
     }
 
 /*     Overdetermined case. */
 
     if (*m >= *n) {
-fprintf(stdout,"overdetermined, path 1 \n");
 
 /*        Path 1 - overdetermined or exactly determined. */
 
@@ -818,7 +809,6 @@ fprintf(stdout,"overdetermined, path 1 \n");
 	if (*m >= mnthr) {
 
 /*           Path 1a - overdetermined, with many more rows than columns. */
-fprintf(stdout,"overdetermined, path 1a \n");
 
 	    mm = *n;
 	    itau = 1;
@@ -872,7 +862,6 @@ fprintf(stdout,"overdetermined, path 1a \n");
 	slalsd_("U", &smlsiz, n, nrhs, &s[1], &work[ie], &b[b_offset], ldb, 
 		rcond, rank, &work[nwork], &iwork[1], info);
 	if (*info != 0) {
-		fprintf(stdout,"info !=0 nach slalsd\n");
 	    goto L10;
 	}
 
@@ -883,7 +872,6 @@ fprintf(stdout,"overdetermined, path 1a \n");
 		b[b_offset], ldb, &work[nwork], &i__1, info);
 
     } else /* if(complicated condition) */ {
-fprintf(stdout,"not overdetermined \n");
 /* Computing MAX */
 	i__1 = *m, i__2 = (*m << 1) - 4, i__1 = f2cmax(i__1,i__2), i__1 = f2cmax(
 		i__1,*nrhs), i__2 = *n - *m * 3, i__1 = f2cmax(i__1,i__2);
@@ -891,8 +879,6 @@ fprintf(stdout,"not overdetermined \n");
 
 /*        Path 2a - underdetermined, with many more columns than rows */
 /*        and sufficient workspace for an efficient algorithm. */
-
-fprintf(stdout,"not overdetermined, path 2a\n");
 
 	    ldwork = *m;
 /* Computing MAX */
@@ -973,7 +959,6 @@ fprintf(stdout,"not overdetermined, path 2a\n");
 	} else {
 
 /*        Path 2 - remaining underdetermined cases. */
-fprintf(stdout,"other underdetermined, path 2");
 
 	    ie = 1;
 	    itauq = ie + *m;
@@ -1014,24 +999,20 @@ fprintf(stdout,"other underdetermined, path 2");
 /*     Undo scaling. */
 
     if (iascl == 1) {
-	    fprintf(stdout," unscaling a1\n");
 	slascl_("G", &c__0, &c__0, &anrm, &smlnum, n, nrhs, &b[b_offset], ldb,
 		 info);
 	slascl_("G", &c__0, &c__0, &smlnum, &anrm, &minmn, &c__1, &s[1], &
 		minmn, info);
     } else if (iascl == 2) {
-	    fprintf(stdout," unscaling a2\n");
 	slascl_("G", &c__0, &c__0, &anrm, &bignum, n, nrhs, &b[b_offset], ldb,
 		 info);
 	slascl_("G", &c__0, &c__0, &bignum, &anrm, &minmn, &c__1, &s[1], &
 		minmn, info);
     }
     if (ibscl == 1) {
-	    fprintf(stdout," unscaling b1\n");
 	slascl_("G", &c__0, &c__0, &smlnum, &bnrm, n, nrhs, &b[b_offset], ldb,
 		 info);
     } else if (ibscl == 2) {
-	    fprintf(stdout," unscaling b2\n");
 	slascl_("G", &c__0, &c__0, &bignum, &bnrm, n, nrhs, &b[b_offset], ldb,
 		 info);
     }
@@ -1039,7 +1020,6 @@ fprintf(stdout,"other underdetermined, path 2");
 L10:
     work[1] = (real) maxwrk;
     iwork[1] = liwork;
-fprintf(stdout, "end of SGELSD\n");
     return;
 
 /*     End of SGELSD */

@@ -1,0 +1,10 @@
+
+fb_normalize basic
+  fb_normalize maps legacy norm kinds onto the unified implementation
+  fb_normalize rejects unsupported norms
+
+fb_normalize basic Results:
+  Total:  14
+  Passed: 14
+  Failed: 0
+  Success Rate: 100.0%

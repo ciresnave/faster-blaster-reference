@@ -31,6 +31,10 @@ static void assert_complex_close_d(double_complex actual, double_complex expecte
     ASSERT_EQ_DBL(cimag(actual), cimag(expected), tol, imag_label);
 }
 
+static void assert_complex_ieee_equal_d(double_complex actual, double_complex expected, const char *label) {
+    ASSERT_TRUE(ieee_equal_complex_double(actual, expected, 0.0), label);
+}
+
 static void assert_vector_close_d(const double_complex *actual, const double_complex *expected, int n, int incy,
                                   double tol, const char *prefix) {
     int y_start = (incy > 0) ? 0 : (1 - n) * incy;
@@ -111,11 +115,62 @@ static void test_zhemv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_zhemv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_zhemv: zero dimension quick return leaves y unchanged");
+    {
+        double_complex alpha = zc(1.5, -0.5);
+        double_complex beta = zc(-0.25, 0.75);
+        double_complex a[1] = {zc(INFINITY, NAN)};
+        double_complex x[2] = {zc(NAN, -INFINITY), zc(INFINITY, NAN)};
+        double_complex y[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_zhemv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, alpha, a, 1, x, 1, beta, y, 1);
+        assert_complex_ieee_equal_d(y[0], zc(NAN, -0.0), "zero-dimension y[0]");
+        assert_complex_ieee_equal_d(y[1], zc(INFINITY, -INFINITY), "zero-dimension y[1]");
+        assert_complex_ieee_equal_d(y[2], zc(DBL_TRUE_MIN, -DBL_TRUE_MIN), "zero-dimension y[2]");
+    }
+}
+
+static void test_zhemv_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_zhemv: offset x/y and embedded Hermitian matrix window match expected result");
+    {
+        int n = 2;
+        int lda = 4;
+        int incx = 2;
+        int incy = 2;
+        double_complex alpha = zc(-0.5, 1.25);
+        double_complex beta = zc(0.5, -0.25);
+        double_complex x_storage[5] = {zc(-9.0, 1.0), zc(3.0, -1.0), zc(8.0, -3.0), zc(-2.0, 0.5), zc(7.0, 4.0)};
+        double_complex y_storage[5] = {zc(-7.0, 2.0), zc(1.0, -3.0), zc(5.0, -4.0), zc(2.0, 4.0), zc(4.0, 3.0)};
+        double_complex a_storage[8] = {zc(50.0, 0.0), zc(2.0, 4.0),   zc(1.0, -2.0), zc(51.0, 0.0),
+                                       zc(52.0, 0.0), zc(12.0, 12.0), zc(3.0, 5.0),  zc(53.0, 0.0)};
+        double_complex expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_hemv_expected_d('U', n, alpha, &a_storage[1], lda, &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_zhemv(CBLAS_COL_MAJOR, CBLAS_UPPER, n, alpha, &a_storage[1], lda, &x_storage[1], incx, beta,
+                    &y_storage[1], incy);
+
+        assert_vector_close_d(&y_storage[1], &expected_storage[1], n, incy, 1.0e-12, "offset window");
+        assert_complex_close_d(a_storage[0], zc(50.0, 0.0), 1.0e-12, "a guard 0");
+        assert_complex_close_d(a_storage[3], zc(51.0, 0.0), 1.0e-12, "a guard 3");
+        assert_complex_close_d(a_storage[4], zc(52.0, 0.0), 1.0e-12, "a guard 4");
+        assert_complex_close_d(a_storage[7], zc(53.0, 0.0), 1.0e-12, "a guard 7");
+        assert_complex_close_d(x_storage[0], zc(-9.0, 1.0), 1.0e-12, "x guard before");
+        assert_complex_close_d(x_storage[4], zc(7.0, 4.0), 1.0e-12, "x guard after");
+        assert_complex_close_d(y_storage[0], zc(-7.0, 2.0), 1.0e-12, "y guard before");
+        assert_complex_close_d(y_storage[4], zc(4.0, 3.0), 1.0e-12, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zhemv_upper_ignores_imag_diagonal();
     test_zhemv_lower_negative_strides();
     test_zhemv_row_major_flips_uplo();
+    test_zhemv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_zhemv_offset_windows_match_expected();
     print_test_summary("zhemv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

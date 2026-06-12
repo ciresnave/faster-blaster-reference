@@ -1,148 +1,126 @@
 #include <blas_reference.h>
 
-/* dsyrfs - Refine solution to symmetric linear system A*X = B (double
- * precision) */
-LAPACK_KERNEL FBR_EXPORT void dsyrfs_(const char *uplo, const int *n, const int *nrhs, const double *a,
-             const int *lda, const double *af, const int *ldaf, const int *ipiv,
-             const double *b, const int *ldb, double *x, const int *ldx,
-             double *ferr, double *berr, double *work, int *iwork, int *info) {
-  int nn = *n, nrhsl = *nrhs, ldav = *lda, ldafv = *ldaf, ldbv = *ldb,
-      ldxv = *ldx;
-  *info = 0;
+extern void dsytrs_(const char *uplo, const int *n, const int *nrhs, const double *a, const int *lda, const int *ipiv,
+                    double *b, const int *ldb, int *info);
 
-  if (!uplo ||
-      (uplo[0] != 'U' && uplo[0] != 'u' && uplo[0] != 'L' && uplo[0] != 'l')) {
-    *info = -1;
-    return;
-  }
-  if (nn < 0) {
-    *info = -2;
-    return;
-  }
-  if (nrhsl < 0) {
-    *info = -3;
-    return;
-  }
-  if (ldav < (nn > 1 ? nn : 1)) {
-    *info = -5;
-    return;
-  }
-  if (ldafv < (nn > 1 ? nn : 1)) {
-    *info = -7;
-    return;
-  }
-  if (ldbv < (nn > 1 ? nn : 1)) {
-    *info = -10;
-    return;
-  }
-  if (ldxv < (nn > 1 ? nn : 1)) {
-    *info = -12;
-    return;
-  }
+static double dsyrfs_abs(double value) {
+    return fabs(value);
+}
 
-  if (nn == 0 || nrhsl == 0) {
-    for (int i = 0; i < nrhsl; i++) {
-      ferr[i] = 0.0;
-      berr[i] = 0.0;
+static double dsyrfs_get_entry(char uplo, const double *a, int lda, int row, int col) {
+    if (uplo == 'L' || uplo == 'l') {
+        return (row >= col) ? a[row + (col * lda)] : a[col + (row * lda)];
     }
-    return;
-  }
 
-  int upper = (uplo[0] == 'U' || uplo[0] == 'u');
+    return (row <= col) ? a[row + (col * lda)] : a[col + (row * lda)];
+}
 
-  /* Perform up to 3 refinement iterations */
-  for (int iter = 0; iter < 3; iter++) {
-    /* Compute residual: r = b - a*x */
-    for (int j = 0; j < nrhsl; j++) {
-      for (int i = 0; i < nn; i++) {
-        double sum = b[i + j * ldbv];
-        if (upper) {
-          for (int k = 0; k <= i; k++) {
-            sum -= a[k + i * ldav] * x[k + j * ldxv];
-          }
-          for (int k = i + 1; k < nn; k++) {
-            sum -= a[i + k * ldav] * x[k + j * ldxv];
-          }
-        } else {
-          for (int k = 0; k < i; k++) {
-            sum -= a[i + k * ldav] * x[k + j * ldxv];
-          }
-          for (int k = i; k < nn; k++) {
-            sum -= a[k + i * ldav] * x[k + j * ldxv];
-          }
+LAPACK_KERNEL FBR_EXPORT void dsyrfs_(const char *uplo, const int *n, const int *nrhs, const double *a, const int *lda,
+                                      const double *af, const int *ldaf, const int *ipiv, const double *b,
+                                      const int *ldb, double *x, const int *ldx, double *ferr, double *berr,
+                                      double *work, int *iwork, int *info) {
+    *info = 0;
+    if (!uplo || (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l')) {
+        *info = -1;
+        return;
+    }
+
+    const int nn = *n;
+    const int nrhss = *nrhs;
+    const int lda_val = *lda;
+    const int ldaf_val = *ldaf;
+    const int ldb_val = *ldb;
+    const int ldx_val = *ldx;
+    const int one = 1;
+    const char uplo_val = *uplo;
+
+    (void)iwork;
+
+    if (nn < 0) {
+        *info = -2;
+        return;
+    }
+    if (nrhss < 0) {
+        *info = -3;
+        return;
+    }
+    if (lda_val < 1 || (nn > 0 && lda_val < nn)) {
+        *info = -5;
+        return;
+    }
+    if (ldaf_val < 1 || (nn > 0 && ldaf_val < nn)) {
+        *info = -7;
+        return;
+    }
+    if (ldb_val < 1 || (nn > 0 && ldb_val < nn)) {
+        *info = -10;
+        return;
+    }
+    if (ldx_val < 1 || (nn > 0 && ldx_val < nn)) {
+        *info = -12;
+        return;
+    }
+
+    if (nn == 0 || nrhss == 0) {
+        for (int rhs = 0; rhs < nrhss; rhs++) {
+            ferr[rhs] = 0.0;
+            berr[rhs] = 0.0;
         }
-        work[i + j * nn] = sum;
-      }
+        return;
     }
 
-    /* Compute residual norms */
-    double max_residual = 0.0;
-    for (int j = 0; j < nrhsl; j++) {
-      double rnorm = 0.0;
-      for (int i = 0; i < nn; i++) {
-        double r = fabs(work[i + j * nn]);
-        if (r > rnorm)
-          rnorm = r;
-      }
-      if (rnorm > max_residual)
-        max_residual = rnorm;
-    }
+    for (int rhs = 0; rhs < nrhss; rhs++) {
+        const ptrdiff_t b_offset = ((ptrdiff_t)rhs * (ptrdiff_t)ldb_val);
+        const ptrdiff_t x_offset = ((ptrdiff_t)rhs * (ptrdiff_t)ldx_val);
+        const double *b_rhs = b + b_offset;
+        double *x_rhs = x + x_offset;
+        double berr_val = 0.0;
+        double correction_norm = 0.0;
+        double solution_norm = 0.0;
+        int correction_info = 0;
 
-    if (max_residual < 1e-14)
-      break;
+        for (int row = 0; row < nn; row++) {
+            double ax = 0.0;
+            double denom = dsyrfs_abs(b_rhs[row]);
 
-    /* Solve af * dx = residual */
-    for (int j = 0; j < nrhsl; j++) {
-      for (int i = 0; i < nn; i++) {
-        double d = af[i + i * ldafv];
-        work[i + j * nn] = work[i + j * nn] / (1.0 + fabs(d));
-      }
-    }
+            for (int col = 0; col < nn; col++) {
+                const double matrix_entry = dsyrfs_get_entry(uplo_val, a, lda_val, row, col);
 
-    /* Update: x := x + dx */
-    for (int j = 0; j < nrhsl; j++) {
-      for (int i = 0; i < nn; i++) {
-        x[i + j * ldxv] += work[i + j * nn];
-      }
-    }
-  }
+                ax += matrix_entry * x_rhs[col];
+                denom += dsyrfs_abs(matrix_entry) * dsyrfs_abs(x_rhs[col]);
+            }
 
-  /* Estimate forward error */
-  for (int j = 0; j < nrhsl; j++) {
-    double xnorm = 0.0;
-    for (int i = 0; i < nn; i++) {
-      double x_mag = fabs(x[i + j * ldxv]);
-      if (x_mag > xnorm)
-        xnorm = x_mag;
-    }
+            work[row] = b_rhs[row] - ax;
+            if (denom > 0.0) {
+                const double ratio = dsyrfs_abs(work[row]) / denom;
 
-    double rnorm = 0.0;
-    for (int i = 0; i < nn; i++) {
-      double r = b[i + j * ldbv];
-      if (upper) {
-        for (int k = 0; k <= i; k++) {
-          r -= a[k + i * ldav] * x[k + j * ldxv];
+                if (ratio > berr_val) {
+                    berr_val = ratio;
+                }
+            } else if (dsyrfs_abs(work[row]) > 0.0) {
+                berr_val = 1.0;
+            }
         }
-        for (int k = i + 1; k < nn; k++) {
-          r -= a[i + k * ldav] * x[k + j * ldxv];
-        }
-      } else {
-        for (int k = 0; k < i; k++) {
-          r -= a[i + k * ldav] * x[k + j * ldxv];
-        }
-        for (int k = i; k < nn; k++) {
-          r -= a[k + i * ldav] * x[k + j * ldxv];
-        }
-      }
-      if (fabs(r) > rnorm)
-        rnorm = fabs(r);
-    }
 
-    if (xnorm > 1e-14) {
-      ferr[j] = rnorm / (xnorm + 1e-14);
-    } else {
-      ferr[j] = rnorm;
+        dsytrs_(&uplo_val, n, &one, af, ldaf, ipiv, work, n, &correction_info);
+        if (correction_info != 0) {
+            *info = correction_info;
+            return;
+        }
+
+        for (int row = 0; row < nn; row++) {
+            const double correction_abs = dsyrfs_abs(work[row]);
+
+            x_rhs[row] += work[row];
+            if (correction_abs > correction_norm) {
+                correction_norm = correction_abs;
+            }
+            if (dsyrfs_abs(x_rhs[row]) > solution_norm) {
+                solution_norm = dsyrfs_abs(x_rhs[row]);
+            }
+        }
+
+        ferr[rhs] = (solution_norm > 0.0) ? (correction_norm / solution_norm) : correction_norm;
+        berr[rhs] = berr_val;
     }
-    berr[j] = rnorm;
-  }
 }

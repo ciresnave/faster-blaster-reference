@@ -64,6 +64,22 @@ static void assert_vector_close_d(const double_complex *actual, const double_com
     }
 }
 
+static void gather_vector_d(const double_complex *x, int n, int incx, double_complex *dense) {
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        dense[i] = x[x_start + (i * incx)];
+    }
+}
+
+static void scatter_vector_d(const double_complex *dense, int n, int incx, double_complex *x) {
+    int x_start = (incx > 0) ? 0 : (1 - n) * incx;
+
+    for (int i = 0; i < n; ++i) {
+        x[x_start + (i * incx)] = dense[i];
+    }
+}
+
 static void apply_tbmv_expected_d(char uplo, char trans, char diag, int n, int k, const double_complex *a, int lda,
                                   const double_complex *x, int incx, double_complex *expected) {
     int upper = (uplo == 'U' || uplo == 'u');
@@ -154,12 +170,62 @@ static void test_ztbmv_row_major_flips_uplo_and_transpose(void) {
     }
 }
 
+static void test_ztbmv_k_equals_zero_uses_diagonal_only(void) {
+    TEST_CASE("cblas_ztbmv: k = 0 diagonal-only band uses only diagonal entries");
+    {
+        double_complex a[3] = {zc(2.0, -1.0), zc(-3.0, 0.5), zc(4.5, 2.0)};
+        double_complex x[3] = {zc(1.5, -0.25), zc(-2.0, 3.0), zc(0.25, 1.0)};
+        double_complex expected[3];
+
+        apply_tbmv_expected_d('L', 'N', 'N', 3, 0, a, 1, x, 1, expected);
+        cblas_ztbmv(CBLAS_COL_MAJOR, CBLAS_LOWER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 3, 0, a, 1, x, 1);
+        assert_vector_close_d(x, expected, 3, 1, 1.0e-12, "k=0 diagonal");
+    }
+}
+
+static void test_ztbmv_zero_dimension_quick_return_leaves_x_unchanged(void) {
+    TEST_CASE("cblas_ztbmv: zero-dimension quick return leaves x unchanged");
+    {
+        double_complex a[1] = {zc(NAN, -INFINITY)};
+        double_complex x[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+        double_complex original[3] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN)};
+
+        cblas_ztbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_NO_TRANS, CBLAS_NON_UNIT, 0, 0, a, 1, x, 1);
+        ASSERT_TRUE(compare_complex_double_array_ieee(x, original, 3, 0.0), "zero-dimension x");
+    }
+}
+
+static void test_ztbmv_offset_storage_window_matches_expected(void) {
+    TEST_CASE("cblas_ztbmv: offset storage window with stride two matches expected result");
+    {
+        double_complex a[6] = {zc(0.0, 0.0), zc(2.0, 1.0), zc(1.0, 3.0), zc(4.0, -2.0), zc(-0.75, 2.5), zc(5.0, 0.25)};
+        double_complex x_storage[7] = {zc(-9.0, 1.0), zc(1.0, 2.0),  zc(8.0, -3.0), zc(-1.0, 0.5),
+                                       zc(7.0, 4.0),  zc(0.5, -3.0), zc(6.0, 6.0)};
+        double_complex x_dense[3];
+        double_complex expected[3];
+        double_complex expected_storage[7];
+
+        gather_vector_d(&x_storage[1], 3, 2, x_dense);
+        apply_tbmv_expected_d('U', 'C', 'N', 3, 1, a, 2, x_dense, 1, expected);
+        memcpy(expected_storage, x_storage, sizeof(x_storage));
+        scatter_vector_d(expected, 3, 2, &expected_storage[1]);
+
+        cblas_ztbmv(CBLAS_COL_MAJOR, CBLAS_UPPER, CBLAS_CONJ_TRANS, CBLAS_NON_UNIT, 3, 1, a, 2, &x_storage[1], 2);
+        assert_vector_close_d(&x_storage[1], &expected_storage[1], 3, 2, 1.0e-12, "offset window");
+        assert_complex_close_d(x_storage[0], zc(-9.0, 1.0), 1.0e-12, "offset guard before");
+        assert_complex_close_d(x_storage[6], zc(6.0, 6.0), 1.0e-12, "offset guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_ztbmv_upper_unit_diagonal_ignores_stored_diagonal();
     test_ztbmv_conj_trans_differs_from_transpose();
     test_ztbmv_lower_negative_stride();
     test_ztbmv_row_major_flips_uplo_and_transpose();
+    test_ztbmv_k_equals_zero_uses_diagonal_only();
+    test_ztbmv_zero_dimension_quick_return_leaves_x_unchanged();
+    test_ztbmv_offset_storage_window_matches_expected();
     print_test_summary("ztbmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

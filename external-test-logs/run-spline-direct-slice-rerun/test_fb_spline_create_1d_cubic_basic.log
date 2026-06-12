@@ -1,0 +1,10 @@
+
+fb_spline_create_1d_cubic basic
+  fb_spline_create_1d_cubic reproduces affine data exactly
+  fb_spline_create_1d_cubic rejects invalid arguments
+
+fb_spline_create_1d_cubic basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

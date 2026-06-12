@@ -1,0 +1,10 @@
+
+fb_neighbor_list_verlet basic
+  fb_neighbor_list_verlet rejects invalid arguments propagated to allpairs
+  fb_neighbor_list_verlet matches allpairs with cutoff plus skin
+
+fb_neighbor_list_verlet Results:
+  Total:  6
+  Passed: 6
+  Failed: 0
+  Success Rate: 100.0%

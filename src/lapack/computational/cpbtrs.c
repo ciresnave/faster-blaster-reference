@@ -5,12 +5,25 @@
 LAPACK_KERNEL FBR_EXPORT void cpbtrs_(const char *uplo, const int *n, const int *kd, const int *nrhs,
     const float _Complex *ab, const int *ldab, float _Complex *b, const int *ldb, int *info) {
     int n_val = *n, kd_val = *kd, nrhs_val = *nrhs, ldab_val = *ldab, ldb_val = *ldb;
-    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
     *info = 0;
+    if (!uplo || (uplo[0] != 'U' && uplo[0] != 'u' && uplo[0] != 'L' && uplo[0] != 'l')) {
+        *info = -1;
+        return;
+    }
     if (n_val < 0) { *info = -2; return; }
     if (kd_val < 0) { *info = -3; return; }
     if (nrhs_val < 0) { *info = -4; return; }
+    if (ldab_val < kd_val + 1) {
+        *info = -6;
+        return;
+    }
+    if (ldb_val < (n_val > 1 ? n_val : 1)) {
+        *info = -8;
+        return;
+    }
     if (n_val == 0 || nrhs_val == 0) return;
+
+    int is_lower = (uplo[0] == 'L' || uplo[0] == 'l');
 
     if (is_lower) {
         /* Solve L*Y = B (diagonal is real) */

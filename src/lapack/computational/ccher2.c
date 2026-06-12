@@ -1,56 +1,37 @@
-/*
- * Minimal C23 implementation of ccher2
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
-#include <blas_reference.h>
+/* ccher2 - Hermitian rank-2 update (complex single). */
+#include <fbr_export.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
+#include "../../../include/complex_math_builtins.h"
 
-LAPACK_KERNEL FBR_EXPORT void ccher2_(char *jobvl, char *jobvr, int *n, float_complex *a, int *lda,
-             float_complex *w, float_complex *vl, int *ldvl, float_complex *vr,
-             int *ldvr, float_complex *work, int *lwork, float *rwork,
-             int *info) {
-  /* Initialize output */
-  if (info)
-    *info = 0;
+LAPACK_KERNEL FBR_EXPORT void ccher2_(char *uplo, int *n, float _Complex *alpha, float _Complex *x, int *incx,
+                                      float _Complex *y, int *incy, float _Complex *a, int *lda) {
+    if (!alpha || !x || !y || !a)
+        return;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
+    int nn = *n;
+    int incx_val = *incx;
+    int incy_val = *incy;
+    int lda_val = *lda;
+    float _Complex alph = *alpha;
 
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
+    if (nn <= 0 || ((__real__(alph) == 0.0F) && (__imag__(alph) == 0.0F)))
+        return;
 
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    int is_upper = (*uplo == 'U' || *uplo == 'u');
+
+    for (int j = 0; j < nn; j++) {
+        float _Complex temp1 = alph * conjf(y[j * incy_val]);
+        float _Complex temp2 = conjf(alph) * conjf(x[j * incx_val]);
+        if (is_upper) {
+            for (int i = 0; i <= j; i++) {
+                a[i + (j * lda_val)] += x[i * incx_val] * temp1 + y[i * incy_val] * temp2;
+            }
+        } else {
+            for (int i = j; i < nn; i++) {
+                a[i + (j * lda_val)] += x[i * incx_val] * temp1 + y[i * incy_val] * temp2;
+            }
+        }
+        __imag__(a[j + (j * lda_val)]) = 0.0F;
     }
-  }
-
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
-    }
-  }
-
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
-    }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }

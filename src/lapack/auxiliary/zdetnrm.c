@@ -1,27 +1,37 @@
 /* zdetnrm - Compute determinant norm */
-#include "blas_complex.h"
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void zdetnrm_(int *n, double *a, int *lda, double *det) {
-  if (!n || !a || !lda || !det)
-    return;
+#include <math.h>
+LAPACK_AUX FBR_EXPORT void zdetnrm_(const int *n, const double *a, const int *lda, double *det) {
+    int nn;
+    int ld;
+    double det_re = 1.0;
+    double det_im = 0.0;
 
-  int nn = *n, ld = *lda;
+    if (!n || !lda || !det) {
+        return;
+    }
 
-  // Compute product of diagonal elements (after factorization)
-  // det(A) = prod(diag(U)) for triangular matrix
-  double det_re = 1.0, det_im = 0.0;
+    nn = *n;
+    if (nn <= 0) {
+        *det = 1.0;
+        return;
+    }
+    if (!a) {
+        return;
+    }
 
-  for (int i = 0; i < nn; i++) {
-    int idx = 2 * (i + i * ld);
-    double d_re = a[idx], d_im = a[idx + 1];
+    ld = *lda;
 
-    // Complex multiplication: (det_re + i*det_im) * (d_re + i*d_im)
-    double new_re = det_re * d_re - det_im * d_im;
-    double new_im = det_re * d_im + det_im * d_re;
-    det_re = new_re;
-    det_im = new_im;
-  }
+    for (int i = 0; i < nn; i++) {
+        int idx = 2 * (i + (i * ld));
+        double d_re = a[idx];
+        double d_im = a[idx + 1];
 
-  // Return magnitude |det|
-  *det = sqrt(det_re * det_re + det_im * det_im);
+        double new_re = (det_re * d_re) - (det_im * d_im);
+        double new_im = (det_re * d_im) + (det_im * d_re);
+        det_re = new_re;
+        det_im = new_im;
+    }
+
+    *det = hypot(det_re, det_im);
 }

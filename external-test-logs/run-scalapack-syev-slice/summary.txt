@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_pssyev_basic exit=0 durationSeconds=0.03 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pssyev_basic.exe log=.\external-test-logs\run-scalapack-syev-slice\test_pssyev_basic.log
+test_pdsyev_basic exit=0 durationSeconds=0.024 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdsyev_basic.exe log=.\external-test-logs\run-scalapack-syev-slice\test_pdsyev_basic.log

@@ -9,11 +9,47 @@ LAPACK_KERNEL FBR_EXPORT void ctrtri_(const char *uplo, const char *diag, int *n
 {
     int nn = *n;
     int lda_val = *lda;
-    int is_lower = (*uplo == 'L' || *uplo == 'l');
-    int is_unit  = (*diag == 'U' || *diag == 'u');
+    char uplo_val = *uplo;
+    char diag_val = *diag;
 
-    if (nn <= 0) return; /* caller test may pass NULL for info */
-    if (info) *info = 0;
+    if (info) {
+        *info = 0;
+    }
+
+    if (!(uplo_val == 'U' || uplo_val == 'u' || uplo_val == 'L' || uplo_val == 'l')) {
+        if (info) {
+            *info = -1;
+        }
+        return;
+    }
+
+    if (!(diag_val == 'N' || diag_val == 'n' || diag_val == 'U' || diag_val == 'u')) {
+        if (info) {
+            *info = -2;
+        }
+        return;
+    }
+
+    if (nn < 0) {
+        if (info) {
+            *info = -3;
+        }
+        return;
+    }
+
+    if (lda_val < ((nn > 1) ? nn : 1)) {
+        if (info) {
+            *info = -5;
+        }
+        return;
+    }
+
+    if (nn == 0) {
+        return;
+    }
+
+    int is_lower = (uplo_val == 'L' || uplo_val == 'l');
+    int is_unit = (diag_val == 'U' || diag_val == 'u');
 
     if (is_lower) {
         for (int j = 0; j < nn; j++) {

@@ -1,29 +1,24 @@
-/* Test for csytrf_rook_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void csytrf_rook_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w,
-                         float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork,
-                         float *rwork, int *info);
+#include <blas_reference.h>
 
 static void test_csytrf_rook_basic(void) {
     TEST_SUITE("csytrf_rook_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
+    TEST_CASE("1x1 complex symmetric rook factorization");
     {
-        static float _Complex _zerobuf_fc[64];
-        char jobvl = 'N';
-        char jobvr = 'N';
-        int n = 0;
+        char uplo = 'U';
+        int n = 1;
         int lda = 1;
-        int ldvl = 1;
-        int ldvr = 1;
         int lwork = 1;
-        float rwork[1] = {0.0f};
-        int info = 0;
-        csytrf_rook_(&jobvl, &jobvr, &n, _zerobuf_fc, &lda, _zerobuf_fc, _zerobuf_fc, &ldvl, _zerobuf_fc, &ldvr,
-                     _zerobuf_fc, &lwork, rwork, &info);
-        (void)info;
-        ASSERT_TRUE(1, "csytrf_rook_ smoke test (n=0)");
+        int info = -1;
+        int ipiv[1] = {-1};
+        float _Complex a[1] = {4.0F};
+        float _Complex work[1] = {0.0F};
+
+        csytrf_rook_(&uplo, &n, a, &lda, ipiv, work, &lwork, &info);
+
+        ASSERT_EQ_INT(0, info, "csytrf_rook info");
+        ASSERT_EQ_INT(0, ipiv[0], "csytrf_rook pivot index");
+        ASSERT_EQ_FLT((float)__real__ a[0], 4.0F, 1.0E-7F, "csytrf_rook diagonal preserved");
     }
 }
 

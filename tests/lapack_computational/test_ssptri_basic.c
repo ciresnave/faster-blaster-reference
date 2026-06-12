@@ -1,27 +1,20 @@
-/* Test for ssptri_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void ssptri_(const char *uplo, const int *n, float *ap, const int *ipiv, float *work, int *info);
+#define SPTRI_LABEL "ssptri"
+#define SPTRI_SCALAR_TYPE float
+#define SPTRI_CALL ssptri_
+#define SPTRI_ZERO 0.0F
+#define SPTRI_ONE 1.0F
+#define SPTRI_TWO 2.0F
+#define SPTRI_HALF 0.5F
+#define SPTRI_SENTINEL 9.0F
+#define SPTRI_ASSERT_EQ(actual, expected, label) ASSERT_EQ_FLT((actual), (expected), 1.0E-5F, (label))
 
-static void test_ssptri_basic(void) {
-    TEST_SUITE("ssptri_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char uplo = 'N';
-    int n = 0;
-    float ap[1] = {0.0f};
-    int ipiv = 0;
-    float work[1] = {0.0f};
-    int info = 0;
-        ssptri_(&uplo, &n, ap, &ipiv, work, &info);
-    ASSERT_TRUE(info == 0, "ssptri_ smoke test (n=0)");
-    }
-}
+#include "sptri_scalar_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_ssptri_basic();
+    SPTRI_RUN_TESTS();
     print_test_summary("ssptri_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

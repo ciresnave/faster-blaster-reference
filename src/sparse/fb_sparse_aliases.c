@@ -99,6 +99,10 @@ FBR_EXPORT fb_status_t fb_sparse_mm(fb_sparse_mat_t *mat, fb_sparse_operation_t 
 
 FBR_EXPORT fb_status_t fb_sparse_trsv(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, const void *alpha, const void *y, void *x) {
+    if (!mat || !alpha || !y || !x) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_trsv(mat, op, fill, diag, *(const float *)alpha, (const float *)y, (float *)x);
@@ -118,6 +122,10 @@ FBR_EXPORT fb_status_t fb_sparse_trsv(fb_sparse_mat_t *mat, fb_sparse_operation_
 FBR_EXPORT fb_status_t fb_sparse_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_t op, fb_sparse_fill_mode_t fill,
                            fb_sparse_diag_type_t diag, int n_cols, const void *alpha, const void *B, int ldB, void *X,
                            int ldX) {
+    if (!mat || !alpha || !B || !X) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_trsm(mat, op, fill, diag, n_cols, *(const float *)alpha, (const float *)B, ldB,
@@ -138,6 +146,10 @@ FBR_EXPORT fb_status_t fb_sparse_trsm(fb_sparse_mat_t *mat, fb_sparse_operation_
 
 FBR_EXPORT fb_status_t fb_sparse_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, const void *alpha, const void *x,
                            const void *beta, void *y) {
+    if (!mat || !alpha || !x || !beta || !y) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_symv(mat, fill, *(const float *)alpha, (const float *)x, *(const float *)beta,
@@ -158,6 +170,9 @@ FBR_EXPORT fb_status_t fb_sparse_symv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_
 
 FBR_EXPORT fb_status_t fb_sparse_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, const void *alpha,
                            const void *B, int ldB, const void *beta, void *C, int ldC) {
+    if (!mat || !alpha || !B || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_symm(mat, fill, n_cols, *(const float *)alpha, (const float *)B, ldB, *(const float *)beta,
@@ -178,6 +193,10 @@ FBR_EXPORT fb_status_t fb_sparse_symm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_
 
 FBR_EXPORT fb_status_t fb_sparse_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op, const void *alpha,
                            const void *beta, void *C, int ldC) {
+    if (!A || !alpha || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(A)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_syrk(A, fill, op, *(const float *)alpha, *(const float *)beta, (float *)C, ldC);
@@ -196,6 +215,12 @@ FBR_EXPORT fb_status_t fb_sparse_syrk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t 
 
 FBR_EXPORT fb_status_t fb_sparse_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill, const void *alpha,
                             const void *beta, void *C, int ldC) {
+    if (!A || !B || !alpha || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    if (fb_sparse_dtype(A) != fb_sparse_dtype(B)) {
+        return FB_STATUS_INVALID_ARG;
+    }
     switch (fb_sparse_dtype(A)) {
     case FB_DTYPE_S_A:
         return fb_sparse_s_syr2k(A, B, fill, *(const float *)alpha, *(const float *)beta, (float *)C, ldC);
@@ -214,6 +239,10 @@ FBR_EXPORT fb_status_t fb_sparse_syr2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, f
 
 FBR_EXPORT fb_status_t fb_sparse_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, const void *alpha, const void *x,
                             const void *beta, void *y) {
+    if (!mat || !alpha || !x || !beta || !y) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_C_A:
         return fb_sparse_c_hermv(mat, fill, *(const float _Complex *)alpha, (const float _Complex *)x,
@@ -228,6 +257,9 @@ FBR_EXPORT fb_status_t fb_sparse_hermv(fb_sparse_mat_t *mat, fb_sparse_fill_mode
 
 FBR_EXPORT fb_status_t fb_sparse_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode_t fill, int n_cols, const void *alpha,
                             const void *B, int ldB, const void *beta, void *C, int ldC) {
+    if (!mat || !alpha || !B || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_C_A:
         return fb_sparse_c_hermm(mat, fill, n_cols, *(const float _Complex *)alpha, (const float _Complex *)B, ldB,
@@ -240,8 +272,52 @@ FBR_EXPORT fb_status_t fb_sparse_hermm(fb_sparse_mat_t *mat, fb_sparse_fill_mode
     }
 }
 
+FBR_EXPORT fb_status_t fb_sparse_herk(fb_sparse_mat_t *A, fb_sparse_fill_mode_t fill, fb_sparse_operation_t op,
+                                      const void *alpha, const void *beta, void *C, int ldC) {
+    if (!A || !alpha || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    switch (fb_sparse_dtype(A)) {
+    case FB_DTYPE_C_A:
+        return fb_sparse_c_herk(A, fill, op, *(const float *)alpha, *(const float *)beta, (float _Complex *)C, ldC);
+    case FB_DTYPE_Z_A:
+        return fb_sparse_z_herk(A, fill, op, *(const double *)alpha, *(const double *)beta, (double _Complex *)C, ldC);
+    default:
+        return FB_STATUS_NOT_SUPPORTED;
+    }
+}
+
+FBR_EXPORT fb_status_t fb_sparse_her2k(fb_sparse_mat_t *A, fb_sparse_mat_t *B, fb_sparse_fill_mode_t fill,
+                                       const void *alpha, const void *beta, void *C, int ldC) {
+    if (!A || !B || !alpha || !beta || !C) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
+    if (fb_sparse_dtype(A) != fb_sparse_dtype(B)) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    switch (fb_sparse_dtype(A)) {
+    case FB_DTYPE_C_A:
+        return fb_sparse_c_her2k(A, B, fill, *(const float _Complex *)alpha, *(const float *)beta, (float _Complex *)C,
+                                 ldC);
+    case FB_DTYPE_Z_A:
+        return fb_sparse_z_her2k(A, B, fill, *(const double _Complex *)alpha, *(const double *)beta,
+                                 (double _Complex *)C, ldC);
+    default:
+        return FB_STATUS_NOT_SUPPORTED;
+    }
+}
+
 FBR_EXPORT fb_status_t fb_sparse_add(fb_sparse_mat_t **C_out, const void *alpha, fb_sparse_mat_t *A, const void *beta,
                           fb_sparse_mat_t *B) {
+    if (!C_out || !alpha || !A || !beta || !B) {
+        return FB_STATUS_INVALID_ARG;
+    }
+    if (fb_sparse_dtype(A) != fb_sparse_dtype(B)) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(A)) {
     case FB_DTYPE_S_A:
         return fb_sparse_add_s(C_out, *(const float *)alpha, A, *(const float *)beta, B);
@@ -518,6 +594,10 @@ FBR_EXPORT fb_status_t fb_sparse_tfqmr(fb_sparse_mat_t *A, int n, void *x, const
 }
 
 FBR_EXPORT fb_status_t fb_sparse_precond_apply(fb_sparse_mat_t *mat, const void *x, void *y) {
+    if (!mat || !x || !y) {
+        return FB_STATUS_INVALID_ARG;
+    }
+
     switch (fb_sparse_dtype(mat)) {
     case FB_DTYPE_S_A:
         return fb_sparse_precond_apply_s(mat, (const float *)x, (float *)y);

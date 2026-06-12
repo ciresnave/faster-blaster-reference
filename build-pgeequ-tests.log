@@ -1,0 +1,13 @@
+ninja: Entering directory `build-extended'
+[0/2] Re-checking globbed directories...
+[1/10] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[2/10] Building C object tests/CMakeFiles/test_pzgeequ_basic.dir/scalapack/test_pzgeequ_basic.c.obj
+[3/10] Building C object tests/CMakeFiles/test_pdgeequ_basic.dir/scalapack/test_pdgeequ_basic.c.obj
+[4/10] Building C object tests/CMakeFiles/test_psgeequ_basic.dir/scalapack/test_psgeequ_basic.c.obj
+[5/10] Building C object tests/CMakeFiles/test_pcgeequ_basic.dir/scalapack/test_pcgeequ_basic.c.obj
+[6/10] Linking C executable tests\test_pzgeequ_basic.exe
+[7/10] Linking C executable tests\test_pdgeequ_basic.exe
+[8/10] Linking C executable tests\test_pcgeequ_basic.exe
+[9/10] Linking C executable tests\test_psgeequ_basic.exe

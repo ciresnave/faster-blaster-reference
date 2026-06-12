@@ -5,12 +5,24 @@
 
 #include <blas_reference.h>
 
+static int syrk_real_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
+static int syrk_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 void dsyrk_ref(char uplo, char trans, int n, int k, double alpha,
                const double *A, int lda, double beta, double *C, int ldc) {
-    
-    if (n <= 0) return;
+
+    if (n <= 0 || !C)
+        return;
+    if (!syrk_uplo_valid(uplo) || !syrk_real_trans_valid(trans) || ldc < n)
+        return;
+    int is_lower = (uplo == 'L' || uplo == 'l');
+    int is_trans = (trans == 'T' || trans == 't' || trans == 'C' || trans == 'c');
     if (k <= 0) {
-        int is_lower = (uplo == 'L' || uplo == 'l');
         for (int j = 0; j < n; j++) {
             int start = is_lower ? j : 0;
             int end = is_lower ? n : j + 1;
@@ -20,10 +32,10 @@ void dsyrk_ref(char uplo, char trans, int n, int k, double alpha,
         }
         return;
     }
-    
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_trans = (trans == 'T' || trans == 't');
-    
+
+    if (!A || lda < (is_trans ? k : n))
+        return;
+
     for (int j = 0; j < n; j++) {
         int start = is_lower ? j : 0;
         int end = is_lower ? n : j + 1;

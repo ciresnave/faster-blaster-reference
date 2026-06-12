@@ -1,64 +1,98 @@
+/* Deterministic tests for chpsv_. */
+#include "../test_common.h"
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void chpsv_(char *uplo, int *n, int *nrhs, float _Complex *ap, int *ipiv, float _Complex *b, int *ldb,
+                   int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+static float _Complex make_complex_float(float real_part, float imag_part) {
+    float _Complex value = 0.0F;
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
+    __real__ value = real_part;
+    __imag__ value = imag_part;
+    return value;
+}
 
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
+static void test_chpsv_basic(void) {
+    TEST_SUITE("chpsv_ basic");
 
-typedef float _Complex float_complex;
+    TEST_CASE("Solves a 2x2 packed Hermitian indefinite system");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int ldb = 2;
+        int info = -1;
+        int ipiv[2] = {0, 0};
+        float _Complex ap[3] = {
+            make_complex_float(2.0F, 0.0F),
+            make_complex_float(0.0F, 0.0F),
+            make_complex_float(-1.0F, 0.0F),
+        };
+        float _Complex b[2] = {
+            make_complex_float(2.0F, 2.0F),
+            make_complex_float(2.0F, -3.0F),
+        };
 
-typedef double _Complex double_complex;
+        chpsv_(&uplo, &n, &nrhs, ap, ipiv, b, &ldb, &info);
 
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
+        ASSERT_EQ_INT(info, 0, "chpsv_ returns success");
+        ASSERT_EQ_INT(ipiv[0], 1, "chpsv_ keeps the first pivot in place");
+        ASSERT_EQ_INT(ipiv[1], 2, "chpsv_ keeps the second pivot in place");
+        ASSERT_EQ_FLT(__real__ b[0], 1.0F, 1.0e-5F, "chpsv_ solves b[0].real");
+        ASSERT_EQ_FLT(__imag__ b[0], 1.0F, 1.0e-5F, "chpsv_ solves b[0].imag");
+        ASSERT_EQ_FLT(__real__ b[1], -2.0F, 1.0e-5F, "chpsv_ solves b[1].real");
+        ASSERT_EQ_FLT(__imag__ b[1], 3.0F, 1.0e-5F, "chpsv_ solves b[1].imag");
+    }
 
-extern void chpsv_(char *uplo, integer *n, integer *nrhs, complex *
-	ap, integer *ipiv, complex *b, integer *ldb, integer *info);
+    TEST_CASE("Reports a singular packed factorization failure");
+    {
+        char uplo = 'L';
+        int n = 1;
+        int nrhs = 1;
+        int ldb = 1;
+        int info = -1;
+        int ipiv[1] = {0};
+        float _Complex ap[1] = {make_complex_float(0.0F, 0.0F)};
+        float _Complex b[1] = {make_complex_float(7.0F, -2.0F)};
 
-int main() {
-    static char uplo[2001] = {0};
-    static integer n[2001] = {0};
-    static integer nrhs[2001] = {0};
-    static complex ap[2001] = {0};
-    static integer ipiv[2001] = {0};
-    static complex b[2001] = {0};
-    static integer ldb[2001] = {0};
-    static integer info[2001] = {0};
-    chpsv_(uplo, n, nrhs, ap, ipiv, b, ldb, info);
-    printf("chpsv passed\n");
-    return 0;
+        chpsv_(&uplo, &n, &nrhs, ap, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, 1, "chpsv_ reports the failing first pivot");
+        ASSERT_EQ_FLT(__real__ b[0], 7.0F, 0.0F, "chpsv_ leaves B.real unchanged on factorization failure");
+        ASSERT_EQ_FLT(__imag__ b[0], -2.0F, 0.0F, "chpsv_ leaves B.imag unchanged on factorization failure");
+    }
+
+    TEST_CASE("Rejects a short right-hand-side leading dimension");
+    {
+        char uplo = 'L';
+        int n = 2;
+        int nrhs = 1;
+        int ldb = 1;
+        int info = 0;
+        int ipiv[2] = {0, 0};
+        float _Complex ap[3] = {
+            make_complex_float(2.0F, 0.0F),
+            make_complex_float(0.0F, 0.0F),
+            make_complex_float(-1.0F, 0.0F),
+        };
+        float _Complex b[2] = {
+            make_complex_float(123.0F, -7.0F),
+            make_complex_float(5.0F, 6.0F),
+        };
+
+        chpsv_(&uplo, &n, &nrhs, ap, ipiv, b, &ldb, &info);
+
+        ASSERT_EQ_INT(info, -7, "chpsv_ reports an invalid leading dimension for B");
+        ASSERT_EQ_FLT(__real__ b[0], 123.0F, 0.0F, "chpsv_ leaves B[0].real unchanged on error");
+        ASSERT_EQ_FLT(__imag__ b[0], -7.0F, 0.0F, "chpsv_ leaves B[0].imag unchanged on error");
+        ASSERT_EQ_FLT(__real__ b[1], 5.0F, 0.0F, "chpsv_ leaves B[1].real unchanged on error");
+        ASSERT_EQ_FLT(__imag__ b[1], 6.0F, 0.0F, "chpsv_ leaves B[1].imag unchanged on error");
+    }
+}
+
+int main(void) {
+    srand(42);
+    test_chpsv_basic();
+    print_test_summary("chpsv_");
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

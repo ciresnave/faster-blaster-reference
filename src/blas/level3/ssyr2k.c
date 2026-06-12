@@ -7,13 +7,31 @@
 
 #include <blas_reference.h>
 
+static int syr2k_real_trans_valid(char trans) {
+    return trans == 'N' || trans == 'n' || trans == 'T' || trans == 't' || trans == 'C' || trans == 'c';
+}
+
+static int syr2k_uplo_valid(char uplo) {
+    return uplo == 'U' || uplo == 'u' || uplo == 'L' || uplo == 'l';
+}
+
 void ssyr2k_ref(char uplo, char trans, int n, int k, float alpha,
                 const float *A, int lda, const float *B, int ldb,
                 float beta, float *C, int ldc) {
-    
-    if (n <= 0) return;
-    if (k <= 0) {
-        int is_lower = (uplo == 'L' || uplo == 'l');
+    int is_lower;
+    int is_trans;
+    int do_multiply;
+
+    if (!C || n <= 0)
+        return;
+    if (!syr2k_uplo_valid(uplo) || !syr2k_real_trans_valid(trans) || ldc < n)
+        return;
+
+    is_lower = (uplo == 'L' || uplo == 'l');
+    is_trans = (trans == 'T' || trans == 't' || trans == 'C' || trans == 'c');
+    do_multiply = (alpha != 0.0F && k > 0);
+
+    if (!do_multiply) {
         for (int j = 0; j < n; j++) {
             int start = is_lower ? j : 0;
             int end = is_lower ? n : j + 1;
@@ -23,10 +41,10 @@ void ssyr2k_ref(char uplo, char trans, int n, int k, float alpha,
         }
         return;
     }
-    
-    int is_lower = (uplo == 'L' || uplo == 'l');
-    int is_trans = (trans == 'T' || trans == 't');
-    
+
+    if (!A || !B || lda < (is_trans ? k : n) || ldb < (is_trans ? k : n))
+        return;
+
     /* Beta scaling of C */
     for (int j = 0; j < n; j++) {
         int start = is_lower ? j : 0;

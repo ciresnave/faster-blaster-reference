@@ -1,0 +1,14 @@
+
+psgebrd basic
+  psgebrd: invalid m sets info=-1
+  psgebrd: invalid n sets info=-2
+  psgebrd: invalid lwork sets info=-10
+  psgebrd: workspace query matches direct call
+  psgebrd: m=0 quick return matches direct call
+  psgebrd: exact 1x1 reduction matches direct call
+
+psgebrd Results:
+  Total:  33
+  Passed: 33
+  Failed: 0
+  Success Rate: 100.0%

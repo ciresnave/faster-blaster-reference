@@ -37,11 +37,11 @@ LAPACK_KERNEL FBR_EXPORT void zunmlq_(char *side, char *trans, int *m, int *n, i
         return;
     }
 
-    start = (is_left == is_notrans) ? (*k - 1) : 0;
-    stop = (is_left == is_notrans) ? -1 : *k;
-    step = (is_left == is_notrans) ? -1 : 1;
+    start = (is_left == is_notrans) ? 0 : (*k - 1);
+    stop = (is_left == is_notrans) ? *k : -1;
+    step = (is_left == is_notrans) ? 1 : -1;
     for (int l = start; l != stop; l += step) {
-        double _Complex tau_l = is_notrans ? tau[l] : conj(tau[l]);
+        double _Complex tau_l = is_notrans ? conj(tau[l]) : tau[l];
         if (tau_l == (0.0 + 0.0 * _Complex_I)) {
             continue;
         }
@@ -49,12 +49,12 @@ LAPACK_KERNEL FBR_EXPORT void zunmlq_(char *side, char *trans, int *m, int *n, i
             for (int j = 0; j < *n; j++) {
                 double _Complex dot = c[l + j * *ldc];
                 for (int row = l + 1; row < *m; row++) {
-                    dot += a[l + row * *lda] * c[row + j * *ldc];
+                    dot += conj(a[l + row * *lda]) * c[row + j * *ldc];
                 }
                 dot *= tau_l;
                 c[l + j * *ldc] -= dot;
                 for (int row = l + 1; row < *m; row++) {
-                    c[row + j * *ldc] -= conj(a[l + row * *lda]) * dot;
+                    c[row + j * *ldc] -= a[l + row * *lda] * dot;
                 }
             }
         } else {

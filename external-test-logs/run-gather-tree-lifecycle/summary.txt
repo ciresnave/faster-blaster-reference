@@ -1,0 +1,8 @@
+buildExitCode=0
+passed=5
+failed=0
+test_fb_gather_s_basic exit=0 durationSeconds=0.074 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_gather_s_basic.exe log=.\external-test-logs\run-gather-tree-lifecycle\test_fb_gather_s_basic.log
+test_fb_gather_d_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_gather_d_basic.exe log=.\external-test-logs\run-gather-tree-lifecycle\test_fb_gather_d_basic.log
+test_fb_gather_i32_basic exit=0 durationSeconds=0.032 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_gather_i32_basic.exe log=.\external-test-logs\run-gather-tree-lifecycle\test_fb_gather_i32_basic.log
+test_fb_decision_tree_destroy_basic exit=0 durationSeconds=0.034 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_decision_tree_destroy_basic.exe log=.\external-test-logs\run-gather-tree-lifecycle\test_fb_decision_tree_destroy_basic.log
+test_fb_decision_tree_prune_basic exit=0 durationSeconds=0.036 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_decision_tree_prune_basic.exe log=.\external-test-logs\run-gather-tree-lifecycle\test_fb_decision_tree_prune_basic.log

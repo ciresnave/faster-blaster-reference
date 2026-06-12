@@ -1,0 +1,10 @@
+
+fb_logistic_regression_predict_proba basic
+  fb_logistic_regression_predict_proba rejects invalid arguments
+  fb_logistic_regression_predict_proba matches sigmoid output
+
+fb_logistic_regression_predict_proba Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

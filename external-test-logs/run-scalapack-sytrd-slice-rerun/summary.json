@@ -1,0 +1,15 @@
+{
+  "buildExitCode": 0,
+  "passed": 0,
+  "failed": 1,
+  "generatedAt": "2026-05-15T11:00:09",
+  "results": [
+    {
+      "target": "test_pssytrd_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pssytrd_basic.exe",
+      "exitCode": 1,
+      "durationSeconds": 0.159,
+      "logFile": ".\\external-test-logs\\run-scalapack-sytrd-slice-rerun\\test_pssytrd_basic.log"
+    }
+  ]
+}

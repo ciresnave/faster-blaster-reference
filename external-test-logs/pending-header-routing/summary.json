@@ -1,0 +1,113 @@
+{
+  "buildExitCode": 0,
+  "passed": 15,
+  "failed": 0,
+  "generatedAt": "2026-05-05T07:02:38",
+  "results": [
+    {
+      "target": "test_dppcon_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dppcon_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.045,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dppcon_basic.log"
+    },
+    {
+      "target": "test_dppequ_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dppequ_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.032,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dppequ_basic.log"
+    },
+    {
+      "target": "test_dpprfs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dpprfs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dpprfs_basic.log"
+    },
+    {
+      "target": "test_dpptrf_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dpptrf_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dpptrf_basic.log"
+    },
+    {
+      "target": "test_dpptri_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dpptri_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dpptri_basic.log"
+    },
+    {
+      "target": "test_dpptrs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_dpptrs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_dpptrs_basic.log"
+    },
+    {
+      "target": "test_sppcon_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_sppcon_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.035,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_sppcon_basic.log"
+    },
+    {
+      "target": "test_sppequ_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_sppequ_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.031,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_sppequ_basic.log"
+    },
+    {
+      "target": "test_spprfs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_spprfs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.034,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_spprfs_basic.log"
+    },
+    {
+      "target": "test_spptrf_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_spptrf_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.024,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_spptrf_basic.log"
+    },
+    {
+      "target": "test_spptri_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_spptri_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.024,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_spptri_basic.log"
+    },
+    {
+      "target": "test_spptrs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_spptrs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_spptrs_basic.log"
+    },
+    {
+      "target": "test_pdpbsv_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdpbsv_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.115,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_pdpbsv_basic.log"
+    },
+    {
+      "target": "test_pdpbtrf_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdpbtrf_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.029,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_pdpbtrf_basic.log"
+    },
+    {
+      "target": "test_pdpbtrs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdpbtrs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.033,
+      "logFile": ".\\external-test-logs\\pending-header-routing\\test_pdpbtrs_basic.log"
+    }
+  ]
+}

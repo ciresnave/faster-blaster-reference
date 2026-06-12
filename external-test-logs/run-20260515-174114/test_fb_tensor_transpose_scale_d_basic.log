@@ -1,0 +1,10 @@
+
+fb_tensor_transpose_scale_d basic
+  fb_tensor_transpose_scale_d rejects invalid arguments
+  fb_tensor_transpose_scale_d transposes then scales
+
+fb_tensor_transpose_scale_d basic Results:
+  Total:  8
+  Passed: 8
+  Failed: 0
+  Success Rate: 100.0%

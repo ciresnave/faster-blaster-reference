@@ -1,84 +1,129 @@
-/* slarzb - Apply block reflector H = I - V*T*V**T to general matrix */
+/* slarzb - Apply the rowwise backward block reflector used by RZ factorization */
 #include <blas_reference.h>
-#include <stdlib.h>
-#include <string.h>
 
-LAPACK_AUX FBR_EXPORT void slarzb_(char *side, char *trans, char *direct, char *storev,
-                           int *m, int *n, int *k, int *l, float *v, int *ldv,
-                           float *t, int *ldt, float *c, int *ldc, float *work,
-                           int *ldwork) {
-  if (*m <= 0 || *n <= 0)
-    return;
-  if (!v || !t || !c || !work)
-    return;
+static int fb_slarzb_is_char(const char *value, char expected) {
+    char ch;
 
-  int mm = *m, nn = *n, kk = *k, ll = *l;
-  int ldvv = *ldv, ldtt = *ldt, ldcc = *ldc, ldww = *ldwork;
-  char sd = toupper(*side);
-
-  if (sd == 'L') {
-    // Apply H from left: C := H*C = (I - V*T*V**T)*C
-    // Work := V**T*C
-    memset(work, 0, kk * nn * sizeof(float));
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < kk; i++) {
-        for (int p = 0; p < mm; p++) {
-          work[i + j * ldww] += v[p + i * ldvv] * c[p + j * ldcc];
-        }
-      }
+    if (value == NULL) {
+        return 0;
     }
 
-    // Work := T*Work
-    float *temp = (float *)malloc(kk * nn * sizeof(float));
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < kk; i++) {
-        temp[i + j * kk] = 0.0f;
-        for (int p = 0; p < kk; p++) {
-          temp[i + j * kk] += t[i + p * ldtt] * work[p + j * ldww];
-        }
-      }
+    ch = *value;
+    if (ch >= 'a' && ch <= 'z') {
+        ch = (char)(ch - ('a' - 'A'));
     }
 
-    // C := C - V*temp
-    for (int j = 0; j < nn; j++) {
-      for (int i = 0; i < mm; i++) {
-        for (int p = 0; p < kk; p++) {
-          c[i + j * ldcc] -= v[i + p * ldvv] * temp[p + j * kk];
-        }
-      }
-    }
-    free(temp);
-  } else {
-    // Apply H from right: C := C*H = C*(I - V*T*V**T)
-    // Work := C*V
-    memset(work, 0, mm * kk * sizeof(float));
-    for (int i = 0; i < mm; i++) {
-      for (int j = 0; j < kk; j++) {
-        for (int p = 0; p < nn; p++) {
-          work[i + j * ldww] += c[i + p * ldcc] * v[p + j * ldvv];
-        }
-      }
+    return ch == expected;
+}
+
+static void fb_slarzb_right_lower(int rows, int cols, const float *t, int ldt, float *work, int ldwork, char op) {
+    if (rows <= 0 || cols <= 0) {
+        return;
     }
 
-    // Work := Work*T
-    float *temp = (float *)malloc(mm * kk * sizeof(float));
-    for (int i = 0; i < mm; i++) {
-      for (int j = 0; j < kk; j++) {
-        temp[i + j * mm] = 0.0f;
-        for (int p = 0; p < kk; p++) {
-          temp[i + j * mm] += work[i + p * ldww] * t[p + j * ldtt];
+    if (op == 'N') {
+        for (int j = 0; j < cols; ++j) {
+            for (int row = 0; row < rows; ++row) {
+                float sum = work[row + j * ldwork] * t[j + j * ldt];
+                for (int i = j + 1; i < cols; ++i) {
+                    sum += work[row + i * ldwork] * t[i + j * ldt];
+                }
+                work[row + j * ldwork] = sum;
+            }
         }
-      }
+    } else {
+        for (int j = cols - 1; j >= 0; --j) {
+            for (int row = 0; row < rows; ++row) {
+                float sum = work[row + j * ldwork] * t[j + j * ldt];
+                for (int i = 0; i < j; ++i) {
+                    sum += work[row + i * ldwork] * t[j + i * ldt];
+                }
+                work[row + j * ldwork] = sum;
+            }
+        }
+    }
+}
+
+LAPACK_AUX FBR_EXPORT void slarzb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, int *l,
+                                   float *v, int *ldv, float *t, int *ldt, float *c, int *ldc, float *work,
+                                   int *ldwork) {
+    if (side == NULL || trans == NULL || direct == NULL || storev == NULL || m == NULL || n == NULL || k == NULL ||
+        l == NULL || v == NULL || ldv == NULL || t == NULL || ldt == NULL || c == NULL || ldc == NULL || work == NULL ||
+        ldwork == NULL) {
+        return;
     }
 
-    // C := C - temp*V**T
-    for (int i = 0; i < mm; i++) {
-      for (int j = 0; j < nn; j++) {
-        for (int p = 0; p < kk; p++) {
-          c[i + j * ldcc] -= temp[i + p * mm] * v[j + p * ldvv];
-        }
-      }
+    const int mm = *m;
+    const int nn = *n;
+    const int kk = *k;
+    const int ll = *l;
+    const int ldvv = *ldv;
+    const int ldtt = *ldt;
+    const int ldcc = *ldc;
+    const int ldww = *ldwork;
+
+    if (mm <= 0 || nn <= 0) {
+        return;
     }
-    free(temp);
-  }
+    if (!fb_slarzb_is_char(direct, 'B') || !fb_slarzb_is_char(storev, 'R')) {
+        return;
+    }
+
+    if (fb_slarzb_is_char(side, 'L')) {
+        for (int i = 0; i < kk; ++i) {
+            for (int j = 0; j < nn; ++j) {
+                float sum = c[i + j * ldcc];
+                for (int p = 0; p < ll; ++p) {
+                    sum += c[(mm - ll + p) + j * ldcc] * v[i + p * ldvv];
+                }
+                work[j + i * ldww] = sum;
+            }
+        }
+
+        fb_slarzb_right_lower(nn, kk, t, ldtt, work, ldww, fb_slarzb_is_char(trans, 'N') ? 'T' : 'N');
+
+        for (int i = 0; i < kk; ++i) {
+            for (int j = 0; j < nn; ++j) {
+                c[i + j * ldcc] -= work[j + i * ldww];
+            }
+        }
+
+        for (int p = 0; p < ll; ++p) {
+            for (int j = 0; j < nn; ++j) {
+                float sum = 0.0F;
+                for (int i = 0; i < kk; ++i) {
+                    sum += v[i + p * ldvv] * work[j + i * ldww];
+                }
+                c[(mm - ll + p) + j * ldcc] -= sum;
+            }
+        }
+    } else if (fb_slarzb_is_char(side, 'R')) {
+        for (int i = 0; i < kk; ++i) {
+            for (int row = 0; row < mm; ++row) {
+                float sum = c[row + i * ldcc];
+                for (int p = 0; p < ll; ++p) {
+                    sum += c[row + (nn - ll + p) * ldcc] * v[i + p * ldvv];
+                }
+                work[row + i * ldww] = sum;
+            }
+        }
+
+        fb_slarzb_right_lower(mm, kk, t, ldtt, work, ldww, fb_slarzb_is_char(trans, 'N') ? 'N' : 'T');
+
+        for (int i = 0; i < kk; ++i) {
+            for (int row = 0; row < mm; ++row) {
+                c[row + i * ldcc] -= work[row + i * ldww];
+            }
+        }
+
+        for (int p = 0; p < ll; ++p) {
+            for (int row = 0; row < mm; ++row) {
+                float sum = 0.0F;
+                for (int i = 0; i < kk; ++i) {
+                    sum += work[row + i * ldww] * v[i + p * ldvv];
+                }
+                c[row + (nn - ll + p) * ldcc] -= sum;
+            }
+        }
+    }
 }

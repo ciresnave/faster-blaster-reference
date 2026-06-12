@@ -1,9 +1,6 @@
 /* Deterministic tests for dorglq_. */
 #include "../test_common.h"
-#include <stdio.h>
-
-extern void dorglq_(const int *m, const int *n, const int *k, double *A, const int *lda, const double *tau,
-                    double *work, const int *lwork, int *info);
+#include <blas_reference.h>
 
 static void test_dorglq_basic(void) {
     TEST_SUITE("dorglq_ basic");

@@ -1,14 +1,57 @@
 /* slarz - Zero-fill elementary reflector */
 #include <blas_reference.h>
-LAPACK_AUX FBR_EXPORT void slarz_(char *side, int *m, int *n, int *l, float *v,
-                          int *incv, float *tau, float *c, int *ldc,
-                          float *work) {
-  if (*m <= 0 || *n <= 0 || *l <= 0)
-    return;
-  if (*tau == 0.0f)
-    return;
-  int ldc_val = *ldc;
-  for (int i = 0; i < *m * *n; i++) {
-    c[i] = 0.0f;
-  }
+
+LAPACK_AUX FBR_EXPORT void slarz_(char *side, int *m, int *n, int *l, float *v, int *incv, float *tau, float *c,
+                                  int *ldc, float *work) {
+    int start;
+    int ldc_val;
+    float tau_val;
+
+    if (!side || !m || !n || !l || !v || !incv || !tau || !c || !ldc || !work) {
+        return;
+    }
+
+    if (*m <= 0 || *n <= 0 || *l <= 0 || *incv == 0) {
+        return;
+    }
+
+    tau_val = *tau;
+    if (tau_val == 0.0F) {
+        return;
+    }
+
+    ldc_val = *ldc;
+    if (*side == 'L' || *side == 'l') {
+        start = *m - *l;
+        for (int col = 0; col < *n; ++col) {
+            float sum = c[col * ldc_val];
+            for (int row = 0; row < *l; ++row) {
+                sum += c[start + row + col * ldc_val] * v[row * (*incv)];
+            }
+            work[col] = sum;
+        }
+
+        for (int col = 0; col < *n; ++col) {
+            c[col * ldc_val] -= tau_val * work[col];
+            for (int row = 0; row < *l; ++row) {
+                c[start + row + col * ldc_val] -= tau_val * v[row * (*incv)] * work[col];
+            }
+        }
+    } else {
+        start = *n - *l;
+        for (int row = 0; row < *m; ++row) {
+            float sum = c[row];
+            for (int col = 0; col < *l; ++col) {
+                sum += c[row + (start + col) * ldc_val] * v[col * (*incv)];
+            }
+            work[row] = sum;
+        }
+
+        for (int row = 0; row < *m; ++row) {
+            c[row] -= tau_val * work[row];
+            for (int col = 0; col < *l; ++col) {
+                c[row + (start + col) * ldc_val] -= tau_val * work[row] * v[col * (*incv)];
+            }
+        }
+    }
 }

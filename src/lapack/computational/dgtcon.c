@@ -9,16 +9,17 @@ LAPACK_KERNEL FBR_EXPORT void dgtcon_(const char *norm, const int *n, const doub
              const double *anorm, double *rcond, double *work, int *iwork,
              int *info) {
     /* NULL guard for smoke tests */
-    if (!n || *n <= 0) {
-        if (info) *info = 0;
+    if (!info || !rcond) {
+        return;
+    }
+    *info = 0;
+    *rcond = 0.0;
+    if (!n || !norm || !anorm) {
         return;
     }
 
   int n_val = *n;
   double anorm_val = *anorm;
-
-  *info = 0;
-  *rcond = 0.0;
 
   if (norm[0] != 'O' && norm[0] != '1' && norm[0] != 'I') {
     *info = -1;
@@ -33,9 +34,9 @@ LAPACK_KERNEL FBR_EXPORT void dgtcon_(const char *norm, const int *n, const doub
     return;
   }
 
-  if (n_val <= 0) {
-    *rcond = 1.0;
-    return;
+  if (n_val == 0) {
+      *rcond = 1.0;
+      return;
   }
 
   /* Simplified: estimate reciprocal condition number */

@@ -1,0 +1,799 @@
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:802:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:803:    logical scalea;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:804:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:805:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:806:    real cscale;
+	    real *);
+    logical scalea;
+	    real *);
+    real cscale;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:985:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:986:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:987:    anrm = clange_("M", n, n, &a[a_offset], lda, dum);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:988:    scalea = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgeesx.c:989:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    scalea = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:792:	    integer *, real *, real *, complex *, complex *, complex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:793:	    integer *, integer *), slabad_(real *, real *);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:794:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:795:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:796:    integer mm;
+	    integer *, real *, real *, complex *, complex *, complex *, 
+	    integer *, integer *), slabad_(real *, real *);
+	    real *);
+    integer mm;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1049:/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1050:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1051:    anrm = clange_("M", m, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1052:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1053:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    iascl = 0;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1078:/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1079:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1080:    bnrm = clange_("M", m, nrhs, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1081:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgelsd.c:1082:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    ibscl = 0;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:840:	    integer *, complex *, integer *, integer *, integer *, real *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:841:	    real *, real *, integer *), slabad_(real *, real *);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:842:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:843:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:844:    extern /* Subroutine */ void cgghrd_(char *, char *, integer *, integer *, 
+	    integer *, complex *, integer *, integer *, integer *, real *, 
+	    real *, real *, integer *), slabad_(real *, real *);
+	    real *);
+    extern /* Subroutine */ void cgghrd_(char *, char *, integer *, integer *, 
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1042:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1043:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1044:    anrm = clange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1045:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1046:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1059:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1060:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1061:    bnrm = clange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1062:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cgges.c:1063:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:899:	    integer *, complex *, integer *, integer *, integer *, real *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:900:	    real *, real *, integer *), slabad_(real *, real *);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:901:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:902:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:903:    real pl;
+	    integer *, complex *, integer *, integer *, integer *, real *, 
+	    real *, real *, integer *), slabad_(real *, real *);
+	    real *);
+    real pl;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1144:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1145:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1146:    anrm = clange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1147:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1148:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1160:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1161:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1162:    bnrm = clange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1163:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggesx.c:1164:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:791:	    real *, real *, integer *), slabad_(real *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:792:    integer in;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:793:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:794:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:795:    integer jr;
+	    real *, real *, integer *), slabad_(real *, real *);
+    integer in;
+	    real *);
+    integer jr;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:981:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:982:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:983:    anrm = clange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:984:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:985:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:997:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:998:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:999:    bnrm = clange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:1000:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggev.c:1001:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:950:	    real *, real *, integer *), slabad_(real *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:951:    integer in;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:952:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:953:	    real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:954:    integer jr;
+	    real *, real *, integer *), slabad_(real *, real *);
+    integer in;
+	    real *);
+    integer jr;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1186:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1187:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1188:    anrm = clange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1189:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1190:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1202:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1203:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1204:    bnrm = clange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1205:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1206:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1224:/*     Compute ABNRM and BBNRM */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1225:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1226:    *abnrm = clange_("1", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1227:    if (ilascl) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1228:	rwork[1] = *abnrm;
+/*     Compute ABNRM and BBNRM */
+
+    if (ilascl) {
+	rwork[1] = *abnrm;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1232:    }
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1233:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1234:    *bbnrm = clange_("1", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1235:    if (ilbscl) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggevx.c:1236:	rwork[1] = *bbnrm;
+    }
+
+    if (ilbscl) {
+	rwork[1] = *bbnrm;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:922:	    integer *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:923:    logical wantu, wantv;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:924:    extern real clange_(char *, integer *, integer *, complex *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:925:	    real *), slamch_(char *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:926:    extern /* Subroutine */ void ctgsja_(char *, char *, char *, integer *, 
+	    integer *);
+    logical wantu, wantv;
+	    real *), slamch_(char *);
+    extern /* Subroutine */ void ctgsja_(char *, char *, char *, integer *, 
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1036:/*     Compute the Frobenius norm of matrices A and B */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1037:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1038:    anorm = clange_("1", m, n, &a[a_offset], lda, &rwork[1]);
+/*     Compute the Frobenius norm of matrices A and B */
+
+    bnorm = clange_("1", p, n, &b[b_offset], ldb, &rwork[1]);
+
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1039:    bnorm = clange_("1", p, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1040:
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\cggsvd3.c:1041:/*     Get machine precision and set up threshold for determining */
+
+    anorm = clange_("1", m, n, &a[a_offset], lda, &rwork[1]);
+
+/*     Get machine precision and set up threshold for determining */
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange_ref.c:21: *  The norm value (always real)
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange_ref.c:22: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange_ref.c:23:float clange_ref(const char *norm, int m, int n, const float _Complex *a, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange_ref.c:24:    if (m < 0 || n < 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange_ref.c:25:        return -1.0F;
+ *  The norm value (always real)
+ */
+    if (m < 0 || n < 0) {
+        return -1.0F;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:10: * the largest absolute value of any matrix element of a general complex matrix A.
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:11: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:12:float clange_ref(char norm, int m, int n, const float _Complex *A, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:13:    if (m <= 0 || n <= 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:14:        return 0.0F;
+ * the largest absolute value of any matrix element of a general complex matrix A.
+ */
+    if (m <= 0 || n <= 0) {
+        return 0.0F;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:110:}
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:111:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:112:/* Fortran-style export: clange_(norm, m, n, A, lda, work) */
+}
+
+LAPACK_AUX FBR_EXPORT float clange_(const char *norm, const int *m, const int *n, const float _Complex *A,
+                                    const int *lda, float *work) {
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:113:LAPACK_AUX FBR_EXPORT float clange_(const char *norm, const int *m, const int *n, const float _Complex *A,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:114:                                    const int *lda, float *work) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:115:    (void)work;
+
+/* Fortran-style export: clange_(norm, m, n, A, lda, work) */
+                                    const int *lda, float *work) {
+    (void)work;
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:116:    return clange_ref(*norm, *m, *n, A, *lda);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\clange.c:117:}
+                                    const int *lda, float *work) {
+    (void)work;
+}
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:779:    extern doublereal dlamch_(char *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:780:    integer mm;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:781:    extern doublereal dlange_(char *, integer *, integer *, doublereal *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:782:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:783:    extern /* Subroutine */ void dgelqf_(integer *, integer *, doublereal *, 
+    extern doublereal dlamch_(char *);
+    integer mm;
+	    integer *, doublereal *);
+    extern /* Subroutine */ void dgelqf_(integer *, integer *, doublereal *, 
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1033:/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1034:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1035:    anrm = dlange_("M", m, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1036:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1037:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    iascl = 0;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1062:/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1063:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1064:    bnrm = dlange_("M", m, nrhs, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1065:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsd.c:1066:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    ibscl = 0;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:779:	    integer *), dlabad_(doublereal *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:780:    integer nb;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:781:    extern doublereal dlamch_(char *), dlange_(char *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:782:	    integer *, doublereal *, integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:783:    integer mn;
+	    integer *), dlabad_(doublereal *, doublereal *);
+    integer nb;
+	    integer *, doublereal *, integer *, doublereal *);
+    integer mn;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:905:/*     Scale A, B if f2cmax entries outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:906:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:907:    anrm = dlange_("M", m, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:908:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:909:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A, B if f2cmax entries outside range [SMLNUM,BIGNUM] */
+
+    iascl = 0;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:931:    }
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:932:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:933:    bnrm = dlange_("M", m, nrhs, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:934:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgelsy.c:935:    if (bnrm > 0. && bnrm < smlnum) {
+    }
+
+    ibscl = 0;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:859:    extern doublereal dlamch_(char *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:860:    integer ip;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:861:    extern doublereal dlange_(char *, integer *, integer *, doublereal *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:862:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:863:    extern /* Subroutine */ void dgghrd_(char *, char *, integer *, integer *, 
+    extern doublereal dlamch_(char *);
+    integer ip;
+	    integer *, doublereal *);
+    extern /* Subroutine */ void dgghrd_(char *, char *, integer *, integer *, 
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1066:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1067:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1068:    anrm = dlange_("M", n, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1069:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1070:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1082:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1083:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1084:    bnrm = dlange_("M", n, n, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1085:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dgges.c:1086:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange_ref.c:20: *  The norm value
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange_ref.c:21: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange_ref.c:22:double dlange_ref(const char *norm, int m, int n, const double *a, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange_ref.c:23:    if (m < 0 || n < 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange_ref.c:24:        return -1.0;
+ *  The norm value
+ */
+    if (m < 0 || n < 0) {
+        return -1.0;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:9: * the largest absolute value of any matrix element of a general matrix A.
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:10: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:11:double dlange_ref(char norm, int m, int n, const double *A, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:12:    if (m <= 0 || n <= 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:13:        return 0.0;
+ * the largest absolute value of any matrix element of a general matrix A.
+ */
+    if (m <= 0 || n <= 0) {
+        return 0.0;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:92:}
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:93:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:94:/* Fortran-style export: dlange_(norm, m, n, A, lda, work) */
+}
+
+FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *A, const int *lda, double *work) {
+    (void)work;
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:95:FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *A, const int *lda, double *work) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:96:    (void)work;
+
+/* Fortran-style export: dlange_(norm, m, n, A, lda, work) */
+    (void)work;
+    return dlange_ref(*norm, *m, *n, A, *lda);
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:97:    return dlange_ref(*norm, *m, *n, A, *lda);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\dlange.c:98:}
+FBR_EXPORT double dlange_(const char *norm, const int *m, const int *n, const double *A, const int *lda, double *work) {
+    (void)work;
+}
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:492:    extern /* Subroutine */ void sgebrd_(integer *, integer *, real *, integer 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:493:	    *, real *, real *, real *, real *, real *, integer *, integer *);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:494:    extern real slamch_(char *), slange_(char *, integer *, integer *,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:495:	     real *, integer *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:496:    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+    extern /* Subroutine */ void sgebrd_(integer *, integer *, real *, integer 
+	    *, real *, real *, real *, real *, real *, integer *, integer *);
+	     real *, integer *, real *);
+    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:749:/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:750:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:751:    anrm = slange_("M", m, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:752:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:753:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    iascl = 0;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:780:/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:781:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:782:    bnrm = slange_("M", m, nrhs, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:783:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsd.c:784:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    ibscl = 0;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:493:    extern /* Subroutine */ void slabad_(real *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:494:    integer mn;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:495:    extern real slamch_(char *), slange_(char *, integer *, integer *,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:496:	     real *, integer *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:497:    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+    extern /* Subroutine */ void slabad_(real *, real *);
+    integer mn;
+	     real *, integer *, real *);
+    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:615:/*     Scale A, B if f2cmax entries outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:616:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:617:    anrm = slange_("M", m, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:618:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:619:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A, B if f2cmax entries outside range [SMLNUM,BIGNUM] */
+
+    iascl = 0;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:641:    }
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:642:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:643:    bnrm = slange_("M", m, nrhs, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:644:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgelsy.c:645:    if (bnrm > 0.f && bnrm < smlnum) {
+    }
+
+    ibscl = 0;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:584:	    integer *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:585:    logical ilascl, ilbscl;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:586:    extern real slamch_(char *), slange_(char *, integer *, integer *,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:587:	     real *, integer *, real *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:588:    real safmin;
+	    integer *);
+    logical ilascl, ilbscl;
+	     real *, integer *, real *);
+    real safmin;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:767:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:768:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:769:    anrm = slange_("M", n, n, &a[a_offset], lda, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:770:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:771:    if (anrm > 0.f && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0.f && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:783:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:784:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:785:    bnrm = slange_("M", n, n, &b[b_offset], ldb, &work[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:786:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\sgges.c:787:    if (bnrm > 0.f && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0.f && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange_ref.c:20: *  The norm value
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange_ref.c:21: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange_ref.c:22:float slange_ref(const char *norm, int m, int n, const float *a, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange_ref.c:23:    if (m < 0 || n < 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange_ref.c:24:        return -1.0F;
+ *  The norm value
+ */
+    if (m < 0 || n < 0) {
+        return -1.0F;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:21: * Returns: computed norm value
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:22: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:23:float slange_ref(char norm, int m, int n, const float *A, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:24:    if (m <= 0 || n <= 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:25:        return 0.0F;
+ * Returns: computed norm value
+ */
+    if (m <= 0 || n <= 0) {
+        return 0.0F;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:104:}
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:105:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:106:/* Fortran-style export: slange_(norm, m, n, A, lda, work) */
+}
+
+LAPACK_AUX FBR_EXPORT float slange_(const char *norm, const int *m, const int *n, const float *A, const int *lda,
+                                    float *work) {
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:107:LAPACK_AUX FBR_EXPORT float slange_(const char *norm, const int *m, const int *n, const float *A, const int *lda,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:108:                                    float *work) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:109:    (void)work; /* work array not needed by this implementation */
+
+/* Fortran-style export: slange_(norm, m, n, A, lda, work) */
+                                    float *work) {
+    (void)work; /* work array not needed by this implementation */
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:110:    return slange_ref(*norm, *m, *n, A, *lda);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\slange.c:111:}
+                                    float *work) {
+    (void)work; /* work array not needed by this implementation */
+}
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:812:    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:813:	    integer *, integer *, ftnlen, ftnlen);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:814:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:815:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:816:    doublereal bignum;
+    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+	    integer *, integer *, ftnlen, ftnlen);
+	    integer *, doublereal *);
+    doublereal bignum;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:991:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:992:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:993:    anrm = zlange_("M", n, n, &a[a_offset], lda, dum);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:994:    scalea = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgeesx.c:995:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    scalea = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:804:    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:805:	    integer *, integer *, ftnlen, ftnlen);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:806:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:807:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:808:    doublereal bignum;
+    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+	    integer *, integer *, ftnlen, ftnlen);
+	    integer *, doublereal *);
+    doublereal bignum;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1057:/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1058:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1059:    anrm = zlange_("M", m, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1060:    iascl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1061:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    iascl = 0;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1086:/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1087:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1088:    bnrm = zlange_("M", m, nrhs, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1089:    ibscl = 0;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgelsd.c:1090:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax entry outside range [SMLNUM,BIGNUM]. */
+
+    ibscl = 0;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:848:    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:849:	    integer *, integer *, ftnlen, ftnlen);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:850:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:851:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:852:    doublereal bignum;
+    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+	    integer *, integer *, ftnlen, ftnlen);
+	    integer *, doublereal *);
+    doublereal bignum;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1050:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1051:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1052:    anrm = zlange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1053:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1054:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1067:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1068:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1069:    bnrm = zlange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1070:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zgges.c:1071:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:908:    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:909:	    integer *, integer *, ftnlen, ftnlen);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:910:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:911:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:912:    doublereal bignum;
+    extern integer ilaenv_(integer *, char *, char *, integer *, integer *, 
+	    integer *, integer *, ftnlen, ftnlen);
+	    integer *, doublereal *);
+    doublereal bignum;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1151:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1152:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1153:    anrm = zlange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1154:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1155:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1167:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1168:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1169:    bnrm = zlange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1170:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggesx.c:1171:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:802:    char chtemp[1];
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:803:    doublereal bignum;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:804:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:805:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:806:    integer ijobvl, iright;
+    char chtemp[1];
+    doublereal bignum;
+	    integer *, doublereal *);
+    integer ijobvl, iright;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:988:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:989:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:990:    anrm = zlange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:991:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:992:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:1004:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:1005:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:1006:    bnrm = zlange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:1007:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggev.c:1008:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:964:    char chtemp[1];
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:965:    doublereal bignum;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:966:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:967:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:968:    integer ijobvl;
+    char chtemp[1];
+    doublereal bignum;
+	    integer *, doublereal *);
+    integer ijobvl;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1195:/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1196:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1197:    anrm = zlange_("M", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1198:    ilascl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1199:    if (anrm > 0. && anrm < smlnum) {
+/*     Scale A if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilascl = FALSE_;
+    if (anrm > 0. && anrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1211:/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1212:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1213:    bnrm = zlange_("M", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1214:    ilbscl = FALSE_;
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1215:    if (bnrm > 0. && bnrm < smlnum) {
+/*     Scale B if f2cmax element outside range [SMLNUM,BIGNUM] */
+
+    ilbscl = FALSE_;
+    if (bnrm > 0. && bnrm < smlnum) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1233:/*     Compute ABNRM and BBNRM */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1234:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1235:    *abnrm = zlange_("1", n, n, &a[a_offset], lda, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1236:    if (ilascl) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1237:	rwork[1] = *abnrm;
+/*     Compute ABNRM and BBNRM */
+
+    if (ilascl) {
+	rwork[1] = *abnrm;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1241:    }
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1242:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1243:    *bbnrm = zlange_("1", n, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1244:    if (ilbscl) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggevx.c:1245:	rwork[1] = *bbnrm;
+    }
+
+    if (ilbscl) {
+	rwork[1] = *bbnrm;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:922:    extern doublereal dlamch_(char *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:923:    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:924:    extern doublereal zlange_(char *, integer *, integer *, doublecomplex *, 
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:925:	    integer *, doublereal *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:926:    extern /* Subroutine */ void ztgsja_(char *, char *, char *, integer *, 
+    extern doublereal dlamch_(char *);
+    extern /* Subroutine */ int xerbla_(char *, integer *, ftnlen);
+	    integer *, doublereal *);
+    extern /* Subroutine */ void ztgsja_(char *, char *, char *, integer *, 
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1037:/*     Compute the Frobenius norm of matrices A and B */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1038:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1039:    anorm = zlange_("1", m, n, &a[a_offset], lda, &rwork[1]);
+/*     Compute the Frobenius norm of matrices A and B */
+
+    bnorm = zlange_("1", p, n, &b[b_offset], ldb, &rwork[1]);
+
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1040:    bnorm = zlange_("1", p, n, &b[b_offset], ldb, &rwork[1]);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1041:
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zggsvd3.c:1042:/*     Get machine precision and set up threshold for determining */
+
+    anorm = zlange_("1", m, n, &a[a_offset], lda, &rwork[1]);
+
+/*     Get machine precision and set up threshold for determining */
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange_ref.c:21: *  The norm value (always real)
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange_ref.c:22: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange_ref.c:23:double zlange_ref(const char *norm, int m, int n, const double _Complex *a, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange_ref.c:24:    if (m < 0 || n < 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange_ref.c:25:        return -1.0;
+ *  The norm value (always real)
+ */
+    if (m < 0 || n < 0) {
+        return -1.0;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:10: * the largest absolute value of any matrix element of a general complex matrix A.
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:11: */
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:12:double zlange_ref(char norm, int m, int n, const double _Complex *A, int lda) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:13:    if (m <= 0 || n <= 0) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:14:        return 0.0;
+ * the largest absolute value of any matrix element of a general complex matrix A.
+ */
+    if (m <= 0 || n <= 0) {
+        return 0.0;
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:110:}
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:111:
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:112:/* Fortran-style export: zlange_(norm, m, n, A, lda, work) */
+}
+
+LAPACK_AUX FBR_EXPORT double zlange_(const char *norm, const int *m, const int *n, const double _Complex *A,
+                                     const int *lda, double *work) {
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:113:LAPACK_AUX FBR_EXPORT double zlange_(const char *norm, const int *m, const int *n, const double _Complex *A,
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:114:                                     const int *lda, double *work) {
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:115:    (void)work;
+
+/* Fortran-style export: zlange_(norm, m, n, A, lda, work) */
+                                     const int *lda, double *work) {
+    (void)work;
+
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:116:    return zlange_ref(*norm, *m, *n, A, *lda);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\auxiliary\zlange.c:117:}
+                                     const int *lda, double *work) {
+    (void)work;
+}
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:2: * Computes matrix norm for Arnoldi iteration convergence testing */
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:3:#include <blas_reference.h>
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:4:extern float slange_(char *, int *, int *, float *, int *, float *);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:5:
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:6:LAPACK_KERNEL FBR_EXPORT void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm, int *info) {
+ * Computes matrix norm for Arnoldi iteration convergence testing */
+#include <blas_reference.h>
+
+LAPACK_KERNEL FBR_EXPORT void sarno_(int *n, float *a, int *lda, float *arn, float *arnorm, int *info) {
+
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:28:  char norm_type = 'I';
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:29:  float work_dummy;
+> C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:30:  *arnorm = slange_(&norm_type, n, n, a, lda, &work_dummy);
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:31:
+  C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\src\lapack\computational\sarno.c:32:  /* Alternative: compute Frobenius norm explicitly */
+  char norm_type = 'I';
+  float work_dummy;
+
+  /* Alternative: compute Frobenius norm explicitly */
+

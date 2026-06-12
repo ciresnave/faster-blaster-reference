@@ -1,0 +1,163 @@
+[0/2] Re-checking globbed directories...
+[1/16] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[2/16] Building C object tests/CMakeFiles/test_fb_pca_explained_variance_basic.dir/stats/test_fb_pca_explained_variance_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_explained_variance_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+4 warnings generated.
+[3/16] Building C object tests/CMakeFiles/test_fb_pca_fit_basic.dir/stats/test_fb_pca_fit_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:31:20: warning: unused function 'fit_simple_pca_model' [-Wunused-function]
+   31 | static fb_status_t fit_simple_pca_model(fb_pca_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[4/16] Building C object tests/CMakeFiles/test_fb_pca_fit_transform_basic.dir/stats/test_fb_pca_fit_transform_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_transform_basic.c:36:2: warning: no newline at end of file [-Wnewline-eof]
+   36 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_fit_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:31:20: warning: unused function 'fit_simple_pca_model' [-Wunused-function]
+   31 | static fb_status_t fit_simple_pca_model(fb_pca_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[5/16] Building C object tests/CMakeFiles/test_fb_pca_inverse_transform_basic.dir/stats/test_fb_pca_inverse_transform_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_inverse_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+4 warnings generated.
+[6/16] Building C object tests/CMakeFiles/test_fb_pca_transform_basic.dir/stats/test_fb_pca_transform_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:40:2: warning: no newline at end of file [-Wnewline-eof]
+   40 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_pca_transform_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+4 warnings generated.
+[7/16] Building C object tests/CMakeFiles/test_fb_normalize_basic.dir/stats/test_fb_normalize_basic.c.obj
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_normalize_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:36:7: warning: no newline at end of file [-Wnewline-eof]
+   36 | #endif
+      |       ^
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_normalize_basic.c:47:2: warning: no newline at end of file [-Wnewline-eof]
+   47 | }
+      |  ^
+In file included from C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats/test_fb_normalize_basic.c:4:
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:17:13: warning: unused function 'assert_int_array_equal' [-Wunused-function]
+   17 | static void assert_int_array_equal(const int *actual, const int *expected, int n, const char *name) {
+      |             ^~~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:25:20: warning: unused function 'fit_simple_tree_model' [-Wunused-function]
+   25 | static fb_status_t fit_simple_tree_model(fb_tree_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/stats\test_stats_ml_helpers.h:31:20: warning: unused function 'fit_simple_pca_model' [-Wunused-function]
+   31 | static fb_status_t fit_simple_pca_model(fb_pca_model_t **model) {
+      |                    ^~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[8/16] Building C object CMakeFiles/faster_blaster_reference.dir/src/stats/fb_stats.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:2522:9: warning: unused variable 'n_knots' [-Wunused-variable]
+ 2522 |     int n_knots = n_ctrl + degree + 1;
+      |         ^~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:156:20: warning: unused function 'spline_eval_batch_ref' [-Wunused-function]
+  156 | static fb_status_t spline_eval_batch_ref(const fb_spline_t *sp, const float *t,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:278:20: warning: unused function 'stats_skewness_ref' [-Wunused-function]
+  278 | static fb_status_t stats_skewness_ref(const float *x, int n, float *skew) {
+      |                    ^~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:288:20: warning: unused function 'stats_kurtosis_ref' [-Wunused-function]
+  288 | static fb_status_t stats_kurtosis_ref(const float *x, int n, float *kurt, int excess) {
+      |                    ^~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:687:20: warning: unused function 'pca_fit_transform_ref' [-Wunused-function]
+  687 | static fb_status_t pca_fit_transform_ref(fb_pca_model_t **model, const float *X,
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1155:20: warning: unused function 'standardize_ref' [-Wunused-function]
+ 1155 | static fb_status_t standardize_ref(const float *X, float *X_out,
+      |                    ^~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1184:20: warning: unused function 'min_max_scale_ref' [-Wunused-function]
+ 1184 | static fb_status_t min_max_scale_ref(const float *X, float *X_out, int n, int p,
+      |                    ^~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1206:20: warning: unused function 'impute_mean_ref' [-Wunused-function]
+ 1206 | static fb_status_t impute_mean_ref(float *X, int n, int p, float nan_marker) {
+      |                    ^~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1217:20: warning: unused function 'impute_median_ref' [-Wunused-function]
+ 1217 | static fb_status_t impute_median_ref(float *X, int n, int p, float nan_marker) {
+      |                    ^~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1231:20: warning: unused function 'impute_knn_ref' [-Wunused-function]
+ 1231 | static fb_status_t impute_knn_ref(float *X, int n, int p, float nan_marker, int k) {
+      |                    ^~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1269:20: warning: unused function 'feat_var_thresh_ref' [-Wunused-function]
+ 1269 | static fb_status_t feat_var_thresh_ref(const float *X, int n, int p,
+      |                    ^~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1283:20: warning: unused function 'feat_univar_sel_ref' [-Wunused-function]
+ 1283 | static fb_status_t feat_univar_sel_ref(const float *X, const float *y,
+      |                    ^~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1309:20: warning: unused function 'feat_rfe_ref' [-Wunused-function]
+ 1309 | static fb_status_t feat_rfe_ref(const float *X, const float *y,
+      |                    ^~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1349:20: warning: unused function 'train_test_split_ref' [-Wunused-function]
+ 1349 | static fb_status_t train_test_split_ref(int n, float test_size, int seed,
+      |                    ^~~~~~~~~~~~~~~~~~~~
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/stats/fb_stats.c:1363:20: warning: unused function 'kfold_ref' [-Wunused-function]
+ 1363 | static fb_status_t kfold_ref(int n, int k, int fold,
+      |                    ^~~~~~~~~
+15 warnings generated.
+[9/16] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[10/16] Linking C executable tests\test_fb_pca_explained_variance_basic.exe
+[11/16] Linking C executable tests\test_fb_normalize_basic.exe
+[12/16] Linking C executable tests\test_fb_pca_fit_basic.exe
+[13/16] Linking C executable tests\test_fb_pca_fit_transform_basic.exe
+[14/16] Linking C executable tests\test_fb_pca_inverse_transform_basic.exe
+[15/16] Linking C executable tests\test_fb_pca_transform_basic.exe

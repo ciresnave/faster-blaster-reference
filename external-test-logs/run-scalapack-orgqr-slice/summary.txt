@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_psorgqr_basic exit=0 durationSeconds=0.025 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_psorgqr_basic.exe log=.\external-test-logs\run-scalapack-orgqr-slice\test_psorgqr_basic.log
+test_pdorgqr_basic exit=0 durationSeconds=0.023 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_pdorgqr_basic.exe log=.\external-test-logs\run-scalapack-orgqr-slice\test_pdorgqr_basic.log

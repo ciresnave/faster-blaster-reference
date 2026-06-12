@@ -8,8 +8,21 @@ LAPACK_KERNEL FBR_EXPORT void spttrs_(const int *n, const int *nrhs, const float
 
   *info = 0;
 
-  if (nn <= 0 || nrhs_val <= 0) {
-    return;
+  if (nn < 0) {
+      *info = -1;
+      return;
+  }
+  if (nrhs_val < 0) {
+      *info = -2;
+      return;
+  }
+  if (ldb_val < ((nn > 1) ? nn : 1)) {
+      *info = -6;
+      return;
+  }
+
+  if (nn == 0 || nrhs_val == 0) {
+      return;
   }
 
   // Solve L*y = b using forward substitution

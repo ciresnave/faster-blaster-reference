@@ -1,4 +1,4 @@
-/* Test for sasum_batch_ - smoke test */
+/* Test for sasum_batch_ */
 #include "../test_common.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,21 +7,44 @@ extern void sasum_batch_(int *n, float *x, int *incx, int *batch_size, float *su
 
 static void test_sasum_batch_basic(void) {
     TEST_SUITE("sasum_batch_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("computes two contiguous batch absolute sums");
     {
-    int _p_n = 0;
-    static float _buf_x[4] = {0.0f};
-    int _p_incx = 0;
-    int _p_batch_size = 0;
-    static float _buf_sums[4] = {0.0f};
-        sasum_batch_(
-        &_p_n,
-        _buf_x,
-        &_p_incx,
-        &_p_batch_size,
-        _buf_sums
-    );
-        ASSERT_TRUE(1, "sasum_batch_ smoke test");
+        int n = 3;
+        int incx = 1;
+        int batch_size = 2;
+        float x[6] = {1.0f, -2.0f, 3.0f, -4.0f, 5.0f, -6.0f};
+        float sums[2] = {0.0f, 0.0f};
+
+        sasum_batch_(&n, x, &incx, &batch_size, sums);
+        ASSERT_EQ_FLT(sums[0], 6.0f, 1e-6f, "batch0 asum");
+        ASSERT_EQ_FLT(sums[1], 15.0f, 1e-6f, "batch1 asum");
+    }
+
+    TEST_CASE("supports non-unit increments per batch vector");
+    {
+        int n = 2;
+        int incx = 2;
+        int batch_size = 2;
+        float x[8] = {1.0f, 99.0f, -2.0f, 98.0f, -3.0f, 97.0f, 4.0f, 96.0f};
+        float sums[2] = {0.0f, 0.0f};
+
+        sasum_batch_(&n, x, &incx, &batch_size, sums);
+        ASSERT_EQ_FLT(sums[0], 3.0f, 1e-6f, "strided batch0 asum");
+        ASSERT_EQ_FLT(sums[1], 7.0f, 1e-6f, "strided batch1 asum");
+    }
+
+    TEST_CASE("zero batch leaves outputs unchanged");
+    {
+        int n = 2;
+        int incx = 1;
+        int batch_size = 0;
+        float x[2] = {1.0f, -2.0f};
+        float sums[2] = {11.0f, -7.0f};
+
+        sasum_batch_(&n, x, &incx, &batch_size, sums);
+        ASSERT_EQ_FLT(sums[0], 11.0f, 1e-6f, "zero batch sum[0]");
+        ASSERT_EQ_FLT(sums[1], -7.0f, 1e-6f, "zero batch sum[1]");
     }
 }
 

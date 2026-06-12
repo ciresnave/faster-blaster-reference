@@ -453,6 +453,37 @@ static void test_fb_sparse_trsv(void) {
     fb_sparse_destroy(L);
 }
 
+static void test_fb_sparse_trsm_transpose(void) {
+    fb_sparse_mat_t *L = make_lower_tri_s();
+    float alpha = 1.0f;
+    float B[6] = {6.0f, 3.0f, 1.0f, -1.0f, -2.0f, -1.0f};
+    float X[6] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    fb_status_t status =
+        fb_sparse_trsm(L, FB_SPARSE_TRANSPOSE, FB_SPARSE_FILL_LOWER, FB_SPARSE_DIAG_NON_UNIT, 2, &alpha, B, 3, X, 3);
+    ASSERT_EQ_INT((int)status, (int)FB_STATUS_SUCCESS, "fb_sparse_trsm transpose status");
+    ASSERT_EQ_FLT(X[0], 1.0f, 1e-5f, "fb_sparse_trsm transpose X(0,0)");
+    ASSERT_EQ_FLT(X[1], 1.0f, 1e-5f, "fb_sparse_trsm transpose X(1,0)");
+    ASSERT_EQ_FLT(X[2], 1.0f, 1e-5f, "fb_sparse_trsm transpose X(2,0)");
+    ASSERT_EQ_FLT(X[3], 2.0f, 1e-5f, "fb_sparse_trsm transpose X(0,1)");
+    ASSERT_EQ_FLT(X[4], 0.0f, 1e-5f, "fb_sparse_trsm transpose X(1,1)");
+    ASSERT_EQ_FLT(X[5], -1.0f, 1e-5f, "fb_sparse_trsm transpose X(2,1)");
+    fb_sparse_destroy(L);
+}
+
+static void test_fb_sparse_trsv_transpose(void) {
+    fb_sparse_mat_t *L = make_lower_tri_s();
+    float alpha = 1.0f;
+    float y[3] = {6.0f, 3.0f, 1.0f};
+    float x[3] = {0.0f, 0.0f, 0.0f};
+    fb_status_t status =
+        fb_sparse_trsv(L, FB_SPARSE_TRANSPOSE, FB_SPARSE_FILL_LOWER, FB_SPARSE_DIAG_NON_UNIT, &alpha, y, x);
+    ASSERT_EQ_INT((int)status, (int)FB_STATUS_SUCCESS, "fb_sparse_trsv transpose status");
+    ASSERT_EQ_FLT(x[0], 1.0f, 1e-5f, "fb_sparse_trsv transpose x[0]");
+    ASSERT_EQ_FLT(x[1], 1.0f, 1e-5f, "fb_sparse_trsv transpose x[1]");
+    ASSERT_EQ_FLT(x[2], 1.0f, 1e-5f, "fb_sparse_trsv transpose x[2]");
+    fb_sparse_destroy(L);
+}
+
 int main(void) {
     test_fb_sparse_add();
     test_fb_sparse_bicg();
@@ -484,7 +515,9 @@ int main(void) {
     test_fb_sparse_syrk();
     test_fb_sparse_tfqmr();
     test_fb_sparse_trsm();
+    test_fb_sparse_trsm_transpose();
     test_fb_sparse_trsv();
+    test_fb_sparse_trsv_transpose();
 
     printf("Results: %d/%d passed\n", global_stats.passed_tests, global_stats.total_tests);
     return global_stats.failed_tests > 0 ? 1 : 0;

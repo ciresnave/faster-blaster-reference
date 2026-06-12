@@ -1,9 +1,7 @@
 /* Tests for dlarfb_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void dlarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, double *v, int *ldv,
-                    double *t, int *ldt, double *c, int *ldc, double *work, int *ldwork);
 
 static void test_dlarfb_basic(void) {
     TEST_SUITE("dlarfb_ basic");

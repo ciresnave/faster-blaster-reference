@@ -1,9 +1,7 @@
 /* Tests for cungql_ - complex single-precision generate Q from QL factorization */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <math.h>
-
-extern void cungql_(int *m, int *n, int *k, float _Complex *a, int *lda, const float _Complex *tau,
-                    float _Complex *work, int *lwork, int *info);
 
 static void test_cungql_basic(void) {
     TEST_SUITE("cungql_ basic");

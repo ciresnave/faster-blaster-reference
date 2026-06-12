@@ -1,0 +1,82 @@
+.TH "TESTING/EIG/slahd2.f" 3 "Sun Jan 12 2025 15:13:33" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/EIG/slahd2.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBslahd2\fP (iounit, path)"
+.br
+.RI "\fBSLAHD2\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine slahd2 (integer iounit, character*3 path)"
+
+.PP
+\fBSLAHD2\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ SLAHD2 prints header information for the different test paths\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIIOUNIT\fP 
+.PP
+.nf
+          IOUNIT is INTEGER\&.
+          On entry, IOUNIT specifies the unit number to which the
+          header information should be printed\&.
+.fi
+.PP
+.br
+\fIPATH\fP 
+.PP
+.nf
+          PATH is CHARACTER*3\&.
+          On entry, PATH contains the name of the path for which the
+          header information is to be printed\&.  Current paths are
+
+             SHS, CHS:  Non-symmetric eigenproblem\&.
+             SST, CST:  Symmetric eigenproblem\&.
+             SSG, CSG:  Symmetric Generalized eigenproblem\&.
+             SBD, CBD:  Singular Value Decomposition (SVD)
+             SBB, CBB:  General Banded reduction to bidiagonal form
+
+          These paths also are supplied in double precision (replace
+          leading S by D and leading C by Z in path names)\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB64\fP of file \fBslahd2\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

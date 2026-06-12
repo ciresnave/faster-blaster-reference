@@ -1,0 +1,7 @@
+-- GLOB mismatch!
+The following files were added:
+  +stats/test_fb_spectral_clustering_fit_basic.c
+CMake Warning at CMakeLists.txt:243 (message):
+  Note: build.ninja may need patching if import lib errors occur
+
+

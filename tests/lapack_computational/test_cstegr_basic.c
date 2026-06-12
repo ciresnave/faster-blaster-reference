@@ -1,12 +1,9 @@
 /* Tests for cstegr_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 
 #include <math.h>
 #include <stdio.h>
-
-extern void cstegr_(char *jobz, char *range, int *n, float *d, float *e, float *vl, float *vu, int *il, int *iu,
-                    float *abstol, int *m, float *w, float _Complex *z, int *ldz, int *isuppz, float *work, int *lwork,
-                    int *iwork, int *liwork, int *info);
 
 static void assert_complex_column_normalized(const float _Complex *z, int n, int ldz, int column, const char *label) {
     float norm_sq = 0.0F;

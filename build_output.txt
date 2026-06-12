@@ -1,2 +1,9 @@
-﻿Error: not a CMake build directory (missing CMakeCache.txt)
-
+[0/2] Re-checking globbed directories...
+[1/7] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/zlalsd.c.obj
+[2/7] Building C object CMakeFiles/faster_blaster_reference.dir/src/lapack/computational/clalsd.c.obj
+[3/7] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended/CMakeFiles/rules.ninja (already patched)
+[4/7] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[5/7] Linking C executable tests\test_cgelsd_basic.exe
+[6/7] Linking C executable tests\test_zgelsd_basic.exe

@@ -28,6 +28,10 @@ int zgesvd_ref(char jobu, char jobvt, int m, int n, double _Complex *a, int lda,
         return *info;
     }
 
+    if (lwork == -1) {
+        work[0] = (double _Complex)(5 * minmn + 1);
+        return 0;
+    }
     if (lwork < 5 * minmn) {
         *info = -9;
         return *info;

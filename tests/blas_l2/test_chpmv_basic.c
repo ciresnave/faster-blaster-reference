@@ -9,6 +9,10 @@ static float_complex fc(float real, float imag) {
     return csetf(real, imag);
 }
 
+static void assert_complex_ieee_equal_f(float_complex actual, float_complex expected, const char *label) {
+    ASSERT_TRUE(ieee_equal_complex_float(actual, expected, 0.0F), label);
+}
+
 static int packed_index(int upper, int n, int row, int col) {
     if (upper) {
         return ((col * (col + 1)) / 2) + row;
@@ -127,11 +131,61 @@ static void test_chpmv_row_major_flips_uplo(void) {
     }
 }
 
+static void test_chpmv_zero_dimension_quick_return_leaves_y_unchanged(void) {
+    TEST_CASE("cblas_chpmv: zero dimension quick return leaves y unchanged");
+    {
+        float_complex alpha = fc(1.5F, -0.5F);
+        float_complex beta = fc(-0.25F, 0.75F);
+        float_complex ap[1] = {fc(INFINITY, NAN)};
+        float_complex x[2] = {fc(NAN, -INFINITY), fc(INFINITY, NAN)};
+        float_complex y[3] = {fc(NAN, -0.0F), fc(INFINITY, -INFINITY), fc(FLT_TRUE_MIN, -FLT_TRUE_MIN)};
+
+        cblas_chpmv(CBLAS_COL_MAJOR, CBLAS_UPPER, 0, alpha, ap, x, 1, beta, y, 1);
+        assert_complex_ieee_equal_f(y[0], fc(NAN, -0.0F), "zero-dimension y[0]");
+        assert_complex_ieee_equal_f(y[1], fc(INFINITY, -INFINITY), "zero-dimension y[1]");
+        assert_complex_ieee_equal_f(y[2], fc(FLT_TRUE_MIN, -FLT_TRUE_MIN), "zero-dimension y[2]");
+    }
+}
+
+static void test_chpmv_offset_windows_match_expected(void) {
+    TEST_CASE("cblas_chpmv: offset x/y and packed Hermitian window match expected result");
+    {
+        int n = 2;
+        int incx = 2;
+        int incy = 2;
+        float_complex alpha = fc(-0.5F, 1.25F);
+        float_complex beta = fc(0.5F, -0.25F);
+        float_complex ap_storage[5] = {fc(50.0F, 0.0F), fc(2.0F, 4.0F), fc(1.0F, -2.0F), fc(3.0F, 5.0F),
+                                       fc(51.0F, 0.0F)};
+        float_complex x_storage[5] = {fc(-9.0F, 1.0F), fc(3.0F, -1.0F), fc(8.0F, -3.0F), fc(-2.0F, 0.5F),
+                                      fc(7.0F, 4.0F)};
+        float_complex y_storage[5] = {fc(-7.0F, 2.0F), fc(1.0F, -3.0F), fc(5.0F, -4.0F), fc(2.0F, 4.0F),
+                                      fc(4.0F, 3.0F)};
+        float_complex expected_storage[5];
+
+        memcpy(expected_storage, y_storage, sizeof(y_storage));
+        apply_hpmv_expected_f('U', n, alpha, &ap_storage[1], &x_storage[1], incx, beta, &expected_storage[1], incy);
+
+        cblas_chpmv(CBLAS_COL_MAJOR, CBLAS_UPPER, n, alpha, &ap_storage[1], &x_storage[1], incx, beta, &y_storage[1],
+                    incy);
+
+        assert_vector_close_f(&y_storage[1], &expected_storage[1], n, incy, 1.0e-5F, "offset window");
+        assert_complex_close_f(ap_storage[0], fc(50.0F, 0.0F), 1.0e-5F, "ap guard before");
+        assert_complex_close_f(ap_storage[4], fc(51.0F, 0.0F), 1.0e-5F, "ap guard after");
+        assert_complex_close_f(x_storage[0], fc(-9.0F, 1.0F), 1.0e-5F, "x guard before");
+        assert_complex_close_f(x_storage[4], fc(7.0F, 4.0F), 1.0e-5F, "x guard after");
+        assert_complex_close_f(y_storage[0], fc(-7.0F, 2.0F), 1.0e-5F, "y guard before");
+        assert_complex_close_f(y_storage[4], fc(4.0F, 3.0F), 1.0e-5F, "y guard after");
+    }
+}
+
 int main(void) {
     srand(42);
     test_chpmv_upper_diagonal_imag_ignored();
     test_chpmv_lower_negative_strides();
     test_chpmv_row_major_flips_uplo();
+    test_chpmv_zero_dimension_quick_return_leaves_y_unchanged();
+    test_chpmv_offset_windows_match_expected();
     print_test_summary("chpmv basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

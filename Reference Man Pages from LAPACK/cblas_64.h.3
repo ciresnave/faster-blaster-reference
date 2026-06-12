@@ -1,0 +1,771 @@
+.TH "CBLAS/include/cblas_64.h" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/include/cblas_64.h
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <stddef\&.h>\fP
+.br
+\fC#include <stdint\&.h>\fP
+.br
+\fC#include <inttypes\&.h>\fP
+.br
+\fC#include 'cblas\&.h'\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "double \fBcblas_dcabs1_64\fP (const void *z)"
+.br
+.ti -1c
+.RI "float \fBcblas_scabs1_64\fP (const void *c)"
+.br
+.ti -1c
+.RI "float \fBcblas_sdsdot_64\fP (const int64_t N, const float alpha, const float *X, const int64_t incX, const float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "double \fBcblas_dsdot_64\fP (const int64_t N, const float *X, const int64_t incX, const float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "float \fBcblas_sdot_64\fP (const int64_t N, const float *X, const int64_t incX, const float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "double \fBcblas_ddot_64\fP (const int64_t N, const double *X, const int64_t incX, const double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_cdotu_sub_64\fP (const int64_t N, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *dotu)"
+.br
+.ti -1c
+.RI "void \fBcblas_cdotc_sub_64\fP (const int64_t N, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *dotc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zdotu_sub_64\fP (const int64_t N, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *dotu)"
+.br
+.ti -1c
+.RI "void \fBcblas_zdotc_sub_64\fP (const int64_t N, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *dotc)"
+.br
+.ti -1c
+.RI "float \fBcblas_snrm2_64\fP (const int64_t N, const float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "float \fBcblas_sasum_64\fP (const int64_t N, const float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "double \fBcblas_dnrm2_64\fP (const int64_t N, const double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "double \fBcblas_dasum_64\fP (const int64_t N, const double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "float \fBcblas_scnrm2_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "float \fBcblas_scasum_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "double \fBcblas_dznrm2_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "double \fBcblas_dzasum_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "\fBCBLAS_INDEX\fP \fBcblas_isamax_64\fP (const int64_t N, const float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "\fBCBLAS_INDEX\fP \fBcblas_idamax_64\fP (const int64_t N, const double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "\fBCBLAS_INDEX\fP \fBcblas_icamax_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "\fBCBLAS_INDEX\fP \fBcblas_izamax_64\fP (const int64_t N, const void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_sswap_64\fP (const int64_t N, float *X, const int64_t incX, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_scopy_64\fP (const int64_t N, const float *X, const int64_t incX, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_saxpy_64\fP (const int64_t N, const float alpha, const float *X, const int64_t incX, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dswap_64\fP (const int64_t N, double *X, const int64_t incX, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dcopy_64\fP (const int64_t N, const double *X, const int64_t incX, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_daxpy_64\fP (const int64_t N, const double alpha, const double *X, const int64_t incX, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_cswap_64\fP (const int64_t N, void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_ccopy_64\fP (const int64_t N, const void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_caxpy_64\fP (const int64_t N, const void *alpha, const void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zswap_64\fP (const int64_t N, void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zcopy_64\fP (const int64_t N, const void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zaxpy_64\fP (const int64_t N, const void *alpha, const void *X, const int64_t incX, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_srotmg_64\fP (float *d1, float *d2, float *b1, const float b2, float *P)"
+.br
+.ti -1c
+.RI "void \fBcblas_srotm_64\fP (const int64_t N, float *X, const int64_t incX, float *Y, const int64_t incY, const float *P)"
+.br
+.ti -1c
+.RI "void \fBcblas_drotmg_64\fP (double *d1, double *d2, double *b1, const double b2, double *P)"
+.br
+.ti -1c
+.RI "void \fBcblas_drotm_64\fP (const int64_t N, double *X, const int64_t incX, double *Y, const int64_t incY, const double *P)"
+.br
+.ti -1c
+.RI "void \fBcblas_sscal_64\fP (const int64_t N, const float alpha, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dscal_64\fP (const int64_t N, const double alpha, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_cscal_64\fP (const int64_t N, const void *alpha, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_zscal_64\fP (const int64_t N, const void *alpha, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_csscal_64\fP (const int64_t N, const float alpha, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_zdscal_64\fP (const int64_t N, const double alpha, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_srotg_64\fP (float *a, float *b, float *c, float *s)"
+.br
+.ti -1c
+.RI "void \fBcblas_drotg_64\fP (double *a, double *b, double *c, double *s)"
+.br
+.ti -1c
+.RI "void \fBcblas_crotg_64\fP (void *a, void *b, float *c, void *s)"
+.br
+.ti -1c
+.RI "void \fBcblas_zrotg_64\fP (void *a, void *b, double *c, void *s)"
+.br
+.ti -1c
+.RI "void \fBcblas_srot_64\fP (const int64_t N, float *X, const int64_t incX, float *Y, const int64_t incY, const float c, const float s)"
+.br
+.ti -1c
+.RI "void \fBcblas_drot_64\fP (const int64_t N, double *X, const int64_t incX, double *Y, const int64_t incY, const double c, const double s)"
+.br
+.ti -1c
+.RI "void \fBcblas_csrot_64\fP (const int64_t N, void *X, const int64_t incX, void *Y, const int64_t incY, const float c, const float s)"
+.br
+.ti -1c
+.RI "void \fBcblas_zdrot_64\fP (const int64_t N, void *X, const int64_t incX, void *Y, const int64_t incY, const double c, const double s)"
+.br
+.ti -1c
+.RI "void \fBcblas_sgemv_64\fP (const \fBCBLAS_LAYOUT\fP layout, const \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const float alpha, const float *A, const int64_t lda, const float *X, const int64_t incX, const float beta, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_sgbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const float alpha, const float *A, const int64_t lda, const float *X, const int64_t incX, const float beta, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_strmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float *A, const int64_t lda, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_stbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const float *A, const int64_t lda, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_stpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float *Ap, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_strsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float *A, const int64_t lda, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_stbsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const float *A, const int64_t lda, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_stpsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float *Ap, float *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dgemv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const double alpha, const double *A, const int64_t lda, const double *X, const int64_t incX, const double beta, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dgbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const double alpha, const double *A, const int64_t lda, const double *X, const int64_t incX, const double beta, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtrmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double *A, const int64_t lda, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const double *A, const int64_t lda, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double *Ap, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtrsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double *A, const int64_t lda, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtbsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const double *A, const int64_t lda, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtpsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double *Ap, double *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_cgemv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_cgbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctrmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *Ap, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctrsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctbsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctpsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *Ap, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_zgemv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zgbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztrmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *Ap, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztrsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztbsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void *A, const int64_t lda, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztpsv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void *Ap, void *X, const int64_t incX)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssymv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *A, const int64_t lda, const float *X, const int64_t incX, const float beta, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const float alpha, const float *A, const int64_t lda, const float *X, const int64_t incX, const float beta, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_sspmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *Ap, const float *X, const int64_t incX, const float beta, float *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_sger_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const float alpha, const float *X, const int64_t incX, const float *Y, const int64_t incY, float *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssyr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *X, const int64_t incX, float *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_sspr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *X, const int64_t incX, float *Ap)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssyr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *X, const int64_t incX, const float *Y, const int64_t incY, float *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_sspr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float *X, const int64_t incX, const float *Y, const int64_t incY, float *A)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsymv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *A, const int64_t lda, const double *X, const int64_t incX, const double beta, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const double alpha, const double *A, const int64_t lda, const double *X, const int64_t incX, const double beta, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dspmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *Ap, const double *X, const int64_t incX, const double beta, double *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_dger_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const double alpha, const double *X, const int64_t incX, const double *Y, const int64_t incY, double *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsyr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *X, const int64_t incX, double *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_dspr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *X, const int64_t incX, double *Ap)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsyr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *X, const int64_t incX, const double *Y, const int64_t incY, double *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_dspr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double *X, const int64_t incX, const double *Y, const int64_t incY, double *A)"
+.br
+.ti -1c
+.RI "void \fBcblas_chemv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_chbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_chpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *Ap, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_cgeru_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_cgerc_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_cher_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const void *X, const int64_t incX, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_chpr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const void *X, const int64_t incX, void *A)"
+.br
+.ti -1c
+.RI "void \fBcblas_cher2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_chpr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *Ap)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhemv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhbmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhpmv_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *Ap, const void *X, const int64_t incX, const void *beta, void *Y, const int64_t incY)"
+.br
+.ti -1c
+.RI "void \fBcblas_zgeru_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_zgerc_64\fP (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_zher_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const void *X, const int64_t incX, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhpr_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const void *X, const int64_t incX, void *A)"
+.br
+.ti -1c
+.RI "void \fBcblas_zher2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *A, const int64_t lda)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhpr2_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void *alpha, const void *X, const int64_t incX, const void *Y, const int64_t incY, void *Ap)"
+.br
+.ti -1c
+.RI "void \fBcblas_sgemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const float alpha, const float *A, const int64_t lda, const float *B, const int64_t ldb, const float beta, float *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssymm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const float alpha, const float *A, const int64_t lda, const float *B, const int64_t ldb, const float beta, float *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssyrk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const float *A, const int64_t lda, const float beta, float *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_ssyr2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const float *A, const int64_t lda, const float *B, const int64_t ldb, const float beta, float *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_strmm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const float alpha, const float *A, const int64_t lda, float *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_strsm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const float alpha, const float *A, const int64_t lda, float *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_dgemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const double alpha, const double *A, const int64_t lda, const double *B, const int64_t ldb, const double beta, double *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsymm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const double alpha, const double *A, const int64_t lda, const double *B, const int64_t ldb, const double beta, double *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsyrk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const double *A, const int64_t lda, const double beta, double *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_dsyr2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const double *A, const int64_t lda, const double *B, const int64_t ldb, const double beta, double *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtrmm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const double alpha, const double *A, const int64_t lda, double *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_dtrsm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const double alpha, const double *A, const int64_t lda, double *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_cgemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_csymm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_csyrk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_csyr2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctrmm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, void *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_ctrsm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, void *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_zgemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zsymm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zsyrk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zsyr2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztrmm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, void *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_ztrsm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, void *B, const int64_t ldb)"
+.br
+.ti -1c
+.RI "void \fBcblas_chemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_cherk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const void *A, const int64_t lda, const float beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_cher2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const float beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zhemm_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const void *beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zherk_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const void *A, const int64_t lda, const double beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_zher2k_64\fP (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void *alpha, const void *A, const int64_t lda, const void *B, const int64_t ldb, const double beta, void *C, const int64_t ldc)"
+.br
+.ti -1c
+.RI "void \fBcblas_xerbla_64\fP (int64_t p, const char *rout, const char *form,\&.\&.\&.)"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void cblas_caxpy_64 (const int64_t N, const void * alpha, const void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_ccopy_64 (const int64_t N, const void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_cdotc_sub_64 (const int64_t N, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * dotc)"
+
+.SS "void cblas_cdotu_sub_64 (const int64_t N, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * dotu)"
+
+.SS "void cblas_cgbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_cgemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_cgemv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_cgerc_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_cgeru_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_chbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_chemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_chemv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_cher2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_cher2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const float beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_cher_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const void * X, const int64_t incX, void * A, const int64_t lda)"
+
+.SS "void cblas_cherk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const void * A, const int64_t lda, const float beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_chpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * Ap, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_chpr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * Ap)"
+
+.SS "void cblas_chpr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const void * X, const int64_t incX, void * A)"
+
+.SS "void cblas_crotg_64 (void * a, void * b, float * c, void * s)"
+
+.SS "void cblas_cscal_64 (const int64_t N, const void * alpha, void * X, const int64_t incX)"
+
+.SS "void cblas_csrot_64 (const int64_t N, void * X, const int64_t incX, void * Y, const int64_t incY, const float c, const float s)"
+
+.SS "void cblas_csscal_64 (const int64_t N, const float alpha, void * X, const int64_t incX)"
+
+.SS "void cblas_cswap_64 (const int64_t N, void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_csymm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_csyr2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_csyrk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_ctbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ctbsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ctpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * Ap, void * X, const int64_t incX)"
+
+.SS "void cblas_ctpsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * Ap, void * X, const int64_t incX)"
+
+.SS "void cblas_ctrmm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, void * B, const int64_t ldb)"
+
+.SS "void cblas_ctrmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ctrsm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, void * B, const int64_t ldb)"
+
+.SS "void cblas_ctrsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "double cblas_dasum_64 (const int64_t N, const double * X, const int64_t incX)"
+
+.SS "void cblas_daxpy_64 (const int64_t N, const double alpha, const double * X, const int64_t incX, double * Y, const int64_t incY)"
+
+.SS "double cblas_dcabs1_64 (const void * z)"
+
+.SS "void cblas_dcopy_64 (const int64_t N, const double * X, const int64_t incX, double * Y, const int64_t incY)"
+
+.SS "double cblas_ddot_64 (const int64_t N, const double * X, const int64_t incX, const double * Y, const int64_t incY)"
+
+.SS "void cblas_dgbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const double alpha, const double * A, const int64_t lda, const double * X, const int64_t incX, const double beta, double * Y, const int64_t incY)"
+
+.SS "void cblas_dgemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const double alpha, const double * A, const int64_t lda, const double * B, const int64_t ldb, const double beta, double * C, const int64_t ldc)"
+
+.SS "void cblas_dgemv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const double alpha, const double * A, const int64_t lda, const double * X, const int64_t incX, const double beta, double * Y, const int64_t incY)"
+
+.SS "void cblas_dger_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const double alpha, const double * X, const int64_t incX, const double * Y, const int64_t incY, double * A, const int64_t lda)"
+
+.SS "double cblas_dnrm2_64 (const int64_t N, const double * X, const int64_t incX)"
+
+.SS "void cblas_drot_64 (const int64_t N, double * X, const int64_t incX, double * Y, const int64_t incY, const double c, const double s)"
+
+.SS "void cblas_drotg_64 (double * a, double * b, double * c, double * s)"
+
+.SS "void cblas_drotm_64 (const int64_t N, double * X, const int64_t incX, double * Y, const int64_t incY, const double * P)"
+
+.SS "void cblas_drotmg_64 (double * d1, double * d2, double * b1, const double b2, double * P)"
+
+.SS "void cblas_dsbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const double alpha, const double * A, const int64_t lda, const double * X, const int64_t incX, const double beta, double * Y, const int64_t incY)"
+
+.SS "void cblas_dscal_64 (const int64_t N, const double alpha, double * X, const int64_t incX)"
+
+.SS "double cblas_dsdot_64 (const int64_t N, const float * X, const int64_t incX, const float * Y, const int64_t incY)"
+
+.SS "void cblas_dspmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * Ap, const double * X, const int64_t incX, const double beta, double * Y, const int64_t incY)"
+
+.SS "void cblas_dspr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * X, const int64_t incX, const double * Y, const int64_t incY, double * A)"
+
+.SS "void cblas_dspr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * X, const int64_t incX, double * Ap)"
+
+.SS "void cblas_dswap_64 (const int64_t N, double * X, const int64_t incX, double * Y, const int64_t incY)"
+
+.SS "void cblas_dsymm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const double alpha, const double * A, const int64_t lda, const double * B, const int64_t ldb, const double beta, double * C, const int64_t ldc)"
+
+.SS "void cblas_dsymv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * A, const int64_t lda, const double * X, const int64_t incX, const double beta, double * Y, const int64_t incY)"
+
+.SS "void cblas_dsyr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * X, const int64_t incX, const double * Y, const int64_t incY, double * A, const int64_t lda)"
+
+.SS "void cblas_dsyr2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const double * A, const int64_t lda, const double * B, const int64_t ldb, const double beta, double * C, const int64_t ldc)"
+
+.SS "void cblas_dsyr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const double * X, const int64_t incX, double * A, const int64_t lda)"
+
+.SS "void cblas_dsyrk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const double * A, const int64_t lda, const double beta, double * C, const int64_t ldc)"
+
+.SS "void cblas_dtbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const double * A, const int64_t lda, double * X, const int64_t incX)"
+
+.SS "void cblas_dtbsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const double * A, const int64_t lda, double * X, const int64_t incX)"
+
+.SS "void cblas_dtpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double * Ap, double * X, const int64_t incX)"
+
+.SS "void cblas_dtpsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double * Ap, double * X, const int64_t incX)"
+
+.SS "void cblas_dtrmm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const double alpha, const double * A, const int64_t lda, double * B, const int64_t ldb)"
+
+.SS "void cblas_dtrmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double * A, const int64_t lda, double * X, const int64_t incX)"
+
+.SS "void cblas_dtrsm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const double alpha, const double * A, const int64_t lda, double * B, const int64_t ldb)"
+
+.SS "void cblas_dtrsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const double * A, const int64_t lda, double * X, const int64_t incX)"
+
+.SS "double cblas_dzasum_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "double cblas_dznrm2_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "\fBCBLAS_INDEX\fP cblas_icamax_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "\fBCBLAS_INDEX\fP cblas_idamax_64 (const int64_t N, const double * X, const int64_t incX)"
+
+.SS "\fBCBLAS_INDEX\fP cblas_isamax_64 (const int64_t N, const float * X, const int64_t incX)"
+
+.SS "\fBCBLAS_INDEX\fP cblas_izamax_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "float cblas_sasum_64 (const int64_t N, const float * X, const int64_t incX)"
+
+.SS "void cblas_saxpy_64 (const int64_t N, const float alpha, const float * X, const int64_t incX, float * Y, const int64_t incY)"
+
+.SS "float cblas_scabs1_64 (const void * c)"
+
+.SS "float cblas_scasum_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "float cblas_scnrm2_64 (const int64_t N, const void * X, const int64_t incX)"
+
+.SS "void cblas_scopy_64 (const int64_t N, const float * X, const int64_t incX, float * Y, const int64_t incY)"
+
+.SS "float cblas_sdot_64 (const int64_t N, const float * X, const int64_t incX, const float * Y, const int64_t incY)"
+
+.SS "float cblas_sdsdot_64 (const int64_t N, const float alpha, const float * X, const int64_t incX, const float * Y, const int64_t incY)"
+
+.SS "void cblas_sgbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const float alpha, const float * A, const int64_t lda, const float * X, const int64_t incX, const float beta, float * Y, const int64_t incY)"
+
+.SS "void cblas_sgemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const float alpha, const float * A, const int64_t lda, const float * B, const int64_t ldb, const float beta, float * C, const int64_t ldc)"
+
+.SS "void cblas_sgemv_64 (const \fBCBLAS_LAYOUT\fP layout, const \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const float alpha, const float * A, const int64_t lda, const float * X, const int64_t incX, const float beta, float * Y, const int64_t incY)"
+
+.SS "void cblas_sger_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const float alpha, const float * X, const int64_t incX, const float * Y, const int64_t incY, float * A, const int64_t lda)"
+
+.SS "float cblas_snrm2_64 (const int64_t N, const float * X, const int64_t incX)"
+
+.SS "void cblas_srot_64 (const int64_t N, float * X, const int64_t incX, float * Y, const int64_t incY, const float c, const float s)"
+
+.SS "void cblas_srotg_64 (float * a, float * b, float * c, float * s)"
+
+.SS "void cblas_srotm_64 (const int64_t N, float * X, const int64_t incX, float * Y, const int64_t incY, const float * P)"
+
+.SS "void cblas_srotmg_64 (float * d1, float * d2, float * b1, const float b2, float * P)"
+
+.SS "void cblas_ssbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const float alpha, const float * A, const int64_t lda, const float * X, const int64_t incX, const float beta, float * Y, const int64_t incY)"
+
+.SS "void cblas_sscal_64 (const int64_t N, const float alpha, float * X, const int64_t incX)"
+
+.SS "void cblas_sspmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * Ap, const float * X, const int64_t incX, const float beta, float * Y, const int64_t incY)"
+
+.SS "void cblas_sspr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * X, const int64_t incX, const float * Y, const int64_t incY, float * A)"
+
+.SS "void cblas_sspr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * X, const int64_t incX, float * Ap)"
+
+.SS "void cblas_sswap_64 (const int64_t N, float * X, const int64_t incX, float * Y, const int64_t incY)"
+
+.SS "void cblas_ssymm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const float alpha, const float * A, const int64_t lda, const float * B, const int64_t ldb, const float beta, float * C, const int64_t ldc)"
+
+.SS "void cblas_ssymv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * A, const int64_t lda, const float * X, const int64_t incX, const float beta, float * Y, const int64_t incY)"
+
+.SS "void cblas_ssyr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * X, const int64_t incX, const float * Y, const int64_t incY, float * A, const int64_t lda)"
+
+.SS "void cblas_ssyr2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const float * A, const int64_t lda, const float * B, const int64_t ldb, const float beta, float * C, const int64_t ldc)"
+
+.SS "void cblas_ssyr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const float alpha, const float * X, const int64_t incX, float * A, const int64_t lda)"
+
+.SS "void cblas_ssyrk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const float alpha, const float * A, const int64_t lda, const float beta, float * C, const int64_t ldc)"
+
+.SS "void cblas_stbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const float * A, const int64_t lda, float * X, const int64_t incX)"
+
+.SS "void cblas_stbsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const float * A, const int64_t lda, float * X, const int64_t incX)"
+
+.SS "void cblas_stpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float * Ap, float * X, const int64_t incX)"
+
+.SS "void cblas_stpsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float * Ap, float * X, const int64_t incX)"
+
+.SS "void cblas_strmm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const float alpha, const float * A, const int64_t lda, float * B, const int64_t ldb)"
+
+.SS "void cblas_strmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float * A, const int64_t lda, float * X, const int64_t incX)"
+
+.SS "void cblas_strsm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const float alpha, const float * A, const int64_t lda, float * B, const int64_t ldb)"
+
+.SS "void cblas_strsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const float * A, const int64_t lda, float * X, const int64_t incX)"
+
+.SS "void cblas_xerbla_64 (int64_t p, const char * rout, const char * form,  \&.\&.\&.)"
+
+.SS "void cblas_zaxpy_64 (const int64_t N, const void * alpha, const void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_zcopy_64 (const int64_t N, const void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_zdotc_sub_64 (const int64_t N, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * dotc)"
+
+.SS "void cblas_zdotu_sub_64 (const int64_t N, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * dotu)"
+
+.SS "void cblas_zdrot_64 (const int64_t N, void * X, const int64_t incX, void * Y, const int64_t incY, const double c, const double s)"
+
+.SS "void cblas_zdscal_64 (const int64_t N, const double alpha, void * X, const int64_t incX)"
+
+.SS "void cblas_zgbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const int64_t KL, const int64_t KU, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_zgemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_TRANSPOSE\fP TransB, const int64_t M, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zgemv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_TRANSPOSE\fP TransA, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_zgerc_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_zgeru_64 (\fBCBLAS_LAYOUT\fP layout, const int64_t M, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_zhbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_zhemm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zhemv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_zher2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * A, const int64_t lda)"
+
+.SS "void cblas_zher2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const double beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zher_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const void * X, const int64_t incX, void * A, const int64_t lda)"
+
+.SS "void cblas_zherk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const double alpha, const void * A, const int64_t lda, const double beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zhpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * Ap, const void * X, const int64_t incX, const void * beta, void * Y, const int64_t incY)"
+
+.SS "void cblas_zhpr2_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const void * alpha, const void * X, const int64_t incX, const void * Y, const int64_t incY, void * Ap)"
+
+.SS "void cblas_zhpr_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, const int64_t N, const double alpha, const void * X, const int64_t incX, void * A)"
+
+.SS "void cblas_zrotg_64 (void * a, void * b, double * c, void * s)"
+
+.SS "void cblas_zscal_64 (const int64_t N, const void * alpha, void * X, const int64_t incX)"
+
+.SS "void cblas_zswap_64 (const int64_t N, void * X, const int64_t incX, void * Y, const int64_t incY)"
+
+.SS "void cblas_zsymm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zsyr2k_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * B, const int64_t ldb, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_zsyrk_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP Trans, const int64_t N, const int64_t K, const void * alpha, const void * A, const int64_t lda, const void * beta, void * C, const int64_t ldc)"
+
+.SS "void cblas_ztbmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ztbsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const int64_t K, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ztpmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * Ap, void * X, const int64_t incX)"
+
+.SS "void cblas_ztpsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * Ap, void * X, const int64_t incX)"
+
+.SS "void cblas_ztrmm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, void * B, const int64_t ldb)"
+
+.SS "void cblas_ztrmv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SS "void cblas_ztrsm_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_SIDE\fP Side, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t M, const int64_t N, const void * alpha, const void * A, const int64_t lda, void * B, const int64_t ldb)"
+
+.SS "void cblas_ztrsv_64 (\fBCBLAS_LAYOUT\fP layout, \fBCBLAS_UPLO\fP Uplo, \fBCBLAS_TRANSPOSE\fP TransA, \fBCBLAS_DIAG\fP Diag, const int64_t N, const void * A, const int64_t lda, void * X, const int64_t incX)"
+
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

@@ -7,18 +7,167 @@
 
 #include "../../../include/complex_math_builtins.h"
 #include <fbr_export.h>
+#include <math.h>
 #include <string.h>
+
+extern void spttrf_(const int *n, float *d, float *e, int *info);
+extern void spttrs_(const int *n, const int *nrhs, const float *d, const float *e, float *b, const int *ldb, int *info);
+extern void sptcon_(const int *n, const float *d, const float *e, const float *anorm, float *rcond, float *work,
+                    int *info);
+extern void dpttrf_(const int *n, double *d, double *e, int *info);
+extern void dpttrs_(const int *n, const int *nrhs, const double *d, const double *e, double *b, const int *ldb,
+                    int *info);
+extern void dptcon_(const int *n, const double *d, const double *e, const double *anorm, double *rcond, double *work,
+                    int *info);
+static char fb_ptsv_ascii_upper(char value) {
+    if (value >= 'a' && value <= 'z') {
+        return (char)(value - ('a' - 'A'));
+    }
+    return value;
+}
+
+static float fb_sptsv_one_norm(int n, const float *d, const float *e) {
+    float max_norm = 0.0F;
+
+    if (n <= 0) {
+        return 0.0F;
+    }
+
+    for (int col = 0; col < n; ++col) {
+        float column_sum = fabsf(d[col]);
+
+        if (col > 0) {
+            column_sum += fabsf(e[col - 1]);
+        }
+        if (col + 1 < n) {
+            column_sum += fabsf(e[col]);
+        }
+        if (column_sum > max_norm) {
+            max_norm = column_sum;
+        }
+    }
+
+    return max_norm;
+}
+
+static double fb_dptsv_one_norm(int n, const double *d, const double *e) {
+    double max_norm = 0.0;
+
+    if (n <= 0) {
+        return 0.0;
+    }
+
+    for (int col = 0; col < n; ++col) {
+        double column_sum = fabs(d[col]);
+
+        if (col > 0) {
+            column_sum += fabs(e[col - 1]);
+        }
+        if (col + 1 < n) {
+            column_sum += fabs(e[col]);
+        }
+        if (column_sum > max_norm) {
+            max_norm = column_sum;
+        }
+    }
+
+    return max_norm;
+}
+
+static void fb_sptsv_copy_rhs(int n, int nrhs, const float *b, int ldb, float *x, int ldx) {
+    for (int rhs = 0; rhs < nrhs; ++rhs) {
+        for (int row = 0; row < n; ++row) {
+            x[row + (rhs * ldx)] = b[row + (rhs * ldb)];
+        }
+    }
+}
+
+static void fb_dptsv_copy_rhs(int n, int nrhs, const double *b, int ldb, double *x, int ldx) {
+    for (int rhs = 0; rhs < nrhs; ++rhs) {
+        for (int row = 0; row < n; ++row) {
+            x[row + (rhs * ldx)] = b[row + (rhs * ldb)];
+        }
+    }
+}
+
+static void fb_sptsv_compute_error_bounds(int n, int nrhs, const float *d, const float *e, const float *b, int ldb,
+                                          const float *x, int ldx, float rcond, float *ferr, float *berr) {
+    const float safe_min = 1.17549435e-38F;
+    const float reciprocal = (rcond > 1.19209290e-07F) ? rcond : 1.19209290e-07F;
+
+    for (int rhs = 0; rhs < nrhs; ++rhs) {
+        float rhs_berr = 0.0F;
+
+        for (int row = 0; row < n; ++row) {
+            const int b_index = row + (rhs * ldb);
+            const int x_index = row + (rhs * ldx);
+            float residual = b[b_index] - (d[row] * x[x_index]);
+            float denominator = fabsf(b[b_index]) + fabsf(d[row] * x[x_index]);
+
+            if (row > 0) {
+                const int prev_x_index = (row - 1) + (rhs * ldx);
+                residual -= e[row - 1] * x[prev_x_index];
+                denominator += fabsf(e[row - 1] * x[prev_x_index]);
+            }
+            if (row + 1 < n) {
+                const int next_x_index = (row + 1) + (rhs * ldx);
+                residual -= e[row] * x[next_x_index];
+                denominator += fabsf(e[row] * x[next_x_index]);
+            }
+
+            if (denominator < safe_min) {
+                denominator = 1.0F;
+            }
+            rhs_berr = fmaxf(rhs_berr, fabsf(residual) / denominator);
+        }
+
+        berr[rhs] = rhs_berr;
+        ferr[rhs] = rhs_berr / reciprocal;
+    }
+}
+
+static void fb_dptsv_compute_error_bounds(int n, int nrhs, const double *d, const double *e, const double *b, int ldb,
+                                          const double *x, int ldx, double rcond, double *ferr, double *berr) {
+    const double safe_min = 2.2250738585072014e-308;
+    const double reciprocal = (rcond > 2.2204460492503131e-16) ? rcond : 2.2204460492503131e-16;
+
+    for (int rhs = 0; rhs < nrhs; ++rhs) {
+        double rhs_berr = 0.0;
+
+        for (int row = 0; row < n; ++row) {
+            const int b_index = row + (rhs * ldb);
+            const int x_index = row + (rhs * ldx);
+            double residual = b[b_index] - (d[row] * x[x_index]);
+            double denominator = fabs(b[b_index]) + fabs(d[row] * x[x_index]);
+
+            if (row > 0) {
+                const int prev_x_index = (row - 1) + (rhs * ldx);
+                residual -= e[row - 1] * x[prev_x_index];
+                denominator += fabs(e[row - 1] * x[prev_x_index]);
+            }
+            if (row + 1 < n) {
+                const int next_x_index = (row + 1) + (rhs * ldx);
+                residual -= e[row] * x[next_x_index];
+                denominator += fabs(e[row] * x[next_x_index]);
+            }
+
+            if (denominator < safe_min) {
+                denominator = 1.0;
+            }
+            rhs_berr = fmax(rhs_berr, fabs(residual) / denominator);
+        }
+
+        berr[rhs] = rhs_berr;
+        ferr[rhs] = rhs_berr / reciprocal;
+    }
+}
 
 /* ============================================================================
  * SPTSV - Single precision SPD tridiagonal solver
  * ============================================================================ */
-FBR_EXPORT void sptsv_(int *n, int *nrhs, float *d, float *e, float *b, int *ldb, int *info)
-{
-    int i, j;
-    float dv;
-    
+FBR_EXPORT void sptsv_(const int *n, const int *nrhs, float *d, float *e, float *b, const int *ldb, int *info) {
     *info = 0;
-    
+
     if (*n < 0) {
         *info = -1;
         return;
@@ -31,60 +180,24 @@ FBR_EXPORT void sptsv_(int *n, int *nrhs, float *d, float *e, float *b, int *ldb
         *info = -6;
         return;
     }
-    
+
     if (*n == 0) {
         return;
     }
-    
-    /* Check diagonal positivity */
-    if (d[0] <= 0.0f) {
-        *info = 1;
+
+    spttrf_(n, d, e, info);
+    if (*info != 0) {
         return;
     }
-    
-    /* LDL^T Factorization: compute multipliers and update diagonal */
-    for (i = 0; i < *n - 1; i++) {
-        /* Compute multiplier */
-        dv = e[i] / d[i];
-        
-        /* Update next diagonal */
-        d[i+1] -= dv * e[i];
-        
-        /* Check for non-positive diagonal */
-        if (d[i+1] <= 0.0f) {
-            *info = i + 2;
-            return;
-        }
-        
-        /* Store multiplier in E (overwrite off-diagonal) */
-        e[i] = dv;
-    }
-    
-    /* Forward/Back substitution for all right-hand sides */
-    for (j = 0; j < *nrhs; j++) {
-        /* Forward elimination: L*Y = B */
-        for (i = 0; i < *n - 1; i++) {
-            b[i + 1 + j * (*ldb)] -= e[i] * b[i + j * (*ldb)];
-        }
-        
-        /* Back substitution: D^T*X = Y */
-        b[*n - 1 + j * (*ldb)] /= d[*n - 1];
-        for (i = *n - 2; i >= 0; i--) {
-            b[i + j * (*ldb)] = (b[i + j * (*ldb)] - e[i] * b[i + 1 + j * (*ldb)]) / d[i];
-        }
-    }
+    spttrs_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* ============================================================================
  * DPTSV - Double precision SPD tridiagonal solver
  * ============================================================================ */
-FBR_EXPORT void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *ldb, int *info)
-{
-    int i, j;
-    double dv;
-    
+FBR_EXPORT void dptsv_(const int *n, const int *nrhs, double *d, double *e, double *b, const int *ldb, int *info) {
     *info = 0;
-    
+
     if (*n < 0) {
         *info = -1;
         return;
@@ -97,43 +210,16 @@ FBR_EXPORT void dptsv_(int *n, int *nrhs, double *d, double *e, double *b, int *
         *info = -6;
         return;
     }
-    
+
     if (*n == 0) {
         return;
     }
-    
-    /* Check diagonal positivity */
-    if (d[0] <= 0.0) {
-        *info = 1;
+
+    dpttrf_(n, d, e, info);
+    if (*info != 0) {
         return;
     }
-    
-    /* LDL^T Factorization */
-    for (i = 0; i < *n - 1; i++) {
-        dv = e[i] / d[i];
-        d[i+1] -= dv * e[i];
-        
-        if (d[i+1] <= 0.0) {
-            *info = i + 2;
-            return;
-        }
-        
-        e[i] = dv;
-    }
-    
-    /* Forward/Back substitution for all right-hand sides */
-    for (j = 0; j < *nrhs; j++) {
-        /* Forward elimination */
-        for (i = 0; i < *n - 1; i++) {
-            b[i + 1 + j * (*ldb)] -= e[i] * b[i + j * (*ldb)];
-        }
-        
-        /* Back substitution */
-        b[*n - 1 + j * (*ldb)] /= d[*n - 1];
-        for (i = *n - 2; i >= 0; i--) {
-            b[i + j * (*ldb)] = (b[i + j * (*ldb)] - e[i] * b[i + 1 + j * (*ldb)]) / d[i];
-        }
-    }
+    dpttrs_(n, nrhs, d, e, b, ldb, info);
 }
 
 /* ============================================================================
@@ -153,13 +239,21 @@ FBR_EXPORT void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
              float *df, float *ef, float *b, int *ldb, float *x, int *ldx,
              float *rcond, float *ferr, float *berr, float *work, int *info)
 {
-    int i, j;
-    float anorm, bnorm, xnorm;
-    float eps, safe1;
+    char fact_ch;
+    float anorm;
+    int helper_info = 0;
 
     *info = 0;
 
-    /* Validate inputs */
+    if (!fact) {
+        *info = -1;
+        return;
+    }
+    fact_ch = fb_ptsv_ascii_upper(*fact);
+    if (fact_ch != 'N' && fact_ch != 'F') {
+        *info = -1;
+        return;
+    }
     if (*n < 0) {
         *info = -2;
         return;
@@ -178,44 +272,56 @@ FBR_EXPORT void sptsvx_(char *fact, int *n, int *nrhs, float *d, float *e,
     }
 
     if (*n == 0 || *nrhs == 0) {
-        *rcond = 1.0f;
+        if (rcond) {
+            *rcond = 1.0F;
+        }
+        if (ferr && berr) {
+            for (int rhs = 0; rhs < *nrhs; ++rhs) {
+                ferr[rhs] = 0.0F;
+                berr[rhs] = 0.0F;
+            }
+        }
         return;
     }
 
-    eps = 1.19209e-07f;
-    safe1 = eps * 1e-3f;
-
-    /* Case 1: Factorization must be computed */
-    if (*fact == 'N' || *fact == 'n') {
-        /* Copy input data */
+    if (fact_ch == 'N') {
         memcpy(df, d, (*n) * sizeof(float));
-        if (*n > 1)
+        if (*n > 1) {
             memcpy(ef, e, (*n - 1) * sizeof(float));
+        }
 
-        /* Compute factorization */
-        float *d_work = df;
-        float *e_work = ef;
-        int info_factor = 0;
-        sptsv_(n, nrhs, d_work, e_work, b, ldb, &info_factor);
-
-        if (info_factor != 0) {
-            *info = info_factor;
+        spttrf_(n, df, ef, &helper_info);
+        if (helper_info != 0) {
+            *info = helper_info;
+            if (rcond) {
+                *rcond = 0.0F;
+            }
             return;
         }
     }
 
-    /* Copy solution */
-    memcpy(x, b, (*n) * (*nrhs) * sizeof(float));
-
-    /* Estimate condition number (simplified) */
-    *rcond = 1.0f / (1.0f + fabsf(d[0]) + fabsf(d[*n - 1]));
-    if (*rcond < eps) {
-        *rcond = eps;
+    anorm = fb_sptsv_one_norm(*n, d, e);
+    if (rcond) {
+        sptcon_(n, df, ef, &anorm, rcond, work, &helper_info);
+        if (helper_info != 0) {
+            *info = helper_info;
+            return;
+        }
     }
 
-        for (j = 0; j < *nrhs; j++) {
-        ferr[j] = eps;
-        berr[j] = eps;
+    fb_sptsv_copy_rhs(*n, *nrhs, b, *ldb, x, *ldx);
+    spttrs_(n, nrhs, df, ef, x, ldx, &helper_info);
+    if (helper_info != 0) {
+        *info = helper_info;
+        return;
+    }
+
+    if (ferr && berr) {
+        fb_sptsv_compute_error_bounds(*n, *nrhs, d, e, b, *ldb, x, *ldx, rcond ? *rcond : 0.0F, ferr, berr);
+    }
+
+    if (rcond && *rcond < 1.19209290e-07F) {
+        *info = *n + 1;
     }
 }
 
@@ -226,13 +332,21 @@ FBR_EXPORT void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
              double *df, double *ef, double *b, int *ldb, double *x, int *ldx,
              double *rcond, double *ferr, double *berr, double *work, int *info)
 {
-    int i, j;
-    double anorm, bnorm, xnorm;
-    double eps, safe1;
+    char fact_ch;
+    double anorm;
+    int helper_info = 0;
 
     *info = 0;
 
-    /* Validate inputs */
+    if (!fact) {
+        *info = -1;
+        return;
+    }
+    fact_ch = fb_ptsv_ascii_upper(*fact);
+    if (fact_ch != 'N' && fact_ch != 'F') {
+        *info = -1;
+        return;
+    }
     if (*n < 0) {
         *info = -2;
         return;
@@ -251,45 +365,56 @@ FBR_EXPORT void dptsvx_(char *fact, int *n, int *nrhs, double *d, double *e,
     }
 
     if (*n == 0 || *nrhs == 0) {
-        *rcond = 1.0;
+        if (rcond) {
+            *rcond = 1.0;
+        }
+        if (ferr && berr) {
+            for (int rhs = 0; rhs < *nrhs; ++rhs) {
+                ferr[rhs] = 0.0;
+                berr[rhs] = 0.0;
+            }
+        }
         return;
     }
 
-    eps = 2.22044604925031e-16;
-    safe1 = eps * 1e-3;
-
-    /* Case 1: Factorization must be computed */
-    if (*fact == 'N' || *fact == 'n') {
-        /* Copy input data */
+    if (fact_ch == 'N') {
         memcpy(df, d, (*n) * sizeof(double));
-        if (*n > 1)
+        if (*n > 1) {
             memcpy(ef, e, (*n - 1) * sizeof(double));
+        }
 
-        /* Compute factorization */
-        double *d_work = df;
-        double *e_work = ef;
-        int info_factor = 0;
-        dptsv_(n, nrhs, d_work, e_work, b, ldb, &info_factor);
-
-        if (info_factor != 0) {
-            *info = info_factor;
+        dpttrf_(n, df, ef, &helper_info);
+        if (helper_info != 0) {
+            *info = helper_info;
+            if (rcond) {
+                *rcond = 0.0;
+            }
             return;
         }
     }
 
-    /* Copy solution */
-    memcpy(x, b, (*n) * (*nrhs) * sizeof(double));
-
-    /* Estimate condition number (simplified) */
-    *rcond = 1.0 / (1.0 + fabs(d[0]) + fabs(d[*n - 1]));
-    if (*rcond < eps) {
-        *rcond = eps;
+    anorm = fb_dptsv_one_norm(*n, d, e);
+    if (rcond) {
+        dptcon_(n, df, ef, &anorm, rcond, work, &helper_info);
+        if (helper_info != 0) {
+            *info = helper_info;
+            return;
+        }
     }
 
-    /* Compute error bounds (simplified) */
-    for (j = 0; j < *nrhs; j++) {
-        ferr[j] = eps;
-        berr[j] = eps;
+    fb_dptsv_copy_rhs(*n, *nrhs, b, *ldb, x, *ldx);
+    dpttrs_(n, nrhs, df, ef, x, ldx, &helper_info);
+    if (helper_info != 0) {
+        *info = helper_info;
+        return;
+    }
+
+    if (ferr && berr) {
+        fb_dptsv_compute_error_bounds(*n, *nrhs, d, e, b, *ldb, x, *ldx, rcond ? *rcond : 0.0, ferr, berr);
+    }
+
+    if (rcond && *rcond < 2.2204460492503131e-16) {
+        *info = *n + 1;
     }
 }
 

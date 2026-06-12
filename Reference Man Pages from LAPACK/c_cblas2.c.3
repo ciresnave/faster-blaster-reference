@@ -1,0 +1,143 @@
+.TH "CBLAS/testing/c_cblas2.c" 3 "Sun Jan 12 2025 15:13:28" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+CBLAS/testing/c_cblas2.c
+.SH SYNOPSIS
+.br
+.PP
+\fC#include <stdlib\&.h>\fP
+.br
+\fC#include 'cblas\&.h'\fP
+.br
+\fC#include 'cblas_test\&.h'\fP
+.br
+
+.SS "Functions"
+
+.in +1c
+.ti -1c
+.RI "void \fBF77_cgemv\fP (\fBCBLAS_INT\fP *layout, char *transp, \fBCBLAS_INT\fP *m, \fBCBLAS_INT\fP *n, const void *alpha, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, const void *x, \fBCBLAS_INT\fP *incx, const void *beta, void *y, \fBCBLAS_INT\fP *incy)"
+.br
+.ti -1c
+.RI "void \fBF77_cgbmv\fP (\fBCBLAS_INT\fP *layout, char *transp, \fBCBLAS_INT\fP *m, \fBCBLAS_INT\fP *n, \fBCBLAS_INT\fP *kl, \fBCBLAS_INT\fP *ku, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *beta, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy)"
+.br
+.ti -1c
+.RI "void \fBF77_cgeru\fP (\fBCBLAS_INT\fP *layout, \fBCBLAS_INT\fP *m, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda)"
+.br
+.ti -1c
+.RI "void \fBF77_cgerc\fP (\fBCBLAS_INT\fP *layout, \fBCBLAS_INT\fP *m, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda)"
+.br
+.ti -1c
+.RI "void \fBF77_chemv\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *beta, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy)"
+.br
+.ti -1c
+.RI "void \fBF77_chbmv\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, \fBCBLAS_INT\fP *k, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *beta, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy)"
+.br
+.ti -1c
+.RI "void \fBF77_chpmv\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *ap, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *beta, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy)"
+.br
+.ti -1c
+.RI "void \fBF77_ctbmv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_INT\fP *k, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_ctbsv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_INT\fP *k, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_ctpmv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *ap, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_ctpsv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *ap, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrmv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_ctrsv\fP (\fBCBLAS_INT\fP *layout, char *uplow, char *transp, char *diagn, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx)"
+.br
+.ti -1c
+.RI "void \fBF77_chpr\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, float *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *ap)"
+.br
+.ti -1c
+.RI "void \fBF77_chpr2\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy, \fBCBLAS_TEST_COMPLEX\fP *ap)"
+.br
+.ti -1c
+.RI "void \fBF77_cher\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, float *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda)"
+.br
+.ti -1c
+.RI "void \fBF77_cher2\fP (\fBCBLAS_INT\fP *layout, char *uplow, \fBCBLAS_INT\fP *n, \fBCBLAS_TEST_COMPLEX\fP *alpha, \fBCBLAS_TEST_COMPLEX\fP *x, \fBCBLAS_INT\fP *incx, \fBCBLAS_TEST_COMPLEX\fP *y, \fBCBLAS_INT\fP *incy, \fBCBLAS_TEST_COMPLEX\fP *a, \fBCBLAS_INT\fP *lda)"
+.br
+.in -1c
+.SH "Function Documentation"
+.PP 
+.SS "void F77_cgbmv (\fBCBLAS_INT\fP * layout, char * transp, \fBCBLAS_INT\fP * m, \fBCBLAS_INT\fP * n, \fBCBLAS_INT\fP * kl, \fBCBLAS_INT\fP * ku, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * beta, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy)"
+
+.PP
+Definition at line \fB41\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_cgemv (\fBCBLAS_INT\fP * layout, char * transp, \fBCBLAS_INT\fP * m, \fBCBLAS_INT\fP * n, const void * alpha, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, const void * x, \fBCBLAS_INT\fP * incx, const void * beta, void * y, \fBCBLAS_INT\fP * incy)"
+
+.PP
+Definition at line \fB11\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_cgerc (\fBCBLAS_INT\fP * layout, \fBCBLAS_INT\fP * m, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda)"
+
+.PP
+Definition at line \fB117\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_cgeru (\fBCBLAS_INT\fP * layout, \fBCBLAS_INT\fP * m, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda)"
+
+.PP
+Definition at line \fB88\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_chbmv (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, \fBCBLAS_INT\fP * k, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * beta, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy)"
+
+.PP
+Definition at line \fB175\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_chemv (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * beta, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy)"
+
+.PP
+Definition at line \fB145\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_cher (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, float * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda)"
+
+.PP
+Definition at line \fB743\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_cher2 (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda)"
+
+.PP
+Definition at line \fB775\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_chpmv (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * ap, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * beta, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy)"
+
+.PP
+Definition at line \fB239\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_chpr (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, float * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * ap)"
+
+.PP
+Definition at line \fB591\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_chpr2 (\fBCBLAS_INT\fP * layout, char * uplow, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * alpha, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx, \fBCBLAS_TEST_COMPLEX\fP * y, \fBCBLAS_INT\fP * incy, \fBCBLAS_TEST_COMPLEX\fP * ap)"
+
+.PP
+Definition at line \fB666\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctbmv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_INT\fP * k, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB295\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctbsv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_INT\fP * k, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB358\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctpmv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * ap, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB422\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctpsv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * ap, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB477\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctrmv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB532\fP of file \fBc_cblas2\&.c\fP\&.
+.SS "void F77_ctrsv (\fBCBLAS_INT\fP * layout, char * uplow, char * transp, char * diagn, \fBCBLAS_INT\fP * n, \fBCBLAS_TEST_COMPLEX\fP * a, \fBCBLAS_INT\fP * lda, \fBCBLAS_TEST_COMPLEX\fP * x, \fBCBLAS_INT\fP * incx)"
+
+.PP
+Definition at line \fB561\fP of file \fBc_cblas2\&.c\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

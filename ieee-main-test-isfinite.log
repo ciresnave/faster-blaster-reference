@@ -1,0 +1,9 @@
+
+fb_isfinite basic
+  fb_isfinite accepts only finite values
+
+fb_isfinite basic Results:
+  Total:  2
+  Passed: 2
+  Failed: 0
+  Success Rate: 100.0%

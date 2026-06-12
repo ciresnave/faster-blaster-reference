@@ -1,0 +1,35 @@
+========================================
+BLAS Level 3 Test Suite
+Testing all 27 operations across precisions
+========================================
+
+BLAS Level 3 - GEMM (Matrix-Matrix Multiply)
+  DGEMM: C = alpha*A*B + beta*C (no transpose)
+  SGEMM: Single precision GEMM
+  DGEMM: C = alpha*A^T*B + beta*C (transpose A)
+  DGEMM: With alpha and beta coefficients
+
+BLAS Level 3 - SYMM (Symmetric Matrix-Matrix)
+  DSYMM: C = alpha*A*B + beta*C (A symmetric, left side)
+  SSYMM: C = alpha*A*B + beta*C (A symmetric, left side)
+
+BLAS Level 3 - SYRK (Symmetric Rank-k Update)
+  DSYRK: C = alpha*A*A^T + beta*C (upper triangular)
+
+BLAS Level 3 - SYR2K (Symmetric Rank-2k Update)
+  DSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C (upper triangular)
+  SSYR2K: C = alpha*A*B^T + alpha*B*A^T + beta*C (upper triangular)
+
+BLAS Level 3 - TRMM (Triangular Matrix-Matrix)
+  DTRMM: B = alpha*A*B (upper triangular, left side)
+  STRMM: B = alpha*A*B (upper triangular, left side)
+
+BLAS Level 3 - TRSM (Triangular Solve)
+  DTRSM: Solve A*X = alpha*B (upper triangular, left side)
+  STRSM: Solve A*X = alpha*B (upper triangular, left side)
+
+BLAS Level 3 Results:
+  Total:  13
+  Passed: 13
+  Failed: 0
+  Success Rate: 100.0%

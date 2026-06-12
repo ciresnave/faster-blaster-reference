@@ -1,0 +1,36 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference
+      Start 3536: test_fb_agglomerative_fit_basic
+ 1/14 Test #3536: test_fb_agglomerative_fit_basic ..................   Passed    0.02 sec
+      Start 3537: test_fb_decision_tree_feature_importance_basic
+ 2/14 Test #3537: test_fb_decision_tree_feature_importance_basic ...   Passed    0.01 sec
+      Start 3538: test_fb_decision_tree_fit_basic
+ 3/14 Test #3538: test_fb_decision_tree_fit_basic ..................   Passed    0.01 sec
+      Start 3539: test_fb_decision_tree_predict_basic
+ 4/14 Test #3539: test_fb_decision_tree_predict_basic ..............   Passed    0.01 sec
+      Start 3540: test_fb_kmeans_fit_basic
+ 5/14 Test #3540: test_fb_kmeans_fit_basic .........................   Passed    0.02 sec
+      Start 3541: test_fb_kmeans_inertia_basic
+ 6/14 Test #3541: test_fb_kmeans_inertia_basic .....................   Passed    0.01 sec
+      Start 3542: test_fb_kmeans_predict_basic
+ 7/14 Test #3542: test_fb_kmeans_predict_basic .....................   Passed    0.01 sec
+      Start 3543: test_fb_lasso_regression_fit_basic
+ 8/14 Test #3543: test_fb_lasso_regression_fit_basic ...............   Passed    0.01 sec
+      Start 3544: test_fb_linear_regression_fit_basic
+ 9/14 Test #3544: test_fb_linear_regression_fit_basic ..............   Passed    0.01 sec
+      Start 3545: test_fb_linear_regression_predict_basic
+10/14 Test #3545: test_fb_linear_regression_predict_basic ..........   Passed    0.02 sec
+      Start 3546: test_fb_linear_regression_score_basic
+11/14 Test #3546: test_fb_linear_regression_score_basic ............   Passed    0.02 sec
+      Start 3547: test_fb_min_max_scale_basic
+12/14 Test #3547: test_fb_min_max_scale_basic ......................   Passed    0.01 sec
+      Start 3549: test_fb_ridge_regression_fit_basic
+13/14 Test #3549: test_fb_ridge_regression_fit_basic ...............   Passed    0.01 sec
+      Start 3566: test_fb_standardize_basic
+14/14 Test #3566: test_fb_standardize_basic ........................   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Label Time Summary:
+stats    =   0.21 sec*proc (14 tests)
+
+Total Test time (real) =   0.42 sec

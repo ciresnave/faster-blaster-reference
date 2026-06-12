@@ -1,68 +1,17 @@
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+#include "../test_common.h"
+#include <blas_reference.h>
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
-
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void zgels_(const char *trans, int *m, int *n, int *nrhs,
-            double_complex *a, int *lda, double_complex *b, int *ldb,
-            double_complex *work, int *lwork, int *info);
-
-int main() {
-    static const char trans[2001] = {0};
-    static int m[2001] = {0};
-    static int n[2001] = {0};
-    static int nrhs[2001] = {0};
-    static double_complex a[2001] = {0};
-    static int lda[2001] = {0};
-    static double_complex b[2001] = {0};
-    static int ldb[2001] = {0};
-    static double_complex work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    zgels_(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info);
-    printf("zgels passed\n");
-    return 0;
+static void assert_zgels_eq(double _Complex actual, double _Complex expected, const char *label) {
+    ASSERT_EQ_DBL(creal(actual), creal(expected), 1.0e-12, label);
+    ASSERT_EQ_DBL(cimag(actual), cimag(expected), 1.0e-12, label);
 }
+
+#define GELS_LABEL "zgels"
+#define GELS_TYPE double _Complex
+#define GELS_VALUE(real_part, imag_part) cset((double)(real_part), (double)(imag_part))
+#define GELS_ASSERT_EQ(actual, expected, label) assert_zgels_eq((actual), (expected), (label))
+#define GELS_CALL(trans, m, n, nrhs, a, lda, b, ldb, work, lwork, info)                                                \
+    zgels_((trans), (m), (n), (nrhs), (a), (lda), (b), (ldb), (work), (lwork), (info))
+
+#include "gels_test_template.h"

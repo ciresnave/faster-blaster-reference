@@ -1,0 +1,168 @@
+.TH "TESTING/LIN/dqrt02.f" 3 "Sun Jan 12 2025 15:13:34" "Version 3.12.1" "LAPACK" \" -*- nroff -*-
+.ad l
+.nh
+.SH NAME
+TESTING/LIN/dqrt02.f
+.SH SYNOPSIS
+.br
+.PP
+.SS "Functions/Subroutines"
+
+.in +1c
+.ti -1c
+.RI "subroutine \fBdqrt02\fP (m, n, k, a, af, q, r, lda, tau, work, lwork, rwork, result)"
+.br
+.RI "\fBDQRT02\fP "
+.in -1c
+.SH "Function/Subroutine Documentation"
+.PP 
+.SS "subroutine dqrt02 (integer m, integer n, integer k, double precision, dimension( lda, * ) a, double precision, dimension( lda, * ) af, double precision, dimension( lda, * ) q, double precision, dimension( lda, * ) r, integer lda, double precision, dimension( * ) tau, double precision, dimension( lwork ) work, integer lwork, double precision, dimension( * ) rwork, double precision, dimension( * ) result)"
+
+.PP
+\fBDQRT02\fP 
+.PP
+\fBPurpose:\fP
+.RS 4
+
+.PP
+.nf
+ DQRT02 tests DORGQR, which generates an m-by-n matrix Q with
+ orthonormal columns that is defined as the product of k elementary
+ reflectors\&.
+
+ Given the QR factorization of an m-by-n matrix A, DQRT02 generates
+ the orthogonal matrix Q defined by the factorization of the first k
+ columns of A; it compares R(1:n,1:k) with Q(1:m,1:n)'*A(1:m,1:k),
+ and checks that the columns of Q are orthonormal\&.
+.fi
+.PP
+ 
+.RE
+.PP
+\fBParameters\fP
+.RS 4
+\fIM\fP 
+.PP
+.nf
+          M is INTEGER
+          The number of rows of the matrix Q to be generated\&.  M >= 0\&.
+.fi
+.PP
+.br
+\fIN\fP 
+.PP
+.nf
+          N is INTEGER
+          The number of columns of the matrix Q to be generated\&.
+          M >= N >= 0\&.
+.fi
+.PP
+.br
+\fIK\fP 
+.PP
+.nf
+          K is INTEGER
+          The number of elementary reflectors whose product defines the
+          matrix Q\&. N >= K >= 0\&.
+.fi
+.PP
+.br
+\fIA\fP 
+.PP
+.nf
+          A is DOUBLE PRECISION array, dimension (LDA,N)
+          The m-by-n matrix A which was factorized by DQRT01\&.
+.fi
+.PP
+.br
+\fIAF\fP 
+.PP
+.nf
+          AF is DOUBLE PRECISION array, dimension (LDA,N)
+          Details of the QR factorization of A, as returned by DGEQRF\&.
+          See DGEQRF for further details\&.
+.fi
+.PP
+.br
+\fIQ\fP 
+.PP
+.nf
+          Q is DOUBLE PRECISION array, dimension (LDA,N)
+.fi
+.PP
+.br
+\fIR\fP 
+.PP
+.nf
+          R is DOUBLE PRECISION array, dimension (LDA,N)
+.fi
+.PP
+.br
+\fILDA\fP 
+.PP
+.nf
+          LDA is INTEGER
+          The leading dimension of the arrays A, AF, Q and R\&. LDA >= M\&.
+.fi
+.PP
+.br
+\fITAU\fP 
+.PP
+.nf
+          TAU is DOUBLE PRECISION array, dimension (N)
+          The scalar factors of the elementary reflectors corresponding
+          to the QR factorization in AF\&.
+.fi
+.PP
+.br
+\fIWORK\fP 
+.PP
+.nf
+          WORK is DOUBLE PRECISION array, dimension (LWORK)
+.fi
+.PP
+.br
+\fILWORK\fP 
+.PP
+.nf
+          LWORK is INTEGER
+          The dimension of the array WORK\&.
+.fi
+.PP
+.br
+\fIRWORK\fP 
+.PP
+.nf
+          RWORK is DOUBLE PRECISION array, dimension (M)
+.fi
+.PP
+.br
+\fIRESULT\fP 
+.PP
+.nf
+          RESULT is DOUBLE PRECISION array, dimension (2)
+          The test ratios:
+          RESULT(1) = norm( R - Q'*A ) / ( M * norm(A) * EPS )
+          RESULT(2) = norm( I - Q'*Q ) / ( M * EPS )
+.fi
+.PP
+ 
+.RE
+.PP
+\fBAuthor\fP
+.RS 4
+Univ\&. of Tennessee 
+.PP
+Univ\&. of California Berkeley 
+.PP
+Univ\&. of Colorado Denver 
+.PP
+NAG Ltd\&. 
+.RE
+.PP
+
+.PP
+Definition at line \fB133\fP of file \fBdqrt02\&.f\fP\&.
+.SH "Author"
+.PP 
+Generated automatically by Doxygen for LAPACK from the source code\&.

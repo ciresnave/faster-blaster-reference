@@ -1,50 +1,59 @@
-/* Test for clu1up_ - smoke test */
+/* Deterministic tests for clu1up_. */
 #include "../test_common.h"
-#include <stdio.h>
-#include <stdlib.h>
+#include <blas_reference.h>
 
-extern void clu1up_(char *jobvl, char *jobvr, int *n, float _Complex *a, int *lda, float _Complex *w, float _Complex *vl, int *ldvl, float _Complex *vr, int *ldvr, float _Complex *work, int *lwork, float *rwork, int *info);
+static float _Complex make_cf(float real_part, float imag_part) {
+    return real_part + (imag_part * _Complex_I);
+}
 
 static void test_clu1up_basic(void) {
     TEST_SUITE("clu1up_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("Rejects out-of-range update index");
     {
-    char _p_jobvl = 'N';
-    char _p_jobvr = 'N';
-    int _p_n = 0;
-    static float _Complex _buf_a[4] = {0};
-    int _p_lda = 0;
-    static float _Complex _buf_w[4] = {0};
-    static float _Complex _buf_vl[4] = {0};
-    int _p_ldvl = 0;
-    static float _Complex _buf_vr[4] = {0};
-    int _p_ldvr = 0;
-    static float _Complex _buf_work[4] = {0};
-    int _p_lwork = 0;
-    static float _buf_rwork[4] = {0.0f};
-    int _p_info = 0;
-        clu1up_(
-        &_p_jobvl,
-        &_p_jobvr,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_w,
-        _buf_vl,
-        &_p_ldvl,
-        _buf_vr,
-        &_p_ldvr,
-        _buf_work,
-        &_p_lwork,
-        _buf_rwork,
-        &_p_info
-    );
-        ASSERT_TRUE(1, "clu1up_ smoke test");
+        int m = 1;
+        int n = 1;
+        int ldu = 1;
+        int k = 1;
+        int info = 0;
+        float _Complex lu[1] = {make_cf(2.0F, 0.0F)};
+        float _Complex y[1] = {make_cf(4.0F, 2.0F)};
+
+        clu1up_(&m, &n, lu, &ldu, y, &k, &info);
+        ASSERT_EQ_INT(info, -1, "clu1up_ rejects k outside matrix width");
+    }
+
+    TEST_CASE("Rejects missing LU storage");
+    {
+        int m = 1;
+        int n = 1;
+        int ldu = 1;
+        int k = 0;
+        int info = 0;
+        float _Complex y[1] = {make_cf(4.0F, 2.0F)};
+
+        clu1up_(&m, &n, NULL, &ldu, y, &k, &info);
+        ASSERT_EQ_INT(info, -1, "clu1up_ rejects null LU storage");
+    }
+
+    TEST_CASE("Single-entry update applies complex correction");
+    {
+        int m = 1;
+        int n = 1;
+        int ldu = 1;
+        int k = 0;
+        int info = -1;
+        float _Complex lu[1] = {make_cf(2.0F, 0.0F)};
+        float _Complex y[1] = {make_cf(4.0F, 2.0F)};
+
+        clu1up_(&m, &n, lu, &ldu, y, &k, &info);
+        ASSERT_EQ_INT(info, 0, "clu1up_ accepts 1x1 update");
+        ASSERT_EQ_FLT(crealf(lu[0]), 4.0F, 1.0E-6F, "clu1up_ updates the real part");
+        ASSERT_EQ_FLT(cimagf(lu[0]), 1.0F, 1.0E-6F, "clu1up_ updates the imaginary part");
     }
 }
 
 int main(void) {
-    srand(42);
     test_clu1up_basic();
     print_test_summary("clu1up_");
     return (global_stats.failed_tests > 0) ? 1 : 0;

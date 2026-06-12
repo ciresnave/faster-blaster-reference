@@ -1,31 +1,27 @@
-/* Test for zungqr_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zungqr_(int *m, int *n, int *k, double _Complex *a, int *lda, const double _Complex *tau, double _Complex *work, int *lwork, int *info);
+#define UNGQR_LABEL "zungqr"
+#define UNGQR_COMPLEX_TYPE double _Complex
+#define UNGQR_REAL_TYPE double
+#define UNGQR_CALL zungqr_
+#define GEQRF_CALL zgeqrf_
+#define UNGQR_COMPLEX_ZERO (0.0 + 0.0 * _Complex_I)
+#define UNGQR_COMPLEX_ONE (1.0 + 0.0 * _Complex_I)
+#define UNGQR_COMPLEX_SENTINEL (7.0 + 0.5 * _Complex_I)
+#define UNGQR_ASSERT_COMPLEX_EQ(actual, expected, label)                                                               \
+    do {                                                                                                               \
+        ASSERT_EQ_DBL(creal(actual), creal(expected), 1.0E-12, label " real");                                         \
+        ASSERT_EQ_DBL(cimag(actual), cimag(expected), 1.0E-12, label " imag");                                         \
+    } while (0)
+#define UNGQR_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_DBL((actual), (expected), 1.0E-12, (label))
+#define UNGQR_REAL_FROM_DOUBLE(value) (value)
+#define UNGQR_CABS(value) cabs(value)
 
-static void test_zungqr_basic(void) {
-    TEST_SUITE("zungqr_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    int m = 0;
-    int n = 0;
-    int k = 0;
-    double _Complex a[1] = {0.0};
-    int lda = 1;
-    double _Complex tau[1] = {0.0};
-    double _Complex work[1] = {0.0};
-    int lwork = 1;
-    int info = 0;
-        zungqr_(&m, &n, &k, a, &lda, tau, work, &lwork, &info);
-    (void)info; /* stub returns -999 (not yet implemented) */
-    ASSERT_TRUE(1, "zungqr_ smoke test (n=0)");
-    }
-}
+#include "ungqr_complex_test_template.h"
 
 int main(void) {
-    srand(42);
-    test_zungqr_basic();
+    UNGQR_RUN_COMPLEX_TESTS();
     print_test_summary("zungqr_");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

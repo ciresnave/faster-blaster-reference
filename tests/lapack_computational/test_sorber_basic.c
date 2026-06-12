@@ -7,31 +7,75 @@ extern void sorber_(int *m, int *n, float *a, int *lda, float *b, float *x, floa
 
 static void test_sorber_basic(void) {
     TEST_SUITE("sorber_ basic");
-    TEST_CASE("Smoke test (n=0 or trivial)");
+
+    TEST_CASE("invalid dimensions report the documented argument index through info");
     {
-    int _p_m = 0;
-    int _p_n = 0;
-    static float _buf_a[4] = {0.0f};
-    int _p_lda = 0;
-    static float _buf_b[4] = {0.0f};
-    static float _buf_x[4] = {0.0f};
-    static float _buf_itol[4] = {0.0f};
-    int _p_niter = 0;
-    static float _buf_residual[4] = {0.0f};
-    static float _buf_info[4] = {0.0f};
-        sorber_(
-        &_p_m,
-        &_p_n,
-        _buf_a,
-        &_p_lda,
-        _buf_b,
-        _buf_x,
-        _buf_itol,
-        &_p_niter,
-        _buf_residual,
-        _buf_info
-    );
-        ASSERT_TRUE(1, "sorber_ smoke test");
+        int m = -1;
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 1;
+        float b[1] = {2.0F};
+        float x[1] = {3.0F};
+        float itol = 1.0E-6F;
+        int niter = 1;
+        float residual = -1.0F;
+        float info = 0.0F;
+
+        sorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_FLT(info, -1.0F, 0.0F, "sorber_ negative m info");
+
+        m = 1;
+        n = 2;
+        info = 0.0F;
+        sorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_FLT(info, -2.0F, 0.0F, "sorber_ n greater than m info");
+
+        n = 1;
+        lda = 0;
+        info = 0.0F;
+        sorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+        ASSERT_EQ_FLT(info, -4.0F, 0.0F, "sorber_ short lda info");
+    }
+
+    TEST_CASE("empty system returns zero residual and preserves x storage when n is zero");
+    {
+        int m = 0;
+        int n = 0;
+        float a[1] = {1.0F};
+        int lda = 1;
+        float b[1] = {2.0F};
+        float x[1] = {3.0F};
+        float itol = 1.0E-6F;
+        int niter = 5;
+        float residual = -1.0F;
+        float info = -1.0F;
+
+        sorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+
+        ASSERT_EQ_FLT(info, 0.0F, 0.0F, "sorber_ empty system info");
+        ASSERT_EQ_FLT(residual, 0.0F, 0.0F, "sorber_ empty system residual");
+        ASSERT_EQ_FLT(x[0], 3.0F, 0.0F, "sorber_ empty system preserves x storage");
+    }
+
+    TEST_CASE("diagonal system converges in one Jacobi-like iteration");
+    {
+        int m = 2;
+        int n = 2;
+        float a[4] = {2.0F, 0.0F, 0.0F, 4.0F};
+        int lda = 2;
+        float b[2] = {4.0F, 8.0F};
+        float x[2] = {9.0F, 9.0F};
+        float itol = 0.0F;
+        int niter = 1;
+        float residual = -1.0F;
+        float info = -1.0F;
+
+        sorber_(&m, &n, a, &lda, b, x, &itol, &niter, &residual, &info);
+
+        ASSERT_EQ_FLT(info, 0.0F, 0.0F, "sorber_ diagonal solve info");
+        ASSERT_EQ_FLT(x[0], 2.0F, 1.0E-6F, "sorber_ diagonal solve x[0]");
+        ASSERT_EQ_FLT(x[1], 2.0F, 1.0E-6F, "sorber_ diagonal solve x[1]");
+        ASSERT_EQ_FLT(residual, 0.0F, 1.0E-6F, "sorber_ diagonal solve residual");
     }
 }
 

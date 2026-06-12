@@ -1,8 +1,7 @@
 /* Test for sgehd2_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <string.h>
-
-extern void sgehd2_(int *n, int *ilo, int *ihi, float *a, int *lda, float *tau, float *work, int *info);
 
 static void build_explicit_result(const float *input, float tau, float v2, float *result) {
     const int n = 3;

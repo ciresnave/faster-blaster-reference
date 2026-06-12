@@ -1,0 +1,10 @@
+
+fb_linear_regression_predict basic
+  fb_linear_regression_predict evaluates a fitted affine line
+  fb_linear_regression_predict rejects invalid arguments
+
+fb_linear_regression_predict basic Results:
+  Total:  5
+  Passed: 5
+  Failed: 0
+  Success Rate: 100.0%

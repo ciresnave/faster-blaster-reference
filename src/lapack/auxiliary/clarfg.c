@@ -56,9 +56,9 @@ void clarfg_ref(int n, float _Complex *alpha, float _Complex *x, int incx, float
     __real__(sigma_c) = alpha_re - beta_r;
     __imag__(sigma_c) = alpha_im;
 
-    /* tau = -conj(sigma_c) / beta_r  (ensures H*[alpha;x]=[beta;0]) */
+    /* tau = -sigma_c / beta_r  (equivalently, (beta - alpha) / beta) */
     __real__(*tau) = -__real__(sigma_c) / beta_r;
-    __imag__(*tau) = __imag__(sigma_c) / beta_r;
+    __imag__(*tau) = -__imag__(sigma_c) / beta_r;
 
     /* Normalize x: x[i] /= sigma */
     for (int i = 0; i < n - 1; i++) {

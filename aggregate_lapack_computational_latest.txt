@@ -1,0 +1,997 @@
+========================================
+LAPACK Computational Routines Test Suite
+========================================
+
+LAPACK Computational - GETRF (LU Factorization)
+  DGETRF: LU factorization of 3x3 matrix
+  SGETRF: Single precision LU factorization
+  CGETRF: Complex single precision LU factorization
+  ZGETRF: Complex double precision LU factorization
+
+LAPACK Computational - GEQRF (QR Factorization)
+  DGEQRF: Double precision QR factorization
+  SGEQRF: Single precision QR factorization
+  CGEQRF: Complex single precision QR factorization
+  ZGEQRF: Complex double precision QR factorization
+
+LAPACK Computational - GETRI (LU Matrix Inversion)
+  DGETRI: Invert 2x2 matrix via LU
+  SGETRI: Invert 2x2 matrix via LU (single precision)
+  CGETRI: Invert 2x2 complex matrix via LU
+  ZGETRI: Invert 2x2 complex matrix via LU
+
+LAPACK Computational - POTRF (Cholesky Factorization)
+  DPOTRF: Cholesky of 2x2 symmetric positive-definite matrix
+  SPOTRF: Cholesky of 2x2 SPD matrix (single precision)
+  CPOTRF: Cholesky of 2x2 Hermitian PD matrix (complex single)
+  ZPOTRF: Cholesky of 2x2 Hermitian PD matrix (complex double)
+
+LAPACK Computational - TRTRS (Triangular System Solve)
+  DTRTRS: Solve 2x2 upper triangular system
+  STRTRS: Solve 2x2 upper triangular system (single precision)
+  CTRTRS: Solve triangular system (complex single precision)
+  ZTRTRS: Solve triangular system (complex double precision)
+
+LAPACK Computational - SYEV/HEEV (Symmetric Eigenvalues)
+  DSYEV: Eigenvalues of 2x2 symmetric matrix
+  SSYEV: Eigenvalues of 2x2 symmetric matrix (single precision)
+  CHEEV: Eigenvalues of 2x2 Hermitian matrix (complex single)
+  ZHEEV: Eigenvalues of 2x2 Hermitian matrix (complex double)
+
+LAPACK Computational - GESVD (Singular Value Decomposition)
+  DGESVD: SVD of 3x2 matrix
+  ZGESVD: SVD of 2x2 complex double matrix
+
+LAPACK Computational - GESDD (Divide-and-Conquer SVD)
+  DGESDD: 1x1 matrix, jobz='N' - singular value only (double)
+  SGESDD: 1x1 matrix, jobz='N' - singular value only (single)
+  CGESDD: 1x1 real-valued complex matrix, jobz='N' (complex single)
+  ZGESDD: 1x1 real-valued complex matrix, jobz='N' (complex double)
+
+LAPACK Computational - TRTRI (Triangular Matrix Inversion)
+  DTRTRI: Invert 1x1 upper triangular matrix (double)
+  STRTRI: Invert 1x1 upper triangular matrix (single)
+  CTRTRI: Invert 1x1 upper triangular matrix (complex single)
+  ZTRTRI: Invert 1x1 upper triangular matrix (complex double)
+
+LAPACK Computational - ORMQR/UNMQR (Apply Q from QR)
+  DORMQR: Apply Q from 2x2 QR to identity ΓÇö columns must be orthonormal (double)
+  SORMQR: Apply Q from 2x2 QR to identity ΓÇö columns must be orthonormal (single)
+  CUNMQR: Apply unitary Q from 1x1 QR to a 1x1 matrix (complex single)
+  ZUNMQR: Apply unitary Q from 1x1 QR to a 1x1 matrix (complex double)
+
+LAPACK Computational - ORGQR/UNGQR (Q Matrix Reconstruction)
+  DORGQR: Reconstruct Q from 2x2 QR factorization (double)
+  SORGQR: Reconstruct Q from 2x2 QR factorization (single)
+  CUNGQR: Reconstruct unitary Q from 1x1 QR (complex single)
+  ZUNGQR: Reconstruct unitary Q from 1x1 QR (complex double)
+
+LAPACK Computational - SYTRD (Tridiagonal Reduction)
+  DSYTRD: Reduce symmetric matrix to tridiagonal
+  SSYTRD: Reduce 1x1 symmetric matrix to tridiagonal (single precision)
+
+LAPACK Computational - GEBRD (Bidiagonal Reduction)
+  DGEBRD: Reduce rectangular matrix to bidiagonal
+  SGEBRD: Reduce 1x1 matrix to bidiagonal (single precision)
+  CGEBRD: Reduce 1x1 complex matrix to bidiagonal (complex single)
+  ZGEBRD: Reduce 1x1 complex matrix to bidiagonal (complex double)
+
+LAPACK Computational - ORMLQ (Apply Q from LQ)
+  DORMLQ: Apply orthogonal matrix Q from LQ factorization
+  SORMLQ: Apply Q from LQ factorization to identity (single precision)
+
+LAPACK Computational - SYTRS (Symmetric Indefinite Solve)
+  DSYTRS: Solve 2x2 diagonal symmetric system (double)
+  SSYTRS: Solve 2x2 diagonal symmetric system (single)
+  CSYTRS: Solve 2x2 diagonal complex symmetric system (single)
+  ZSYTRS: Solve 2x2 diagonal complex symmetric system (double)
+
+LAPACK Computational - GETRS (LU System Solve)
+  DGETRS: Solve 2x2 diagonal system A=diag(4,3), b=[8,6]
+  SGETRS: Solve 2x2 diagonal system (single precision)
+  CGETRS: Solve 2x2 diagonal complex system (single)
+  ZGETRS: Solve 2x2 diagonal complex system (double)
+
+LAPACK Computational - POTRS (Cholesky System Solve)
+  DPOTRS: Solve 2x2 diagonal SPD system A=diag(4,3), b=[8,6]
+  SPOTRS: Solve 2x2 diagonal SPD system (single precision)
+  CPOTRS: Solve 2x2 diagonal Hermitian PD system (complex single)
+  ZPOTRS: Solve 2x2 diagonal Hermitian PD system (complex double)
+
+LAPACK Computational - HETRS (Hermitian Indefinite Solve)
+  CHETRS: Solve 2x2 diagonal Hermitian system A=diag(4,3), b=[8,6]
+  ZHETRS: Solve 2x2 diagonal Hermitian system (double precision)
+
+LAPACK Computational - POTRI (SPD Matrix Inversion from Cholesky)
+  SPOTRI: Factor+Invert 1x1 SPD matrix (single)
+  DPOTRI: Factor+Invert 1x1 SPD matrix (double)
+  CPOTRI: Factor+Invert 1x1 Hermitian PD matrix (complex single)
+  ZPOTRI: Factor+Invert 1x1 Hermitian PD matrix (complex double)
+
+LAPACK Computational - SYTRI/HETRI (Symmetric/Hermitian Inversion)
+  DSYTRI: Invert 1x1 symmetric matrix (double)
+  SSYTRI: Invert 1x1 symmetric matrix (single)
+  CHETRI: Invert 1x1 Hermitian matrix (complex single)
+  ZHETRI: Invert 1x1 Hermitian matrix (complex double)
+
+LAPACK Computational - GEEV (General Eigenvalue Decomposition)
+  DGEEV: 1x1 matrix eigenvalue (double)
+  SGEEV: 1x1 matrix eigenvalue (single)
+  CGEEV: 1x1 complex matrix eigenvalue (complex single)
+  ZGEEV: 1x1 complex matrix eigenvalue (complex double)
+
+LAPACK Computational - SYGV/HEGV (Generalized Symmetric Eigenproblem)
+  DSYGV: 1x1 generalized eigenvalue A/B (double)
+  SSYGV: 1x1 generalized eigenvalue A/B (single)
+  CHEGV: 1x1 generalized Hermitian eigenvalue (complex single)
+  ZHEGV: 1x1 generalized Hermitian eigenvalue (complex double)
+
+LAPACK Computational - HETRD (Hermitian Tridiagonal Reduction)
+  CHETRD: 1x1 Hermitian matrix to tridiagonal (complex single)
+  ZHETRD: 1x1 Hermitian matrix to tridiagonal (complex double)
+
+LAPACK Computational - GTTRF/GTTRS (General Tridiagonal Factor/Solve)
+  SGTTRF: factor n=3 tridiag(1,4,1), check info and first multiplier
+  DGTTRF: factor n=3 tridiag(1,4,1), check info and d[1]
+  CGTTRF: n=1 complex diagonal, info=0 (no work done)
+  ZGTTRF: n=1 complex double diagonal, info=0
+  SGTTRS: solve n=3 A*x=[5,6,5] -> x=[1,1,1] (NoTrans)
+  DGTTRS: solve n=3 A*x=[5,6,5] -> x=[1,1,1] (double)
+  CGTTRS: n=1 complex solve 2*x=6, x=3 (single complex)
+  ZGTTRS: n=1 double complex solve 2*x=8, x=4
+
+LAPACK Computational - PTTRF/PTTRS (SPD/HPD Tridiagonal Factor/Solve)
+  SPTTRF: n=3 tridiag(-1,2,-1) SPD factorization, check d[0]>0
+  DPTTRF: n=3 tridiag(-1,2,-1) SPD factorization, check d[1]
+  CPTTRF: n=2 HPD d=[4,3] e=[1+i], verify d[1]=2.5
+  ZPTTRF: n=2 HPD d=[4,3] e=[1+i] (double), verify d[1]=2.5
+  SPTTRS: n=3 solve A*x=[2,2,2] -> x=[3,4,3]
+  DPTTRS: n=3 solve tridiag(-1,2,-1)*x=[2,2,2] -> x=[3,4,3] (double)
+  CPTTRS: n=1 complex solve 2*x=6+2i -> x=3+1i
+  ZPTTRS: n=1 double complex solve 2*x=4+6i -> x=2+3i
+
+LAPACK Computational - CGBTRS/ZGBTRS (Complex Banded LU Solve)
+  CGBTRS n=3 tridiag NoTrans: x=[1,1,1]
+  SPPTRF+SPPTRS n=2 lower packed float: x=[1,1]
+  DPPTRF+DPPTRS n=2 lower packed double: x=[1,1]
+  CPPTRF n=1 complex diagonal lower: L[0,0].re==2
+  ZPPTRF n=1 double complex diagonal upper: U[0,0].re==3
+  CPPTRS n=1 complex solve: 4*x=8+2i -> x=2+0.5i
+  ZPPTRS n=1 double complex solve: 9*x=9+18i -> x=1+2i
+
+LAPACK Computational - SSYTRF/HETRF (LDL Factorization)
+  SSYTRF+SSYTRS: Factor and solve 2x2 symmetric system (lower)
+  DSYTRF+DSYTRS: Factor and solve 2x2 symmetric system (lower)
+  SSYTRF: Singular pivot detection returns non-zero
+  CSYTRF: n=1 single-element factorization
+  ZSYTRF: n=1 single-element factorization
+  CHETRF: n=1 Hermitian single-element factorization
+  ZHETRF: n=1 Hermitian double-precision factorization
+
+LAPACK Computational - SYCON / HECON / CSYTRI / ZSYTRI
+  SSYCON n=0: quick return rcond=1
+  SSYCON n=1: reciprocal condition from simple diagonal
+  DSYCON n=1: reciprocal condition number
+  CHECON n=1: Hermitian condition from real diagonal
+  ZHECON n=1: Hermitian double condition number
+  CSYCON n=1: complex symmetric cond (uses |D[k]| magnitude)
+  ZSYCON n=1: complex double symmetric condition
+  CSYTRI n=1: invert 1x1 complex symmetric matrix
+  ZSYTRI n=1: invert 1x1 complex double symmetric matrix
+
+LAPACK Computational - Condition Number Estimators (POCON/GECON/TRCON/TBCON/TPCON)
+  SPOCON n=0: quick return rcond=1
+  SPOCON n=1: L=[3], anorm=9 -> rcond=9/9=1.0 (capped)
+  SPOCON n=1: L=[2], anorm=8 -> rcond=4/8=0.5
+  SPOCON n=1: anorm=0 -> rcond=0 (singular norm)
+  DPOCON n=2: L=diag(2,3), anorm=2+9=11 -> rcond=4/11
+  CPOCON n=1: L=[2+0i], anorm=4 -> rcond=4/4=1.0
+  ZPOCON n=1: L=[3], anorm=9 -> rcond=9/9=1.0
+  SGECON n=0: quick return rcond=1
+  SGECON n=1: U=[2], anorm=8 -> rcond=2/8=0.25
+  SGECON n=2: U=diag(2,4), anorm=6 -> rcond=2/6
+  DGECON n=1: U=[5], anorm=10 -> rcond=0.5
+  CGECON n=1: U=[3+4i], anorm=5 -> rcond=5/5=1.0
+  ZGECON n=1: U=[4], anorm=8 -> rcond=0.5
+  STRCON n=0: quick return rcond=1
+  STRCON n=2 upper non-unit: A=[[4,1],[0,3]] 1-norm=4, min_diag=3 -> rcond=0.75
+  STRCON n=1 unit diagonal: anorm=1, rcond=1/1=1
+  DTRCON n=1 lower non-unit: A=[5], anorm=5, rcond=1.0
+  DTRCON n=2 lower: A=[[4,0],[2,2]] 1-norm: col0=4+2=6, col1=0+2=2 -> anorm=6, min_diag=2 -> rcond=2/6
+  CTRCON n=1: A=[3+4i], non-unit, 1-norm = |3+4i|=5, min_diag=5, rcond=1.0
+  ZTRCON n=1: A=[6], 1-norm=6, min_diag=6, rcond=1.0
+  STBCON n=1 upper banded kd=0: ab=[4], 1-norm=4, rcond=1.0
+  DTBCON n=1 lower kd=0: ab=[5], 1-norm=5, rcond=1.0
+  STPCON n=1 upper: ap=[3], 1-norm=3, rcond=1.0
+  STPCON n=2 upper non-unit: ap=[4,1,3] A[0,0]=4 A[0,1]=1 A[1,1]=3, 1-norm=4, rcond=1/(anorm*||inv(A)||_1)
+  DTPCON n=1 lower: ap=[6], 1-norm=6, rcond=1.0
+
+LAPACK Computational - Equilibration and Banded/Tridiagonal Condition Estimators
+  SGEEQU n=0: empty -> info=0, amax=0
+  SGEEQU 2x2: A=[[4,2],[3,9]] -> r=[1/4,1/9], c=[1,1]
+  DGEEQU 1x1: A=[[5]] -> r=[0.2], c=[1]
+  SGBEQU: 2x2 diagonal banded kl=0 ku=0 -> r=[1/3,1/5], c=[1,1]
+  DGBEQU: 1x1 kl=0 ku=0 -> r=[0.5], c=[1]
+  SPOEQU 2x2: diag=[4,9] -> s=[0.5, 1/3]
+  SPOEQU 1x1: a[0]=0 -> info=1 (zero/negative diagonal)
+  DPOEQU 1x1: a[0]=16 -> s=[0.25]
+  SPBEQU upper kd=0: 2x2 diagonal [4,9] -> s=[0.5, 1/3]
+  DPBEQU lower kd=0: 2x2 diagonal [1,4] -> s=[1, 0.5]
+  SPPEQU upper 2x2: diag=[4,9] packed -> s=[0.5, 1/3]
+  DPPEQU lower 2x2: diag=[1,4] packed -> s=[1, 0.5]
+  SGBCON 1x1: factored U-diagonal=2 anorm=2 -> rcond=1
+  SGTCON 1x1: d=[2] anorm=5 -> rcond=2/5
+  SGTCON n=0: empty -> rcond=1
+  DGTCON 1x1: d=[5], anorm=5 -> rcond=1
+  SPTCON: d=[4,9] e=[0] anorm=9 -> rcond=4/9
+  SPTCON n=0: empty -> rcond=1
+  DPTCON 1x1: d=[25] e=[] anorm=25 -> rcond=1
+
+Non-Symmetric Eigenvalue - Balancing
+  strevc_ n=0 quick return
+  ztgevc_ n=0 quick return
+
+Bidiagonal SVD Helpers
+  zbdsqr_ smoke test
+  sbdsdc_
+  dbdsdc_
+
+Generalized Eigenvalue - Computational
+  zsygst_
+  chegst_
+  zhegst_
+  zgghrd_ reduces a 3x3 pair
+  ctgsen_ extracts a 2x2 spectrum
+  ztgsen_ extracts a 2x2 spectrum
+  stgsyl_ solves 1x1 coupled system
+  dtgsyl_ solves 1x1 coupled system
+  ctgsyl_ solves 1x1 coupled system
+  ztgsyl_ solves 1x1 coupled system
+
+Symmetric/Hermitian Eigenvalue - Tridiagonal Solver
+  ssteqr_
+  dsteqr_
+  csteqr_
+  zsteqr_
+  sstevd_
+  dstevd_
+  ssterf_
+  dsterf_
+  sstebz_
+  dstebz_
+  spteqr_
+
+Non-Symmetric Eigenvalue - Hessenberg Reduction & Schur Form
+  sorghr_
+  dorghr_
+  cunghr_
+  zunghr_
+  sormhr_
+  dormhr_
+  cunmhr_
+  zunmhr_
+  shseqr_
+  dhseqr_
+  chseqr_
+  zhseqr_
+
+Bidiagonal Reduction for SVD Support
+  sorgbr_
+  dorgbr_
+  cungbr_
+  zungbr_
+  sormbr_
+  dormbr_
+  cunmbr_
+  zunmbr_
+  slabrd_
+  dlabrd_
+  clabrd_
+  zlabrd_
+  sorgtr_
+  dorgtr_
+  cungtr_
+  zungtr_
+
+Orthogonal Factorizations (QR, LQ, RQ, QL, RZ)
+  sgeqp3_ pivots a 1x2 row
+  dgeqp3_ pivots a 1x2 row
+  cgeqp3_ pivots a 1x2 row
+  zgeqp3_ pivots a 1x2 row
+  sgeqpf_ pivots a 1x2 row
+  dgeqpf_ pivots a 1x2 row
+  cgeqpf_ pivots a 1x2 row
+  zgeqpf_ pivots a 1x2 row
+  sorglq_ builds a reflector row
+  dorglq_ builds a reflector row
+  cunglq_ builds a unitary row
+  zunglq_ builds a unitary row
+  cunmlq_ applies reflector from the left
+  zunmlq_ applies reflector from the left
+  sorgl2_ builds an orthogonal row
+  dorgl2_ builds an orthogonal row
+  cungl2_ builds a unitary row
+  zungl2_ builds a unitary row
+  sgerqf_ factors a simple row
+  dgerqf_ factors a simple row
+  cgerqf_ factors a simple row
+  zgerqf_ factors a simple row
+  sorgrq_ builds a simple Q
+  dorgrq_ builds a simple Q
+  cungrq_ builds a simple Q
+  zungrq_ builds a simple Q
+  sormrq_ applies a simple reflector
+  dormrq_ applies a simple reflector
+  cunmrq_ applies a simple reflector
+  zunmrq_ applies a simple reflector
+  sggqrf_ factors 1x1 coupled matrices
+  dggqrf_ factors 1x1 coupled matrices
+  cggqrf_ factors 1x1 coupled matrices
+  zggqrf_ factors 1x1 coupled matrices
+  sggrqf_ factors 1x1 coupled matrices
+  dggrqf_ factors 1x1 coupled matrices
+  cggrqf_ factors 1x1 coupled matrices
+  zggrqf_ factors 1x1 coupled matrices
+  sgerq2_ validates m
+  dgerq2_ handles a simple reflector
+  cgerq2_ handles a simple reflector
+  zgerq2_ handles a simple reflector
+  sorgr2_ validates n
+  dorgr2_ builds identity when k is zero
+  cungr2_ builds a one-reflector row
+  zungr2_ builds a one-reflector row
+  SGEQLF 3x2 factorization
+  DGEQLF 3x2 factorization
+  CGEQLF 3x2 factorization
+  ZGEQLF 3x2 factorization
+  SGEQL2 3x2 factorization
+  DGEQL2 3x2 factorization
+  CGEQL2 3x2 factorization
+  ZGEQL2 3x2 factorization
+  SORGQL 3x3: Q^T*Q = I
+  DORGQL 3x3: Q^T*Q = I
+  CUNGQL 3x3: Q^H*Q = I
+  ZUNGQL 3x3: Q^H*Q = I
+  SORG2L 3x3: Q^T*Q = I
+  DORG2L 3x3: Q^T*Q = I
+  CUNG2L 3x3: Q^H*Q = I
+  ZUNG2L 3x3: Q^H*Q = I
+  SORMQL left notrans: norm preservation
+  DORMQL left notrans: norm preservation
+  CUNMQL left notrans: norm preservation
+  ZUNMQL left notrans: norm preservation
+  stzrzf_ reduces a 1x2 row
+  dtzrzf_ reduces a 1x2 row
+  ctzrzf_ reduces a 1x2 complex row
+  ztzrzf_ reduces a 1x2 complex row
+  sormrz_ applies an RZ reflector from the right
+  dormrz_ applies an RZ reflector from the right
+  cunmrz_ applies a complex RZ reflector from the right
+  zunmrz_ applies a complex RZ reflector from the right
+  sormr3_ applies an RZ reflector from the right
+  dormr3_ applies an RZ reflector from the right
+  cunmr3_ applies a complex RZ reflector from the right
+  zunmr3_ applies a complex RZ reflector from the right
+
+Missing Operations Batch 1
+  srotmg_ zero input produces identity flag
+  drotmg_ nonzero input produces finite outputs and valid flag
+  srotm_ applies flag=1 modified rotation
+  drotm_ flag=-2 leaves vectors unchanged
+  cgbmv_ no-transpose banded multiply
+  zgbmv_ no-transpose banded multiply
+  csymv_ upper symmetric complex multiply
+  zsymv_ upper symmetric complex multiply
+  dbmv_ real alias banded multiply
+  sher_ real alias rank-1 update
+  dher_ real alias rank-1 update
+  sher2_ real alias rank-2 update
+  dher2_ real alias rank-2 update
+  shbmv_ real alias banded multiply
+  dhbmv_ real alias banded multiply
+  shpmv_ real alias packed multiply
+  dhpmv_ real alias packed multiply
+  ssyr2k_ real symmetric rank-2k update
+  dsyr2k_ real symmetric rank-2k update
+  sgesvx_ real expert solve
+  dgesvx_ real expert solve
+  cgesvx_ complex expert solve
+  zgesvx_ complex expert solve
+  sgesvxx_ real expert solve
+  dgesvxx_ real expert solve
+  cgesvxx_ complex expert solve
+  zgesvxx_ complex expert solve
+  dgbsv_ covered by direct driver tests
+  cgbsv_ covered by direct driver tests
+  zgbsv_ covered by direct driver tests
+  sgbsvx_ covered by direct driver tests
+  dgbsvx_ covered by direct driver tests
+  cgbsvx_ covered by direct driver tests
+  zgbsvx_ covered by direct driver tests
+  dgtsv_ solves a 1x1 tridiagonal system
+  cgtsv_ solves a 1x1 complex tridiagonal system
+  zgtsv_ solves a 1x1 complex tridiagonal system
+  sgtsvx_ solves a 1x1 tridiagonal system with estimates
+  dgtsvx_ solves a 1x1 tridiagonal system with estimates
+  cgtsvx_ solves a 1x1 complex tridiagonal system with estimates
+  zgtsvx_ solves a 1x1 complex tridiagonal system with estimates
+  dposv_: Solve 1x1 diagonal positive-definite system
+  cposv_: Solve 1x1 diagonal Hermitian positive-definite system
+  zposv_: Solve 1x1 diagonal Hermitian positive-definite system
+  dposvx_: Solve 1x1 diagonal positive-definite expert system
+  cposvx_: Solve 1x1 diagonal Hermitian positive-definite expert system
+  zposvx_: Solve 1x1 diagonal Hermitian positive-definite expert system
+  sposvxx_: Solve 1x1 diagonal positive-definite expert-refined system
+  dposvxx_: Solve 1x1 diagonal positive-definite expert-refined system
+  cposvxx_: Solve 1x1 diagonal Hermitian positive-definite expert-refined system
+  zposvxx_: Solve 1x1 diagonal Hermitian positive-definite expert-refined system
+  spbsv_: Solve 1x1 diagonal banded positive-definite system
+  dpbsv_: Solve 1x1 diagonal banded positive-definite system
+  cpbsv_: Solve 1x1 diagonal Hermitian banded positive-definite system
+  zpbsv_: Solve 1x1 diagonal Hermitian banded positive-definite system
+  spbsvx_: Solve 1x1 diagonal banded positive-definite expert system
+  dpbsvx_: Solve 1x1 diagonal banded positive-definite expert system
+  cpbsvx_: Solve 1x1 diagonal Hermitian banded positive-definite expert system
+  zpbsvx_: Solve 1x1 diagonal Hermitian banded positive-definite expert system
+  sptsv_: Solve 1x1 diagonal tridiagonal positive-definite system
+  dptsv_: Solve 1x1 diagonal tridiagonal positive-definite system
+  cptsv_: Solve 1x1 diagonal Hermitian tridiagonal positive-definite system
+  zptsv_: Solve 1x1 diagonal Hermitian tridiagonal positive-definite system
+  sptsvx_: Solve 1x1 diagonal tridiagonal positive-definite expert system
+  dptsvx_: Solve 1x1 diagonal tridiagonal positive-definite expert system
+  cptsvx_: Solve 1x1 diagonal Hermitian tridiagonal positive-definite expert system
+  zptsvx_: Solve 1x1 diagonal Hermitian tridiagonal positive-definite expert system
+  ssysv_: Solve 1x1 diagonal symmetric system
+  dsysv_: Solve 1x1 diagonal symmetric system
+  csysv_: Solve 1x1 diagonal complex symmetric system
+  zsysv_: Solve 1x1 diagonal complex symmetric system
+  ssysvx_: Solve 1x1 diagonal symmetric expert system
+  dsysvx_: Solve 1x1 diagonal symmetric expert system
+  csysvx_: Solve 1x1 diagonal complex symmetric expert system
+  zsysvx_: Solve 1x1 diagonal complex symmetric expert system
+  ssysvxx_: Solve 1x1 diagonal symmetric expert-refined system
+  dsysvxx_: Solve 1x1 diagonal symmetric expert-refined system
+  csysvxx_: Solve 1x1 diagonal complex symmetric expert-refined system
+  zsysvxx_: Solve 1x1 diagonal complex symmetric expert-refined system
+  chesv_: Solve 1x1 diagonal Hermitian indefinite system
+  zhesv_: Solve 1x1 diagonal Hermitian indefinite system
+  chesvx_: Solve 1x1 diagonal Hermitian indefinite expert system
+  zhesvx_: Solve 1x1 diagonal Hermitian indefinite expert system
+  chesvxx_: Solve 1x1 diagonal Hermitian expert-refined system
+  zhesvxx_: Solve 1x1 diagonal Hermitian expert-refined system
+  sspsv_: Solve 2x2 packed symmetric indefinite system
+  dspsv_: Solve 2x2 packed symmetric indefinite system
+  cspsv_: Solve 2x2 packed symmetric indefinite system
+  zspsv_: Solve 2x2 packed symmetric indefinite system
+  chpsv_: Solve 2x2 packed Hermitian indefinite system
+  zhpsv_: Solve 2x2 packed Hermitian indefinite system
+  chpsvx_: Solve 2x2 packed Hermitian indefinite expert system
+  zhpsvx_: Solve 2x2 packed Hermitian indefinite expert system
+  sspsvx_: Solve 2x2 packed symmetric indefinite expert system
+  dspsvx_: Solve 2x2 packed symmetric indefinite expert system
+  dgels_: Solve a 1x1 least-squares system
+  cgels_: Solve a 1x1 complex least-squares system
+  zgels_: Solve a 1x1 complex least-squares system
+  dgelsy_: Solve a 1x1 rank-revealing least-squares system
+  cgelsy_: Solve a 1x1 complex rank-revealing least-squares system
+  zgelsy_: Solve a 1x1 complex rank-revealing least-squares system
+  sgelss_: Solve a 1x1 SVD least-squares system
+  dgelss_: Solve a 1x1 SVD least-squares system
+  cgelss_: Solve a 1x1 complex SVD least-squares system
+  zgelss_: Solve a 1x1 complex SVD least-squares system
+  dgelsd_: Solve a 1x1 divide-and-conquer least-squares system
+  cgelsd_: Solve a 1x1 complex divide-and-conquer least-squares system
+  zgelsd_: Solve a 1x1 complex divide-and-conquer least-squares system
+  sgglse_: Solve a 1x1 constrained least-squares system with no explicit constraints
+  dgglse_: Solve a 1x1 constrained least-squares system with no explicit constraints
+  cgglse_: Solve a 1x1 complex constrained least-squares system with no explicit constraints
+  zgglse_: Solve a 1x1 complex constrained least-squares system with no explicit constraints
+  sggglm_: Solve a 1x1 Gauss-Markov system with no residual block
+  dggglm_: Solve a 1x1 Gauss-Markov system with no residual block
+  cggglm_: Solve a 1x1 complex Gauss-Markov system with no residual block
+  zggglm_: Solve a 1x1 complex Gauss-Markov system with no residual block
+  cheevx_
+  zheevx_
+  ssyevd_
+  dsyevd_
+  cheevd_
+  zheevd_
+  cheevr_
+  zheevr_
+  sspev_: Eigenvalues of a 2x2 packed symmetric matrix
+  dspev_: Eigenvalues of a 2x2 packed symmetric matrix
+  chpev_
+  zhpev_
+  sspevx_: Select the larger eigenvalue by index
+  dspevx_: Select the larger eigenvalue by value range
+  chpevx_
+  zhpevx_
+  sspevd_: Query workspace then compute packed eigenvalues
+  dspevd_: Query workspace then compute packed eigenvalues
+  chpevd_
+  zhpevd_
+  ssbev_
+  dsbev_
+  chbev_
+  zhbev_
+  ssbevx_
+  dsbevx_
+  chbevx_
+  zhbevx_
+  ssbevd_
+  dsbevd_
+  chbevd_
+  zhbevd_
+  sgeesx_
+  dgeesx_
+  sgeevx_
+  dgeevx_
+  cgeevx_
+  zgeevx_
+  ssygvx_
+  dsygvx_
+  chegvx_
+  zhegvx_
+  ssygvd_
+  dsygvd_
+  chegvd_
+  zhegvd_
+  sspgv_
+  dspgv_
+  chpgv_
+  zhpgv_
+  sspgvx_
+  dspgvx_
+  chpgvx_
+  zhpgvx_
+  sspgvd_
+  dspgvd_
+  chpgvd_
+  zhpgvd_
+  sspgst_
+  dspgst_
+  chpgst_
+  zhpgst_
+  ssbgv_
+  ssbgst_
+  dsbgv_
+  dsbgst_
+  chbgst_
+  zhbgst_
+  chbgv_
+  zhbgv_
+  ssbgvx_
+  dsbgvx_
+  chbgvx_
+  zhbgvx_
+  ssbgvd_
+  dsbgvd_
+  chbgvd_
+  zhbgvd_
+  csygv_ 1x1 generalized eigenvalue
+  zsygv_ 1x1 generalized eigenvalue
+  csygvd_ 1x1 generalized eigenvalue
+  zsygvd_ 1x1 generalized eigenvalue
+  csygvx_ 1x1 selected eigenvalue
+  zsygvx_ 1x1 selected eigenvalue
+  dgges_
+  cgges_
+
+Missing Operations Batch 2
+  zgges_
+  dggesx_
+  cggesx_
+  zggesx_
+  dggev_
+  cggev_
+  zggev_
+  dggevx_
+  cgeevx_
+  zgeevx_
+  cggevx_
+  zggevx_
+  dggsvd_
+  cggsvd_
+  zggsvd_
+  dhetd2_
+  sgerfs_
+  dgerfs_
+  cgerfs_
+  zgerfs_
+  cgeequ_
+  zgeequ_
+  sgbtrf_
+  dgbtrf_
+  sgbtrs_
+  dgbtrs_
+  cgbcon_
+  zgbcon_
+  sgbrfs_
+  dgbrfs_
+  cgbrfs_
+  zgbrfs_
+  cgbequ_
+  zgbequ_
+  cgtcon_
+  zgtcon_
+  sgtrfs_
+  dgtrfs_
+  cgtrfs_
+  zgtrfs_
+  sporfs_
+  dporfs_
+  cporfs_
+  zporfs_
+  cpoequ_
+  zpoequ_
+  spptri_ n=2 lower: invert SPD packed matrix
+  dpptri_ n=2 lower: invert SPD packed matrix
+  cpptri_ n=1 diagonal: invert 1x1 Hermitian PD packed
+  zpptri_ n=1 diagonal: invert 1x1 Hermitian PD packed
+  sppcon_
+  dppcon_
+  cppcon_
+  zppcon_
+  spprfs_
+  dpprfs_
+  cpprfs_
+  zpprfs_
+  cppequ_
+  zppequ_
+  cpbcon_
+  zpbcon_
+  spbrfs_
+  dpbrfs_
+  cpbrfs_
+  zpbrfs_
+  cpbequ_
+  zpbequ_
+  cptcon_
+  zptcon_
+  sptrfs_
+  dptrfs_
+  cptrfs_
+  zptrfs_
+  ssyrfs_
+  dsyrfs_
+  csyrfs_
+  zsyrfs_
+  cherfs_
+  zherfs_
+  ssytri2_
+  dsytri2_
+  csytri2_
+  SSPTRF+SSPTRS: n=2 upper packed float factor+solve
+  DSPTRF+DSPTRS: n=2 upper packed double factor+solve
+  CSPTRF+CSPTRS: n=2 complex symmetric packed factor+solve
+  ZSPTRF+ZSPTRS: n=2 double complex symmetric packed factor+solve
+  CHPTRF+CHPTRS: n=2 Hermitian packed factor+solve
+  ZHPTRF+ZHPTRS: n=2 double Hermitian packed factor+solve
+  SSPTRI: n=1 float symmetric packed inverse
+  DSPTRI: n=1 double symmetric packed inverse
+  CSPTRI: n=1 complex symmetric packed inverse
+  ZSPTRI: n=1 double complex symmetric packed inverse
+  CHPTRI: n=1 complex Hermitian packed inverse
+  ZHPTRI: n=1 double Hermitian packed inverse
+  SSPCON: n=2 float condition estimate
+  DSPCON: n=2 double condition estimate
+  CSPCON: n=1 complex condition estimate
+  ZSPCON: n=1 double complex condition estimate
+  CHPCON: n=1 Hermitian condition estimate
+  ZHPCON: n=1 double Hermitian condition estimate
+  ssprfs_
+  dsprfs_
+  csprfs_
+  zsprfs_
+  chprfs_
+  zhprfs_
+  ssytrf_rook_
+  dsytrf_rook_
+  csytrf_rook_
+  zsytrf_rook_
+  chetrf_rook_
+  zhetrf_rook_
+  ssytrf_aa_
+  ssbtrf_
+  dsbtrf_
+  chbtrf_
+  zhbtrf_
+  strrfs_
+  dtrrfs_
+  ctrrfs_
+  ztrrfs_
+  STPTRI upper 2x2: A*inv(A)=I
+  DTPTRI lower 2x2: A*inv(A)=I
+  CTPTRI upper 2x2
+  ZTPTRI upper 2x2
+  STPTRS upper 2x2 solve
+  DTPTRS lower 2x2 solve
+  CTPTRS upper 2x2 solve
+  ZTPTRS lower 2x2 solve
+  CTPCON upper 2x2 condition
+  ZTPCON lower 2x2 condition
+  STPRFS upper 2x2: error bounds small
+  DTPRFS lower 2x2: error bounds small
+  CTPRFS upper 2x2: error bounds small
+  ZTPRFS lower 2x2: error bounds small
+  STBTRS upper kd=1 3x3 solve
+  DTBTRS lower kd=1 3x3 solve
+  CTBTRS upper kd=1 2x2 solve
+  ZTBTRS lower kd=1 2x2 solve
+  CTBCON upper kd=1 2x2 condition
+  ZTBCON lower kd=0 1x1 condition
+  STBRFS upper kd=1 3x3: error bounds small
+  DTBRFS lower kd=1 3x3: error bounds small
+  CTBRFS upper kd=1 2x2: error bounds small
+  ZTBRFS lower kd=1 2x2: error bounds small
+  csytrd_
+  zsytrd_
+  slacon_ iterative estimate
+  dlacon_ iterative estimate
+  clacon_ iterative estimate
+  zlacon_ iterative estimate
+  slarf_ left reflector
+  dlarf_ left reflector
+  clarf_ left reflector
+  zlarf_ left reflector
+
+Missing Operations Batch 3
+  slarfb_ left block reflector
+  dlarfb_ left block reflector
+  clarfb_ left block reflector
+  zlarfb_ left block reflector
+  slarft_ basic triangular factor
+  dlarft_ basic triangular factor
+  clarft_ basic triangular factor
+  zlarft_ basic triangular factor
+  slarfx_ left reflector
+  dlarfx_ left reflector
+  clarfx_ left reflector
+  zlarfx_ left reflector
+  slartg_
+  dlartg_
+  clartg_
+  zlartg_
+  slartv_ applies real plane rotations
+  dlartv_ applies real plane rotations
+  clartv_ applies complex plane rotations
+  zlartv_ applies complex plane rotations
+  slasr_ applies plane rotations to a real matrix
+  dlasr_ applies plane rotations to a real matrix
+  clacgv_ conjugates a complex single vector
+  zlacgv_ conjugates a complex double vector
+  sla_gbamv_ applies absolute banded no-trans multiply
+  dla_gbamv_ applies transpose band traversal
+  cla_gbamv_ uses complex abs1 semantics
+  zla_gbamv_ accepts conjugate-transpose code
+  sgbmvx_ applies banded multiply with beta scaling
+  dgbmvx_ accepts conjugate code as transpose for real inputs
+  cgbmvx_ transpose path does not conjugate
+  zgbmvx_ conjugate-transpose conjugates band entries
+  slapmt_ forward permutation follows K and restores K
+  dlapmt_ backward permutation applies inverse mapping
+  clapmt_ forward permutation reorders complex columns
+  zlapmt_ quick return leaves matrix and permutation unchanged
+  slagtf_ factors a shifted 2x2 tridiagonal without pivoting
+  dlagtf_ records a pivot and second superdiagonal when interchange wins
+  clagtf_ handles complex lambda shifts in the no-pivot path
+  zlagtf_ marks a shifted singleton as near singular
+  slapy2_ propagates NaN inputs
+  dlapy2_ preserves infinity
+  slapy3_ preserves infinity without collapsing to NaN
+  dlapy3_ propagates NaN when max reduction would otherwise hide it
+  slabad_ keeps ordinary IEEE bounds unchanged
+  dlabad_ keeps ordinary finite inputs unchanged
+  slamch_ handles descriptive selectors
+  dlamch_ handles descriptive selectors
+  slasv2_
+  dlasv2_
+  slaebz_ counts eigenvalues in a diagonal interval
+  dlaebz_ counts eigenvalues in a diagonal interval
+  sladiv_ divides complex values in real arithmetic
+  dladiv_ divides complex values in real arithmetic
+  slaed0_ computes 2x2 tridiagonal eigenvalues
+  dlaed0_ computes 2x2 tridiagonal eigenvalues
+  slaed1_ merges a 2x2 rank-one update
+  dlaed1_ merges a 2x2 rank-one update
+  slaed2_ deflates a tiny update
+  dlaed2_ keeps separated eigenvalues
+  slaed3_ builds a repaired 2x2 eigensystem
+  dlaed3_ expands a type-2 split eigenvector
+  slaed4_ computes the first 2x2 secular root
+  dlaed4_ computes the second 2x2 secular root
+  slaed5_ computes the lower 2x2 secular root
+  dlaed5_ computes the upper 2x2 secular root
+  slaed6_ finds the lower three-pole root
+  dlaed6_ finds the upper three-pole root
+  slaed7_ sorts eigenvalues and records the permutation
+  dlaed7_ reorders Q when eigenvectors are requested
+  slaed8_ fully deflates a tiny rank-one update
+  dlaed8_ fully deflates a tiny rank-one update
+  slaed9_ restores the full secular-eigenvector ABI
+  dlaed9_ restores the full secular-eigenvector ABI
+  slaeda_ assembles the base updating vector
+  dlaeda_ assembles the base updating vector
+  slaev2_
+  dlaev2_
+  slaexc_
+  dlaexc_
+  claexc_
+  zlaexc_
+  slaein_
+  dlaein_
+  claein_
+  zlaein_
+  slahqr_
+  dlahqr_
+  clahqr_
+  zlahqr_
+  slahrd_
+  dlahrd_
+  clahrd_
+  zlahrd_
+  slaic1_
+  dlaic1_
+  claic1_
+  zlaic1_
+  slaln2_
+  dlaln2_
+  slaqr0_
+  dlaqr0_
+  slaqr1_
+  dlaqr1_
+  slaqr2_
+  dlaqr2_
+  slasq1_ normalizes diagonal magnitudes through the aggregate harness
+  dlasq1_ rejects invalid N through the aggregate harness
+  slasq2_ makes the qd-array non-negative through the aggregate harness
+  dlasq2_ rejects invalid N through the aggregate harness
+  slasq3_ advances iteration state through the aggregate harness
+  dlasq3_ counts failure for invalid bounds through the aggregate harness
+  slasq4_ chooses a shift through the aggregate harness
+  dlasq4_ returns default state for invalid bounds through the aggregate harness
+  slasq5_ advances the dqds state through the aggregate harness
+  dlasq5_ clears minima for invalid bounds through the aggregate harness
+  slasq6_ normalizes entries through the aggregate harness
+  dlasq6_ returns zero for invalid bounds through the aggregate harness
+  slasd0_ reports invalid arguments through the Fortran entry point
+  dlasd0_ reports invalid arguments through the Fortran entry point
+  slasd1_ returns cleanly for a fully deflated merge
+  dlasd1_ returns cleanly for a fully deflated merge
+  slasd2_ merges the left, right, and center values
+  dlasd2_ merges the left, right, and center values
+  slasd3_ copies DSIGMA through the aggregate harness
+  dlasd3_ copies DSIGMA through the aggregate harness
+  slasd4_ reports invalid rho through the aggregate harness
+  dlasd4_ reports invalid rho through the aggregate harness
+  slasd5_ updates sigma and work through the aggregate harness
+  dlasd5_ updates sigma and work through the aggregate harness
+  slasd6_ reports invalid SQRE through the aggregate harness
+  dlasd6_ reports invalid LDGNUM through the aggregate harness
+  slasd7_ reports invalid LDGNUM through the aggregate harness
+  dlasd7_ reports invalid SQRE through the aggregate harness
+  slasd8_ quick return stores the absolute singular value through the aggregate harness
+  dlasd8_ reports invalid LDDIFR through the aggregate harness
+  slasda_ reports the midpoint split through the aggregate harness
+  dlasda_ rejects undersized SMLSIZ through the aggregate harness
+  slasdq_ makes singular values non-negative through the aggregate harness
+  dlasdq_ rejects invalid NCVT through the aggregate harness
+  slasdt_ builds a balanced tree through the aggregate harness
+  dlasdt_ returns a single node for trivial input through the aggregate harness
+  slasdx_ stores RHO in the merged singular value slot through the aggregate harness
+  dlasdx_ rejects invalid SQRE through the aggregate harness
+  slasrt_ sorts ascending and reports invalid ids
+** On entry to SLASD6, parameter number  4 had an illegal value
+  dlasrt_ sorts descending and rejects negative n
+  slar1v_ builds inverse vector over interval
+  dlar1v_ builds inverse vector over interval
+  slarra_ detects split points
+** On entry to DLASD6, parameter number 16 had an illegal value
+** On entry to SLASD7, parameter number 24 had an illegal value
+** On entry to DLASD7, parameter number  4 had an illegal value
+** On entry to DLASD8, parameter number  9 had an illegal value
+  dlarra_ detects split points
+  slarrb_ refines eigenvalue intervals
+  dlarrb_ refines eigenvalue intervals
+  slarrc_ counts eigenvalues in interval
+  dlarrc_ counts eigenvalues in interval
+
+Missing Operations Batch 4
+  slarrf_ copies and shifts a cluster
+  dlarrf_ copies and shifts a cluster
+  slarrj_ refines eigenvalue approximations
+  dlarrj_ refines eigenvalue approximations
+  slarrk_ approximates kth eigenvalue
+  dlarrk_ approximates kth eigenvalue
+  slarrr_ accepts a diagonally dominant relative-accuracy case
+  dlarrr_ rejects a poorly conditioned relative-accuracy case
+  slarrv_ builds coupled eigenvectors
+  dlarrv_ builds coupled eigenvectors
+  slaqp2_
+  dlaqp2_
+  claqp2_
+  zlaqp2_
+  slaqps_
+  dlaqps_
+  claqps_
+  zlaqps_
+  slarnv_
+  dlarnv_
+  clarnv_
+  zlarnv_
+  slarz_
+  dlarz_
+  clarz_
+  zlarz_
+  slarzt_ forms a lower triangular factor
+  dlarzt_ forms a lower triangular factor
+  clarzt_ forms a lower triangular factor
+  zlarzt_ forms a lower triangular factor
+  slatrz_ factors an upper trapezoid
+  dlatrz_ factors an upper trapezoid
+  clatrz_ factors an upper trapezoid
+  zlatrz_ factors an upper trapezoid
+  slatrd_ reduces the first column of a symmetric matrix
+  dlatrd_ reduces the last column of a symmetric matrix
+  clatrd_ reduces a Hermitian panel with real E output
+  zlatrd_ reduces a Hermitian upper panel with real E output
+  slatrs_ solves an upper triangular system with cnorm generation
+  dlatrs_ solves a transposed unit lower system
+  clatrs_ solves a lower complex triangular system
+  zlatrs_ solves a conjugate-transposed upper complex system
+  slatbs_ solves an upper triangular band system
+  dlatbs_ solves a transposed unit lower band system
+  clatbs_ solves a lower complex triangular band system
+  zlatbs_ solves a conjugate-transposed upper complex band system
+  slatps_ solves an upper packed triangular system
+  dlatps_ solves a lower packed triangular system
+  clatps_ solves a lower complex packed triangular system
+  zlatps_ solves a conjugate-transposed upper complex packed system
+  slatdf_ chooses the larger default-branch solution
+  dlatdf_ uses the inverse-column heuristic for ijob=2
+  clatdf_ chooses the larger complex default-branch solution
+  zlatdf_ uses the complex inverse-column heuristic for ijob=2
+  SLAUU2: n=2 upper U*U^T float
+  SLAUU2: n=2 lower L^T*L float
+  DLAUU2: n=2 upper U*U^T double
+  DLAUU2: n=2 lower L^T*L double
+  CLAUU2: n=2 upper U*U^H complex
+  ZLAUU2: n=2 upper U*U^H double complex
+  SLAUUM: n=2 upper U*U^T float
+  DLAUUM: n=2 upper U*U^T double
+  CLAUUM: n=2 upper U*U^H complex
+  ZLAUUM: n=2 upper U*U^H double complex
+  slarge_ applies seeded orthogonal similarity
+  dlarge_ applies seeded orthogonal similarity
+  slargv_
+  dlargv_
+  clargv_
+  zlargv_
+  clacrm_ multiplies a complex matrix by a real matrix
+  zlacrm_ multiplies a complex matrix by a real matrix
+  clacrt_ applies a plane rotation
+  zlacrt_ applies a plane rotation
+  claesy_ diagonal case sorts eigenvalues by magnitude
+  zlaesy_ diagonal case sorts eigenvalues by magnitude
+  srscl_ rescales a real vector
+  drscl_ rescales a real vector
+  csrscl_ rescales a complex vector
+  zdrscl_ rescales a complex vector
+  ilaenv_ reports a block size
+  iladlc_ finds the last non-zero column
+  iladlr_ finds the last non-zero row
+  icmax1_ uses the genuine complex magnitude
+  scsum1_ sums complex magnitudes
+  dzsum1_ sums complex magnitudes
+  lsame_
+  xerbla_
+
+LAPACK Computational Results:
+  Total:  3070
+  Passed: 3070
+  Failed: 0
+  Success Rate: 100.0%
+start of SGELSD
+start of SGELSD
+overdetermined, path 1 
+end of SGELSD

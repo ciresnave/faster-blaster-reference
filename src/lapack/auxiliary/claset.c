@@ -10,8 +10,8 @@
 #include "../../../include/complex_math_builtins.h"
 #include <blas_reference.h>
 
-LAPACK_AUX FBR_EXPORT void claset_(char *uplo, int *m, int *n, float _Complex *alpha,
-                        float _Complex *beta, float _Complex *a, int *lda) {
+LAPACK_AUX FBR_EXPORT void claset_(const char *uplo, const int *m, const int *n, const float _Complex *alpha,
+                                   const float _Complex *beta, float _Complex *a, const int *lda) {
     int mm = *m, nn = *n, ldav = *lda;
     float _Complex alph = *alpha, bet = *beta;
     char up = *uplo;
@@ -46,4 +46,3 @@ LAPACK_AUX FBR_EXPORT void claset_(char *uplo, int *m, int *n, float _Complex *a
         a[i + i * ldav] = bet;
     }
 }
-

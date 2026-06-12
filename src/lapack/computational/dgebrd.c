@@ -13,6 +13,7 @@ LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, con
              double *e, double *tauq, double *taup, double *work,
              const int *lwork, int *info) {
   int i, minmn, nv, nh, nq, np;
+  int lda_val;
   double alpha, one = 1.0, zero = 0.0;
   int incx = 1;
 
@@ -32,8 +33,8 @@ LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, con
     return;
   }
   if (*lwork < 1 && *lwork != -1) {
-    *info = -9;
-    return;
+      *info = -10;
+      return;
   }
 
   /* Workspace query */
@@ -42,6 +43,7 @@ LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, con
     return;
   }
 
+  lda_val = *lda;
   minmn = (*m < *n) ? *m : *n;
 
   /* Quick return */
@@ -64,12 +66,10 @@ LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, con
       /* Apply H(i) to A(i:m-1, i+1:n) from the left */
       if (i < *n - 1) {
         np = *n - i - 1;
-        dgemv_("T", &nv, &np, &one, &A[i + (i + 1) * (*lda)], lda,
-               &A[i + i * (*lda)], &incx, &zero, work, &incx);
+        dgemv_("T", &nv, &np, &one, &A[i + (i + 1) * (*lda)], &lda_val, &A[i + i * (*lda)], &incx, &zero, work, &incx);
 
         alpha = -tauq[i];
-        dger_(&nv, &np, &alpha, &A[i + i * (*lda)], &incx, work, &incx,
-              &A[i + (i + 1) * (*lda)], lda);
+        dger_(&nv, &np, &alpha, &A[i + i * (*lda)], &incx, work, &incx, &A[i + (i + 1) * (*lda)], &lda_val);
       }
 
       A[i + i * (*lda)] = d[i];
@@ -89,12 +89,12 @@ LAPACK_KERNEL FBR_EXPORT void dgebrd_(const int *m, const int *n, double *A, con
       /* Apply G(i) to A(i+1:m-1, i+1:n) from the right */
       if (i < *m - 1) {
         nq = *m - i - 1;
-        dgemv_("N", &nq, &nh, &one, &A[(i + 1) + (i + 1) * (*lda)], lda,
-               &A[i + (i + 1) * (*lda)], lda, &zero, work, &incx);
+        dgemv_("N", &nq, &nh, &one, &A[(i + 1) + (i + 1) * (*lda)], &lda_val, &A[i + (i + 1) * (*lda)], &lda_val, &zero,
+               work, &incx);
 
         alpha = -taup[i];
-        dger_(&nq, &nh, &alpha, work, &incx, &A[i + (i + 1) * (*lda)], lda,
-              &A[(i + 1) + (i + 1) * (*lda)], lda);
+        dger_(&nq, &nh, &alpha, work, &incx, &A[i + (i + 1) * (*lda)], &lda_val, &A[(i + 1) + (i + 1) * (*lda)],
+              &lda_val);
       }
 
       A[i + (i + 1) * (*lda)] = e[i];

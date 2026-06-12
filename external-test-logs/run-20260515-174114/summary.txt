@@ -1,0 +1,5 @@
+buildExitCode=0
+passed=2
+failed=0
+test_fb_tensor_contract_batched_d_basic exit=0 durationSeconds=0.064 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_tensor_contract_batched_d_basic.exe log=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\external-test-logs\run-20260515-174114\test_fb_tensor_contract_batched_d_basic.log
+test_fb_tensor_transpose_scale_d_basic exit=0 durationSeconds=0.063 executable=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\tests\test_fb_tensor_transpose_scale_d_basic.exe log=C:\Users\cires\OneDrive\Documents\projects\faster-blaster-reference\external-test-logs\run-20260515-174114\test_fb_tensor_transpose_scale_d_basic.log

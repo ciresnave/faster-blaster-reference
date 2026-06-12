@@ -1,0 +1,17 @@
+
+pdgelss basic
+  pdgelss: negative m is rejected
+  pdgelss: negative n is rejected
+  pdgelss: short lwork is rejected
+  pdgelss: workspace query matches direct call
+  pdgelss: zero-size quick return matches direct call
+  pdgelss: exact 2x2 solve matches direct call
+** On entry to DGELSD, parameter number  1 had an illegal value
+** On entry to DGELSD, parameter number  2 had an illegal value
+** On entry to DGELSD, parameter number 12 had an illegal value
+
+pdgelss Results:
+  Total:  30
+  Passed: 30
+  Failed: 0
+  Success Rate: 100.0%

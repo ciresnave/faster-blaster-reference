@@ -135,6 +135,52 @@ static void test_chpgvd_basic(void) {
         ASSERT_EQ_INT(info, -9, "chpgvd invalid ldz");
     }
 
+    TEST_CASE("Workspace query reports the minimum sizes and exact-size execution succeeds");
+    {
+        int itype = 1;
+        char jobz = 'V';
+        char uplo = 'U';
+        int n = 3;
+        float _Complex ap_query[6] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F),
+                                      make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        float _Complex bp_query[6] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F),
+                                      make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        float w[3] = {0.0F};
+        float _Complex z[9] = {0};
+        int ldz = 3;
+        float _Complex work_query[1] = {0};
+        int lwork = -1;
+        float rwork_query[1] = {0.0F};
+        int lrwork = -1;
+        int iwork_query[1] = {0};
+        int liwork = -1;
+        int info = -1;
+        float _Complex ap[6] = {make_cf(2.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(6.0F, 0.0F),
+                                make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(5.0F, 0.0F)};
+        float _Complex bp[6] = {make_cf(1.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(2.0F, 0.0F),
+                                make_cf(0.0F, 0.0F), make_cf(0.0F, 0.0F), make_cf(1.0F, 0.0F)};
+        float _Complex work[193] = {0};
+        float rwork[9] = {0.0F};
+        int iwork[1] = {0};
+
+        chpgvd_(&itype, &jobz, &uplo, &n, ap_query, bp_query, w, z, &ldz, work_query, &lwork, rwork_query, &lrwork,
+                iwork_query, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chpgvd workspace query info");
+        ASSERT_EQ_FLT(__real__ work_query[0], 193.0F, 0.0F, "chpgvd workspace query reports minimal work");
+        ASSERT_EQ_FLT(__imag__ work_query[0], 0.0F, 0.0F, "chpgvd workspace query keeps imaginary work query zero");
+        ASSERT_EQ_FLT(rwork_query[0], 9.0F, 0.0F, "chpgvd workspace query reports minimal rwork");
+        ASSERT_EQ_INT(iwork_query[0], 1, "chpgvd workspace query reports minimal iwork");
+
+        lwork = (int)__real__ work_query[0];
+        lrwork = (int)rwork_query[0];
+        liwork = iwork_query[0];
+        chpgvd_(&itype, &jobz, &uplo, &n, ap, bp, w, z, &ldz, work, &lwork, rwork, &lrwork, iwork, &liwork, &info);
+        ASSERT_EQ_INT(info, 0, "chpgvd exact-work execution info");
+        ASSERT_EQ_FLT(w[0], 2.0F, 4.0E-4F, "chpgvd exact-work eigenvalue 0");
+        ASSERT_EQ_FLT(w[1], 3.0F, 4.0E-4F, "chpgvd exact-work eigenvalue 1");
+        ASSERT_EQ_FLT(w[2], 5.0F, 4.0E-4F, "chpgvd exact-work eigenvalue 2");
+    }
+
     TEST_CASE("All eigenvalues are returned in ascending order");
     {
         int itype = 1;
@@ -148,8 +194,8 @@ static void test_chpgvd_basic(void) {
         float w[3] = {0.0F};
         float _Complex z[1] = {0};
         int ldz = 1;
-        float _Complex work[16] = {0};
-        int lwork = 16;
+        float _Complex work[193] = {0};
+        int lwork = 193;
         float rwork[16] = {0.0F};
         int lrwork = 16;
         int iwork[8] = {0};
@@ -182,8 +228,8 @@ static void test_chpgvd_basic(void) {
         float w[3] = {0.0F};
         float _Complex z[9] = {0};
         int ldz = 3;
-        float _Complex work[16] = {0};
-        int lwork = 16;
+        float _Complex work[193] = {0};
+        int lwork = 193;
         float rwork[16] = {0.0F};
         int lrwork = 16;
         int iwork[8] = {0};

@@ -1,0 +1,10 @@
+
+fb_permutation_invariant_aggregation basic
+  fb_permutation_invariant_aggregation sums features across atoms
+  fb_permutation_invariant_aggregation rejects invalid arguments
+
+fb_permutation_invariant_aggregation basic Results:
+  Total:  4
+  Passed: 4
+  Failed: 0
+  Success Rate: 100.0%

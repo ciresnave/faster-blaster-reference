@@ -7,14 +7,56 @@
 
 LAPACK_KERNEL FBR_EXPORT void dtbcon_(char *norm_ch, char *uplo, char *diag,
     int *n, int *kd, double *ab, int *ldab, double *rcond, double *work, int *iwork, int *info) {
+    int nn;
+    int kd_v;
+    int ldab_v;
+    int is_upper;
+    int is_unit;
+    int use_one;
+
+    if (!norm_ch || !uplo || !diag || !n || !kd || !ldab || !rcond || !info) {
+        return;
+    }
+
     *info = 0;
-    *rcond = 0;
-    int nn = *n, kd_v = *kd, ldab_v = *ldab;
-    (void)iwork; (void)work;
-    if (nn <= 0) return;
-    int is_upper = (*uplo == 'U' || *uplo == 'u');
-    int is_unit  = (*diag == 'U' || *diag == 'u');
-    int use_one  = (*norm_ch == '1' || *norm_ch == 'O' || *norm_ch == 'o');
+    *rcond = 0.0;
+    if (*norm_ch != '1' && *norm_ch != 'O' && *norm_ch != 'o' && *norm_ch != 'I' && *norm_ch != 'i') {
+        *info = -1;
+        return;
+    }
+    if (*uplo != 'U' && *uplo != 'u' && *uplo != 'L' && *uplo != 'l') {
+        *info = -2;
+        return;
+    }
+    if (*diag != 'N' && *diag != 'n' && *diag != 'U' && *diag != 'u') {
+        *info = -3;
+        return;
+    }
+
+    nn = *n;
+    kd_v = *kd;
+    ldab_v = *ldab;
+    if (nn < 0) {
+        *info = -4;
+        return;
+    }
+    if (kd_v < 0) {
+        *info = -5;
+        return;
+    }
+    if (ldab_v < kd_v + 1) {
+        *info = -7;
+        return;
+    }
+    if (nn == 0) {
+        *rcond = 1.0;
+        return;
+    }
+
+    (void)iwork;
+    is_upper = (*uplo == 'U' || *uplo == 'u');
+    is_unit = (*diag == 'U' || *diag == 'u');
+    use_one = (*norm_ch == '1' || *norm_ch == 'O' || *norm_ch == 'o');
 
     /* Compute norm */
     double anorm = 0;

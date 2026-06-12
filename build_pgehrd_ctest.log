@@ -1,0 +1,12 @@
+Test project C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/build-extended
+    Start 2763: test_pcgehrd_basic
+1/2 Test #2763: test_pcgehrd_basic ...............   Passed    0.02 sec
+    Start 2834: test_pzgehrd_basic
+2/2 Test #2834: test_pzgehrd_basic ...............   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+scalapack    =   0.05 sec*proc (2 tests)
+
+Total Test time (real) =   0.21 sec

@@ -1,0 +1,36 @@
+{
+  "buildExitCode": 0,
+  "passed": 4,
+  "failed": 0,
+  "generatedAt": "2026-05-15T09:23:23",
+  "results": [
+    {
+      "target": "test_psger_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psger_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.038,
+      "logFile": ".\\external-test-logs\\run-scalapack-ger-slice-rerun\\test_psger_basic.log"
+    },
+    {
+      "target": "test_pdger_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdger_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.03,
+      "logFile": ".\\external-test-logs\\run-scalapack-ger-slice-rerun\\test_pdger_basic.log"
+    },
+    {
+      "target": "test_psgerfs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_psgerfs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.036,
+      "logFile": ".\\external-test-logs\\run-scalapack-ger-slice-rerun\\test_psgerfs_basic.log"
+    },
+    {
+      "target": "test_pdgerfs_basic",
+      "executable": "C:\\Users\\cires\\OneDrive\\Documents\\projects\\faster-blaster-reference\\tests\\test_pdgerfs_basic.exe",
+      "exitCode": 0,
+      "durationSeconds": 0.045,
+      "logFile": ".\\external-test-logs\\run-scalapack-ger-slice-rerun\\test_pdgerfs_basic.log"
+    }
+  ]
+}

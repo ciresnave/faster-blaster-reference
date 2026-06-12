@@ -1,8 +1,24 @@
-/* zprec - Precision conditioning check  - stub */
-#include "../../../include/complex_math_builtins.h"
-#include "blas_complex.h"
+/* zprec - Complex double-precision refinement estimate */
 #include <blas_reference.h>
+#include <float.h>
 
-FBR_EXPORT void zprec_(int *n, double _Complex *a, int *lda, int *info) {
-    *info = 0;
+
+LAPACK_AUX FBR_EXPORT void zprec_(const double *anorm, const double *bnorm, const double *xnorm, double *prec) {
+    double eps = DBL_EPSILON;
+
+    if (!anorm || !bnorm || !xnorm || !prec) {
+        return;
+    }
+
+    if (*anorm == 0.0 || *xnorm == 0.0) {
+        *prec = eps;
+        return;
+    }
+
+    if (*bnorm > 0.0) {
+        double numerator = eps * ((*anorm * *xnorm) + *bnorm);
+        *prec = numerator / *bnorm;
+    } else {
+        *prec = eps;
+    }
 }

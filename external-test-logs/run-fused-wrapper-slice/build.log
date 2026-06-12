@@ -1,0 +1,40 @@
+[0/2] Re-checking globbed directories...
+[1/14] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γ£ô Patched C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja - DLL flags removed from rule template
+[2/14] Building C object tests/CMakeFiles/test_fb_dnn_conv_find_algorithm_basic.dir/dnn/test_fb_dnn_conv_find_algorithm_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_conv_find_algorithm_basic.c:60:2: warning: no newline at end of file [-Wnewline-eof]
+   60 | }
+      |  ^
+1 warning generated.
+[3/14] Building C object tests/CMakeFiles/test_fb_dnn_linear_relu_basic.dir/dnn/test_fb_dnn_linear_relu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_linear_relu_basic.c:48:2: warning: no newline at end of file [-Wnewline-eof]
+   48 | }
+      |  ^
+1 warning generated.
+[4/14] Building C object tests/CMakeFiles/test_fb_dnn_conv_bias_relu_basic.dir/dnn/test_fb_dnn_conv_bias_relu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_conv_bias_relu_basic.c:70:2: warning: no newline at end of file [-Wnewline-eof]
+   70 | }
+      |  ^
+1 warning generated.
+[5/14] Building C object tests/CMakeFiles/test_fb_dnn_linear_gelu_basic.dir/dnn/test_fb_dnn_linear_gelu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_linear_gelu_basic.c:51:2: warning: no newline at end of file [-Wnewline-eof]
+   51 | }
+      |  ^
+1 warning generated.
+[6/14] Building C object tests/CMakeFiles/test_fb_dnn_conv_batchnorm_relu_basic.dir/dnn/test_fb_dnn_conv_batchnorm_relu_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_conv_batchnorm_relu_basic.c:72:2: warning: no newline at end of file [-Wnewline-eof]
+   72 | }
+      |  ^
+1 warning generated.
+[7/14] Building C object tests/CMakeFiles/test_fb_dnn_residual_block_basic.dir/dnn/test_fb_dnn_residual_block_basic.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/tests/dnn/test_fb_dnn_residual_block_basic.c:52:2: warning: no newline at end of file [-Wnewline-eof]
+   52 | }
+      |  ^
+1 warning generated.
+[8/14] Linking C executable tests\test_fb_dnn_conv_find_algorithm_basic.exe
+[9/14] Linking C executable tests\test_fb_dnn_linear_relu_basic.exe
+[10/14] Linking C executable tests\test_fb_dnn_conv_bias_relu_basic.exe
+[11/14] Linking C executable tests\test_fb_dnn_linear_gelu_basic.exe
+[12/14] Linking C executable tests\test_fb_dnn_conv_batchnorm_relu_basic.exe
+[13/14] Linking C executable tests\test_fb_dnn_residual_block_basic.exe

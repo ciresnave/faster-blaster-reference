@@ -52,8 +52,8 @@ FBR_EXPORT void zlaexc_(int *wantq, int *n, double _Complex *t, int *ldt, double
     for (int i = 0; i <= j2; i++) {
         double _Complex ti_j = t[i + j * ldt_v];
         double _Complex ti_j2 = t[i + j2 * ldt_v];
-        t[i + j * ldt_v] = c * ti_j - conj(s) * ti_j2;
-        t[i + j2 * ldt_v] = s * ti_j + c * ti_j2;
+        t[i + j * ldt_v] = c * ti_j + s * ti_j2;
+        t[i + j2 * ldt_v] = -conj(s) * ti_j + c * ti_j2;
     }
 
     /* Apply G^H from the left (rows j, j2) */

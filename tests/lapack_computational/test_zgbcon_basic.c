@@ -1,29 +1,16 @@
-/* Test for zgbcon_ - smoke test (n=0 quick-return) */
 #include "../test_common.h"
-#include <stdio.h>
+#include <blas_reference.h>
 
-extern void zgbcon_(char *norm, int *n, int *kl, int *ku, double _Complex *ab, int *ldab, int *ipiv, double _Complex *anorm, double _Complex *rcond, double _Complex *work, int *iwork, int *info);
-
-static void test_zgbcon_basic(void) {
-    TEST_SUITE("zgbcon_ basic");
-    TEST_CASE("Smoke test n=0 quick-return");
-    {
-    char _cv0 = 'N';
-    int _iv0 = 0;
-    int _iv1 = 0;
-    int _iv2 = 0;
-    int _iv3 = 0;
-    int _iv4 = 0;
-    int _iv5 = 0;
-    int _iv6 = 0;
-    zgbcon_(&_cv0, &_iv0, &_iv1, &_iv2, NULL, &_iv3, &_iv4, NULL, NULL, NULL, &_iv5, &_iv6);
-    ASSERT_TRUE(1, "zgbcon_ smoke test (n=0)");
-    }
+static void assert_zgbcon_near(double actual, double expected, const char *label) {
+    ASSERT_EQ_DBL(actual, expected, 1.0e-12, label);
 }
 
-int main(void) {
-    srand(42);
-    test_zgbcon_basic();
-    print_test_summary("zgbcon_");
-    return (global_stats.failed_tests > 0) ? 1 : 0;
-}
+#define GBCON_FN zgbcon_
+#define GBCON_LABEL "zgbcon_"
+#define GBCON_MATRIX_TYPE double _Complex
+#define GBCON_REAL_TYPE double
+#define GBCON_WORK_TYPE double _Complex
+#define GBCON_A_VALUE(real_part, imag_part) ((double _Complex)((double)(real_part) + (double)(imag_part) * _Complex_I))
+#define GBCON_ASSERT_NEAR(actual, expected, label) assert_zgbcon_near((actual), (expected), (label))
+
+#include "gbcon_test_template.h"

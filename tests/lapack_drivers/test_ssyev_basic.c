@@ -1,65 +1,15 @@
+#define LAPACK_SYEV_REAL_FN ssyev_
+#define LAPACK_SYEV_LABEL "ssyev_"
+#define LAPACK_SYEV_REAL_TYPE float
+#define LAPACK_SYEV_VALUE(value) value##F
+#define LAPACK_SYEV_ASSERT_REAL_EQ(actual, expected, label) ASSERT_EQ_FLT(actual, expected, 3.0E-4F, label)
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <complex.h>
-#ifdef complex
-#undef complex
-#endif
-#ifdef I
-#undef I
-#endif
+extern void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda, float *w, float *work, int *lwork, int *info);
 
-#if defined(_WIN64)
-typedef long long BLASLONG;
-typedef unsigned long long BLASULONG;
-#else
-typedef long BLASLONG;
-typedef unsigned long BLASULONG;
-#endif
+#include "lapack_syev_real_test_template.h"
 
-#ifdef LAPACK_ILP64
-typedef BLASLONG blasint;
-#else
-typedef int blasint;
-#endif
-
-typedef blasint integer;
-typedef unsigned int uinteger;
-typedef char *address;
-typedef short int shortint;
-typedef float real;
-typedef double doublereal;
-typedef struct { real r, i; } complex;
-typedef struct { doublereal r, i; } doublecomplex;
-typedef int logical;
-typedef short int shortlogical;
-typedef char logical1;
-typedef char integer1;
-
-typedef float _Complex float_complex;
-
-typedef double _Complex double_complex;
-
-#ifdef _WIN64
-typedef long long ftnlen;
-#else
-typedef int ftnlen;
-#endif
-
-extern void ssyev_(char *jobz, char *uplo, int *n, float *a, int *lda,
-            float *w, float *work, int *lwork, int *info);
-
-int main() {
-    static char jobz[2001] = {0};
-    static char uplo[2001] = {0};
-    static int n[2001] = {0};
-    static float a[2001] = {0};
-    static int lda[2001] = {0};
-    static float w[2001] = {0};
-    static float work[2001] = {0};
-    static int lwork[2001] = {0};
-    static int info[2001] = {0};
-    ssyev_(jobz, uplo, n, a, lda, w, work, lwork, info);
-    printf("ssyev passed\n");
-    return 0;
+int main(void) {
+    test_syev_basic();
+    print_test_summary(LAPACK_SYEV_LABEL);
+    return (global_stats.failed_tests > 0) ? 1 : 0;
 }

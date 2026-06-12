@@ -1,0 +1,17 @@
+[0/2] Re-checking globbed directories...
+[1/7] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/zaxpy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/zaxpy.c:38:2: warning: no newline at end of file [-Wnewline-eof]
+   38 | }
+      |  ^
+1 warning generated.
+[2/7] Building C object CMakeFiles/faster_blaster_reference.dir/src/blas/level1/caxpy.c.obj
+C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/src/blas/level1/caxpy.c:37:2: warning: no newline at end of file [-Wnewline-eof]
+   37 | }
+      |  ^
+1 warning generated.
+[3/7] Patching build.ninja and generator rules (rules.ninja)...
+-- Γä╣∩╕Å  build.ninja left unchanged; patch_ninja.py will patch executable linker rules only
+Γä╣∩╕Å  No changes made to C:/Users/cires/OneDrive/Documents/projects/faster-blaster-reference/CMakeFiles/rules.ninja (already patched)
+[4/7] Linking C shared library libfaster_blaster_reference.dll; Copying faster_blaster_reference.dll to tests/ directory
+[5/7] Linking C executable tests\test_caxpy_basic.exe
+[6/7] Linking C executable tests\test_zaxpy_basic.exe

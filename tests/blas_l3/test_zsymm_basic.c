@@ -81,7 +81,7 @@ static void test_zsymm_alpha_zero_scales_c_by_beta(void) {
     {
         double_complex a[4] = {zc(4.0, 3.0), zc(0.0, 0.0), zc(2.0, -1.0), zc(5.0, 7.0)};
         double_complex b[4] = {zc(1.0, 1.0), zc(-2.0, 0.5), zc(0.5, -1.5), zc(3.0, 2.0)};
-        double_complex c[4] = {zc(1.0, -2.0), zc(0.5, 3.0), zc(-1.5, 0.25), zc(2.0, -0.5)};
+        double_complex c[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(-INFINITY, NAN), zc(0.0, -0.0)};
         double_complex expected[4];
 
         (void)b;
@@ -90,7 +90,7 @@ static void test_zsymm_alpha_zero_scales_c_by_beta(void) {
         }
 
         cblas_zsymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, zc(0.0, 0.0), a, 2, b, 2, zc(-0.5, 0.75), c, 2);
-        assert_matrix_close_d(c, expected, 2, 2, 2, 1.0e-12, "alpha zero beta scale");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, expected, 4, 0.0), "alpha zero beta scale");
     }
 }
 
@@ -192,6 +192,77 @@ static void test_zsymm_row_major_flip_matches_col_major(void) {
     }
 }
 
+static void test_zsymm_zero_dimension_quick_return_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_zsymm: zero dimension quick return leaves C unchanged");
+    {
+        double_complex a[4] = {zc(4.0, 3.0), zc(0.0, 0.0), zc(2.0, -1.0), zc(5.0, 7.0)};
+        double_complex b[4] = {zc(1.0, 1.0), zc(-2.0, 0.5), zc(0.5, -1.5), zc(3.0, 2.0)};
+        double_complex c[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN),
+                               zc(-INFINITY, NAN)};
+        double_complex original[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN),
+                                      zc(-INFINITY, NAN)};
+
+        cblas_zsymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 0, 2, zc(1.25, -0.5), a, 2, b, 2, zc(-0.5, 0.75), c, 2);
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, original, 4, 0.0), "zero dimension");
+    }
+}
+
+static void test_zsymm_invalid_ldc_leaves_c_unchanged(void) {
+    TEST_CASE("cblas_zsymm: invalid ldc leaves C unchanged");
+    {
+        double_complex a[4] = {zc(4.0, 3.0), zc(0.0, 0.0), zc(2.0, -1.0), zc(5.0, 7.0)};
+        double_complex b[4] = {zc(1.0, 1.0), zc(-2.0, 0.5), zc(0.5, -1.5), zc(3.0, 2.0)};
+        double_complex c[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN),
+                               zc(-INFINITY, NAN)};
+        double_complex original[4] = {zc(NAN, -0.0), zc(INFINITY, -INFINITY), zc(DBL_TRUE_MIN, -DBL_TRUE_MIN),
+                                      zc(-INFINITY, NAN)};
+
+        cblas_zsymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, 2, 2, zc(1.25, -0.5), a, 2, b, 2, zc(-0.5, 0.75), c, 0);
+        ASSERT_TRUE(compare_complex_double_array_ieee(c, original, 4, 0.0), "invalid ldc");
+    }
+}
+
+static void test_zsymm_offset_submatrices_match_expected(void) {
+    TEST_CASE("cblas_zsymm: offset submatrices with non-unit leading dimensions match expected");
+    {
+        int m = 2;
+        int n = 2;
+        int lda = 4;
+        int ldb = 4;
+        int ldc = 4;
+        double_complex a_storage[10] = {zc(50.0, 0.0), zc(6.0, 9.0),  zc(51.0, -10.0), zc(52.0, 0.0), zc(53.0, 0.0),
+                                        zc(1.0, 2.0),  zc(5.0, -7.0), zc(54.0, 0.0),   zc(55.0, 0.0), zc(56.0, 0.0)};
+        double_complex b_storage[10] = {zc(60.0, 0.0),  zc(1.0, 0.5),   zc(-2.0, 1.0), zc(61.0, 0.0), zc(62.0, 0.0),
+                                        zc(0.75, -1.5), zc(3.0, -0.25), zc(63.0, 0.0), zc(64.0, 0.0), zc(65.0, 0.0)};
+        double_complex c_storage[10] = {zc(70.0, 0.0), zc(0.5, 0.75), zc(-1.0, 2.0), zc(71.0, 0.0), zc(72.0, 0.0),
+                                        zc(3.0, -1.0), zc(2.0, 0.25), zc(73.0, 0.0), zc(74.0, 0.0), zc(75.0, 0.0)};
+        double_complex a_expected[10];
+        double_complex b_expected[10];
+        double_complex c_expected[10];
+        double_complex expected[4];
+
+        memcpy(a_expected, a_storage, sizeof(a_storage));
+        memcpy(b_expected, b_storage, sizeof(b_storage));
+        memcpy(c_expected, c_storage, sizeof(c_storage));
+        expected_symm_d('L', 'U', m, n, zc(1.25, -0.5), &a_storage[1], lda, &b_storage[1], ldb, zc(-0.75, 0.25),
+                        &c_storage[1], ldc, expected);
+        c_expected[1] = expected[0];
+        c_expected[2] = expected[1];
+        c_expected[5] = expected[2];
+        c_expected[6] = expected[3];
+
+        cblas_zsymm(CBLAS_COL_MAJOR, CBLAS_LEFT, CBLAS_UPPER, m, n, zc(1.25, -0.5), &a_storage[1], lda, &b_storage[1],
+                    ldb, zc(-0.75, 0.25), &c_storage[1], ldc);
+
+        ASSERT_TRUE(compare_complex_double_array_ieee(a_storage, a_expected, 10, 0.0),
+                    "offset submatrix A storage preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(b_storage, b_expected, 10, 0.0),
+                    "offset submatrix B storage preserved");
+        ASSERT_TRUE(compare_complex_double_array_ieee(c_storage, c_expected, 10, 1.0e-12),
+                    "offset submatrix C storage matches expected");
+    }
+}
+
 int main(void) {
     srand(42);
     test_zsymm_alpha_zero_scales_c_by_beta();
@@ -200,6 +271,9 @@ int main(void) {
     test_zsymm_right_lower_matches_explicit_product();
     test_zsymm_upper_and_lower_storage_agree();
     test_zsymm_row_major_flip_matches_col_major();
+    test_zsymm_zero_dimension_quick_return_leaves_c_unchanged();
+    test_zsymm_invalid_ldc_leaves_c_unchanged();
+    test_zsymm_offset_submatrices_match_expected();
     print_test_summary("zsymm basic");
     return (global_stats.failed_tests > 0) ? 1 : 0;
 }

@@ -1,9 +1,7 @@
 /* Tests for slarfb_ */
 #include "../test_common.h"
+#include <blas_reference.h>
 #include <stdlib.h>
-
-extern void slarfb_(char *side, char *trans, char *direct, char *storev, int *m, int *n, int *k, float *v, int *ldv,
-                    float *t, int *ldt, float *c, int *ldc, float *work, int *ldwork);
 
 static void test_slarfb_basic(void) {
     TEST_SUITE("slarfb_ basic");

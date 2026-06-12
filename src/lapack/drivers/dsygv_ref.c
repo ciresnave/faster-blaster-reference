@@ -9,6 +9,8 @@ int dpotrf_ref(char uplo, int n, double *a, int lda);
 /* dtrsm_ref: col-major triangular solve, returns void */
 void dtrsm_ref(char side, char uplo, char transa, char diag, int m, int n, double alpha, const double *a, int lda,
                double *b, int ldb);
+void dtrmm_ref(char side, char uplo, char trans, char diag, int m, int n, double alpha, const double *a, int lda,
+               double *b, int ldb);
 
 /* -----------------------------------------------------------------------
  * Jacobi eigenvalue algorithm for a real symmetric n×n matrix (col-major).
@@ -101,13 +103,17 @@ static int jacobi_sym_eig_d(int n, double *A, int lda, double *d, double *v, int
 }
 
 /* DSYGV - Generalized symmetric eigenvalue problem (double precision).
- * Solves A*z = lambda*B*z  (itype=1 only, jobz='V' or 'N', uplo='U' or 'L')
+ * Solves A*z = lambda*B*z, A*B*z = lambda*z, or B*A*z = lambda*z.
  *
- * Algorithm (itype=1):
+ * Algorithm:
  *   1. Cholesky: B = L*L^T or U^T*U  [dpotrf_ref, row-major]
- *   2. Transform A to standard form C = L^{-1} A L^{-T}  [dtrsm_ref, col-major]
+ *   2. Transform A to standard form:
+ *      itype=1: C = L^{-1} A L^{-T} or U^{-T} A U^{-1}
+ *      itype=2/3: C = L^T A L or U A U^T
+ *      [dtrsm_ref/dtrmm_ref, col-major]
  *   3. Symmetrize C, then solve C*y = lambda*y via Jacobi eigensolver
- *   4. Back-transform eigenvectors z = L^{-T}*y  [dtrsm_ref]
+ *   4. Back-transform eigenvectors with dtrsm_ref (itype=1/2)
+ *      or dtrmm_ref (itype=3).
  *
  * Mirrors ssygv_ref's algorithm exactly, using double instead of float.
  */
@@ -124,7 +130,7 @@ int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double
     *info = 0;
 
     /* Parameter checks */
-    if (itype != 1) {
+    if (itype < 1 || itype > 3) {
         *info = -1;
         return *info;
     }
@@ -162,14 +168,25 @@ int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double
         }
     }
 
-    /* Step 2: Congruence transform A := factor^{-1} * A * factor^{-T}.
-     * dtrsm_ref operates col-major. Row-major uplo='U' looks like col-major 'L'. */
-    if (strsm_uplo == 'L') {
-        dtrsm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
-        dtrsm_ref('R', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+    /* Step 2: Reduce to a standard symmetric eigenproblem.
+     * dtrsm_ref/dtrmm_ref operate on col-major storage, so the original row-major
+     * triangle is observed with the opposite uplo code here. */
+    if (itype == 1) {
+        if (strsm_uplo == 'L') {
+            dtrsm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            dtrsm_ref('R', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        } else {
+            dtrsm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            dtrsm_ref('R', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        }
     } else {
-        dtrsm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
-        dtrsm_ref('R', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        if (strsm_uplo == 'L') {
+            dtrmm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            dtrmm_ref('R', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+        } else {
+            dtrmm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            dtrmm_ref('R', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        }
     }
 
     /* Step 3a: Symmetrize A (eliminate floating-point asymmetry from transforms). */
@@ -203,13 +220,20 @@ int dsygv_ref(int itype, char jobz, char uplo, int n, double *a, int lda, double
         free(v);
     }
 
-    /* Step 4: Back-transform eigenvectors: z = L^{-T}*y (strsm_uplo='L')
-     *                                    or z = U^{-1}*y (strsm_uplo='U'). */
+    /* Step 4: Back-transform eigenvectors to the original generalized problem. */
     if (jobz == 'V' || jobz == 'v') {
-        if (strsm_uplo == 'L') {
-            dtrsm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+        if (itype == 1 || itype == 2) {
+            if (strsm_uplo == 'L') {
+                dtrsm_ref('L', 'L', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            } else {
+                dtrsm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            }
         } else {
-            dtrsm_ref('L', 'U', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            if (strsm_uplo == 'L') {
+                dtrmm_ref('L', 'L', 'N', 'N', n, n, alpha, b, ldb, a, lda);
+            } else {
+                dtrmm_ref('L', 'U', 'T', 'N', n, n, alpha, b, ldb, a, lda);
+            }
         }
     }
 

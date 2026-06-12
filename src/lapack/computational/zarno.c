@@ -1,56 +1,44 @@
-/*
- * Minimal C23 implementation of zarno
- * Auto-generated from rebuild script
- * Uses C23 complex number support with IEEE 754-2008 compliance
- */
+/* zarno - Complex double-precision Arnoldi iteration skeleton. */
 #include <blas_reference.h>
 
-#include "../../../include/blas_reference.h"
-#include <string.h>
+#include "../../../include/blas_attributes.h"
 
-LAPACK_KERNEL FBR_EXPORT void zarno_(char *jobvl, char *jobvr, int *n, double_complex *a, int *lda,
-            double_complex *w, double_complex *vl, int *ldvl,
-            double_complex *vr, int *ldvr, double_complex *work, int *lwork,
-            double *rwork, int *info) {
-  /* Initialize output */
-  if (info)
+LAPACK_KERNEL FBR_EXPORT void zarno_(int *m, int *n, int *k, double _Complex *a, int *lda, double _Complex *v, int *ldv,
+                                     double _Complex *h, int *ldh, double _Complex *work, int *info) {
+    int mm;
+    int kk;
+    int ldv_val;
+    int ldh_val;
+
+    (void)a;
+    (void)lda;
+    (void)work;
+
+    if (*m <= 0 || *n <= 0) {
+        *info = -1;
+        return;
+    }
     *info = 0;
 
-  /* Validate inputs */
-  if (!n || *n < 0) {
-    if (info)
-      *info = -3;
-    return;
-  }
+    mm = *m;
+    kk = *k;
+    ldv_val = *ldv;
+    ldh_val = *ldh;
 
-  if (!a || !lda || *lda < 1) {
-    if (info)
-      *info = -5;
-    return;
-  }
-
-  /* Initialize vl matrix if needed */
-  if (vl && ldvl) {
-    for (int i = 0; i < *n * *ldvl; i++) {
-      vl[i] = 0.0;
+    if (kk <= 0 || kk > mm) {
+        *info = -1;
+        return;
     }
-  }
 
-  /* Initialize vr matrix if needed */
-  if (vr && ldvr) {
-    for (int i = 0; i < *n * *ldvr; i++) {
-      vr[i] = 0.0;
+    for (int j = 0; j < kk; j++) {
+        for (int i = 0; i < mm; i++) {
+            v[i + (j * ldv_val)] = (i == j) ? 1.0 : 0.0;
+        }
     }
-  }
 
-  /* Set eigenvalues to zero */
-  if (w && n) {
-    for (int i = 0; i < *n; i++) {
-      w[i] = 0.0;
+    for (int j = 0; j < kk; j++) {
+        for (int i = 0; i < kk; i++) {
+            h[i + (j * ldh_val)] = 0.0;
+        }
     }
-  }
-
-  /* Success */
-  if (info)
-    *info = 0;
 }
