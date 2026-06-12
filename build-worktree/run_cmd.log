@@ -1,0 +1,20 @@
+
+ScaLAPACK GEQRF/GERC/GERU direct
+  psgeqrf
+  FAIL: psgeqrf factor (expected -4.000000e+00, got 4.000000e+00, diff 8.000000e+00)
+  pdgeqrf
+  pcgeqrf
+  FAIL: psgeqrf tau (expected 2.000000e+00, got 0.000000e+00, diff 2.000000e+00)
+  FAIL: pdgeqrf factor (expected -4.000000e+00, got 4.000000e+00, diff 8.000000e+00)
+  FAIL: pdgeqrf tau (expected 2.000000e+00, got 0.000000e+00, diff 2.000000e+00)
+  pzgeqrf
+  pcgeru
+  pcgerc
+  pzgeru
+  pzgerc
+
+ScaLAPACK GEQRF/GERC/GERU direct Results:
+  Total:  24
+  Passed: 20
+  Failed: 4
+  Success Rate: 83.3%
